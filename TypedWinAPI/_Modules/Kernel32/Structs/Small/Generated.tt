@@ -125,21 +125,6 @@ namespace TypedWinAPI.Kernel32;
 		new Field("PropertyId", "StoragePropertyId", 0, 4, false),
 		new Field("QueryType", "StorageQueryType", 4, 4, false),
 		new Field("AdditionalParameters", "byte", 8, 1, false)));
-
-	/*
-//Primitive:
-
-FsReparseDataBufferHeader 8
-FsReparseTag ReparseTag 0
-ushort ReparseDataLength 4
-
-StorageHotplugInfo 8
-uint Size 0 = 8
-Bool1 MediaRemovable 4
-Bool1 MediaHotplug 5
-Bool1 DeviceHotplug 6
-Bool1 WriteCacheEnableOverride 7
-	*/
 #>
 #nullable restore
 <#@ include file="$(ProjectDir)/Structs/Small/Small.tt" #>
