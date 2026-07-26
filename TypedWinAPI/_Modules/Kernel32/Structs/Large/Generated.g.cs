@@ -1,788 +1,685 @@
-#nullable enable
-// --- Default usings ---
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Numerics;
 
 namespace TypedWinAPI.Kernel32;
 
 /// <summary>
-/// Mapped from VIDEO_MODE_INFORMATION (WDK).
-/// This is the standard return structure for video query IOCTLs.
+/// Blittable (unmanaged) large struct with size 48. Abstraction over Win32 VideoModeInformation
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 48)
-]
-public unsafe struct VideoModeInformation()
+[StructLayout(LayoutKind.Explicit, Size = 48)]
+public unsafe partial struct VideoModeInformation
 {
-    #region IReadOnlyStructContracts
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is VideoModeInformation other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(VideoModeInformation other) => this == other;
-    public static bool operator ==(VideoModeInformation a, VideoModeInformation b)
-    {
-        if (a.Length != b.Length)
-            return false;
-        if (a.ModeIndex != b.ModeIndex)
-            return false;
-        if (a.VisScreenWidth != b.VisScreenWidth)
-            return false;
-        if (a.VisScreenHeight != b.VisScreenHeight)
-            return false;
-        if (a.BitsPerPlane != b.BitsPerPlane)
-            return false;
-        if (a.NumberOfPlanes != b.NumberOfPlanes)
-            return false;
-        if (a.Frequency != b.Frequency)
-            return false;
-        if (a.XMillimeter != b.XMillimeter)
-            return false;
-        if (a.YMillimeter != b.YMillimeter)
-            return false;
-        if (a.NumberOfButtons != b.NumberOfButtons)
-            return false;
-        if (a.NumberOfPointerButtons != b.NumberOfPointerButtons)
-            return false;
-        if (a.Interlaced != b.Interlaced)
-            return false;
+	#region Fields
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-		return $"Res: {VisScreenWidth}x{VisScreenHeight} @ {Frequency}Hz";
-    }
+	[FieldOffset(0)] public uint Length;
 
-    public static bool operator !=(VideoModeInformation a, VideoModeInformation b)
-    {
-        return !(a == b);
-    }
+	[FieldOffset(4)] public VideoDisplayMode ModeIndex;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+	[FieldOffset(8)] public uint VisScreenWidth;
 
-    #endregion
-    #region IStructContracts
+	[FieldOffset(12)] public uint VisScreenHeight;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	[FieldOffset(16)] public uint BitsPerPlane;
 
-    public void Clear()
-    {
-		Length = 48;
-		ModeIndex = default;
-		VisScreenWidth = default;
-		VisScreenHeight = default;
-		BitsPerPlane = default;
-		NumberOfPlanes = default;
-		Frequency = default;
-		XMillimeter = default;
-		YMillimeter = default;
-		NumberOfButtons = default;
-		NumberOfPointerButtons = default;
-		Interlaced = default;
-    }
+	[FieldOffset(20)] public uint NumberOfPlanes;
 
-    #endregion
+	[FieldOffset(24)] public uint Frequency;
 
-    #region Fields
+	[FieldOffset(28)] public uint XMillimeter;
 
-    /// <summary>
-    /// Field of type uint on offset 0
-    /// </summary>
-    [FieldOffset(0)] public uint Length = 48;
-    /// <summary>
-    /// Field of type VideoDisplayMode on offset 4
-    /// </summary>
-    [FieldOffset(4)] public VideoDisplayMode ModeIndex;
-    /// <summary>
-    /// Field of type uint on offset 8
-    /// </summary>
-    [FieldOffset(8)] public uint VisScreenWidth;
-    /// <summary>
-    /// Field of type uint on offset 12
-    /// </summary>
-    [FieldOffset(12)] public uint VisScreenHeight;
-    /// <summary>
-    /// Field of type uint on offset 16
-    /// </summary>
-    [FieldOffset(16)] public uint BitsPerPlane;
-    /// <summary>
-    /// Field of type uint on offset 20
-    /// </summary>
-    [FieldOffset(20)] public uint NumberOfPlanes;
-    /// <summary>
-    /// Field of type uint on offset 24
-    /// </summary>
-    [FieldOffset(24)] public uint Frequency;
-    /// <summary>
-    /// Field of type uint on offset 28
-    /// </summary>
-    [FieldOffset(28)] public uint XMillimeter;
-    /// <summary>
-    /// Field of type uint on offset 32
-    /// </summary>
-    [FieldOffset(32)] public uint YMillimeter;
-    /// <summary>
-    /// Field of type uint on offset 36
-    /// </summary>
-    [FieldOffset(36)] public uint NumberOfButtons;
-    /// <summary>
-    /// Field of type uint on offset 40
-    /// </summary>
-    [FieldOffset(40)] public uint NumberOfPointerButtons;
-    /// <summary>
-    /// Field of type Bool4 on offset 44
-    /// </summary>
-    [FieldOffset(44)] public Bool4 Interlaced;
+	[FieldOffset(32)] public uint YMillimeter;
 
-    #endregion
+	[FieldOffset(36)] public uint NumberOfButtons;
+
+	[FieldOffset(40)] public uint NumberOfPointerButtons;
+
+	[FieldOffset(44)] public Bool4 Interlaced;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is VideoModeInformation other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in VideoModeInformation other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in VideoModeInformation a, scoped in VideoModeInformation b)
+	{
+		return
+		a.Length == b.Length &&
+
+		a.ModeIndex == b.ModeIndex &&
+
+		a.VisScreenWidth == b.VisScreenWidth &&
+
+		a.VisScreenHeight == b.VisScreenHeight &&
+
+		a.BitsPerPlane == b.BitsPerPlane &&
+
+		a.NumberOfPlanes == b.NumberOfPlanes &&
+
+		a.Frequency == b.Frequency &&
+
+		a.XMillimeter == b.XMillimeter &&
+
+		a.YMillimeter == b.YMillimeter &&
+
+		a.NumberOfButtons == b.NumberOfButtons &&
+
+		a.NumberOfPointerButtons == b.NumberOfPointerButtons &&
+
+		a.Interlaced == b.Interlaced
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in VideoModeInformation a, scoped in VideoModeInformation b)
+	{
+		return
+		!(a.Length == b.Length) ||
+
+		!(a.ModeIndex == b.ModeIndex) ||
+
+		!(a.VisScreenWidth == b.VisScreenWidth) ||
+
+		!(a.VisScreenHeight == b.VisScreenHeight) ||
+
+		!(a.BitsPerPlane == b.BitsPerPlane) ||
+
+		!(a.NumberOfPlanes == b.NumberOfPlanes) ||
+
+		!(a.Frequency == b.Frequency) ||
+
+		!(a.XMillimeter == b.XMillimeter) ||
+
+		!(a.YMillimeter == b.YMillimeter) ||
+
+		!(a.NumberOfButtons == b.NumberOfButtons) ||
+
+		!(a.NumberOfPointerButtons == b.NumberOfPointerButtons) ||
+
+		!(a.Interlaced == b.Interlaced)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	VideoModeInformation
+	{
+		Length: {{Length}},
+
+		ModeIndex: {{ModeIndex}},
+
+		VisScreenWidth: {{VisScreenWidth}},
+
+		VisScreenHeight: {{VisScreenHeight}},
+
+		BitsPerPlane: {{BitsPerPlane}},
+
+		NumberOfPlanes: {{NumberOfPlanes}},
+
+		Frequency: {{Frequency}},
+
+		XMillimeter: {{XMillimeter}},
+
+		YMillimeter: {{YMillimeter}},
+
+		NumberOfButtons: {{NumberOfButtons}},
+
+		NumberOfPointerButtons: {{NumberOfPointerButtons}},
+
+		Interlaced: {{Interlaced}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DriveLayoutGpt
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 40)
-]
-public unsafe struct DriveLayoutGpt
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct DriveLayoutGpt
 {
-    #region IReadOnlyStructContracts
+	#region Construct
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is DriveLayoutGpt other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(DriveLayoutGpt other) => this == other;
-    public static bool operator ==(DriveLayoutGpt a, DriveLayoutGpt b)
-    {
-        if (a.DiskId != b.DiskId)
-            return false;
-        if (a.StartingUsableOffset != b.StartingUsableOffset)
-            return false;
-        if (a.UsableLength != b.UsableLength)
-            return false;
-        if (a.MaxPartitionCount != b.MaxPartitionCount)
-            return false;
+	public DriveLayoutGpt(
+Guid DiskId,
+long StartingUsableOffset,
+long UsableLength,
+uint MaxPartitionCount
+	)
+	{
+		this.DiskId = DiskId;
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            DriveLayoutGpt: {
-                DiskId: {{DiskId}}
-                StartingUsableOffset: {{StartingUsableOffset}}
-                UsableLength: {{UsableLength}}
-                MaxPartitionCount: {{MaxPartitionCount}}
-            }
-            """;
-    }
+		this.StartingUsableOffset = StartingUsableOffset;
 
-    public static bool operator !=(DriveLayoutGpt a, DriveLayoutGpt b)
-    {
-        return !(a == b);
-    }
+		this.UsableLength = UsableLength;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+		this.MaxPartitionCount = MaxPartitionCount;
 
-    #endregion
-    #region IStructContracts
+	}
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	#endregion
 
-    public void Clear()
-    {
-		DiskId = default;
-		StartingUsableOffset = default;
-		UsableLength = default;
-		MaxPartitionCount = default;
-    }
+	#region Fields
 
-    #endregion
+	[FieldOffset(0)] public Guid DiskId;
 
-    #region Fields
+	[FieldOffset(16)] public long StartingUsableOffset;
 
-    /// <summary>
-    /// Field of type Guid on offset 0
-    /// </summary>
-    [FieldOffset(0)] public Guid DiskId;
-    /// <summary>
-    /// Field of type long on offset 16
-    /// </summary>
-    [FieldOffset(16)] public long StartingUsableOffset;
-    /// <summary>
-    /// Field of type long on offset 24
-    /// </summary>
-    [FieldOffset(24)] public long UsableLength;
-    /// <summary>
-    /// Field of type uint on offset 32
-    /// </summary>
-    [FieldOffset(32)] public uint MaxPartitionCount;
+	[FieldOffset(24)] public long UsableLength;
 
-    #endregion
+	[FieldOffset(32)] public uint MaxPartitionCount;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutGpt other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in DriveLayoutGpt other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in DriveLayoutGpt a, scoped in DriveLayoutGpt b)
+	{
+		return
+		a.DiskId == b.DiskId &&
+
+		a.StartingUsableOffset == b.StartingUsableOffset &&
+
+		a.UsableLength == b.UsableLength &&
+
+		a.MaxPartitionCount == b.MaxPartitionCount
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in DriveLayoutGpt a, scoped in DriveLayoutGpt b)
+	{
+		return
+		!(a.DiskId == b.DiskId) ||
+
+		!(a.StartingUsableOffset == b.StartingUsableOffset) ||
+
+		!(a.UsableLength == b.UsableLength) ||
+
+		!(a.MaxPartitionCount == b.MaxPartitionCount)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	DriveLayoutGpt
+	{
+		DiskId: {{DiskId}},
+
+		StartingUsableOffset: {{StartingUsableOffset}},
+
+		UsableLength: {{UsableLength}},
+
+		MaxPartitionCount: {{MaxPartitionCount}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DriveLayoutMbr
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 192)
-]
-public unsafe struct DriveLayoutInformationEx
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct DriveLayoutMbr
 {
-    #region IReadOnlyStructContracts
+	#region Construct
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is DriveLayoutInformationEx other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(DriveLayoutInformationEx other) => this == other;
-    public static bool operator ==(DriveLayoutInformationEx a, DriveLayoutInformationEx b)
-    {
-        if (a.PartitionStyle != b.PartitionStyle)
-            return false;
-        if (a.PartitionCount != b.PartitionCount)
-            return false;
-        if (a.Mbr != b.Mbr)
-            return false;
-        if (a.Gpt != b.Gpt)
-            return false;
-        if (a.FirstEntry != b.FirstEntry)
-            return false;
+	public DriveLayoutMbr(
+uint Signature,
+uint CheckSum
+	)
+	{
+		this.Signature = Signature;
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            DriveLayoutInformationEx: {
-                PartitionStyle: {{PartitionStyle}}
-                PartitionCount: {{PartitionCount}}
-                Mbr: {{Mbr}}
-                Gpt: {{Gpt}}
-                FirstEntry: {{FirstEntry}}
-            }
-            """;
-    }
+		this.CheckSum = CheckSum;
 
-    public static bool operator !=(DriveLayoutInformationEx a, DriveLayoutInformationEx b)
-    {
-        return !(a == b);
-    }
+	}
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+	#endregion
 
-    #endregion
-    #region IStructContracts
+	#region Fields
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	[FieldOffset(0)] public uint Signature;
 
-    public void Clear()
-    {
-		PartitionStyle = default;
-		PartitionCount = default;
-		Mbr = default;
-		Gpt = default;
-		FirstEntry = default;
-    }
+	[FieldOffset(4)] public uint CheckSum;
 
-    #endregion
+	#endregion
 
-    #region Fields
+	#region Equality
 
-    /// <summary>
-    /// Field of type PartitionStyle on offset 0
-    /// </summary>
-    [FieldOffset(0)] public PartitionStyle PartitionStyle;
-    /// <summary>
-    /// Field of type uint on offset 4
-    /// </summary>
-    [FieldOffset(4)] public uint PartitionCount;
-    /// <summary>
-    /// Field of type DriveLayoutMbr on offset 8
-    /// </summary>
-    [FieldOffset(8)] public DriveLayoutMbr Mbr;
-    /// <summary>
-    /// Field of type DriveLayoutGpt on offset 8
-    /// </summary>
-    [FieldOffset(8)] public DriveLayoutGpt Gpt;
-    /// <summary>
-    /// Field of type PartitionInformationEx on offset 48
-    /// </summary>
-    [FieldOffset(48)] public PartitionInformationEx FirstEntry;
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutMbr other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in DriveLayoutMbr other) => this == other;
 
-    #endregion
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in DriveLayoutMbr a, scoped in DriveLayoutMbr b)
+	{
+		return
+		a.Signature == b.Signature &&
+
+		a.CheckSum == b.CheckSum
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in DriveLayoutMbr a, scoped in DriveLayoutMbr b)
+	{
+		return
+		!(a.Signature == b.Signature) ||
+
+		!(a.CheckSum == b.CheckSum)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	DriveLayoutMbr
+	{
+		Signature: {{Signature}},
+
+		CheckSum: {{CheckSum}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 192. Abstraction over Win32 DriveLayoutInformationEx
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 40)
-]
-public unsafe struct DriveLayoutMbr
+[StructLayout(LayoutKind.Explicit, Size = 192)]
+public unsafe partial struct DriveLayoutInformationEx
 {
-    #region IReadOnlyStructContracts
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is DriveLayoutMbr other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(DriveLayoutMbr other) => this == other;
-    public static bool operator ==(DriveLayoutMbr a, DriveLayoutMbr b)
-    {
-        if (a.Signature != b.Signature)
-            return false;
-        if (a.CheckSum != b.CheckSum)
-            return false;
+	#region Fields
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            DriveLayoutMbr: {
-                Signature: {{Signature}}
-                CheckSum: {{CheckSum}}
-            }
-            """;
-    }
+	[FieldOffset(0)] public PartitionStyle PartitionStyle;
 
-    public static bool operator !=(DriveLayoutMbr a, DriveLayoutMbr b)
-    {
-        return !(a == b);
-    }
+	[FieldOffset(4)] public uint PartitionCount;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+	[FieldOffset(8)] public DriveLayoutMbr Mbr;
 
-    #endregion
-    #region IStructContracts
+	[FieldOffset(8)] public DriveLayoutGpt Gpt;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	[FieldOffset(48)] public PartitionInformationEx FirstEntry;
 
-    public void Clear()
-    {
-		Signature = default;
-		CheckSum = default;
-    }
+	#endregion
 
-    #endregion
+	#region Equality
 
-    #region Constants
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutInformationEx other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in DriveLayoutInformationEx other) => this == other;
 
-    /// <summary>
-    /// Constant of type uint
-    /// </summary>
-    public const uint SignatureConst = 0xAA55;
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in DriveLayoutInformationEx a, scoped in DriveLayoutInformationEx b)
+	{
+		return
+		a.PartitionStyle == b.PartitionStyle &&
 
-    #endregion
+		a.PartitionCount == b.PartitionCount &&
 
-    #region Fields
+		a.Mbr == b.Mbr &&
 
-    /// <summary>
-    /// Field of type uint on offset 0
-    /// </summary>
-    [FieldOffset(0)] public uint Signature;
-    /// <summary>
-    /// Field of type uint on offset 4
-    /// </summary>
-    [FieldOffset(4)] public uint CheckSum;
+		a.FirstEntry == b.FirstEntry
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in DriveLayoutInformationEx a, scoped in DriveLayoutInformationEx b)
+	{
+		return
+		!(a.PartitionStyle == b.PartitionStyle) ||
 
-    #endregion
+		!(a.PartitionCount == b.PartitionCount) ||
+
+		!(a.Mbr == b.Mbr) ||
+
+		!(a.FirstEntry == b.FirstEntry)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	DriveLayoutInformationEx
+	{
+		PartitionStyle: {{PartitionStyle}},
+
+		PartitionCount: {{PartitionCount}},
+
+		Mbr: {{Mbr}},
+
+		Gpt: {{Gpt}},
+
+		FirstEntry: {{FirstEntry}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PartitionInformationGpt
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 144)
-]
-public unsafe struct PartitionInformationEx
+[StructLayout(LayoutKind.Explicit, Size = 112)]
+public unsafe partial struct PartitionInformationGpt
 {
-    #region IReadOnlyStructContracts
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is PartitionInformationEx other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(PartitionInformationEx other) => this == other;
-    public static bool operator ==(PartitionInformationEx a, PartitionInformationEx b)
-    {
-        if (a.PartitionStyle != b.PartitionStyle)
-            return false;
-        if (a.StartingOffset != b.StartingOffset)
-            return false;
-        if (a.PartitionLength != b.PartitionLength)
-            return false;
-        if (a.PartitionNumber != b.PartitionNumber)
-            return false;
-        if (a.RewritePartition != b.RewritePartition)
-            return false;
-        if (a.Mbr != b.Mbr)
-            return false;
-        if (a.Gpt != b.Gpt)
-            return false;
+	#region Fields
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            PartitionInformationEx: {
-                PartitionStyle: {{PartitionStyle}}
-                StartingOffset: {{StartingOffset}}
-                PartitionLength: {{PartitionLength}}
-                PartitionNumber: {{PartitionNumber}}
-                RewritePartition: {{RewritePartition}}
-                Mbr: {{Mbr}}
-                Gpt: {{Gpt}}
-            }
-            """;
-    }
+	[FieldOffset(0)] public Guid PartitionType;
 
-    public static bool operator !=(PartitionInformationEx a, PartitionInformationEx b)
-    {
-        return !(a == b);
-    }
+	[FieldOffset(16)] public Guid PartitionId;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+	[FieldOffset(32)] public PartitionAttributes Attributes;
 
-    #endregion
-    #region IStructContracts
+	[FieldOffset(40)] public fixed char Name[36];
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	#endregion
 
-    public void Clear()
-    {
-		PartitionStyle = default;
-		StartingOffset = default;
-		PartitionLength = default;
-		PartitionNumber = default;
-		RewritePartition = default;
-		Mbr = default;
-		Gpt = default;
-    }
+	#region Equality
 
-    #endregion
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is PartitionInformationGpt other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in PartitionInformationGpt other) => this == other;
 
-    #region Fields
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in PartitionInformationGpt a, scoped in PartitionInformationGpt b)
+	{
+		return
+		a.PartitionType == b.PartitionType &&
 
-    /// <summary>
-    /// Field of type PartitionStyle on offset 0
-    /// </summary>
-    [FieldOffset(0)] public PartitionStyle PartitionStyle;
-    /// <summary>
-    /// Field of type long on offset 8
-    /// </summary>
-    [FieldOffset(8)] public long StartingOffset;
-    /// <summary>
-    /// Field of type long on offset 16
-    /// </summary>
-    [FieldOffset(16)] public long PartitionLength;
-    /// <summary>
-    /// Field of type uint on offset 24
-    /// </summary>
-    [FieldOffset(24)] public uint PartitionNumber;
-    /// <summary>
-    /// Field of type Bool1 on offset 28
-    /// </summary>
-    [FieldOffset(28)] public Bool1 RewritePartition;
-    /// <summary>
-    /// Field of type PartitionInformationMbr on offset 32
-    /// </summary>
-    [FieldOffset(32)] public PartitionInformationMbr Mbr;
-    /// <summary>
-    /// Field of type PartitionInformationGpt on offset 32
-    /// </summary>
-    [FieldOffset(32)] public PartitionInformationGpt Gpt;
+		a.PartitionId == b.PartitionId &&
 
-    #endregion
+		a.Attributes == b.Attributes &&
+
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 36).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 36))
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in PartitionInformationGpt a, scoped in PartitionInformationGpt b)
+	{
+		return
+		!(a.PartitionType == b.PartitionType) ||
+
+		!(a.PartitionId == b.PartitionId) ||
+
+		!(a.Attributes == b.Attributes) ||
+
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 36).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 36)))
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	PartitionInformationGpt
+	{
+		PartitionType: {{PartitionType}},
+
+		PartitionId: {{PartitionId}},
+
+		Attributes: {{Attributes}},
+
+		Name: {{"fixed char[36]"}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PartitionInformationMbr
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 112)
-]
-public unsafe struct PartitionInformationGpt
+[StructLayout(LayoutKind.Explicit, Size = 112)]
+public unsafe partial struct PartitionInformationMbr
 {
-    #region IReadOnlyStructContracts
+	#region Construct
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is PartitionInformationGpt other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(PartitionInformationGpt other) => this == other;
-    public static bool operator ==(PartitionInformationGpt a, PartitionInformationGpt b)
-    {
-        if (a.PartitionType != b.PartitionType)
-            return false;
-        if (a.PartitionId != b.PartitionId)
-            return false;
-        if (a.Attributes != b.Attributes)
-            return false;
+	public PartitionInformationMbr(
+PartitionType PartitionType,
+Bool1 BootIndicator,
+Bool1 RecognizedPartition,
+uint HiddenSectors,
+Guid PartitionId
+	)
+	{
+		this.PartitionType = PartitionType;
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            PartitionInformationGpt: {
-                PartitionType: {{PartitionType}}
-                PartitionId: {{PartitionId}}
-                Attributes: {{Attributes}}
-            }
-            """;
-    }
+		this.BootIndicator = BootIndicator;
 
-    public static bool operator !=(PartitionInformationGpt a, PartitionInformationGpt b)
-    {
-        return !(a == b);
-    }
+		this.RecognizedPartition = RecognizedPartition;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+		this.HiddenSectors = HiddenSectors;
 
-    #endregion
-    #region IStructContracts
+		this.PartitionId = PartitionId;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	}
 
-    public void Clear()
-    {
-		PartitionType = default;
-		PartitionId = default;
-		Attributes = default;
-		Name[36] = default;
-    }
+	#endregion
 
-    #endregion
+	#region Fields
 
-    #region Fields
+	[FieldOffset(0)] public PartitionType PartitionType;
 
-    /// <summary>
-    /// Field of type Guid on offset 0
-    /// </summary>
-    [FieldOffset(0)] public Guid PartitionType;
-    /// <summary>
-    /// Field of type Guid on offset 16
-    /// </summary>
-    [FieldOffset(16)] public Guid PartitionId;
-    /// <summary>
-    /// Field of type PartitionAttributes on offset 32
-    /// </summary>
-    [FieldOffset(32)] public PartitionAttributes Attributes;
-    /// <summary>
-    /// Field of type fixed char on offset 40
-    /// </summary>
-    [FieldOffset(40)] public fixed char Name[36];
+	[FieldOffset(1)] public Bool1 BootIndicator;
 
-    #endregion
+	[FieldOffset(2)] public Bool1 RecognizedPartition;
+
+	[FieldOffset(4)] public uint HiddenSectors;
+
+	[FieldOffset(8)] public Guid PartitionId;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is PartitionInformationMbr other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in PartitionInformationMbr other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in PartitionInformationMbr a, scoped in PartitionInformationMbr b)
+	{
+		return
+		a.PartitionType == b.PartitionType &&
+
+		a.BootIndicator == b.BootIndicator &&
+
+		a.RecognizedPartition == b.RecognizedPartition &&
+
+		a.HiddenSectors == b.HiddenSectors &&
+
+		a.PartitionId == b.PartitionId
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in PartitionInformationMbr a, scoped in PartitionInformationMbr b)
+	{
+		return
+		!(a.PartitionType == b.PartitionType) ||
+
+		!(a.BootIndicator == b.BootIndicator) ||
+
+		!(a.RecognizedPartition == b.RecognizedPartition) ||
+
+		!(a.HiddenSectors == b.HiddenSectors) ||
+
+		!(a.PartitionId == b.PartitionId)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	PartitionInformationMbr
+	{
+		PartitionType: {{PartitionType}},
+
+		BootIndicator: {{BootIndicator}},
+
+		RecognizedPartition: {{RecognizedPartition}},
+
+		HiddenSectors: {{HiddenSectors}},
+
+		PartitionId: {{PartitionId}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-
 /// <summary>
-/// 
+/// Blittable (unmanaged) large struct with size 144. Abstraction over Win32 PartitionInformationEx
 /// </summary>
-[
-	// --- Default attrributes ---
-	DebuggerDisplay("{ToString(),nq}"),
-	SkipLocalsInit,
-	StructLayout(LayoutKind.Explicit, Size = 112)
-]
-public unsafe struct PartitionInformationMbr
+[StructLayout(LayoutKind.Explicit, Size = 144)]
+public unsafe partial struct PartitionInformationEx
 {
-    #region IReadOnlyStructContracts
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override bool Equals(object? obj)
-        => obj is PartitionInformationMbr other && this == other;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(PartitionInformationMbr other) => this == other;
-    public static bool operator ==(PartitionInformationMbr a, PartitionInformationMbr b)
-    {
-        if (a.PartitionType != b.PartitionType)
-            return false;
-        if (a.BootIndicator != b.BootIndicator)
-            return false;
-        if (a.RecognizedPartition != b.RecognizedPartition)
-            return false;
-        if (a.HiddenSectors != b.HiddenSectors)
-            return false;
-        if (a.PartitionId != b.PartitionId)
-            return false;
+	#region Fields
 
-		return true;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString()
-    {
-        return
-            $$"""
-            PartitionInformationMbr: {
-                PartitionType: {{PartitionType}}
-                BootIndicator: {{BootIndicator}}
-                RecognizedPartition: {{RecognizedPartition}}
-                HiddenSectors: {{HiddenSectors}}
-                PartitionId: {{PartitionId}}
-            }
-            """;
-    }
+	[FieldOffset(0)] public PartitionStyle PartitionStyle;
 
-    public static bool operator !=(PartitionInformationMbr a, PartitionInformationMbr b)
-    {
-        return !(a == b);
-    }
+	[FieldOffset(8)] public long StartingOffset;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ReadOnlySpan<byte> AsReadOnlySpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(in this, 1));
-    }
+	[FieldOffset(16)] public long PartitionLength;
 
-    #endregion
-    #region IStructContracts
+	[FieldOffset(24)] public uint PartitionNumber;
 
-    [UnscopedRef]
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<byte> AsSpan()
-    {
-        return MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref this, 1));
-    }
+	[FieldOffset(28)] public Bool1 RewritePartition;
 
-    public void Clear()
-    {
-		PartitionType = default;
-		BootIndicator = default;
-		RecognizedPartition = default;
-		HiddenSectors = default;
-		PartitionId = default;
-    }
+	[FieldOffset(32)] public PartitionInformationMbr Mbr;
 
-    #endregion
+	[FieldOffset(32)] public PartitionInformationGpt Gpt;
 
-    #region Fields
+	#endregion
 
-    /// <summary>
-    /// Field of type PartitionType on offset 0
-    /// </summary>
-    [FieldOffset(0)] public PartitionType PartitionType;
-    /// <summary>
-    /// Field of type Bool1 on offset 1
-    /// </summary>
-    [FieldOffset(1)] public Bool1 BootIndicator;
-    /// <summary>
-    /// Field of type Bool1 on offset 2
-    /// </summary>
-    [FieldOffset(2)] public Bool1 RecognizedPartition;
-    /// <summary>
-    /// Field of type uint on offset 4
-    /// </summary>
-    [FieldOffset(4)] public uint HiddenSectors;
-    /// <summary>
-    /// Field of type Guid on offset 8
-    /// </summary>
-    [FieldOffset(8)] public Guid PartitionId;
+	#region Equality
 
-    #endregion
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is PartitionInformationEx other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in PartitionInformationEx other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in PartitionInformationEx a, scoped in PartitionInformationEx b)
+	{
+		return
+		a.PartitionStyle == b.PartitionStyle &&
+
+		a.StartingOffset == b.StartingOffset &&
+
+		a.PartitionLength == b.PartitionLength &&
+
+		a.PartitionNumber == b.PartitionNumber &&
+
+		a.RewritePartition == b.RewritePartition &&
+
+		a.Mbr == b.Mbr
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in PartitionInformationEx a, scoped in PartitionInformationEx b)
+	{
+		return
+		!(a.PartitionStyle == b.PartitionStyle) ||
+
+		!(a.StartingOffset == b.StartingOffset) ||
+
+		!(a.PartitionLength == b.PartitionLength) ||
+
+		!(a.PartitionNumber == b.PartitionNumber) ||
+
+		!(a.RewritePartition == b.RewritePartition) ||
+
+		!(a.Mbr == b.Mbr)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	PartitionInformationEx
+	{
+		PartitionStyle: {{PartitionStyle}},
+
+		StartingOffset: {{StartingOffset}},
+
+		PartitionLength: {{PartitionLength}},
+
+		PartitionNumber: {{PartitionNumber}},
+
+		RewritePartition: {{RewritePartition}},
+
+		Mbr: {{Mbr}},
+
+		Gpt: {{Gpt}}
+	}
+	""";
+
+	#endregion
+#endif
 }
-#nullable restore
+

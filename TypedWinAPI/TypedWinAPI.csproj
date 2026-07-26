@@ -97,12 +97,7 @@ Custom defines;
     </None>
     <None Update="_Modules\Kernel32\Structs\Large\Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.txt</LastGenOutput>
-    </None>
-    <None Update="_Modules\Kernel32\Structs\Large\Generated.txt">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
+      <LastGenOutput>Generated.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\Kernel32\Structs\Primitives\Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -196,6 +191,11 @@ Custom defines;
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </None>
+    <None Include="_Modules\Kernel32\Structs\Large\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
+    </None>
     <None Include="_Modules\Kernel32\Structs\Small\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -272,6 +272,11 @@ Custom defines;
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Kernel32\Structs\Large\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Kernel32\Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
