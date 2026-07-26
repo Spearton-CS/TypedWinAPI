@@ -91,6 +91,10 @@ Custom defines;
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>RootHandles.g.cs</LastGenOutput>
     </None>
+    <None Update="_Modules\GDIPlus\Structs\Primitives\Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Generated.g.cs</LastGenOutput>
+    </None>
     <None Update="_Modules\Kernel32\Handles\RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>RootHandles.g.cs</LastGenOutput>
@@ -191,6 +195,11 @@ Custom defines;
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </None>
+    <None Include="_Modules\GDIPlus\Structs\Primitives\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
+    </None>
     <None Include="_Modules\Kernel32\Structs\Large\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -267,6 +276,11 @@ Custom defines;
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDIPlus\Structs\Primitives\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Kernel32\Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
