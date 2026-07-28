@@ -1,9 +1,10 @@
 ﻿using System.Runtime.CompilerServices;
-using System.Security.AccessControl;
+
+using GDIColor = TypedWinAPI.GDI32.Color;
 
 namespace TypedWinAPI.GDIPlus;
 
-partial struct Color : IEquatable<uint>, IEquatable<GDI32.Color>
+partial struct Color : IEquatable<uint>, IEquatable<GDIColor>
 {
     public Color() => Argb = 0;
     public Color(uint argb) => Argb = argb;
@@ -55,11 +56,11 @@ partial struct Color : IEquatable<uint>, IEquatable<GDI32.Color>
     public static bool operator !=(Color a, uint b) => a.Argb != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(GDI32.Color other) => this == other;
+    public readonly bool Equals(GDIColor other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Color a, GDI32.Color b) => a.Argb == b.ToArgb();
+    public static bool operator ==(Color a, GDIColor b) => a.Argb == b.ToArgb();
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(Color a, GDI32.Color b) => a.Argb != b.ToArgb();
+    public static bool operator !=(Color a, GDIColor b) => a.Argb != b.ToArgb();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator uint(Color color) => color.Argb;
@@ -67,7 +68,7 @@ partial struct Color : IEquatable<uint>, IEquatable<GDI32.Color>
     public static explicit operator Color(uint argb) => new(argb);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GDI32.Color(Color color) => new(color.ToRgba());
+    public static explicit operator GDIColor(Color color) => new(color.ToRgba());
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Color(GDI32.Color color) => new(color.ToArgb());
+    public static explicit operator Color(GDIColor color) => new(color.ToArgb());
 }

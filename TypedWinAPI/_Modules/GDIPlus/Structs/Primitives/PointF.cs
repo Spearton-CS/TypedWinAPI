@@ -1,11 +1,12 @@
 ﻿using System.Runtime.CompilerServices;
 
+using Point = TypedWinAPI.User32.Point;
 using TupleF = (float X, float Y);
 using TupleI = (int X, int Y);
 
 namespace TypedWinAPI.GDIPlus;
 
-partial struct PointF : IEquatable<User32.Point>, IEquatable<TupleF>, IEquatable<TupleI>
+partial struct PointF : IEquatable<Point>, IEquatable<TupleF>, IEquatable<TupleI>
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void Deconstruct(out float x, out float y)
@@ -14,11 +15,11 @@ partial struct PointF : IEquatable<User32.Point>, IEquatable<TupleF>, IEquatable
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(User32.Point other) => this == other;
+    public readonly bool Equals(Point other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(PointF a, User32.Point b) => a.X == b.X && a.Y == b.Y;
+    public static bool operator ==(PointF a, Point b) => a.X == b.X && a.Y == b.Y;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(PointF a, User32.Point b) => a.X != b.X || a.Y != b.Y;
+    public static bool operator !=(PointF a, Point b) => a.X != b.X || a.Y != b.Y;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(TupleF other) => this == other;
@@ -35,9 +36,9 @@ partial struct PointF : IEquatable<User32.Point>, IEquatable<TupleF>, IEquatable
     public static bool operator !=(PointF a, TupleI b) => a.X != b.X || a.Y != b.Y;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator PointF(User32.Point pt) => new(pt.X, pt.Y);
+    public static implicit operator PointF(Point pt) => new(pt.X, pt.Y);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator User32.Point(PointF pt) => new((int)pt.X, (int)pt.Y);
+    public static explicit operator Point(PointF pt) => new((int)pt.X, (int)pt.Y);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator PointF(TupleF tuple) => new(tuple.X, tuple.Y);

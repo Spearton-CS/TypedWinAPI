@@ -24,10 +24,7 @@
     <PackageTags>windows;nativeaot;unsafe;api;winapi;zero;cost;abstraction;.net10;.net;10</PackageTags>
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
-	<PackageReleaseNotes>T4-revival for Handles and struct layouts;
-Removed useless interfaces (e.g., IExplicitCast&lt;TSelf, TOther&gt;);
-Custom defines;
-... For more - see Github repository commit history</PackageReleaseNotes>
+	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
@@ -58,9 +55,9 @@ Custom defines;
     <None Update="Structs\Large\Large.tt">
       <Generator></Generator>
     </None>
-    <None Update="Structs\Primitives\Generated.tt">
+    <None Update="Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
     <None Update="Structs\Primitives\Primitive.tt">
       <Generator></Generator>
@@ -71,85 +68,85 @@ Custom defines;
     <None Update="Structs\Struct.tt">
       <Generator></Generator>
     </None>
-    <None Update="_Modules\ADVAPI32\Handles\RootHandles.tt">
+    <None Update="_Modules\ADVAPI32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDI32\Handles\GdiObjectHandles.tt">
+    <None Update="_Modules\GDI32\Handles\_GdiObjectHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>GdiObjectHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_GdiObjectHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDI32\Handles\RootHandles.tt">
+    <None Update="_Modules\GDI32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDIPlus\Handles\ImageHandles.tt">
+    <None Update="_Modules\GDIPlus\Handles\_ImageHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>ImageHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_ImageHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDIPlus\Handles\RootHandles.tt">
+    <None Update="_Modules\GDIPlus\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDIPlus\Structs\Primitives\Generated.tt">
+    <None Update="_Modules\GDIPlus\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\Kernel32\Handles\RootHandles.tt">
+    <None Update="_Modules\Kernel32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\Kernel32\Structs\Large\Generated.tt">
+    <None Update="_Modules\Kernel32\Structs\Large\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\Kernel32\Structs\Primitives\Generated.tt">
+    <None Update="_Modules\Kernel32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\Kernel32\Structs\Small\Generated.tt">
+    <None Update="_Modules\Kernel32\Structs\Small\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\MSimg32\Structs\Primitives\Generated.tt">
+    <None Update="_Modules\MSimg32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\SHCore\Handles\RootHandles.tt">
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
-      <Generator>TextTemplatingFileGenerator</Generator>
-    </None>
-    <None Update="_Modules\Shell32\Handles\RootHandles.tt">
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+    <None Update="_Modules\SHCore\Handles\_RootHandles.tt">
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
-    <None Update="_Modules\Shell32\Structs\Large\Generated.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
-    </None>
-    <None Update="_Modules\Shell32\Structs\Primitives\Generated.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
-    </None>
-    <None Update="_Modules\User32\Handles\RootHandles16.tt">
-      <LastGenOutput>RootHandles16.g.cs</LastGenOutput>
+    <None Update="_Modules\Shell32\Handles\_RootHandles.tt">
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
-    <None Update="_Modules\User32\Handles\RootHandles.tt">
+    <None Update="_Modules\Shell32\Structs\Large\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\User32\Structs\Large\Generated.tt">
+    <None Update="_Modules\Shell32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\User32\Structs\Primitives\Generated.tt">
+    <None Update="_Modules\User32\Handles\_RootHandles16.tt">
+      <LastGenOutput>_RootHandles16.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\User32\Structs\Small\Generated.tt">
+    <None Update="_Modules\User32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\User32\Structs\Large\_Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\User32\Structs\Primitives\_Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\User32\Structs\Small\_Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
   </ItemGroup>
 
@@ -190,59 +187,6 @@ Custom defines;
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Structs\Primitives\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\GDIPlus\Structs\Primitives\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\Kernel32\Structs\Large\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\Kernel32\Structs\Small\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\MSimg32\Structs\Primitives\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\Shell32\Structs\Large\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\Shell32\Structs\Primitives\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\User32\Handles\RootHandles.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\User32\Structs\Large\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-    <None Include="_Modules\User32\Structs\Small\Generated.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
-    </None>
-  </ItemGroup>
-
-  <ItemGroup>
     <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
   </ItemGroup>
 
@@ -252,70 +196,100 @@ Custom defines;
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\ADVAPI32\Handles\RootHandles.g.cs">
+    <Compile Update="Structs\Primitives\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\GDI32\Handles\GdiObjectHandles.g.cs">
+    <Compile Update="_Modules\ADVAPI32\Handles\_RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>GdiObjectHandles.tt</DependentUpon>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\GDI32\Handles\RootHandles.g.cs">
+    <Compile Update="_Modules\GDI32\Handles\_GdiObjectHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_GdiObjectHandles.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\GDIPlus\Handles\ImageHandles.g.cs">
+    <Compile Update="_Modules\GDI32\Handles\_RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>ImageHandles.tt</DependentUpon>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\GDIPlus\Handles\RootHandles.g.cs">
+    <Compile Update="_Modules\GDIPlus\Handles\_ImageHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_ImageHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDIPlus\Handles\_RootHandles.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDIPlus\Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\Kernel32\Handles\RootHandles.g.cs">
+    <Compile Update="_Modules\GDIPlus\Structs\Primitives\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Kernel32\Handles\_RootHandles.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Kernel32\Structs\Large\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\Kernel32\Structs\Primitives\Generated.g.cs">
+    <Compile Update="_Modules\Kernel32\Structs\Large\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Kernel32\Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Kernel32\Structs\Small\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
+    <Compile Update="_Modules\Kernel32\Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
     <Compile Update="_Modules\MSimg32\Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\SHCore\Handles\RootHandles.g.cs">
+    <Compile Update="_Modules\MSimg32\Structs\Primitives\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\Shell32\Handles\RootHandles.g.cs">
+    <Compile Update="_Modules\SHCore\Handles\_RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles.tt</DependentUpon>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Shell32\Handles\_RootHandles.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Shell32\Structs\Large\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Shell32\Structs\Large\Generated.g.cs">
       <DesignTime>True</DesignTime>
@@ -327,30 +301,50 @@ Custom defines;
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
+    <Compile Update="_Modules\Shell32\Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
     <Compile Update="_Modules\User32\Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\User32\Handles\RootHandles16.g.cs">
+    <Compile Update="_Modules\User32\Handles\_RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>RootHandles16.tt</DependentUpon>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\User32\Handles\_RootHandles16.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_RootHandles16.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\User32\Structs\Large\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\User32\Structs\Primitives\Generated.g.cs">
+    <Compile Update="_Modules\User32\Structs\Large\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\User32\Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\User32\Structs\Small\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\User32\Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
   </ItemGroup>
 

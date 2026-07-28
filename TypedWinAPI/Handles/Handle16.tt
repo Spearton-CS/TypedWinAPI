@@ -326,6 +326,28 @@ public unsafe readonly struct <#= meta.Name #> :
 	}
 #>
 <#+
+public void BeforeGenerate(string @namespace)
+{
+#>
+#nullable enable
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Numerics;
+
+namespace <#= @namespace #>;
+
+<#+
+}
+public void AfterGenerate()
+{
+#>
+#nullable disable
+<#+
+}
+#>
+<#+
 public class Handle(
 	string Name,
 	string? XAML_Comment,
