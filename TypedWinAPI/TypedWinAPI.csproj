@@ -92,6 +92,10 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
+    <None Update="_Modules\GDIPlus\Structs\Small\_Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+    </None>
     <None Update="_Modules\Kernel32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
@@ -187,6 +191,14 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="_Modules\GDIPlus\Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
   </ItemGroup>
 
@@ -232,6 +244,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDIPlus\Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDIPlus\Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>

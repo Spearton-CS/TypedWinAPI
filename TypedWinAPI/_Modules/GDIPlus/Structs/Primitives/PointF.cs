@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Numerics;
+using System.Runtime.CompilerServices;
 
 using Point = TypedWinAPI.User32.Point;
 using TupleF = (float X, float Y);
@@ -6,7 +7,10 @@ using TupleI = (int X, int Y);
 
 namespace TypedWinAPI.GDIPlus;
 
-partial struct PointF : IEquatable<Point>, IEquatable<TupleF>, IEquatable<TupleI>
+partial struct PointF :
+    IEquatable<Point>, IEqualityOperators<PointF, Point, bool>,
+    IEquatable<TupleF>, IEqualityOperators<PointF, TupleF, bool>,
+    IEquatable<TupleI>, IEqualityOperators<PointF, TupleI, bool>
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void Deconstruct(out float x, out float y)
