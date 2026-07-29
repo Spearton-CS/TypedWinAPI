@@ -4,7 +4,7 @@
 
 ## Prefix map
 
-### Prefix must be replaced to Name suffix if no other "mark" in name to type.
+### Prefix must be replaced with Name suffix if no other type indicator in name to type.
 - ### E.g., cchFilename -> FileNameChars, cchNameLength -> NameLength
 
 ---
@@ -39,8 +39,8 @@
 
 ## Type map
 
-### In this map only "primitives", so I'll not continue it using "GDI32 handles" and other 1-in-1 named types.
-### Every nint|nuint if possible should be a long|ulong, because TypedWinAPI is 64-bit only targeting.
+### This map only contains "primitives", so it will not be expanded to include "GDI32 handles" and other 1-to-1 named types.
+### Every nint|nuint if possible should be a long|ulong, because TypedWinAPI exclusively targets 64-bit.
 
 ---
 

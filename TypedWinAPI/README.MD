@@ -1,27 +1,81 @@
-﻿# Windows API with strong-typing and 100% fixed layout *where it possible*.
+﻿# `TypedWinAPI` is strong-typed, near 1-to-1, maximum zero-cost and "modern" WinAPI representation on C# .NET.
 
-- ### Targetting .NET 10+, NativeAOT with trimming, X64|ARM64 and Windows 10|11.
-- ### ***X86|ARM32 are 100% unsupported, everything before Windows 10 - untested and in theory a most of functions - supported, but without guarantees. ARM64 WASN'T EVER TESTED***
+## Features
+| Feature | Why |
+| :---: | :---: |
+| **Strict type safety** | Using `WndProcMsgType`, `TrackMouseEvent`, `HWND` and others instead of "magic numbers" and "auto-structs" saves ~~a lot of mental health~~ DX, time and runtime-bug catch cases |
+| **Typed-handles instead of one abstraction or raw integers** | Just like strict type safety, it's good for DX, and preventing bugs from ~1990 as in `C` and `C++`, where you try to pass `HModule` as `HWND` |
+| **Total inlining** | Zero-cost abstraction is always good, that's not the level of `NativeAOT` optimization or `C++`, but also works better than "everything auto-resolve by compiler" |
+| **Single-assembly instead of isolated assemblies per domain** | Single monolith library works infinitely better with `NativeAOT` `Trimming` than a mesh of multi-project dependencies |
+| **Modern-only** | Using `.NET 10`, `Windows 11`, `NativeAOT` provides best DX, runtime guarantees and normal support from Microsoft (security updates for `.NET`, performance updates for `NativeAOT`, updates for `Windows`) |
 
-- ### *Bc it's a just background repo, it's still very small by percentage of implemented Windows API and CAN contain some bugs or mistyping in some places*
+---
+# *Here will be examples of using and projects that use `TypedWinAPI`*
 
-## Projects structure:
+	//Conceptual example
+	
+	//Without TypedWinAPI:
+	{
+		[LibraryImport("user32.dll", SetLastError = true)]
+		public static partial nint LoadCursorW(nint hInstance, string lpCursorName);
 
-| Namespace | Directory in repo | Comment |
-| :--- | :--- | :--- |
-| | | |
-| **TypedWinAPI** | `/TypedWinAPI/Enums/` | Reserved for abstract enums for whole library |
-| **TypedWinAPI** | `/TypedWinAPI/Handles/` | Base abstractions over handles. `Handle` and `Handle16` + `.tt` templates |
-| **TypedWinAPI** | `/TypedWinAPI/Structs/Large/` | Reserved for abstract structs for whole library, those are more than 32 bytes |
-| **TypedWinAPI** | `/TypedWinAPI/Structs/Primitives/` | Base abstractions over Win32 typedefs. `Bool1` (8bit), `Bool4` (32bit), `HResult` |
-| **TypedWinAPI** | `/TypedWinAPI/Structs/Small/` | Reserved for abstract structs for whole library, those are less or equal to 32 bytes. |
-| | | |
-| **TypedWinAPI.Contracts** | `/TypedWinAPI/Contracts/` | Zero-cost-abstractions for generics and just clean-code. Handle contracts and etc. |
-| | | |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/` | "Module" of WinAPI, it's just a some single `.dll` (such as `kernel32.dll` or `user32.dll`) |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/_Imports/` | Static classes with imports of WinAPI, if possible - have many, if not - just XXX static class with all imports |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/Enums/` | Enums from WinAPI, sometimes replace raw numbers or "magic constant" and "struct-over-integer" |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/Handles/` | Handles derived from `/TypedWinAPI/Handles/` abstractions, only created by .tt template |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/Structs/Large/` | Structs more than 32 bytes |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/Structs/Primitives/` | Structs less or equal to 8 bytes, but not every small struct that less or equal to 8 bytes are primitive |
-| **TypedWinAPI.XXX** | `/TypedWinAPI/_Modules/XXX/Structs/Small/` | Structs less or equal to 32 bytes |
+		nint hInstance = ___;
+		string curName = ___;
+
+		nint cur = LoadCursorW(hInstance, curName);
+	}
+
+	//With CsWin32 or analog:
+	{
+		//.txt file
+		nint hInstance = ___;
+		string curName = ___;
+		nint cur = ___.LoadCursorW(hInstance, curName);
+	}
+
+	//With TypedWinAPI:
+	{
+		using TypedWinAPI;
+		using TypedWinAPI.User32;
+		using TypedWinAPI.Kernel32;
+
+		HInstance hInstance = Kernel32.GetModuleHandleW((char*)null);
+		string curName = ___;
+		HCursor cur = User32.LoadCursorW(hInstance, curName);
+	}
+
+---
+# *Runtime stricts*
+
+- ## `.NET 10` or higher (`NativeAOT` compatible, `trimming` ready and recommended)
+- ## `Windows 11` only (but *in theory* possible to run on `Windows 10`), tested on latest versions only.
+- ## `X64` only (but *in theory* possible to run on `ARM64`, but NOT TESTED)
+
+---
+# Is it for *you*?
+
+1. ## You are able and willing to use some unsafe-code (such as `fixed` statements or `delegate*` pointers in places where you call imports)
+2. ## You know WinAPI signatures, or can find them via XML-docs in code or google it
+3. ## Also better to use `NativeAOT` (99.9% of used code will be inlined or|and optimized if possible, *in theory*) or|and `trimming` (99.9% of code will be eliminated, if you don't use it)
+
+---
+# Project status
+
+## For now `TypedWinAPI` isn't released, but beta can be available on [nuget](https://nuget.org) and [github](https://github.com)
+
+## Roadmap
+
+| Goal | Why | It is done |
+| :---: | :---: | :---: |
+| Remove old `TemplateSourceGenerator` and replace its `.g.cs` to `.tt` templates and partial `.cs` files | `TemplateSourceGenerator` is unsupportable, DSL-like, `C#` console app that "replaces `T4`", but `T4` + partial `.cs` better to use and more readable | 90% (3 files left) |
+| Define all fundamental rules | Make sure, that project will be stable, supportable and without accidental breaking-changes "because there's exception of mind-rules" | 40% or less |
+| Follow all fundamental rules | Also as previous | 15% or less |
+| Define more imports and types for core domains (such as `Kernel32`, `DWMAPI`, `Shell32`) | Make library implemented at least to replace "daily" `P/Invoke` | 0% (compared to 1.0.1 ver) |
+| Replace `copilot`-generated xml-docs with real xml-docs from `Win32` + own xml-docs | Make library more useful for newcomers in `WinAPI` | 5% |
+| Complete `/_Docs` | Make library more useful and understandable for source-code readers | - |
+| Release version as 1.0.2 | - | - |
+
+---
+# Documentation
+
+# More information in `$(ProjectDir)/_Docs` (such as directory hierarchy)

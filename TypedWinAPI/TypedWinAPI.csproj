@@ -24,7 +24,7 @@
     <PackageTags>windows;nativeaot;unsafe;api;winapi;zero;cost;abstraction;.net10;.net;10</PackageTags>
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
-	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes>
+	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes> <!-- For release-package. -->
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
