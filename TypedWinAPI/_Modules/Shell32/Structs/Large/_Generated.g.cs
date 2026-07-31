@@ -32,13 +32,13 @@ public unsafe partial struct ExecuteInfoW
 
 	[FieldOffset(56)] public User32.ShowWindowCommand nShow;
 
-	[FieldOffset(64)] public Kernel32.HInstance hInstApp;
+	[FieldOffset(64)] public HInstance hInstApp;
 
 	[FieldOffset(72)] public SHItemID* lpIDList;
 
 	[FieldOffset(80)] public char* lpClass;
 
-	[FieldOffset(88)] public ADVAPI32.HKey hKeyClass;
+	[FieldOffset(88)] public HKey hKeyClass;
 
 	[FieldOffset(96)] public User32.HotKey dwHotKey;
 

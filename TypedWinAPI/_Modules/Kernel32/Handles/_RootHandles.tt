@@ -9,9 +9,6 @@
 
 	Generate(
 	new Handle(
-		"HInstance", null,
-		["Handle"]),
-	new Handle(
 		"HDevice", null,
 		["Handle"]),
 	new Handle(

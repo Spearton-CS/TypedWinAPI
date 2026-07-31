@@ -44,6 +44,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Handles\Handle.tt">
       <Generator></Generator>
     </None>
+    <None Update="Handles\RootHandles.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+    </None>
     <None Update="LICENSE.TXT">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
@@ -68,10 +72,6 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Structs\Struct.tt">
       <Generator></Generator>
     </None>
-    <None Update="_Modules\ADVAPI32\Handles\_RootHandles.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
-    </None>
     <None Update="_Modules\GDI32\Handles\_GdiObjectHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_GdiObjectHandles.g.cs</LastGenOutput>
@@ -80,13 +80,13 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDI32\Structs\Primitives\Generated.tt">
+    <None Update="_Modules\GDI32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
-    <None Update="_Modules\GDI32\Structs\Small\Generated.tt">
+    <None Update="_Modules\GDI32\Structs\Small\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Generated.g.cs</LastGenOutput>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\GDIPlus\Handles\_ImageHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -165,6 +165,7 @@ Compatible with NativeAOT and trimming.</Description>
   <ItemGroup>
     <Folder Include="Enums\" />
     <Folder Include="_Modules\ADVAPI32\Enums\" />
+    <Folder Include="_Modules\ADVAPI32\Handles\" />
     <Folder Include="_Modules\ADVAPI32\Structs\Large\" />
     <Folder Include="_Modules\ADVAPI32\Structs\Primitives\" />
     <Folder Include="_Modules\ADVAPI32\Structs\Small\" />
@@ -200,10 +201,10 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="_Modules\GDI32\Structs\Small\Generated.g.cs">
+    <None Include="Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
+      <DependentUpon>RootHandles.tt</DependentUpon>
     </None>
     <None Include="_Modules\GDIPlus\Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
@@ -217,6 +218,11 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Handles\RootHandles.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
     <Compile Update="Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -226,11 +232,6 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
-    </Compile>
-    <Compile Update="_Modules\ADVAPI32\Handles\_RootHandles.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDI32\Handles\_GdiObjectHandles.g.cs">
       <DesignTime>True</DesignTime>
@@ -242,10 +243,15 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\GDI32\Structs\Primitives\Generated.g.cs">
+    <Compile Update="_Modules\GDI32\Structs\Primitives\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>Generated.tt</DependentUpon>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDI32\Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDIPlus\Handles\_ImageHandles.g.cs">
       <DesignTime>True</DesignTime>

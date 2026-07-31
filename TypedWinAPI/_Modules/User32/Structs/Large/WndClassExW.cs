@@ -8,7 +8,7 @@ unsafe partial struct WndClassExW
         delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc,
         int cbClsExtra,
         int cbWndExtra,
-        Kernel32.HInstance hInstance,
+        HInstance hInstance,
         HIcon hIcon,
         HCursor hCursor,
         Handle hbrBackground,

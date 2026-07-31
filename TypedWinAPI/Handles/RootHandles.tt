@@ -1,0 +1,21 @@
+﻿<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI");
+
+	Generate(
+	new Handle("HModule", "Handle to loaded module (.DLL or .EXE)", ["Handle"]),
+	new Handle("HInstance", "Handle to loaded instance (main .EXE)", ["HModule", "Handle"]),
+	new Handle("HGlobal", "Handle to global heap", ["Handle"]),
+	new Handle("HLocal", "Handle to local heap", ["Handle"]),
+	new Handle("HKey", "Handle to registry key", ["Handle"]),
+	new Handle("HRsrc", "Handle to resource of module", ["Handle"])
+	);
+
+	AfterGenerate();
+#>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

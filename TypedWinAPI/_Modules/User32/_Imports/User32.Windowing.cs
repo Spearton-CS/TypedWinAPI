@@ -18,14 +18,14 @@ unsafe partial class User32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial HWND CreateWindowExW(
         WindowExStyles dwExStyle, char* lpClassName, char* lpWindowName, WindowStyles dwStyle,
-        int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMenu hMenu, Kernel32.HInstance hInstance, void* lpParam);
+        int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMenu hMenu, HInstance hInstance, void* lpParam);
 
 #if ManagedStrings
     /// <summary> Creates a window using managed strings for class and window names. </summary>
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial HWND CreateWindowExW(
         WindowExStyles dwExStyle, string? lpClassName, string? lpWindowName, WindowStyles dwStyle,
-        int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMenu hMenu, Kernel32.HInstance hInstance, void* lpParam);
+        int X, int Y, int nWidth, int nHeight, HWND hWndParent, HMenu hMenu, HInstance hInstance, void* lpParam);
 #endif
 
     #endregion

@@ -17,7 +17,7 @@ public unsafe partial struct CreateStructW
 
 	public CreateStructW(
 void* lpCreateParams,
-Kernel32.HInstance hInstance,
+HInstance hInstance,
 HMenu hMenu,
 HWND hwndParent,
 int cy,
@@ -62,7 +62,7 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(0)] public void* lpCreateParams;
 
-	[FieldOffset(8)] public Kernel32.HInstance hInstance;
+	[FieldOffset(8)] public HInstance hInstance;
 
 	[FieldOffset(16)] public HMenu hMenu;
 
@@ -304,7 +304,7 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(20)] public int cbWndExtra;
 
-	[FieldOffset(24)] public Kernel32.HInstance hInstance;
+	[FieldOffset(24)] public HInstance hInstance;
 
 	[FieldOffset(32)] public HIcon hIcon;
 
@@ -439,7 +439,7 @@ public unsafe partial struct MsgBoxParamsW
 
 	[FieldOffset(4)] public HWND hwndOwner;
 
-	[FieldOffset(12)] public Kernel32.HInstance hInstance;
+	[FieldOffset(12)] public HInstance hInstance;
 
 	[FieldOffset(20)] public char* lpszText;
 
