@@ -80,6 +80,14 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
     </None>
+    <None Update="_Modules\GDI32\Structs\Primitives\Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Generated.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\GDI32\Structs\Small\Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Generated.g.cs</LastGenOutput>
+    </None>
     <None Update="_Modules\GDIPlus\Handles\_ImageHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_ImageHandles.g.cs</LastGenOutput>
@@ -167,6 +175,7 @@ Compatible with NativeAOT and trimming.</Description>
     <Folder Include="_Modules\DWMAPI\Structs\Primitives\" />
     <Folder Include="_Modules\DWMAPI\Structs\Small\" />
     <Folder Include="_Modules\DWMAPI\_Imports\" />
+    <Folder Include="_Modules\GDI32\Structs\Large\" />
     <Folder Include="_Modules\GDIPlus\Structs\Large\" />
     <Folder Include="_Modules\IMM32\Enums\" />
     <Folder Include="_Modules\IMM32\Handles\" />
@@ -191,6 +200,11 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="_Modules\GDI32\Structs\Small\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
+    </None>
     <None Include="_Modules\GDIPlus\Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -227,6 +241,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDI32\Structs\Primitives\Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDIPlus\Handles\_ImageHandles.g.cs">
       <DesignTime>True</DesignTime>
