@@ -1,18 +1,18 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace TypedWinAPI.User32;
+namespace TypedWinAPI;
 
 unsafe partial struct LParam :
     IEqualityOperators<LParam, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<LParam, Handle16, bool>, IEquatable<Handle16>,
-    IEqualityOperators<LParam, nint, bool>, IEquatable<nint>,
-    IEqualityOperators<LParam, nuint, bool>, IEquatable<nuint>
+    IEqualityOperators<LParam, long, bool>, IEquatable<long>,
+    IEqualityOperators<LParam, ulong, bool>, IEquatable<ulong>
 {
     public static LParam Zero
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => new(nuint.Zero);
+        get => new(ulong.MinValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -22,9 +22,9 @@ unsafe partial struct LParam :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LParam(void* ptr) => PointerValue = ptr;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(nint signed) => SignedValue = signed;
+    public LParam(long signed) => SignedValue = signed;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(nuint unsigned) => UnsignedValue = unsigned;
+    public LParam(ulong unsigned) => UnsignedValue = unsigned;
 
     #region Decomposition
 
@@ -35,7 +35,7 @@ unsafe partial struct LParam :
     public readonly short GetDelta() => (short)((SignedValue >> 16) & 0xFFFF);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly SysCommandType GetSysCommandType() => (SysCommandType)(SignedValue & 0xFFF0);
+    public readonly User32.SysCommandType GetSysCommandType() => (User32.SysCommandType)(SignedValue & 0xFFF0);
 
     #endregion
 
@@ -63,18 +63,18 @@ unsafe partial struct LParam :
     public static bool operator !=(LParam left, void* right) => left.PointerValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(nint other) => this == other;
+    public readonly bool Equals(long other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, nint right) => left.SignedValue == right;
+    public static bool operator ==(LParam left, long right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, nint right) => left.SignedValue != right;
+    public static bool operator !=(LParam left, long right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(nuint other) => this == other;
+    public readonly bool Equals(ulong other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, nuint right) => left.UnsignedValue == right;
+    public static bool operator ==(LParam left, ulong right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, nuint right) => left.UnsignedValue != right;
+    public static bool operator !=(LParam left, ulong right) => left.UnsignedValue != right;
 
     #endregion
 
@@ -105,14 +105,14 @@ unsafe partial struct LParam :
     public static explicit operator LParam(void* ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(LParam LParam) => LParam.UnsignedValue;
+    public static explicit operator ulong(LParam LParam) => LParam.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(nuint unsigned) => new(unsigned);
+    public static explicit operator LParam(ulong unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(LParam LParam) => LParam.SignedValue;
+    public static explicit operator long(LParam LParam) => LParam.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(nint signed) => new(signed);
+    public static explicit operator LParam(long signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator uint(LParam LParam) => (uint)LParam.UnsignedValue;

@@ -1,17 +1,17 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace TypedWinAPI.User32;
+namespace TypedWinAPI;
 
 unsafe partial struct LResult :
     IEqualityOperators<LResult, Handle16, bool>, IEquatable<Handle16>,
-    IEqualityOperators<LResult, nint, bool>, IEquatable<nint>,
-    IEqualityOperators<LResult, nuint, bool>, IEquatable<nuint>
+    IEqualityOperators<LResult, long, bool>, IEquatable<long>,
+    IEqualityOperators<LResult, ulong, bool>, IEquatable<ulong>
 {
     public static LResult Zero
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => new(nuint.Zero);
+        get => new(ulong.MinValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -21,9 +21,9 @@ unsafe partial struct LResult :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LResult(void* ptr) => PointerValue = ptr;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LResult(nint signed) => SignedValue = signed;
+    public LResult(long signed) => SignedValue = signed;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LResult(nuint unsigned) => UnsignedValue = unsigned;
+    public LResult(ulong unsigned) => UnsignedValue = unsigned;
 
     #region Decomposition
 
@@ -34,7 +34,7 @@ unsafe partial struct LResult :
     public readonly short GetDelta() => (short)((SignedValue >> 16) & 0xFFFF);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly SysCommandType GetSysCommandType() => (SysCommandType)(SignedValue & 0xFFF0);
+    public readonly User32.SysCommandType GetSysCommandType() => (User32.SysCommandType)(SignedValue & 0xFFF0);
 
     #endregion
 
@@ -62,18 +62,18 @@ unsafe partial struct LResult :
     public static bool operator !=(LResult left, void* right) => left.PointerValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(nint other) => this == other;
+    public readonly bool Equals(long other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LResult left, nint right) => left.SignedValue == right;
+    public static bool operator ==(LResult left, long right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LResult left, nint right) => left.SignedValue != right;
+    public static bool operator !=(LResult left, long right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(nuint other) => this == other;
+    public readonly bool Equals(ulong other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LResult left, nuint right) => left.UnsignedValue == right;
+    public static bool operator ==(LResult left, ulong right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LResult left, nuint right) => left.UnsignedValue != right;
+    public static bool operator !=(LResult left, ulong right) => left.UnsignedValue != right;
 
     #endregion
 
@@ -104,14 +104,14 @@ unsafe partial struct LResult :
     public static explicit operator LResult(void* ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(LResult LResult) => LResult.UnsignedValue;
+    public static explicit operator ulong(LResult LResult) => LResult.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LResult(nuint unsigned) => new(unsigned);
+    public static explicit operator LResult(ulong unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(LResult LResult) => LResult.SignedValue;
+    public static explicit operator long(LResult LResult) => LResult.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LResult(nint signed) => new(signed);
+    public static explicit operator LResult(long signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator uint(LResult LResult) => (uint)LResult.UnsignedValue;

@@ -69,6 +69,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Structs\Small\Small.tt">
       <Generator></Generator>
     </None>
+    <None Update="Structs\Small\_Generated.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+    </None>
     <None Update="Structs\Struct.tt">
       <Generator></Generator>
     </None>
@@ -163,7 +167,6 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Enums\" />
     <Folder Include="_Modules\ADVAPI32\Enums\" />
     <Folder Include="_Modules\ADVAPI32\Handles\" />
     <Folder Include="_Modules\ADVAPI32\Structs\Large\" />
@@ -206,6 +209,11 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
     </None>
+    <None Include="Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </None>
     <None Include="_Modules\GDIPlus\Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -229,6 +237,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>

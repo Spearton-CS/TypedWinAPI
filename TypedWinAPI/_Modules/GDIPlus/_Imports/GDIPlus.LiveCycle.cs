@@ -26,7 +26,7 @@ unsafe partial class GDIPlus
     public static partial Status CreateSolidBrush(Color color, out HBrush brush);
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateLineBrushI")]
     public static partial Status CreateLineBrush(
-        in User32.Point pt1, in User32.Point pt2,
+        in Point pt1, in Point pt2,
         Color color1, Color color2,
         WrapMode wrapMode, out HBrush brush);
 

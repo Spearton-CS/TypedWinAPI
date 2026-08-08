@@ -15,15 +15,6 @@
 		StructFlags.ReadOnly,
 		new Field("lParam", "LParam", 0, 8, true)),
 	new Struct(
-		"Rect",
-		null,
-		16,
-		StructFlags.ReadOnly,
-		new Field("Left", "int", 0, 4, true),
-		new Field("Top", "int", 4, 4, true),
-		new Field("Right", "int", 8, 4, true),
-		new Field("Bottom", "int", 12, 4, true)),
-	new Struct(
 		"TrackMouseEvent",
 		null,
 		24,

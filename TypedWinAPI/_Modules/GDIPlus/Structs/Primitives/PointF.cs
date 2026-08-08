@@ -1,7 +1,6 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 
-using Point = TypedWinAPI.User32.Point;
 using TupleF = (float X, float Y);
 using TupleI = (int X, int Y);
 

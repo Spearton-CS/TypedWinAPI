@@ -22,7 +22,66 @@
 			"UnsignedValue",
 			"uint",
 			0, 4,
-			true)));
+			true)),
+
+	new Struct(
+		"Point",
+		null,
+		8,
+		StructFlags.ReadOnly,
+		new Field("X", "int", 0, 4, true),
+		new Field("Y", "int", 4, 4, true)),
+	new Struct(
+		"Size",
+		null,
+		8,
+		StructFlags.ReadOnly,
+		new Field("Width", "int", 0, 4, true),
+		new Field("Height", "int", 4, 4, true)),
+	new Struct(
+		"PointS",
+		null,
+		4,
+		StructFlags.ReadOnly,
+		new Field("X", "short", 0, 2, true),
+		new Field("Y", "short", 2, 2, true)),
+
+	new Struct(
+		"LParam",
+		null,
+		8,
+		StructFlags.ReadOnly |
+			StructFlags.ToStringOverride |
+			StructFlags.ConstructorOverride,
+		new Field("SignedValue", "long", 0, 8, true),
+		new Field("UnsignedValue", "ulong", 0, 8, true),
+		new Field("PointerValue", "void*", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
+		new Field("Handle16Value", "Handle16", 0, 2, true)),
+	new Struct(
+		"LResult",
+		null,
+		8,
+		StructFlags.ReadOnly |
+			StructFlags.ToStringOverride |
+			StructFlags.ConstructorOverride,
+		new Field("SignedValue", "long", 0, 8, true),
+		new Field("UnsignedValue", "ulong", 0, 8, true),
+		new Field("PointerValue", "void*", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
+		new Field("Handle16Value", "Handle16", 0, 2, true)),
+	new Struct(
+		"WParam",
+		null,
+		8,
+		StructFlags.ReadOnly |
+			StructFlags.ToStringOverride |
+			StructFlags.ConstructorOverride,
+		new Field("SignedValue", "long", 0, 8, true),
+		new Field("UnsignedValue", "ulong", 0, 8, true),
+		new Field("PointerValue", "void*", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
+		new Field("Handle16Value", "Handle16", 0, 2, true)));
 
 	AfterGenerate();
 #>

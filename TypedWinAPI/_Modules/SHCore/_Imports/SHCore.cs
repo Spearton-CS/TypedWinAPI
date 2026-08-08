@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.Enums;
+
 namespace TypedWinAPI.SHCore;
 
 public static unsafe partial class SHCore
@@ -17,7 +19,7 @@ public static unsafe partial class SHCore
     /// <returns>HRESULT indicating success or failure. S_OK if the awareness was set; otherwise an error code such as
     /// E_INVALIDARG or E_ACCESSDENIED.</returns>
     [LibraryImport(SHCore.DLL, SetLastError = true)]
-    public static partial HResult SetProcessDpiAwareness(ProcessDpiAwareness value);
+    public static partial HResult SetProcessDpiAwareness(DpiAwareness value);
     /// <summary>
     /// Retrieves the dots-per-inch (DPI) for the specified monitor.
     /// </summary>

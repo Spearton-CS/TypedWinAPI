@@ -1,7 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace TypedWinAPI.User32;
+namespace TypedWinAPI;
 
 partial struct Rect
 {
@@ -21,7 +21,7 @@ partial struct Rect
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => Bottom - Top;
     }
-    /// <summary> Gets the dimensions of the rectangle as a <see cref="TypedWinAPI.User32.Size"/>. </summary>
+    /// <summary> Gets the dimensions of the rectangle as a <see cref="TypedWinAPI.Size"/>. </summary>
     public readonly Size Size
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
