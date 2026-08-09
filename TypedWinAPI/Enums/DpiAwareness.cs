@@ -1,4 +1,4 @@
-﻿namespace TypedWinAPI.Enums;
+﻿namespace TypedWinAPI;
 
 /// <summary>
 /// Defines DPI-awareness levels for a process that control how Windows scales the process on displays with different
