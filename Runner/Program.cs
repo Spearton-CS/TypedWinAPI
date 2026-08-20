@@ -13,32 +13,7 @@ internal unsafe class Program
 {
     static void Main()
     {
-        Test a = new()
-        {
-            _0 = 255,
-            _1 = 91,
-            _2 = 107,
-            _3 = 24
-        },
-        b = new()
-        {
-            Raw = (a.Raw >> 8)
-        };
-        Console.WriteLine($"X = {a._0}, R = {a._1}, G = {a._2}, B = {a._3}");
-        Console.WriteLine($"R = {b._0}, G = {b._1}, B = {b._2}, X = {b._3}");
-    }
 
-    [StructLayout(LayoutKind.Explicit, Size = 4)]
-    struct Test
-    {
-        [FieldOffset(0)] public uint Raw;
-
-        [FieldOffset(0)] public byte _0;
-        [FieldOffset(1)] public byte _1;
-        [FieldOffset(2)] public byte _2;
-        [FieldOffset(3)] public byte _3;
-
-        public readonly override string ToString() => $"0x{Raw:X8}, {_0} {_1} {_2} {_3}";
     }
 
     static void Reflect()
