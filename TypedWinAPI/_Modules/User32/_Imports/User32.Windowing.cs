@@ -200,19 +200,19 @@ unsafe partial class User32
     #region Layered windows
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 SetLayeredWindowAttributes(HWND hwnd, GDI32.Color crKey, byte bAlpha, LayeredWindowFlags dwFlags);
+    public static partial Bool4 SetLayeredWindowAttributes(HWND hwnd, GDI32.ColorRef crKey, byte bAlpha, LayeredWindowFlags dwFlags);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool4 UpdateLayeredWindow(HWND hwnd,
         GDI32.HDC hdcDst, Point* ptDest, Size* size,
         GDI32.HDC hdcSrc, Point* ptSrc,
-        GDI32.Color crKey, in MSimg32.BlendFunction pBlend, UpdateLayeredWindowFlags dwFlags);
+        GDI32.ColorRef crKey, in MSimg32.BlendFunction pBlend, UpdateLayeredWindowFlags dwFlags);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool4 UpdateLayeredWindow(HWND hwnd,
         GDI32.HDC hdcDst, in Point ptDest, in Size size,
         GDI32.HDC hdcSrc, in Point ptSrc,
-        GDI32.Color crKey, in MSimg32.BlendFunction pBlend, UpdateLayeredWindowFlags dwFlags);
+        GDI32.ColorRef crKey, in MSimg32.BlendFunction pBlend, UpdateLayeredWindowFlags dwFlags);
 
     #endregion
 

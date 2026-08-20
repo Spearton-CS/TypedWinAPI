@@ -11,29 +11,29 @@
 
 | Prefix | TypedWinAPI Type | Name suffix | Comment |
 | :---: | :---: | :---: | :---: |
-| cb | uint | Bytes | --- |
-| cch | uint | Chars | --- |
-| cw | uint | Words | --- |
-| c | uint | Count | --- |
-| ch | char | Char | --- |
+| b / f | Bool1 | Flag | --- |
 | by | byte | --- | --- |
-| w | ushort | --- | --- |
-| dw | uint | --- | --- |
-| qw | ulong | --- | --- |
-| i | int | Index | --- |
-| n | int / uint | Number | --- |
-| h | Handle / H... | Handle | --- |
-| p / lp | pointer / ref / in / out | --- | --- |
-| f / b | Bool1 | Flag | --- |
-| rc | Gdi32.Rect | Rect / Bounds | --- |
-| pt | Gdi32.Point | Point / Pos | --- |
-| sz | byte* | --- | null-terminated ANSI-string |
-| wsz / lpwsz | char* | --- | null-terminated UTF16-string |
-| psz / lpsz | char* / byte* | --- | null-terminated string |
-| pfn / lpfn / fn | delegate* unmanaged | Callback / Proc | --- |
+| c | uint | Count | --- |
+| cb | uint | Bytes | --- |
+| ch | char | Char | --- |
+| cw | uint | Words | --- |
+| cch | uint | Chars | --- |
 | clr | uint / Gdi32.ColorRef | Color | --- |
+| dw | uint | --- | --- |
+| h | Handle / H... | Handle | --- |
 | hr | HResult | Result / Status | --- |
+| i | int | Index | --- |
 | id | uint | Id | --- |
+| n | int / uint | Number | --- |
+| p / lp | pointer / ref / in / out | --- | --- |
+| pfn / lpfn / fn | delegate* unmanaged | Callback / Proc | --- |
+| psz / lpsz | char* / byte* | --- | null-terminated string |
+| pt | Gdi32.Point | Point / Pos | --- |
+| qw | ulong | --- | --- |
+| rc | Gdi32.Rect | Rect / Bounds | --- |
+| sz | byte* | --- | null-terminated ANSI-string |
+| w | ushort | --- | --- |
+| wsz / lpwsz | char* | --- | null-terminated UTF16-string |
 
 ---
 

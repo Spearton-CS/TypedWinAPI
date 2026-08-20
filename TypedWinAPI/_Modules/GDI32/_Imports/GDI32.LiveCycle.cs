@@ -12,10 +12,10 @@ unsafe partial class GDI32
     public static partial HBitmap CreateCompatibleBitmap(HDC hdc, int cx, int cy);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HBrush CreateSolidBrush(Color crColor);
+    public static partial HBrush CreateSolidBrush(ColorRef crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HPen CreatePen(PenStyle fnPenStyle, int nWidth, Color crColor);
+    public static partial HPen CreatePen(PenStyle fnPenStyle, int nWidth, ColorRef crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial HFont CreateFontW(

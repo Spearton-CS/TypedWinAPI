@@ -80,10 +80,21 @@ public unsafe readonly partial struct GraphicsContainerState :
 public unsafe readonly partial struct Color :
 	IEqualityOperators<Color, Color, bool>, IEquatable<Color>
 {
+	#region Construct
+
+	public Color(
+	uint Raw
+	)
+	{
+		this.Raw = Raw;
+
+	}
+
+	#endregion
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly uint Argb;
+	[FieldOffset(0)] public readonly uint Raw;
 
 	[FieldOffset(0)] public readonly byte B;
 
@@ -108,14 +119,14 @@ public unsafe readonly partial struct Color :
 	public static bool operator ==(Color a, Color b)
 	{
 		return
-		a.Argb == b.Argb
+		a.Raw == b.Raw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator !=(Color a, Color b)
 	{
 		return
-		!(a.Argb == b.Argb)
+		!(a.Raw == b.Raw)
 ;
 	}
 
@@ -128,7 +139,7 @@ public unsafe readonly partial struct Color :
 	$$"""
 	Color
 	{
-		Argb: {{Argb}},
+		Raw: {{Raw}},
 
 		B: {{B}},
 

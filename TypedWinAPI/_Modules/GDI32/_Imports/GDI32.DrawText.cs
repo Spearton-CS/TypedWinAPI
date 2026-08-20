@@ -5,7 +5,7 @@ namespace TypedWinAPI.GDI32;
 unsafe partial class GDI32
 {
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Color SetTextColor(HDC hdc, Color crColor);
+    public static partial ColorRef SetTextColor(HDC hdc, ColorRef crColor);
 
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial Bool4 TextOutW(HDC hdc, int x, int y, char* lpString, int len);

@@ -17,28 +17,28 @@ public unsafe partial struct Bitmap :
 	#region Construct
 
 	public Bitmap(
-int bmType,
-int bmWidth,
-int bmHeight,
-int bmWidthBytes,
-ushort bmPlanes,
-BitDepth bmBitsPixel,
-void* bmBits
+int Type,
+int Width,
+int Height,
+int WidthBytes,
+ushort Planes,
+BitDepth BitsPixel,
+void* Bits
 	)
 	{
-		this.bmType = bmType;
+		this.Type = Type;
 
-		this.bmWidth = bmWidth;
+		this.Width = Width;
 
-		this.bmHeight = bmHeight;
+		this.Height = Height;
 
-		this.bmWidthBytes = bmWidthBytes;
+		this.WidthBytes = WidthBytes;
 
-		this.bmPlanes = bmPlanes;
+		this.Planes = Planes;
 
-		this.bmBitsPixel = bmBitsPixel;
+		this.BitsPixel = BitsPixel;
 
-		this.bmBits = bmBits;
+		this.Bits = Bits;
 
 	}
 
@@ -46,19 +46,19 @@ void* bmBits
 
 	#region Fields
 
-	[FieldOffset(0)] public int bmType;
+	[FieldOffset(0)] public int Type;
 
-	[FieldOffset(4)] public int bmWidth;
+	[FieldOffset(4)] public int Width;
 
-	[FieldOffset(8)] public int bmHeight;
+	[FieldOffset(8)] public int Height;
 
-	[FieldOffset(12)] public int bmWidthBytes;
+	[FieldOffset(12)] public int WidthBytes;
 
-	[FieldOffset(16)] public ushort bmPlanes;
+	[FieldOffset(16)] public ushort Planes;
 
-	[FieldOffset(18)] public BitDepth bmBitsPixel;
+	[FieldOffset(18)] public BitDepth BitsPixel;
 
-	[FieldOffset(24)] public void* bmBits;
+	[FieldOffset(24)] public void* Bits;
 
 	#endregion
 
@@ -75,38 +75,38 @@ void* bmBits
 	public static bool operator ==(Bitmap a, Bitmap b)
 	{
 		return
-		a.bmType == b.bmType &&
+		a.Type == b.Type &&
 
-		a.bmWidth == b.bmWidth &&
+		a.Width == b.Width &&
 
-		a.bmHeight == b.bmHeight &&
+		a.Height == b.Height &&
 
-		a.bmWidthBytes == b.bmWidthBytes &&
+		a.WidthBytes == b.WidthBytes &&
 
-		a.bmPlanes == b.bmPlanes &&
+		a.Planes == b.Planes &&
 
-		a.bmBitsPixel == b.bmBitsPixel &&
+		a.BitsPixel == b.BitsPixel &&
 
-		a.bmBits == b.bmBits
+		a.Bits == b.Bits
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator !=(Bitmap a, Bitmap b)
 	{
 		return
-		!(a.bmType == b.bmType) ||
+		!(a.Type == b.Type) ||
 
-		!(a.bmWidth == b.bmWidth) ||
+		!(a.Width == b.Width) ||
 
-		!(a.bmHeight == b.bmHeight) ||
+		!(a.Height == b.Height) ||
 
-		!(a.bmWidthBytes == b.bmWidthBytes) ||
+		!(a.WidthBytes == b.WidthBytes) ||
 
-		!(a.bmPlanes == b.bmPlanes) ||
+		!(a.Planes == b.Planes) ||
 
-		!(a.bmBitsPixel == b.bmBitsPixel) ||
+		!(a.BitsPixel == b.BitsPixel) ||
 
-		!(a.bmBits == b.bmBits)
+		!(a.Bits == b.Bits)
 ;
 	}
 
@@ -119,19 +119,19 @@ void* bmBits
 	$$"""
 	Bitmap
 	{
-		bmType: {{bmType}},
+		Type: {{Type}},
 
-		bmWidth: {{bmWidth}},
+		Width: {{Width}},
 
-		bmHeight: {{bmHeight}},
+		Height: {{Height}},
 
-		bmWidthBytes: {{bmWidthBytes}},
+		WidthBytes: {{WidthBytes}},
 
-		bmPlanes: {{bmPlanes}},
+		Planes: {{Planes}},
 
-		bmBitsPixel: {{bmBitsPixel}},
+		BitsPixel: {{BitsPixel}},
 
-		bmBits: {{(nuint)bmBits:X16}}
+		Bits: {{(nuint)Bits:X16}}
 	}
 	""";
 
@@ -139,49 +139,49 @@ void* bmBits
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 BitmapInfo
+/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 BitmapInfoHeader
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct BitmapInfo :
-	IEqualityOperators<BitmapInfo, BitmapInfo, bool>, IEquatable<BitmapInfo>
+public unsafe partial struct BitmapInfoHeader :
+	IEqualityOperators<BitmapInfoHeader, BitmapInfoHeader, bool>, IEquatable<BitmapInfoHeader>
 {
 	#region Construct
 
-	public BitmapInfo(
-int biSize,
-int biWidth,
-int biHeight,
-short biPlanes,
-BitCount biBitCount,
-Compression biCompression,
-int biSizeImage,
-int biXPelsPerMeter,
-int biYPelsPerMeter,
-int biClrUsed,
-int biClrImportant
+	public BitmapInfoHeader(
+int Size,
+int Width,
+int Height,
+short Planes,
+BitCount BitCount,
+Compression Compression,
+int SizeImage,
+int XPelsPerMeter,
+int YPelsPerMeter,
+int ClrUsed,
+int ClrImportant
 	)
 	{
-		this.biSize = biSize;
+		this.Size = Size;
 
-		this.biWidth = biWidth;
+		this.Width = Width;
 
-		this.biHeight = biHeight;
+		this.Height = Height;
 
-		this.biPlanes = biPlanes;
+		this.Planes = Planes;
 
-		this.biBitCount = biBitCount;
+		this.BitCount = BitCount;
 
-		this.biCompression = biCompression;
+		this.Compression = Compression;
 
-		this.biSizeImage = biSizeImage;
+		this.SizeImage = SizeImage;
 
-		this.biXPelsPerMeter = biXPelsPerMeter;
+		this.XPelsPerMeter = XPelsPerMeter;
 
-		this.biYPelsPerMeter = biYPelsPerMeter;
+		this.YPelsPerMeter = YPelsPerMeter;
 
-		this.biClrUsed = biClrUsed;
+		this.ClrUsed = ClrUsed;
 
-		this.biClrImportant = biClrImportant;
+		this.ClrImportant = ClrImportant;
 
 	}
 
@@ -189,27 +189,27 @@ int biClrImportant
 
 	#region Fields
 
-	[FieldOffset(0)] public int biSize;
+	[FieldOffset(0)] public int Size;
 
-	[FieldOffset(4)] public int biWidth;
+	[FieldOffset(4)] public int Width;
 
-	[FieldOffset(8)] public int biHeight;
+	[FieldOffset(8)] public int Height;
 
-	[FieldOffset(12)] public short biPlanes;
+	[FieldOffset(12)] public short Planes;
 
-	[FieldOffset(14)] public BitCount biBitCount;
+	[FieldOffset(14)] public BitCount BitCount;
 
-	[FieldOffset(16)] public Compression biCompression;
+	[FieldOffset(16)] public Compression Compression;
 
-	[FieldOffset(20)] public int biSizeImage;
+	[FieldOffset(20)] public int SizeImage;
 
-	[FieldOffset(24)] public int biXPelsPerMeter;
+	[FieldOffset(24)] public int XPelsPerMeter;
 
-	[FieldOffset(28)] public int biYPelsPerMeter;
+	[FieldOffset(28)] public int YPelsPerMeter;
 
-	[FieldOffset(32)] public int biClrUsed;
+	[FieldOffset(32)] public int ClrUsed;
 
-	[FieldOffset(36)] public int biClrImportant;
+	[FieldOffset(36)] public int ClrImportant;
 
 	#endregion
 
@@ -217,63 +217,63 @@ int biClrImportant
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is BitmapInfo other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is BitmapInfoHeader other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(BitmapInfo other) => this == other;
+	public readonly bool Equals(BitmapInfoHeader other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapInfo a, BitmapInfo b)
+	public static bool operator ==(BitmapInfoHeader a, BitmapInfoHeader b)
 	{
 		return
-		a.biSize == b.biSize &&
+		a.Size == b.Size &&
 
-		a.biWidth == b.biWidth &&
+		a.Width == b.Width &&
 
-		a.biHeight == b.biHeight &&
+		a.Height == b.Height &&
 
-		a.biPlanes == b.biPlanes &&
+		a.Planes == b.Planes &&
 
-		a.biBitCount == b.biBitCount &&
+		a.BitCount == b.BitCount &&
 
-		a.biCompression == b.biCompression &&
+		a.Compression == b.Compression &&
 
-		a.biSizeImage == b.biSizeImage &&
+		a.SizeImage == b.SizeImage &&
 
-		a.biXPelsPerMeter == b.biXPelsPerMeter &&
+		a.XPelsPerMeter == b.XPelsPerMeter &&
 
-		a.biYPelsPerMeter == b.biYPelsPerMeter &&
+		a.YPelsPerMeter == b.YPelsPerMeter &&
 
-		a.biClrUsed == b.biClrUsed &&
+		a.ClrUsed == b.ClrUsed &&
 
-		a.biClrImportant == b.biClrImportant
+		a.ClrImportant == b.ClrImportant
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapInfo a, BitmapInfo b)
+	public static bool operator !=(BitmapInfoHeader a, BitmapInfoHeader b)
 	{
 		return
-		!(a.biSize == b.biSize) ||
+		!(a.Size == b.Size) ||
 
-		!(a.biWidth == b.biWidth) ||
+		!(a.Width == b.Width) ||
 
-		!(a.biHeight == b.biHeight) ||
+		!(a.Height == b.Height) ||
 
-		!(a.biPlanes == b.biPlanes) ||
+		!(a.Planes == b.Planes) ||
 
-		!(a.biBitCount == b.biBitCount) ||
+		!(a.BitCount == b.BitCount) ||
 
-		!(a.biCompression == b.biCompression) ||
+		!(a.Compression == b.Compression) ||
 
-		!(a.biSizeImage == b.biSizeImage) ||
+		!(a.SizeImage == b.SizeImage) ||
 
-		!(a.biXPelsPerMeter == b.biXPelsPerMeter) ||
+		!(a.XPelsPerMeter == b.XPelsPerMeter) ||
 
-		!(a.biYPelsPerMeter == b.biYPelsPerMeter) ||
+		!(a.YPelsPerMeter == b.YPelsPerMeter) ||
 
-		!(a.biClrUsed == b.biClrUsed) ||
+		!(a.ClrUsed == b.ClrUsed) ||
 
-		!(a.biClrImportant == b.biClrImportant)
+		!(a.ClrImportant == b.ClrImportant)
 ;
 	}
 
@@ -284,29 +284,29 @@ int biClrImportant
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	BitmapInfo
+	BitmapInfoHeader
 	{
-		biSize: {{biSize}},
+		Size: {{Size}},
 
-		biWidth: {{biWidth}},
+		Width: {{Width}},
 
-		biHeight: {{biHeight}},
+		Height: {{Height}},
 
-		biPlanes: {{biPlanes}},
+		Planes: {{Planes}},
 
-		biBitCount: {{biBitCount}},
+		BitCount: {{BitCount}},
 
-		biCompression: {{biCompression}},
+		Compression: {{Compression}},
 
-		biSizeImage: {{biSizeImage}},
+		SizeImage: {{SizeImage}},
 
-		biXPelsPerMeter: {{biXPelsPerMeter}},
+		XPelsPerMeter: {{XPelsPerMeter}},
 
-		biYPelsPerMeter: {{biYPelsPerMeter}},
+		YPelsPerMeter: {{YPelsPerMeter}},
 
-		biClrUsed: {{biClrUsed}},
+		ClrUsed: {{ClrUsed}},
 
-		biClrImportant: {{biClrImportant}}
+		ClrImportant: {{ClrImportant}}
 	}
 	""";
 

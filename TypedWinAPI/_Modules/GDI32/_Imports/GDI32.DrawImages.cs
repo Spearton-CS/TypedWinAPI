@@ -7,7 +7,7 @@ unsafe partial class GDI32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial HBitmap CreateDIBSection(
         HDC hdc,
-        ref BitmapInfo pbmi,
+        ref BitmapInfoHeader pbmi,
         DibIUsage iUsage,
         out byte* ppvBits,
         Handle hSection, uint dwOffset);

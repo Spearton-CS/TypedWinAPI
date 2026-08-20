@@ -9,15 +9,25 @@
 
 	Generate(
 	new Struct(
-		"Color",
-		null,
+		"ColorRef",
+		"RGBX (0xXXBBGGRR) color format",
 		4,
 		StructFlags.ReadOnly,
 		new Field("Raw", "uint", 0, 4, true),
 		new Field("R", "byte", 0, 1, true),
 		new Field("G", "byte", 1, 1, true),
 		new Field("B", "byte", 2, 1, true),
-		new Field("A", "byte", 3, 1, true)));
+		new Field("X", "byte", 3, 1, true)),
+	new Struct(
+		"RGBQuad",
+		"BGRX (0xXXRRGGBB) color format",
+		4,
+		StructFlags.ReadOnly,
+		new Field("Raw", "uint", 0, 4, true),
+		new Field("B", "byte", 0, 1, true),
+		new Field("G", "byte", 1, 1, true),
+		new Field("R", "byte", 2, 1, true),
+		new Field("X", "byte", 3, 1, true)));
 
 	AfterGenerate();
 #>

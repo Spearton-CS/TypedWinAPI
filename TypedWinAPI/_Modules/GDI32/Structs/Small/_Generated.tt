@@ -7,35 +7,35 @@
 <#
 	BeforeGenerate("TypedWinAPI.GDI32");
 
-	Generate(
+	Generate(//abcdefghijklmnopqrstuvwxyz
 	new Struct(
 		"Bitmap",
 		null,
 		32,
 		StructFlags.None,
-		new Field("bmType", "int", 0, 4, false),
-		new Field("bmWidth", "int", 4, 4, false),
-		new Field("bmHeight", "int", 8, 4, false),
-		new Field("bmWidthBytes", "int", 12, 4, false),
-		new Field("bmPlanes", "ushort", 16, 2, false),
-		new Field("bmBitsPixel", "BitDepth", 18, 2, false),
-		new Field("bmBits", "void*", 24, 8, false)),
+		new Field("Type", "int", 0, 4, false),
+		new Field("Width", "int", 4, 4, false),
+		new Field("Height", "int", 8, 4, false),
+		new Field("WidthBytes", "int", 12, 4, false),
+		new Field("Planes", "ushort", 16, 2, false),
+		new Field("BitsPixel", "BitDepth", 18, 2, false),
+		new Field("Bits", "void*", 24, 8, false)),
 	new Struct(
-		"BitmapInfo",
+		"BitmapInfoHeader",
 		null,
 		40,
 		StructFlags.None,
-		new Field("biSize", "int", 0, 4, false),
-		new Field("biWidth", "int", 4, 4, false),
-		new Field("biHeight", "int", 8, 4, false),
-		new Field("biPlanes", "short", 12, 2, false),
-		new Field("biBitCount", "BitCount", 14, 2, false),
-		new Field("biCompression", "Compression", 16, 4, false),
-		new Field("biSizeImage", "int", 20, 4, false),
-		new Field("biXPelsPerMeter", "int", 24, 4, false),
-		new Field("biYPelsPerMeter", "int", 28, 4, false),
-		new Field("biClrUsed", "int", 32, 4, false),
-		new Field("biClrImportant", "int", 36, 4, false)));
+		new Field("Size", "int", 0, 4, false),
+		new Field("Width", "int", 4, 4, false),
+		new Field("Height", "int", 8, 4, false),
+		new Field("Planes", "short", 12, 2, false),
+		new Field("BitCount", "BitCount", 14, 2, false),
+		new Field("Compression", "Compression", 16, 4, false),
+		new Field("SizeImage", "int", 20, 4, false),
+		new Field("XPelsPerMeter", "int", 24, 4, false),
+		new Field("YPelsPerMeter", "int", 28, 4, false),
+		new Field("ClrUsed", "int", 32, 4, false),
+		new Field("ClrImportant", "int", 36, 4, false)));
 
 	AfterGenerate();
 #>
