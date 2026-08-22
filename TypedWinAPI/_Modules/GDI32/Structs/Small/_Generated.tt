@@ -7,7 +7,7 @@
 <#
 	BeforeGenerate("TypedWinAPI.GDI32");
 
-	Generate(//abcdefghijklmnopqrstuvwxyz
+	Generate(
 	new Struct(
 		"Bitmap",
 		null,
@@ -34,8 +34,8 @@
 		new Field("SizeImage", "int", 20, 4, false),
 		new Field("XPelsPerMeter", "int", 24, 4, false),
 		new Field("YPelsPerMeter", "int", 28, 4, false),
-		new Field("ClrUsed", "int", 32, 4, false),
-		new Field("ClrImportant", "int", 36, 4, false)));
+		new Field("UsedColor", "int", 32, 4, false),
+		new Field("ImportantColor", "int", 36, 4, false)));
 
 	AfterGenerate();
 #>

@@ -157,8 +157,8 @@ Compression Compression,
 int SizeImage,
 int XPelsPerMeter,
 int YPelsPerMeter,
-int ClrUsed,
-int ClrImportant
+int UsedColor,
+int ImportantColor
 	)
 	{
 		this.Size = Size;
@@ -179,9 +179,9 @@ int ClrImportant
 
 		this.YPelsPerMeter = YPelsPerMeter;
 
-		this.ClrUsed = ClrUsed;
+		this.UsedColor = UsedColor;
 
-		this.ClrImportant = ClrImportant;
+		this.ImportantColor = ImportantColor;
 
 	}
 
@@ -207,9 +207,9 @@ int ClrImportant
 
 	[FieldOffset(28)] public int YPelsPerMeter;
 
-	[FieldOffset(32)] public int ClrUsed;
+	[FieldOffset(32)] public int UsedColor;
 
-	[FieldOffset(36)] public int ClrImportant;
+	[FieldOffset(36)] public int ImportantColor;
 
 	#endregion
 
@@ -244,9 +244,9 @@ int ClrImportant
 
 		a.YPelsPerMeter == b.YPelsPerMeter &&
 
-		a.ClrUsed == b.ClrUsed &&
+		a.UsedColor == b.UsedColor &&
 
-		a.ClrImportant == b.ClrImportant
+		a.ImportantColor == b.ImportantColor
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -271,9 +271,9 @@ int ClrImportant
 
 		!(a.YPelsPerMeter == b.YPelsPerMeter) ||
 
-		!(a.ClrUsed == b.ClrUsed) ||
+		!(a.UsedColor == b.UsedColor) ||
 
-		!(a.ClrImportant == b.ClrImportant)
+		!(a.ImportantColor == b.ImportantColor)
 ;
 	}
 
@@ -304,9 +304,9 @@ int ClrImportant
 
 		YPelsPerMeter: {{YPelsPerMeter}},
 
-		ClrUsed: {{ClrUsed}},
+		UsedColor: {{UsedColor}},
 
-		ClrImportant: {{ClrImportant}}
+		ImportantColor: {{ImportantColor}}
 	}
 	""";
 
