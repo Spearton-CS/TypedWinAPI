@@ -67,11 +67,11 @@
 
 | Goal | Why | It is done |
 | :---: | :---: | :---: |
-| Remove old `TemplateSourceGenerator` and replace its `.g.cs` to `.tt` templates and partial `.cs` files | `TemplateSourceGenerator` is unsupportable, DSL-like, `C#` console app that "replaces `T4`", but `T4` + partial `.cs` better to use and more readable | 90% (3 files left) |
-| Define all fundamental rules | Make sure, that project will be stable, supportable and without accidental breaking-changes "because there's exception of mind-rules" | 40% or less |
-| Follow all fundamental rules | Also as previous | 15% or less |
+| ~~Remove old `TemplateSourceGenerator` and replace its `.g.cs` to `.tt` templates and partial `.cs` files~~ | ~~`TemplateSourceGenerator` is unsupportable, DSL-like, `C#` console app that "replaces `T4`", but `T4` + partial `.cs` better to use and more readable~~ | 100% |
+| Define all fundamental rules | Make sure, that project will be stable, supportable and without accidental breaking-changes "because there's exception of mind-rules" | 60% or less |
+| Follow all fundamental rules | Also as previous | 25% or less |
 | Define more imports and types for core domains (such as `Kernel32`, `DWMAPI`, `Shell32`) | Make library implemented at least to replace "daily" `P/Invoke` | 0% (compared to 1.0.1 ver) |
-| Replace `copilot`-generated xml-docs with real xml-docs from `Win32` + own xml-docs | Make library more useful for newcomers in `WinAPI` | 5% |
+| Replace `copilot`-generated xml-docs with real xml-docs from `Win32` + own xml-docs | Make library more useful for newcomers in `WinAPI` | 10% |
 | Complete `/_Docs` | Make library more useful and understandable for source-code readers | - |
 | Release version as 1.0.2 | - | - |
 
