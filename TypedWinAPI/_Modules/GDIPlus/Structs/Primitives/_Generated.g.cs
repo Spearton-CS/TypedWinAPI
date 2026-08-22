@@ -11,12 +11,12 @@ namespace TypedWinAPI.GDIPlus;
 /// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 GraphicsContainerState
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct GraphicsContainerState :
-	IEqualityOperators<GraphicsContainerState, GraphicsContainerState, bool>, IEquatable<GraphicsContainerState>
+public unsafe readonly partial struct GraphicsContainer :
+	IEqualityOperators<GraphicsContainer, GraphicsContainer, bool>, IEquatable<GraphicsContainer>
 {
 	#region Construct
 
-	public GraphicsContainerState(
+	public GraphicsContainer(
 	uint Raw
 	)
 	{
@@ -36,20 +36,20 @@ public unsafe readonly partial struct GraphicsContainerState :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is GraphicsContainerState other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GraphicsContainer other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GraphicsContainerState other) => this == other;
+	public readonly bool Equals(GraphicsContainer other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsContainerState a, GraphicsContainerState b)
+	public static bool operator ==(GraphicsContainer a, GraphicsContainer b)
 	{
 		return
 		a.Raw == b.Raw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsContainerState a, GraphicsContainerState b)
+	public static bool operator !=(GraphicsContainer a, GraphicsContainer b)
 	{
 		return
 		!(a.Raw == b.Raw)

@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-using TypedWinAPI.GDI32;
+using RGBQuad = TypedWinAPI.GDI32.RGBQuad;
 
 namespace TypedWinAPI.GDIPlus;
 

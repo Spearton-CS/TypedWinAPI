@@ -179,7 +179,7 @@ public unsafe readonly struct ATOM :
 	#region Format and Parse
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly override string ToString() => UnsignedValue.ToString("X16");
+    public readonly override string ToString() => UnsignedValue.ToString("X4");
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly string ToString(string? format, IFormatProvider? provider = null) => UnsignedValue.ToString(format, provider);
 

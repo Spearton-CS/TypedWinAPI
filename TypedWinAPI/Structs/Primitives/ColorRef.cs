@@ -2,7 +2,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 
-namespace TypedWinAPI.GDI32;
+namespace TypedWinAPI;
 
 partial struct ColorRef
 {

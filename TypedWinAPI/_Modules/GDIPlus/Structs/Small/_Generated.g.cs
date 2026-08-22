@@ -8,24 +8,24 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 RectF
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 RectF
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct RectF :
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe readonly partial struct RectF :
 	IEqualityOperators<RectF, RectF, bool>, IEquatable<RectF>
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public PointF Location;
+	[FieldOffset(0)] public readonly PointF Location;
 
-	[FieldOffset(0)] public float X;
+	[FieldOffset(0)] public readonly float X;
 
-	[FieldOffset(4)] public float Y;
+	[FieldOffset(4)] public readonly float Y;
 
-	[FieldOffset(8)] public float Width;
+	[FieldOffset(8)] public readonly float Width;
 
-	[FieldOffset(12)] public float Height;
+	[FieldOffset(12)] public readonly float Height;
 
 	#endregion
 
@@ -187,7 +187,7 @@ Bool4 SuppressExternalCodecs
 /// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 StartupOutput
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct StartupOutput :
+public unsafe readonly partial struct StartupOutput :
 	IEqualityOperators<StartupOutput, StartupOutput, bool>, IEquatable<StartupOutput>
 {
 	#region Construct
@@ -207,9 +207,9 @@ delegate* unmanaged<nint, void> NotificationUnhook
 
 	#region Fields
 
-	[FieldOffset(0)] public delegate* unmanaged<out nint, delegate* unmanaged<void>, Status> NotificationHook;
+	[FieldOffset(0)] public readonly delegate* unmanaged<out nint, delegate* unmanaged<void>, Status> NotificationHook;
 
-	[FieldOffset(8)] public delegate* unmanaged<nint, void> NotificationUnhook;
+	[FieldOffset(8)] public readonly delegate* unmanaged<nint, void> NotificationUnhook;
 
 	#endregion
 

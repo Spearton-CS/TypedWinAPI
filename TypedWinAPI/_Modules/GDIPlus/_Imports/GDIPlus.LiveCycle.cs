@@ -12,7 +12,7 @@ unsafe partial class GDIPlus
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateBitmapFromHBITMAP")]
     public static partial Status CreateBitmapFromHBITMAP(GDI32.HBitmap hbm, GDI32.HPalette hpal, out HBitmap bitmap);
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateBitmapFromScan0")]
-    public static partial Status CreateBitmapFromScan0(
+    public static partial Status CreateBitmapFromScan(
         int width, int height,
         int stride, PixelFormat format,
         byte* scan0, out HBitmap bitmap);

@@ -11,8 +11,8 @@
 	new Struct(
 		"RectF",
 		null,
-		32,
-		StructFlags.ConstructorOverride,
+		16,
+		StructFlags.ConstructorOverride | StructFlags.ReadOnly,
 		new Field("Location", "PointF", 0, 8, false),
 		new Field("X", "float", 0, 4, false),
 		new Field("Y", "float", 4, 4, false),
@@ -33,7 +33,7 @@
 		"StartupOutput",
 		null,
 		16,
-		StructFlags.None,
+		StructFlags.ReadOnly,
 		new Field("NotificationHook", "delegate* unmanaged<out nint, delegate* unmanaged<void>, Status>", 0, 8, false),
 		new Field("NotificationUnhook", "delegate* unmanaged<nint, void>", 8, 8, false)));
 

@@ -28,9 +28,9 @@
 | p / lp | pointer / ref / in / out | --- | --- |
 | pfn / lpfn / fn | delegate* unmanaged | Callback / Proc | --- |
 | psz / lpsz | char* / byte* | --- | null-terminated string |
-| pt | Gdi32.Point | Point / Pos | --- |
+| pt | TypedWinAPI.Point | Point / Pos | --- |
 | qw | ulong | --- | --- |
-| rc | Gdi32.Rect | Rect / Bounds | --- |
+| rc | TypedWinAPI.Rect | Rect / Bounds | --- |
 | sz | byte* | --- | null-terminated ANSI-string |
 | w | ushort | --- | --- |
 | wsz / lpwsz | char* | --- | null-terminated UTF16-string |

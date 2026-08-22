@@ -15,11 +15,6 @@ unsafe partial class GDIPlus
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipFillPath")]
     public static partial Status FillPath(HGraphics graphics, HBrush brush, HPath path);
 
-    [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDrawEllipse")]
-    public static partial Status DrawEllipse(
-        HGraphics graphics, HPen pen,
-        float x, float y, float width, float height);
-
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipFillEllipse")]
     public static partial Status FillEllipse(
         HGraphics graphics, HBrush brush,

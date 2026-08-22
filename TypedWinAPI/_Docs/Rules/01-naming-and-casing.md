@@ -11,7 +11,9 @@
 ---
 
 ## Imports:
-- ### 1-to-1 from Win32 (keep all suffixes and prefixes)
+- ### 1-to-1 from Win32 (keep suffixes and prefixes)
+	+ ### Prefixes, as Module name (e.g., Gdip in GDIPlus P/Invoke) should be removed
+	+ ### Suffixes, as index/valuetype/... of overload (e.g., 1, 2, I in GDIPlus P/Invoke for CreatePen and other) should be removed
 - ### C#-casing
 - ### One Entry Point - One named method (and any count of overloads)
 
@@ -27,4 +29,6 @@
 ## Types:
 - ### C#-casing
 - ### Keep suffixes (such as W) from Win32
+	+ ### Prefixes, as Module name (e.g., Gdip in GDIPlus P/Invoke) should be removed
+	+ ### Suffixes, as index/valuetype/... of overload (e.g., 1, 2, I in GDIPlus P/Invoke for CreatePen and other) should be removed
 - ### New enums (from unnamed constants for special methods) should be named using the name of the Function | Struct
