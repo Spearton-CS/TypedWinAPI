@@ -1,7 +1,4 @@
 <Solution>
-  <Folder Name="/AdditionalModules/" />
-  <Folder Name="/AdditionalModules/Constants/" />
-  <Folder Name="/AdditionalModules/HResultInterpreter/" />
   <Project Path="Runner/Runner.csproj">
     <BuildType Project="Debug" />
   </Project>
