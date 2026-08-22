@@ -8,10 +8,10 @@ unsafe partial class User32
 
     /// <summary> Retrieves the specified system metric or system configuration setting. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial int GetSystemMetrics(SystemMetricIndex nIndex);
+    public static partial int GetSystemMetrics(SystemMetricIndex index);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial int GetSystemMetricsForDpi(SystemMetricIndex nIndex, uint dpi);
+    public static partial int GetSystemMetricsForDpi(SystemMetricIndex index, uint dpi);
 
     #endregion
 

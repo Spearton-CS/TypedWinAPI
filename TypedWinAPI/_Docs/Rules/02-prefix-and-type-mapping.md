@@ -18,14 +18,14 @@
 | ch | char | Char | --- |
 | cw | uint | Words | --- |
 | cch | uint | Chars | --- |
-| clr | uint / Gdi32.ColorRef | Color | --- |
+| clr / cr | uint / Gdi32.ColorRef | Color | --- |
 | dw | uint | --- | --- |
 | h | Handle / H... | Handle | --- |
 | hr | HResult | Result / Status | --- |
 | i | int | Index | --- |
 | id | uint | Id | --- |
 | n | int / uint | Number | --- |
-| p / lp | pointer / ref / in / out | --- | --- |
+| p / lp | pointer / ref / in / out | Pointer / Ref / In / Out / String | --- |
 | pfn / lpfn / fn | delegate* unmanaged | Callback / Proc | --- |
 | psz / lpsz | char* / byte* | --- | null-terminated string |
 | pt | TypedWinAPI.Point | Point / Pos | --- |
