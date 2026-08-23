@@ -14,8 +14,8 @@
 	<Version>1.0.2</Version>
     <Title>TypedWinAPI</Title>
     <Authors>Spearton-CS</Authors>
-    <PackageReadmeFile>README.MD</PackageReadmeFile>
-    <PackageLicenseFile>LICENSE.TXT</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <IncludeSymbols>False</IncludeSymbols>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Spearton-CS/TypedWinAPI</PackageProjectUrl>
@@ -24,10 +24,15 @@
     <PackageTags>windows;nativeaot;unsafe;api;winapi;zero;cost;abstraction;.net10;.net;10</PackageTags>
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
-	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes> <!-- For release-package. -->
+	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
+
+	<ItemGroup>
+		<None Include="$(SolutionDir)LICENSE.txt" Pack="true" PackagePath="" />
+		<None Include="$(SolutionDir)README.md" Pack="true" PackagePath="" />
+	</ItemGroup>
 
   <PropertyGroup>
 	<DefineConstants>$(DefineConstants);ManagedObjects;ManagedStrings</DefineConstants>
