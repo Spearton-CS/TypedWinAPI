@@ -16,14 +16,14 @@ public static unsafe partial class Kernel32
     #region DeviceIoControl
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DeviceIoControl(
+    public static partial Bool32 DeviceIoControl(
         DeviceHandle hDevice, DeviceIoControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool4 DeviceIoControl(
+    public static Bool32 DeviceIoControl(
     DeviceHandle hDevice, DiskControlCode dwIoControlCode,
     void* lpInBuffer, uint nInBufferSize,
     void* lpOutBuffer, uint nOutBufferSize,
@@ -33,7 +33,7 @@ public static unsafe partial class Kernel32
             lpOutBuffer, nOutBufferSize,
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool4 DeviceIoControl(
+    public static Bool32 DeviceIoControl(
         DeviceHandle hDevice, FsControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
@@ -43,7 +43,7 @@ public static unsafe partial class Kernel32
             lpOutBuffer, nOutBufferSize,
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool4 DeviceIoControl(
+    public static Bool32 DeviceIoControl(
         DeviceHandle hDevice, MountMgrControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
@@ -53,7 +53,7 @@ public static unsafe partial class Kernel32
             lpOutBuffer, nOutBufferSize,
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool4 DeviceIoControl(
+    public static Bool32 DeviceIoControl(
         DeviceHandle hDevice, StorageControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
@@ -63,7 +63,7 @@ public static unsafe partial class Kernel32
             lpOutBuffer, nOutBufferSize,
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool4 DeviceIoControl(
+    public static Bool32 DeviceIoControl(
         DeviceHandle hDevice, VideoControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,

@@ -5,7 +5,7 @@ unsafe partial struct WndClassExW
     public WndClassExW() => this.cbSize = 80;
     public WndClassExW(
         ClassStyles style,
-        delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc,
+        delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, UnsignedParam64, SignedParam64, SignedResult64> lpfnWndProc,
         int cbClsExtra,
         int cbWndExtra,
         InstanceHandle hInstance,

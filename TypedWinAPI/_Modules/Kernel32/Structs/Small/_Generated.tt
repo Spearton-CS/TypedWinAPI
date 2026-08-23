@@ -97,9 +97,9 @@
 		new Field("HiddenSectors", "uint", 16, 4, false),
 		new Field("PartitionNumber", "uint", 20, 4, false),
 		new Field("PartitionType", "PartitionType", 24, 1, false),
-		new Field("BootIndicator", "Bool1", 25, 1, false),
-		new Field("RecognizedPartition", "Bool1", 26, 1, false),
-		new Field("RewritePartition", "Bool1", 27, 1, false)),
+		new Field("BootIndicator", "Bool8", 25, 1, false),
+		new Field("RecognizedPartition", "Bool8", 26, 1, false),
+		new Field("RewritePartition", "Bool8", 27, 1, false)),
 	
 	new Struct(
 		"StorageDeviceNumber",

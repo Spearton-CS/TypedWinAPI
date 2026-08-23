@@ -720,9 +720,9 @@ long PartitionLength,
 uint HiddenSectors,
 uint PartitionNumber,
 PartitionType PartitionType,
-Bool1 BootIndicator,
-Bool1 RecognizedPartition,
-Bool1 RewritePartition
+Bool8 BootIndicator,
+Bool8 RecognizedPartition,
+Bool8 RewritePartition
 	)
 	{
 		this.StartingOffset = StartingOffset;
@@ -757,11 +757,11 @@ Bool1 RewritePartition
 
 	[FieldOffset(24)] public PartitionType PartitionType;
 
-	[FieldOffset(25)] public Bool1 BootIndicator;
+	[FieldOffset(25)] public Bool8 BootIndicator;
 
-	[FieldOffset(26)] public Bool1 RecognizedPartition;
+	[FieldOffset(26)] public Bool8 RecognizedPartition;
 
-	[FieldOffset(27)] public Bool1 RewritePartition;
+	[FieldOffset(27)] public Bool8 RewritePartition;
 
 	#endregion
 

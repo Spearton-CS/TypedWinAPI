@@ -5,7 +5,7 @@ namespace TypedWinAPI.GDIPlus;
 unsafe partial class GDIPlus
 {
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipGraphicsClear")]
-    public static partial Status Clear(GraphicsHandle graphics, Color color);
+    public static partial Status Clear(GraphicsHandle graphics, ColorBGRA color);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipFillRectangle")]
     public static partial Status FillRectangle(

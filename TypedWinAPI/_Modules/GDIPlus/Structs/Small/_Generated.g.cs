@@ -8,16 +8,16 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 RectF
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 Rectangle32F
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe readonly partial struct RectF :
-	IEqualityOperators<RectF, RectF, bool>, IEquatable<RectF>
+public unsafe readonly partial struct Rectangle32F :
+	IEqualityOperators<Rectangle32F, Rectangle32F, bool>, IEquatable<Rectangle32F>
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly PointF Location;
+	[FieldOffset(0)] public readonly Point32F Location;
 
 	[FieldOffset(0)] public readonly float X;
 
@@ -33,13 +33,13 @@ public unsafe readonly partial struct RectF :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is RectF other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is Rectangle32F other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(RectF other) => this == other;
+	public readonly bool Equals(Rectangle32F other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(RectF a, RectF b)
+	public static bool operator ==(Rectangle32F a, Rectangle32F b)
 	{
 		return
 		a.Location == b.Location &&
@@ -50,7 +50,7 @@ public unsafe readonly partial struct RectF :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(RectF a, RectF b)
+	public static bool operator !=(Rectangle32F a, Rectangle32F b)
 	{
 		return
 		!(a.Location == b.Location) ||
@@ -68,7 +68,7 @@ public unsafe readonly partial struct RectF :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	RectF
+	Rectangle32F
 	{
 		Location: {{Location}},
 
@@ -97,8 +97,8 @@ public unsafe partial struct StartupInput :
 	public StartupInput(
 uint GdiplusVersion,
 delegate* unmanaged<DebugEventLevel, nint, void> DebugEventCallback,
-Bool4 SuppressBackgroundThread,
-Bool4 SuppressExternalCodecs
+Bool32 SuppressBackgroundThread,
+Bool32 SuppressExternalCodecs
 	)
 	{
 		this.GdiplusVersion = GdiplusVersion;
@@ -119,9 +119,9 @@ Bool4 SuppressExternalCodecs
 
 	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, nint, void> DebugEventCallback;
 
-	[FieldOffset(16)] public Bool4 SuppressBackgroundThread;
+	[FieldOffset(16)] public Bool32 SuppressBackgroundThread;
 
-	[FieldOffset(20)] public Bool4 SuppressExternalCodecs;
+	[FieldOffset(20)] public Bool32 SuppressExternalCodecs;
 
 	#endregion
 

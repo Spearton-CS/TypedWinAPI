@@ -96,13 +96,13 @@ public unsafe readonly partial struct StorageHotplugInfo :
 
 	[FieldOffset(0)] public readonly uint Size;
 
-	[FieldOffset(4)] public readonly Bool1 MediaRemovable;
+	[FieldOffset(4)] public readonly Bool8 MediaRemovable;
 
-	[FieldOffset(5)] public readonly Bool1 MediaHotplug;
+	[FieldOffset(5)] public readonly Bool8 MediaHotplug;
 
-	[FieldOffset(6)] public readonly Bool1 DeviceHotplug;
+	[FieldOffset(6)] public readonly Bool8 DeviceHotplug;
 
-	[FieldOffset(7)] public readonly Bool1 WriteCacheEnableOverride;
+	[FieldOffset(7)] public readonly Bool8 WriteCacheEnableOverride;
 
 	#endregion
 

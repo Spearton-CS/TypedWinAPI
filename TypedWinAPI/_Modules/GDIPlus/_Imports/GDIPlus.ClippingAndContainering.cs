@@ -18,7 +18,7 @@ unsafe partial class GDIPlus
     #region Container
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipBeginContainer")]
-    public static partial Status BeginContainer(GraphicsHandle graphics, in RectF dstRect, in RectF srcRect, Unit unit, out GraphicsContainerState state);
+    public static partial Status BeginContainer(GraphicsHandle graphics, in Rectangle32F dstRect, in Rectangle32F srcRect, Unit unit, out GraphicsContainerState state);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipEndContainer")]
     public static partial Status EndContainer(GraphicsHandle graphics, GraphicsContainerState state);

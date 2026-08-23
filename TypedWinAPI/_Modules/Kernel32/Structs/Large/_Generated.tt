@@ -31,7 +31,7 @@
 		new Field("NumberOfButtons", "uint", 36, 4, false),
 		new Field("NumberOfPointerButtons", "uint", 40, 4, false),
 		
-		new Field("Interlaced", "Bool4", 44, 4, false)),
+		new Field("Interlaced", "Bool32", 44, 4, false)),
 	new Struct(
 		"DriveLayoutGpt",
 		null,
@@ -73,8 +73,8 @@
 		112,
 		StructFlags.None,
 		new Field("PartitionType", "PartitionType", 0, 1, false),
-		new Field("BootIndicator", "Bool1", 1, 1, false),
-		new Field("RecognizedPartition", "Bool1", 2, 1, false),
+		new Field("BootIndicator", "Bool8", 1, 1, false),
+		new Field("RecognizedPartition", "Bool8", 2, 1, false),
 		new Field("HiddenSectors", "uint", 4, 4, false),
 		new Field("PartitionId", "Guid", 8, 16, false)),
 	new Struct(
@@ -89,7 +89,7 @@
 		new Field("PartitionLength", "long", 16, 8, false),
 		new Field("PartitionNumber", "uint", 24, 4, false),
 		
-		new Field("RewritePartition", "Bool1", 28, 1, false),
+		new Field("RewritePartition", "Bool8", 28, 1, false),
 		
 		new Field("Mbr", "PartitionInformationMbr", 32, 112, false),
 		new Field("Gpt", "PartitionInformationGpt", 32, 112, false)));

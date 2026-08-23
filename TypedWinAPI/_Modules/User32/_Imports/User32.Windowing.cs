@@ -34,7 +34,7 @@ unsafe partial class User32
 
     /// <summary> Destroys the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DestroyWindow(WindowHandle hwnd);
+    public static partial Bool32 DestroyWindow(WindowHandle hwnd);
 
     #endregion
 
@@ -42,7 +42,7 @@ unsafe partial class User32
 
     /// <summary> Calls the default window procedure to provide default processing for any window messages. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial LResult DefWindowProcW(WindowHandle hwnd, WndProcMsgType msg, WParam wParam, LParam lParam);
+    public static partial SignedResult64 DefWindowProcW(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
 
     /// <summary> Indicates to the system that a thread has made a request to terminate (quit). </summary>
     [LibraryImport(DLL, SetLastError = true)]
@@ -50,16 +50,16 @@ unsafe partial class User32
 
     /// <summary> Retrieves a message from the calling thread's message queue. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 GetMessageW(out MSG msgOut, WindowHandle hwnd, uint msgFilterMin, uint msgFilterMax);
+    public static partial Bool32 GetMessageW(out MSG msgOut, WindowHandle hwnd, uint msgFilterMin, uint msgFilterMax);
     /// <summary> Translates virtual-key messages into character messages. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 TranslateMessage(in MSG msgIn);
+    public static partial Bool32 TranslateMessage(in MSG msgIn);
     /// <summary> Dispatches a message to a window procedure. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial LResult DispatchMessageW(in MSG msgIn);
+    public static partial SignedResult64 DispatchMessageW(in MSG msgIn);
     /// <summary> Places (posts) a message in the message queue associated with the thread that created the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 PostMessageW(WindowHandle hwnd, WndProcMsgType msg, WParam wParam, LParam lParam);
+    public static partial Bool32 PostMessageW(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
 
     /// <summary> Retrieves information about the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GetWindowLongPtrW")]
@@ -74,28 +74,28 @@ unsafe partial class User32
 
     /// <summary> Sets the specified window's show state. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 ShowWindow(WindowHandle hwnd, ShowWindowCommand cmdShow);
+    public static partial Bool32 ShowWindow(WindowHandle hwnd, ShowWindowCommand cmdShow);
     /// <summary> Determines the visibility state of the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 IsWindowVisible(WindowHandle hwnd);
+    public static partial Bool32 IsWindowVisible(WindowHandle hwnd);
 
     /// <summary> Changes the position and dimensions of the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 MoveWindow(WindowHandle hwnd, int x, int y, int width, int height, Bool4 repaintFlag);
+    public static partial Bool32 MoveWindow(WindowHandle hwnd, int x, int y, int width, int height, Bool32 repaintFlag);
 
     /// <summary> Changes the size, position, and Z order of a child, pop-up, or top-level window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 SetWindowPos(WindowHandle hwnd, WindowHandle insertAfterHWND, int x, int y, int xCount, int yCount, SetWindowPosFlags flags);
+    public static partial Bool32 SetWindowPos(WindowHandle hwnd, WindowHandle insertAfterHWND, int x, int y, int xCount, int yCount, SetWindowPosFlags flags);
 
     /// <summary> Retrieves the dimensions of the bounding rectangle of the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 GetWindowRect(WindowHandle hwnd, out Rect rectOut);
+    public static partial Bool32 GetWindowRect(WindowHandle hwnd, out Rectangle32 rectOut);
     /// <summary> Retrieves the coordinates of a window's client area. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 GetClientRect(WindowHandle hwnd, out Rect rectOut);
+    public static partial Bool32 GetClientRect(WindowHandle hwnd, out Rectangle32 rectOut);
     /// <summary> Calculates the required size of the window rectangle, based on the desired client-rectangle size. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 AdjustWindowRectEx(ref Rect rectRef, WindowStyles style, Bool4 menuFlag, WindowExStyles exStyle);
+    public static partial Bool32 AdjustWindowRectEx(ref Rectangle32 rectRef, WindowStyles style, Bool32 menuFlag, WindowExStyles exStyle);
 
     #endregion
 
@@ -136,13 +136,13 @@ unsafe partial class User32
 
     /// <summary> Brings the thread that created the specified window into the foreground and activates the window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 SetForegroundWindow(WindowHandle hwnd);
+    public static partial Bool32 SetForegroundWindow(WindowHandle hwnd);
     /// <summary> Retrieves a handle to the foreground window (the window with which the user is currently working). </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial WindowHandle GetForegroundWindow();
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 EnumChildWindows(WindowHandle parentHWND, delegate* unmanaged[Fastcall]<WindowHandle, LParam, Bool4> enumFuncPointer, LParam lParam);
+    public static partial Bool32 EnumChildWindows(WindowHandle parentHWND, delegate* unmanaged[Fastcall]<WindowHandle, UnsignedParam64, Bool32> enumFuncPointer, UnsignedParam64 lParam);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial WindowHandle FindWindowExW(WindowHandle parentHWND, WindowHandle childAfterHWND, char* className, char* windowText);
@@ -171,21 +171,21 @@ unsafe partial class User32
 
     /// <summary> Adds a rectangle to the specified window's update region. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 InvalidateRect(WindowHandle hwnd, Rect* rectPointer, Bool4 eraseFlag);
+    public static partial Bool32 InvalidateRect(WindowHandle hwnd, Rectangle32* rectPointer, Bool32 eraseFlag);
     /// <summary> Updates the client area of the specified window by sending a WM_PAINT message. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 UpdateWindow(WindowHandle hwnd);
+    public static partial Bool32 UpdateWindow(WindowHandle hwnd);
 
     /// <summary> Prepares the specified window for painting and fills a <see cref="PaintStruct"/> structure. </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial DeviceContextHandle BeginPaint(WindowHandle hwnd, out PaintStruct paintOut);
     /// <summary> Marks the end of painting in the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 EndPaint(WindowHandle hwnd, in PaintStruct paintIn);
+    public static partial Bool32 EndPaint(WindowHandle hwnd, in PaintStruct paintIn);
 
     /// <summary> Fills a rectangle by using the specified brush. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial int FillRect(DeviceContextHandle dcHandle, in Rect rectIn, GDI32.BrushHandle brushHandle);
+    public static partial int FillRect(DeviceContextHandle dcHandle, in Rectangle32 rectIn, GDI32.BrushHandle brushHandle);
 
     #endregion
 
@@ -193,26 +193,26 @@ unsafe partial class User32
 
     /// <summary> Posts messages when the mouse pointer leaves a window or hovers over a window for a specified amount of time. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 TrackMouseEvent(ref TrackMouseEvent eventTrackRef);
+    public static partial Bool32 TrackMouseEvent(ref TrackMouseEvent eventTrackRef);
 
     #endregion
 
     #region Layered windows
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 SetLayeredWindowAttributes(WindowHandle hwnd, ColorRef keyColor, Bool1 alphaFlag, LayeredWindowFlags flags);
+    public static partial Bool32 SetLayeredWindowAttributes(WindowHandle hwnd, ColorRGBX keyColor, Bool8 alphaFlag, LayeredWindowFlags flags);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 UpdateLayeredWindow(WindowHandle hwnd,
-        DeviceContextHandle dstDCHandle, Point* destPointPointer, Size* sizePointer,
-        DeviceContextHandle srcDCHandle, Point* srcPointPointer,
-        ColorRef keyColor, in MSimg32.BlendFunction blendIn, UpdateLayeredWindowFlags flags);
+    public static partial Bool32 UpdateLayeredWindow(WindowHandle hwnd,
+        DeviceContextHandle dstDCHandle, Point32* destPointPointer, Size32* sizePointer,
+        DeviceContextHandle srcDCHandle, Point32* srcPointPointer,
+        ColorRGBX keyColor, in MSimg32.BlendFunction blendIn, UpdateLayeredWindowFlags flags);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 UpdateLayeredWindow(WindowHandle hwnd,
-        DeviceContextHandle dstDCHandle, in Point destPointIn, in Size sizeIn,
-        DeviceContextHandle srcDCHandle, in Point srcPointIn,
-        ColorRef keyColor, in MSimg32.BlendFunction blendIn, UpdateLayeredWindowFlags flags);
+    public static partial Bool32 UpdateLayeredWindow(WindowHandle hwnd,
+        DeviceContextHandle dstDCHandle, in Point32 destPointIn, in Size32 sizeIn,
+        DeviceContextHandle srcDCHandle, in Point32 srcPointIn,
+        ColorRGBX keyColor, in MSimg32.BlendFunction blendIn, UpdateLayeredWindowFlags flags);
 
     #endregion
 

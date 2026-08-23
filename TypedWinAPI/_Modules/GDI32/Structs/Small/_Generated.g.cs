@@ -148,7 +148,7 @@ public unsafe partial struct BitmapInfoHeader :
 	#region Construct
 
 	public BitmapInfoHeader(
-int Size,
+int SizeOf,
 int Width,
 int Height,
 short Planes,
@@ -161,7 +161,7 @@ int UsedColor,
 int ImportantColor
 	)
 	{
-		this.Size = Size;
+		this.SizeOf = SizeOf;
 
 		this.Width = Width;
 
@@ -189,7 +189,7 @@ int ImportantColor
 
 	#region Fields
 
-	[FieldOffset(0)] public int Size;
+	[FieldOffset(0)] public int SizeOf;
 
 	[FieldOffset(4)] public int Width;
 
@@ -226,7 +226,7 @@ int ImportantColor
 	public static bool operator ==(BitmapInfoHeader a, BitmapInfoHeader b)
 	{
 		return
-		a.Size == b.Size &&
+		a.SizeOf == b.SizeOf &&
 
 		a.Width == b.Width &&
 
@@ -253,7 +253,7 @@ int ImportantColor
 	public static bool operator !=(BitmapInfoHeader a, BitmapInfoHeader b)
 	{
 		return
-		!(a.Size == b.Size) ||
+		!(a.SizeOf == b.SizeOf) ||
 
 		!(a.Width == b.Width) ||
 
@@ -286,7 +286,7 @@ int ImportantColor
 	$$"""
 	BitmapInfoHeader
 	{
-		Size: {{Size}},
+		SizeOf: {{SizeOf}},
 
 		Width: {{Width}},
 

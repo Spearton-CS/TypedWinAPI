@@ -8,10 +8,10 @@ using System.Runtime.InteropServices;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Represents a Win32 1-byte boolean value.
+/// Represents a Win32 4-byte boolean value.
 /// </summary>
 /// <remarks>
-/// In native Windows API, <c>BOOLEAN</c> is a 8-bit integer where 0 is <c>FALSE</c> 
+/// In native Windows API, <c>BOOL</c> is a 32-bit integer where 0 is <c>FALSE</c> 
 /// and any non-zero value is <c>TRUE</c>. This structure ensures correct marshaling 
 /// and provides seamless integration with .NET <see cref="bool"/>.
 /// </remarks>
@@ -19,33 +19,33 @@ namespace TypedWinAPI;
 #if ManagedStrings
     DebuggerDisplay("{ToString(),nq}"),
 #endif
-    StructLayout(LayoutKind.Explicit, Size = 1)
+    StructLayout(LayoutKind.Explicit, Size = 4)
 ]
-public readonly struct Bool1 :
+public readonly struct Bool32 :
 #if ManagedStrings
     IFormattable, ISpanFormattable, IUtf8SpanFormattable,
-    IParsable<Bool1>, ISpanParsable<Bool1>, IUtf8SpanParsable<Bool1>,
+    IParsable<Bool32>, ISpanParsable<Bool32>, IUtf8SpanParsable<Bool32>,
 #endif
-    IEqualityOperators<Bool1, Bool1, bool>, IEquatable<Bool1>,
-    IEqualityOperators<Bool1, bool, bool>, IEquatable<bool>
+    IEqualityOperators<Bool32, Bool32, bool>, IEquatable<Bool32>,
+    IEqualityOperators<Bool32, bool, bool>, IEquatable<bool>
 {
     #region Construction
 
-    /// <summary> Initializes a new instance with a raw unsigned sbyteeger value. </summary>
+    /// <summary> Initializes a new instance with a raw unsigned integer value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Bool1(byte raw) => RawUnsigned = raw;
-    /// <summary> Initializes a new instance with a raw signed sbyteeger value. </summary>
+    public Bool32(uint raw) => RawUnsigned = raw;
+    /// <summary> Initializes a new instance with a raw signed integer value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Bool1(sbyte raw) => RawSigned = raw;
+    public Bool32(int raw) => RawSigned = raw;
 
     #endregion
 
     #region Fields
 
     /// <summary> The raw unsigned 32-bit representation of the boolean value. </summary>
-    [FieldOffset(0)] public readonly byte RawUnsigned;
+    [FieldOffset(0)] public readonly uint RawUnsigned;
     /// <summary> The raw signed 32-bit representation of the boolean value. </summary>
-    [FieldOffset(0)] public readonly sbyte RawSigned;
+    [FieldOffset(0)] public readonly int RawSigned;
 
     #endregion
 
@@ -54,7 +54,7 @@ public readonly struct Bool1 :
     /// <summary>
     /// Win32 constant for TRUE (1)
     /// </summary>
-    public static Bool1 True
+    public static Bool32 True
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(1);
@@ -62,7 +62,7 @@ public readonly struct Bool1 :
     /// <summary>
     /// Win32 constant for FALSE (0)
     /// </summary>
-    public static Bool1 False
+    public static Bool32 False
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(0);
@@ -72,12 +72,12 @@ public readonly struct Bool1 :
 
     #region Logical operators
 
-    /// <summary> Returns true if the <see cref="Bool1"/> represents a non-zero value. </summary>
+    /// <summary> Returns true if the <see cref="Bool32"/> represents a non-zero value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator true(Bool1 win32) => (bool)win32;
-    /// <summary> Returns true if the <see cref="Bool1"/> represents a zero value. </summary>
+    public static bool operator true(Bool32 win32) => (bool)win32;
+    /// <summary> Returns true if the <see cref="Bool32"/> represents a zero value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator false(Bool1 win32) => !(bool)win32;
+    public static bool operator false(Bool32 win32) => !(bool)win32;
 
     #endregion
 
@@ -87,28 +87,28 @@ public readonly struct Bool1 :
     /// <summary> Compares this instance to a specified object. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override readonly bool Equals([NotNullWhen(true)] object? obj)
-        => obj is Bool1 win32 ? this == win32 : obj is bool dotnet && this == dotnet;
+        => obj is Bool32 win32 ? this == win32 : obj is bool dotnet && this == dotnet;
 #endif
 
-    /// <summary> Compares this instance to another <see cref="Bool1"/>. </summary>
+    /// <summary> Compares this instance to another <see cref="Bool32"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(Bool1 other) => this == other;
-    /// <summary> Compares two <see cref="Bool1"/> values for equality. </summary>
+    public readonly bool Equals(Bool32 other) => this == other;
+    /// <summary> Compares two <see cref="Bool32"/> values for equality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Bool1 a, Bool1 b) => (bool)a == (bool)b;
-    /// <summary> Compares two <see cref="Bool1"/> values for inequality. </summary>
+    public static bool operator ==(Bool32 a, Bool32 b) => (bool)a == (bool)b;
+    /// <summary> Compares two <see cref="Bool32"/> values for inequality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(Bool1 a, Bool1 b) => (bool)a != (bool)b;
+    public static bool operator !=(Bool32 a, Bool32 b) => (bool)a != (bool)b;
 
     /// <summary> Compares this instance to a standard .NET <see cref="bool"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(bool other) => this == other;
-    /// <summary> Compares a <see cref="Bool1"/> with a <see cref="bool"/> for equality. </summary>
+    /// <summary> Compares a <see cref="Bool32"/> with a <see cref="bool"/> for equality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Bool1 a, bool b) => (bool)a == b;
-    /// <summary> Compares a <see cref="Bool1"/> with a <see cref="bool"/> for inequality. </summary>
+    public static bool operator ==(Bool32 a, bool b) => (bool)a == b;
+    /// <summary> Compares a <see cref="Bool32"/> with a <see cref="bool"/> for inequality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(Bool1 a, bool b) => (bool)a != b;
+    public static bool operator !=(Bool32 a, bool b) => (bool)a != b;
 
     /// <summary> Returns the hash code for this instance. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -131,7 +131,7 @@ public readonly struct Bool1 :
     public readonly string ToString(IFormatProvider? provider) => ((bool)this).ToString(provider);
 
     /// <summary>
-    /// Writes the string representation of the boolean value sbyteo <see cref="Span{T}"/> in UTF-16
+    /// Writes the string representation of the boolean value into <see cref="Span{T}"/> in UTF-16
     /// </summary>
     /// <param name="destination"></param>
     /// <param name="written"></param>
@@ -140,7 +140,7 @@ public readonly struct Bool1 :
     public readonly bool TryFormat(Span<char> destination, scoped out int written)
         => ((bool)this).TryFormat(destination, out written);
     /// <summary>
-    /// Writes the string representation of the boolean value sbyteo <see cref="Span{T}"/> in UTF-8
+    /// Writes the string representation of the boolean value into <see cref="Span{T}"/> in UTF-8
     /// </summary>
     /// <param name="destination"></param>
     /// <param name="written"></param>
@@ -157,7 +157,7 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool1 Parse(string s) => bool.Parse(s);
+    public static Bool32 Parse(string s) => bool.Parse(s);
     /// <summary>
     /// Trying to parse the string representation of the boolean value, can throw and exception
     /// </summary>
@@ -167,7 +167,7 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string? s, scoped out Bool1 result)
+    public static bool TryParse(string? s, scoped out Bool32 result)
     {
         if (bool.TryParse(s, out bool dotnetResult))
         {
@@ -189,7 +189,7 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool1 Parse(ReadOnlySpan<char> s) => bool.Parse(s);
+    public static Bool32 Parse(ReadOnlySpan<char> s) => bool.Parse(s);
     /// <summary>
     /// Trying to parse the string representation of the boolean value, can throw and exception
     /// </summary>
@@ -199,7 +199,7 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, scoped out Bool1 result)
+    public static bool TryParse(ReadOnlySpan<char> s, scoped out Bool32 result)
     {
         if (bool.TryParse(s, out bool dotnetResult))
         {
@@ -221,9 +221,9 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool1 Parse(ReadOnlySpan<byte> s)
+    public static Bool32 Parse(ReadOnlySpan<byte> s)
     {
-        if (TryParse(s, out Bool1 result))
+        if (TryParse(s, out Bool32 result))
             return result;
         else
             throw new FormatException("Valid values: true and false (any case)");
@@ -237,7 +237,7 @@ public readonly struct Bool1 :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, scoped out Bool1 result)
+    public static bool TryParse(ReadOnlySpan<byte> s, scoped out Bool32 result)
     {
         if (Utf8Parser.TryParse(s, out bool dotnetResult, out _))
         {
@@ -262,48 +262,41 @@ public readonly struct Bool1 :
         => TryFormat(destination, out written);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static Bool1 IParsable<Bool1>.Parse(string s, IFormatProvider? provider) => Parse(s);
+    static Bool32 IParsable<Bool32>.Parse(string s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool IParsable<Bool1>.TryParse(string? s, IFormatProvider? provider, scoped out Bool1 result) => TryParse(s, out result);
+    static bool IParsable<Bool32>.TryParse(string? s, IFormatProvider? provider, scoped out Bool32 result) => TryParse(s, out result);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static Bool1 ISpanParsable<Bool1>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s);
+    static Bool32 ISpanParsable<Bool32>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool ISpanParsable<Bool1>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out Bool1 result) => TryParse(s, out result);
+    static bool ISpanParsable<Bool32>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out Bool32 result) => TryParse(s, out result);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static Bool1 IUtf8SpanParsable<Bool1>.Parse(ReadOnlySpan<byte> s, IFormatProvider? provider) => Parse(s);
+    static Bool32 IUtf8SpanParsable<Bool32>.Parse(ReadOnlySpan<byte> s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool IUtf8SpanParsable<Bool1>.TryParse(ReadOnlySpan<byte> s, IFormatProvider? provider, scoped out Bool1 result) => TryParse(s, out result);
+    static bool IUtf8SpanParsable<Bool32>.TryParse(ReadOnlySpan<byte> s, IFormatProvider? provider, scoped out Bool32 result) => TryParse(s, out result);
 
     #endregion
 #endif
 
     #region Cast
 
-    /// <summary> Implicitly converts a <see cref="Bool1"/> to a .NET <see cref="bool"/>. </summary>
+    /// <summary> Implicitly converts a <see cref="Bool32"/> to a .NET <see cref="bool"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator bool(Bool1 win32) => win32.RawUnsigned != 0;
-    /// <summary> Implicitly converts a .NET <see cref="bool"/> to a <see cref="Bool1"/>. </summary>
+    public static implicit operator bool(Bool32 win32) => win32.RawUnsigned != 0;
+    /// <summary> Implicitly converts a .NET <see cref="bool"/> to a <see cref="Bool32"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator Bool1(bool dotnet) => new(dotnet ? (byte)1 : (byte)0);
-
-    /// <summary> Implicitly converts a <see cref="Bool1"/> to a <see cref="Bool4"/>. </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator Bool4(Bool1 u1) => u1 ? Bool4.True : Bool4.False;
-    /// <summary> Implicitly converts a <see cref="Bool4"/> to a <see cref="Bool1"/>. </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator Bool1(Bool4 u32) => u32 ? Bool1.True : Bool1.False;
+    public static implicit operator Bool32(bool dotnet) => new(dotnet ? 1u : 0u);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator byte(Bool1 win32) => win32.RawUnsigned;
+    public static explicit operator uint(Bool32 win32) => win32.RawUnsigned;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Bool1(byte raw) => new(raw);
+    public static explicit operator Bool32(uint raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator sbyte(Bool1 win32) => win32.RawSigned;
+    public static explicit operator int(Bool32 win32) => win32.RawSigned;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Bool1(sbyte raw) => new(raw);
+    public static explicit operator Bool32(int raw) => new(raw);
 
     #endregion
 }

@@ -21,7 +21,7 @@ unsafe partial class User32
     public static partial uint GetDpiForWindow(WindowHandle hwnd);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 SetProcessDpiAwarenessContext(DpiAwarenessContext value);
+    public static partial Bool32 SetProcessDpiAwarenessContext(DpiAwarenessContext value);
 
     #endregion
 }

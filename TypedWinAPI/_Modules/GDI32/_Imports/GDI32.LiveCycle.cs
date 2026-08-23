@@ -12,10 +12,10 @@ unsafe partial class GDI32
     public static partial BitmapHandle CreateCompatibleBitmap(DeviceContextHandle hdc, int cx, int cy);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial BrushHandle CreateSolidBrush(ColorRef crColor);
+    public static partial BrushHandle CreateSolidBrush(ColorRGBX crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial PenHandle CreatePen(PenStyle fnPenStyle, int nWidth, ColorRef crColor);
+    public static partial PenHandle CreatePen(PenStyle fnPenStyle, int nWidth, ColorRGBX crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial FontHandle CreateFontW(
@@ -38,9 +38,9 @@ unsafe partial class GDI32
     #region Delete
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DeleteObject(ObjectHandle ho);
+    public static partial Bool32 DeleteObject(ObjectHandle ho);
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DeleteDC(DeviceContextHandle hdc);
+    public static partial Bool32 DeleteDC(DeviceContextHandle hdc);
 
     #endregion
 

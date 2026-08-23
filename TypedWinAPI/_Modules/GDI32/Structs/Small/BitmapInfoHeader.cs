@@ -2,5 +2,5 @@
 
 partial struct BitmapInfoHeader
 {
-    public BitmapInfoHeader() => Size = 40;
+    public BitmapInfoHeader() => SizeOf = 40;
 }

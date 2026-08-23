@@ -38,7 +38,7 @@ public unsafe partial struct VideoModeInformation
 
 	[FieldOffset(40)] public uint NumberOfPointerButtons;
 
-	[FieldOffset(44)] public Bool4 Interlaced;
+	[FieldOffset(44)] public Bool32 Interlaced;
 
 	#endregion
 
@@ -488,8 +488,8 @@ public unsafe partial struct PartitionInformationMbr
 
 	public PartitionInformationMbr(
 PartitionType PartitionType,
-Bool1 BootIndicator,
-Bool1 RecognizedPartition,
+Bool8 BootIndicator,
+Bool8 RecognizedPartition,
 uint HiddenSectors,
 Guid PartitionId
 	)
@@ -512,9 +512,9 @@ Guid PartitionId
 
 	[FieldOffset(0)] public PartitionType PartitionType;
 
-	[FieldOffset(1)] public Bool1 BootIndicator;
+	[FieldOffset(1)] public Bool8 BootIndicator;
 
-	[FieldOffset(2)] public Bool1 RecognizedPartition;
+	[FieldOffset(2)] public Bool8 RecognizedPartition;
 
 	[FieldOffset(4)] public uint HiddenSectors;
 
@@ -603,7 +603,7 @@ public unsafe partial struct PartitionInformationEx
 
 	[FieldOffset(24)] public uint PartitionNumber;
 
-	[FieldOffset(28)] public Bool1 RewritePartition;
+	[FieldOffset(28)] public Bool8 RewritePartition;
 
 	[FieldOffset(32)] public PartitionInformationMbr Mbr;
 

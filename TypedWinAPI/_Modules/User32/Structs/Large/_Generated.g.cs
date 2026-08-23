@@ -203,13 +203,13 @@ public unsafe partial struct PaintStruct
 
 	[FieldOffset(0)] public Handle hdc;
 
-	[FieldOffset(8)] public Bool4 fErase;
+	[FieldOffset(8)] public Bool32 fErase;
 
-	[FieldOffset(12)] public Rect rcPaint;
+	[FieldOffset(12)] public Rectangle32 rcPaint;
 
-	[FieldOffset(28)] public Bool4 fRestore;
+	[FieldOffset(28)] public Bool32 fRestore;
 
-	[FieldOffset(32)] public Bool4 fIncUpdate;
+	[FieldOffset(32)] public Bool32 fIncUpdate;
 
 	[FieldOffset(40)] public fixed byte rgbReserved[32];
 
@@ -298,7 +298,7 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(4)] public ClassStyles style;
 
-	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc;
+	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, UnsignedParam64, SignedParam64, SignedResult64> lpfnWndProc;
 
 	[FieldOffset(16)] public int cbClsExtra;
 

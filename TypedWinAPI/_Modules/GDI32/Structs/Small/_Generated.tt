@@ -25,7 +25,7 @@
 		null,
 		40,
 		StructFlags.None,
-		new Field("Size", "int", 0, 4, false),
+		new Field("SizeOf", "int", 0, 4, false),
 		new Field("Width", "int", 4, 4, false),
 		new Field("Height", "int", 8, 4, false),
 		new Field("Planes", "short", 12, 2, false),

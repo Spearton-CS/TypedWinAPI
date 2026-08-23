@@ -8,15 +8,15 @@ using System.Numerics;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 Rect
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 Rectangle32
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe readonly partial struct Rect :
-	IEqualityOperators<Rect, Rect, bool>, IEquatable<Rect>
+public unsafe readonly partial struct Rectangle32 :
+	IEqualityOperators<Rectangle32, Rectangle32, bool>, IEquatable<Rectangle32>
 {
 	#region Construct
 
-	public Rect(
+	public Rectangle32(
 int Left,
 int Top,
 int Right,
@@ -51,13 +51,13 @@ int Bottom
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is Rect other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is Rectangle32 other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Rect other) => this == other;
+	public readonly bool Equals(Rectangle32 other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(Rect a, Rect b)
+	public static bool operator ==(Rectangle32 a, Rectangle32 b)
 	{
 		return
 		a.Left == b.Left &&
@@ -70,7 +70,7 @@ int Bottom
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(Rect a, Rect b)
+	public static bool operator !=(Rectangle32 a, Rectangle32 b)
 	{
 		return
 		!(a.Left == b.Left) ||
@@ -90,7 +90,7 @@ int Bottom
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	Rect
+	Rectangle32
 	{
 		Left: {{Left}},
 

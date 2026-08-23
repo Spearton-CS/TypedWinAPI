@@ -11,34 +11,34 @@ namespace TypedWinAPI;
 #endif
     SkipLocalsInit
 ]
-public partial struct HResult :
-    IEqualityOperators<HResult, int, bool>, IEquatable<int>,
-    IEqualityOperators<HResult, uint, bool>, IEquatable<uint>
+public partial struct ResultCode :
+    IEqualityOperators<ResultCode, int, bool>, IEquatable<int>,
+    IEqualityOperators<ResultCode, uint, bool>, IEquatable<uint>
 {
     #region Constructor
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public HResult() => SignedValue = 0;
+    public ResultCode() => SignedValue = 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public HResult(int sig) => SignedValue = sig;
+    public ResultCode(int sig) => SignedValue = sig;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public HResult(uint unsig) => UnsignedValue = unsig;
+    public ResultCode(uint unsig) => UnsignedValue = unsig;
 
     #endregion
 
     #region Consts
 
-    public static HResult S_OK
+    public static ResultCode S_OK
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => default;
     }
-    public static HResult E_InvalidArg
+    public static ResultCode E_InvalidArg
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(unchecked((int)0x80070057));
     }
-    public static HResult E_AccessDenied
+    public static ResultCode E_AccessDenied
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(unchecked((int)0x80070005));
@@ -93,46 +93,46 @@ public partial struct HResult :
 #endif
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator true(HResult hresult) => hresult.IsSuccess;
+    public static bool operator true(ResultCode hresult) => hresult.IsSuccess;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator false(HResult hresult) => hresult.IsError;
+    public static bool operator false(ResultCode hresult) => hresult.IsError;
 
     #region Equality
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(HResult raw) => this == raw;
+    public readonly bool Equals(ResultCode raw) => this == raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(HResult left, HResult right) => left.SignedValue == right.SignedValue;
+    public static bool operator ==(ResultCode left, ResultCode right) => left.SignedValue == right.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(HResult left, HResult right) => left.SignedValue != right.SignedValue;
+    public static bool operator !=(ResultCode left, ResultCode right) => left.SignedValue != right.SignedValue;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(int raw) => this == raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(HResult left, int right) => left.SignedValue == right;
+    public static bool operator ==(ResultCode left, int right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(HResult left, int right) => left.SignedValue != right;
+    public static bool operator !=(ResultCode left, int right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(uint raw) => this == raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(HResult left, uint right) => left.UnsignedValue == right;
+    public static bool operator ==(ResultCode left, uint right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(HResult left, uint right) => left.UnsignedValue != right;
+    public static bool operator !=(ResultCode left, uint right) => left.UnsignedValue != right;
 
     #endregion
 
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator int(HResult hresult) => hresult.SignedValue;
+    public static explicit operator int(ResultCode hresult) => hresult.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HResult(int raw) => new(raw);
+    public static explicit operator ResultCode(int raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(HResult hresult) => hresult.UnsignedValue;
+    public static explicit operator uint(ResultCode hresult) => hresult.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HResult(uint raw) => new(raw);
+    public static explicit operator ResultCode(uint raw) => new(raw);
 
     #endregion
 

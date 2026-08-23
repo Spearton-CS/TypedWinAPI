@@ -2,7 +2,7 @@
 
 partial struct PaintStruct
 {
-    public PaintStruct(Handle hdc, Bool4 fErase, Rect rcPaint, Bool4 fRestore, Bool4 fIncUpdate)
+    public PaintStruct(Handle hdc, Bool32 fErase, Rectangle32 rcPaint, Bool32 fRestore, Bool32 fIncUpdate)
     {
         this.hdc = hdc;
         this.fErase = fErase;

@@ -21,15 +21,15 @@ unsafe partial class GDIPlus
 
     /// <summary> Creates a pen object with a specified color and width. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreatePen1")]
-    public static partial Status CreatePen(Color color, float width, Unit unit, out PenHandle pen);
+    public static partial Status CreatePen(ColorBGRA color, float width, Unit unit, out PenHandle pen);
 
     /// <summary> Creates a solid color brush. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateSolidFill")]
-    public static partial Status CreateSolidBrush(Color color, out BrushHandle brush);
+    public static partial Status CreateSolidBrush(ColorBGRA color, out BrushHandle brush);
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateLineBrushI")]
     public static partial Status CreateLineBrush(
-        in Point pt1, in Point pt2,
-        Color color1, Color color2,
+        in Point32 pt1, in Point32 pt2,
+        ColorBGRA color1, ColorBGRA color2,
         WrapMode wrapMode, out BrushHandle brush);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateFontFamilyFromName")]

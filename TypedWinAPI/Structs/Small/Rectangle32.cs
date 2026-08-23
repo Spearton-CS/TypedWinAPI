@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace TypedWinAPI;
 
-partial struct Rect
+partial struct Rectangle32
 {
-    [FieldOffset(0)] public readonly Point Location;
+    [FieldOffset(0)] public readonly Point32 Location;
     [FieldOffset(0)] public readonly int X;
     [FieldOffset(4)] public readonly int Y;
 
@@ -21,16 +21,16 @@ partial struct Rect
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => Bottom - Top;
     }
-    /// <summary> Gets the dimensions of the rectangle as a <see cref="TypedWinAPI.Size"/>. </summary>
-    public readonly Size Size
+    /// <summary> Gets the dimensions of the rectangle as a <see cref="Size32"/>. </summary>
+    public readonly Size32 Size
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(Width, Height);
     }
 
-    /// <summary> Creates a new <see cref="Rect"/> from the specified position and dimensions. </summary>
+    /// <summary> Creates a new <see cref="Rectangle"/> from the specified position and dimensions. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Rect FromXYWH(int x, int y, int width, int height) => new(x, y, x + width, y + height);
+    public static Rectangle32 FromXYWH(int x, int y, int width, int height) => new(x, y, x + width, y + height);
     /// <summary> Deconstructs the rectangle into its X, Y, Width, and Height components. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void ToXYWH(out int x, out int y, out int width, out int height)

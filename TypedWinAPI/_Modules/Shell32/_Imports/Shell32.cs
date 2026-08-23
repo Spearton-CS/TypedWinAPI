@@ -9,7 +9,7 @@ public static unsafe partial class Shell32
     #region Execution and operations
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 ShellExecuteW(in ExecuteInfoW pExecInfo);
+    public static partial Bool32 ShellExecuteW(in ExecuteInfoW pExecInfo);
 
     #endregion
 

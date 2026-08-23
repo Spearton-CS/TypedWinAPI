@@ -9,7 +9,7 @@
 
 	Generate(
 	new Struct(
-		"Rect",
+		"Rectangle32",
 		null,
 		16,
 		StructFlags.ReadOnly,

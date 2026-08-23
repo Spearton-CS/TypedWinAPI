@@ -3,28 +3,27 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI;
 
-unsafe partial struct LParam :
-    IEqualityOperators<LParam, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<LParam, Handle16, bool>, IEquatable<Handle16>,
-    IEqualityOperators<LParam, long, bool>, IEquatable<long>,
-    IEqualityOperators<LParam, ulong, bool>, IEquatable<ulong>
+unsafe partial struct SignedResult64 :
+    IEqualityOperators<SignedResult64, Handle16, bool>, IEquatable<Handle16>,
+    IEqualityOperators<SignedResult64, long, bool>, IEquatable<long>,
+    IEqualityOperators<SignedResult64, ulong, bool>, IEquatable<ulong>
 {
-    public static LParam Zero
+    public static SignedResult64 Zero
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(ulong.MinValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(Handle h) => HandleValue = h;
+    public SignedResult64(Handle h) => HandleValue = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(Handle16 h) => Handle16Value = h;
+    public SignedResult64(Handle16 h) => Handle16Value = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(void* ptr) => PointerValue = ptr;
+    public SignedResult64(void* ptr) => PointerValue = ptr;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(long signed) => SignedValue = signed;
+    public SignedResult64(long signed) => SignedValue = signed;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LParam(ulong unsigned) => UnsignedValue = unsigned;
+    public SignedResult64(ulong unsigned) => UnsignedValue = unsigned;
 
     #region Decomposition
 
@@ -44,37 +43,37 @@ unsafe partial struct LParam :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, Handle right) => left.HandleValue == right;
+    public static bool operator ==(SignedResult64 left, Handle right) => left.HandleValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, Handle right) => left.HandleValue != right;
+    public static bool operator !=(SignedResult64 left, Handle right) => left.HandleValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle16 other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, Handle16 right) => left.Handle16Value == right;
+    public static bool operator ==(SignedResult64 left, Handle16 right) => left.Handle16Value == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, Handle16 right) => left.Handle16Value != right;
+    public static bool operator !=(SignedResult64 left, Handle16 right) => left.Handle16Value != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(void* other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, void* right) => left.PointerValue == right;
+    public static bool operator ==(SignedResult64 left, void* right) => left.PointerValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, void* right) => left.PointerValue != right;
+    public static bool operator !=(SignedResult64 left, void* right) => left.PointerValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(long other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, long right) => left.SignedValue == right;
+    public static bool operator ==(SignedResult64 left, long right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, long right) => left.SignedValue != right;
+    public static bool operator !=(SignedResult64 left, long right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(ulong other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LParam left, ulong right) => left.UnsignedValue == right;
+    public static bool operator ==(SignedResult64 left, ulong right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LParam left, ulong right) => left.UnsignedValue != right;
+    public static bool operator !=(SignedResult64 left, ulong right) => left.UnsignedValue != right;
 
     #endregion
 
@@ -90,54 +89,54 @@ unsafe partial struct LParam :
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle(LParam LParam) => LParam.HandleValue;
+    public static explicit operator Handle(SignedResult64 LResult) => LResult.HandleValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(Handle ptr) => new(ptr);
+    public static explicit operator SignedResult64(Handle ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle16(LParam LParam) => LParam.Handle16Value;
+    public static explicit operator Handle16(SignedResult64 LResult) => LResult.Handle16Value;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(Handle16 ptr) => new(ptr);
+    public static explicit operator SignedResult64(Handle16 ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(LParam LParam) => LParam.PointerValue;
+    public static explicit operator void*(SignedResult64 LResult) => LResult.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(void* ptr) => new(ptr);
+    public static explicit operator SignedResult64(void* ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(LParam LParam) => LParam.UnsignedValue;
+    public static explicit operator ulong(SignedResult64 LResult) => LResult.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(ulong unsigned) => new(unsigned);
+    public static explicit operator SignedResult64(ulong unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(LParam LParam) => LParam.SignedValue;
+    public static explicit operator long(SignedResult64 LResult) => LResult.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(long signed) => new(signed);
+    public static explicit operator SignedResult64(long signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(LParam LParam) => (uint)LParam.UnsignedValue;
+    public static explicit operator uint(SignedResult64 LResult) => (uint)LResult.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(uint unsigned) => new(unsigned);
+    public static explicit operator SignedResult64(uint unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator int(LParam LParam) => (int)LParam.SignedValue;
+    public static explicit operator int(SignedResult64 LResult) => (int)LResult.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(int signed) => new(signed);
+    public static explicit operator SignedResult64(int signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Bool4(LParam LParam) => LParam.SignedValue != 0;
+    public static explicit operator Bool32(SignedResult64 LResult) => LResult.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(Bool4 b) => (LParam)(b ? 1 : 0);
+    public static explicit operator SignedResult64(Bool32 b) => (SignedResult64)(b ? 1 : 0);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Bool1(LParam LParam) => LParam.SignedValue != 0;
+    public static explicit operator Bool8(SignedResult64 LResult) => LResult.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(Bool1 b) => (LParam)(b ? 1 : 0);
+    public static explicit operator SignedResult64(Bool8 b) => (SignedResult64)(b ? 1 : 0);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator bool(LParam LParam) => LParam.SignedValue != 0;
+    public static explicit operator bool(SignedResult64 LResult) => LResult.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LParam(bool b) => (LParam)(b ? 1 : 0);
+    public static explicit operator SignedResult64(bool b) => (SignedResult64)(b ? 1 : 0);
 
     #endregion
 }
