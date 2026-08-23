@@ -8,7 +8,7 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 BitmapHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 BitmapHandle
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -17,8 +17,8 @@ namespace TypedWinAPI.GDIPlus;
 public unsafe readonly struct BitmapHandle :
 	IEqualityOperators<BitmapHandle, BitmapHandle, bool>, IEquatable<BitmapHandle>,
 	IEqualityOperators<BitmapHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<BitmapHandle, nuint, bool>, IEquatable<nuint>,
-    IEqualityOperators<BitmapHandle, nint, bool>, IEquatable<nint>,
+    IEqualityOperators<BitmapHandle, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<BitmapHandle, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
@@ -31,8 +31,8 @@ public unsafe readonly struct BitmapHandle :
 
 	IComparisonOperators<BitmapHandle, BitmapHandle, bool>, IComparable<BitmapHandle>,
 	IComparisonOperators<BitmapHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<BitmapHandle, nuint, bool>, IComparable<nuint>,
-    IComparisonOperators<BitmapHandle, nint, bool>, IComparable<nint>
+    IComparisonOperators<BitmapHandle, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<BitmapHandle, long, bool>, IComparable<long>
 {
 	#region Construct
 
@@ -43,10 +43,10 @@ public unsafe readonly struct BitmapHandle :
 	public BitmapHandle(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(nuint unsig) => UnsignedValue = unsig;
+	public BitmapHandle(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(nint sig) => SignedValue = sig;
+	public BitmapHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public BitmapHandle(Handle @base) => PointerValue = @base.PointerValue;
@@ -57,9 +57,9 @@ public unsafe readonly struct BitmapHandle :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly nuint UnsignedValue;
+	[FieldOffset(0)] public readonly ulong UnsignedValue;
 
-	[FieldOffset(0)] public readonly nint SignedValue;
+	[FieldOffset(0)] public readonly long SignedValue;
 
 	#endregion
 
@@ -73,9 +73,9 @@ public unsafe readonly struct BitmapHandle :
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return this == unsig;
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return this == sig;
 		else
 			return false;
@@ -86,9 +86,9 @@ public unsafe readonly struct BitmapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nuint other) => this == other;
+	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nint other) => this == other;
+	public readonly bool Equals(long other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(void* other) => this == other;
 
@@ -108,14 +108,14 @@ public unsafe readonly struct BitmapHandle :
 	public static bool operator !=(BitmapHandle a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, nuint b) => a.UnsignedValue == b;
+	public static bool operator ==(BitmapHandle a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, nuint b) => a.UnsignedValue != b;
+	public static bool operator !=(BitmapHandle a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, nint b) => a.SignedValue == b;
+	public static bool operator ==(BitmapHandle a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, nint b) => a.SignedValue != b;
+	public static bool operator !=(BitmapHandle a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -132,9 +132,9 @@ public unsafe readonly struct BitmapHandle :
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return CompareTo(unsig);
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return CompareTo(sig);
 		else
 			return 0;
@@ -145,11 +145,11 @@ public unsafe readonly struct BitmapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nuint other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nint other) => SignedValue.CompareTo(other);
+	public readonly int CompareTo(long other) => SignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((nuint)other);
+	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(BitmapHandle a, BitmapHandle b) => a.PointerValue < b.PointerValue;
@@ -179,22 +179,22 @@ public unsafe readonly struct BitmapHandle :
 	public static bool operator >=(BitmapHandle a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, nuint b) => a.UnsignedValue < b;
+	public static bool operator <(BitmapHandle a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, nuint b) => a.UnsignedValue > b;
+	public static bool operator >(BitmapHandle a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, nuint b) => a.UnsignedValue <= b;
+	public static bool operator <=(BitmapHandle a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, nuint b) => a.UnsignedValue >= b;
+	public static bool operator >=(BitmapHandle a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, nint b) => a.SignedValue < b;
+	public static bool operator <(BitmapHandle a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, nint b) => a.SignedValue > b;
+	public static bool operator >(BitmapHandle a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, nint b) => a.SignedValue <= b;
+	public static bool operator <=(BitmapHandle a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, nint b) => a.SignedValue >= b;
+	public static bool operator >=(BitmapHandle a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly struct BitmapHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(string s, IFormatProvider? provider = null) => (BitmapHandle)nuint.Parse(s, provider);
+    public static BitmapHandle Parse(string s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(string s, IFormatProvider? provider, scoped out BitmapHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<BitmapHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (BitmapHandle)nuint.Parse(s, provider);
+    public static BitmapHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out BitmapHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<BitmapHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (BitmapHandle)nuint.Parse(s, provider);
+    public static BitmapHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out BitmapHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<BitmapHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
     }
 
 	#endregion
@@ -250,18 +250,18 @@ public unsafe readonly struct BitmapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator BitmapHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BitmapHandle(nuint unsig) => new(unsig);
+    public static explicit operator BitmapHandle(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BitmapHandle(nint sig) => new(sig);
+    public static explicit operator BitmapHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Handle(BitmapHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(BitmapHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(BitmapHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(BitmapHandle h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(BitmapHandle h) => h.SignedValue;
+    public static explicit operator long(BitmapHandle h) => h.SignedValue;
 
 	#endregion
 }

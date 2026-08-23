@@ -163,7 +163,7 @@ WindowExStyles dwExStyle
 	$$"""
 	CreateStructW
 	{
-		lpCreateParams: {{(nuint)lpCreateParams:X16}},
+		lpCreateParams: {{(ulong)lpCreateParams:X16}},
 
 		hInstance: {{hInstance}},
 
@@ -181,9 +181,9 @@ WindowExStyles dwExStyle
 
 		style: {{style}},
 
-		lpszName: {{(nuint)lpszName:X16}},
+		lpszName: {{(ulong)lpszName:X16}},
 
-		lpszClass: {{(nuint)lpszClass:X16}},
+		lpszClass: {{(ulong)lpszClass:X16}},
 
 		dwExStyle: {{dwExStyle}}
 	}
@@ -401,7 +401,7 @@ public unsafe partial struct WndClassExW
 
 		style: {{style}},
 
-		lpfnWndProc: {{(nuint)lpfnWndProc:X16}},
+		lpfnWndProc: {{(ulong)lpfnWndProc:X16}},
 
 		cbClsExtra: {{cbClsExtra}},
 
@@ -415,9 +415,9 @@ public unsafe partial struct WndClassExW
 
 		hbrBackground: {{hbrBackground}},
 
-		lpszMenuName: {{(nuint)lpszMenuName:X16}},
+		lpszMenuName: {{(ulong)lpszMenuName:X16}},
 
-		lpszClassName: {{(nuint)lpszClassName:X16}},
+		lpszClassName: {{(ulong)lpszClassName:X16}},
 
 		hIconSm: {{hIconSm}}
 	}
@@ -449,7 +449,7 @@ public unsafe partial struct MsgBoxParamsW
 
 	[FieldOffset(40)] public char* lpszIcon;
 
-	[FieldOffset(48)] public nuint dwContextHelpId;
+	[FieldOffset(48)] public ulong dwContextHelpId;
 
 	[FieldOffset(56)] public delegate* unmanaged[Stdcall]<HelpInfo*, void> lpfnMsgBoxCallback;
 
@@ -532,17 +532,17 @@ public unsafe partial struct MsgBoxParamsW
 
 		hInstance: {{hInstance}},
 
-		lpszText: {{(nuint)lpszText:X16}},
+		lpszText: {{(ulong)lpszText:X16}},
 
-		lpszCaption: {{(nuint)lpszCaption:X16}},
+		lpszCaption: {{(ulong)lpszCaption:X16}},
 
 		dwStyle: {{dwStyle}},
 
-		lpszIcon: {{(nuint)lpszIcon:X16}},
+		lpszIcon: {{(ulong)lpszIcon:X16}},
 
 		dwContextHelpId: {{dwContextHelpId}},
 
-		lpfnMsgBoxCallback: {{(nuint)lpfnMsgBoxCallback:X16}},
+		lpfnMsgBoxCallback: {{(ulong)lpfnMsgBoxCallback:X16}},
 
 		dwLanguageId: {{dwLanguageId}}
 	}

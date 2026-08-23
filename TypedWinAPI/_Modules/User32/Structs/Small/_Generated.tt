@@ -55,7 +55,7 @@
 		new Field("hItemHandle", "Handle", 16, 8, false),
 		new Field("hItemHWND", "WindowHandle", 16, 8, false),
 		new Field("hItemHMenu", "MenuHandle", 16, 8, false),
-		new Field("dwContextId", "nuint", 24, 8, false),
+		new Field("dwContextId", "ulong", 24, 8, false),
 		new Field("mousePos", "Point32", 32, 8, false)));
 
 	AfterGenerate();

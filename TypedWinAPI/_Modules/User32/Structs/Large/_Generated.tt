@@ -65,7 +65,7 @@
 		new Field("lpszCaption", "char*", 28, 8, false),
 		new Field("dwStyle", "MessageBoxStyle", 36, 4, false),
 		new Field("lpszIcon", "char*", 40, 8, false),
-		new Field("dwContextHelpId", "nuint", 48, 8, false),
+		new Field("dwContextHelpId", "ulong", 48, 8, false),
 		new Field("lpfnMsgBoxCallback", "delegate* unmanaged[Stdcall]<HelpInfo*, void>", 56, 8, false),
 		new Field("dwLanguageId", "Kernel32.LanguageId", 64, 2, false)));
 

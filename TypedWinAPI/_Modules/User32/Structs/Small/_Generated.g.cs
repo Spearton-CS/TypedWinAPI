@@ -401,7 +401,7 @@ public unsafe partial struct HelpInfo :
 
 	[FieldOffset(16)] public MenuHandle hItemHMenu;
 
-	[FieldOffset(24)] public nuint dwContextId;
+	[FieldOffset(24)] public ulong dwContextId;
 
 	[FieldOffset(32)] public Point32 mousePos;
 

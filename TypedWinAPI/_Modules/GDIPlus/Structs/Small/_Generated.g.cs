@@ -96,7 +96,7 @@ public unsafe partial struct StartupInput :
 
 	public StartupInput(
 uint GdiplusVersion,
-delegate* unmanaged<DebugEventLevel, nint, void> DebugEventCallback,
+delegate* unmanaged<DebugEventLevel, long, void> DebugEventCallback,
 Bool32 SuppressBackgroundThread,
 Bool32 SuppressExternalCodecs
 	)
@@ -117,7 +117,7 @@ Bool32 SuppressExternalCodecs
 
 	[FieldOffset(0)] public uint GdiplusVersion;
 
-	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, nint, void> DebugEventCallback;
+	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, long, void> DebugEventCallback;
 
 	[FieldOffset(16)] public Bool32 SuppressBackgroundThread;
 
@@ -172,7 +172,7 @@ Bool32 SuppressExternalCodecs
 	{
 		GdiplusVersion: {{GdiplusVersion}},
 
-		DebugEventCallback: {{(nuint)DebugEventCallback:X16}},
+		DebugEventCallback: {{(ulong)DebugEventCallback:X16}},
 
 		SuppressBackgroundThread: {{SuppressBackgroundThread}},
 
@@ -193,8 +193,8 @@ public unsafe readonly partial struct StartupOutput :
 	#region Construct
 
 	public StartupOutput(
-delegate* unmanaged<out nint, delegate* unmanaged<void>, Status> NotificationHook,
-delegate* unmanaged<nint, void> NotificationUnhook
+delegate* unmanaged<out long, delegate* unmanaged<void>, Status> NotificationHook,
+delegate* unmanaged<long, void> NotificationUnhook
 	)
 	{
 		this.NotificationHook = NotificationHook;
@@ -207,9 +207,9 @@ delegate* unmanaged<nint, void> NotificationUnhook
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly delegate* unmanaged<out nint, delegate* unmanaged<void>, Status> NotificationHook;
+	[FieldOffset(0)] public readonly delegate* unmanaged<out long, delegate* unmanaged<void>, Status> NotificationHook;
 
-	[FieldOffset(8)] public readonly delegate* unmanaged<nint, void> NotificationUnhook;
+	[FieldOffset(8)] public readonly delegate* unmanaged<long, void> NotificationUnhook;
 
 	#endregion
 
@@ -250,9 +250,9 @@ delegate* unmanaged<nint, void> NotificationUnhook
 	$$"""
 	StartupOutput
 	{
-		NotificationHook: {{(nuint)NotificationHook:X16}},
+		NotificationHook: {{(ulong)NotificationHook:X16}},
 
-		NotificationUnhook: {{(nuint)NotificationUnhook:X16}}
+		NotificationUnhook: {{(ulong)NotificationUnhook:X16}}
 	}
 	""";
 

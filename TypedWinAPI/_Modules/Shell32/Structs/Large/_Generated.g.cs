@@ -145,21 +145,21 @@ public unsafe partial struct ExecuteInfoW
 
 		hwnd: {{hwnd}},
 
-		lpVerb: {{(nuint)lpVerb:X16}},
+		lpVerb: {{(ulong)lpVerb:X16}},
 
-		lpFile: {{(nuint)lpFile:X16}},
+		lpFile: {{(ulong)lpFile:X16}},
 
-		lpParameters: {{(nuint)lpParameters:X16}},
+		lpParameters: {{(ulong)lpParameters:X16}},
 
-		lpDirectory: {{(nuint)lpDirectory:X16}},
+		lpDirectory: {{(ulong)lpDirectory:X16}},
 
 		nShow: {{nShow}},
 
 		hInstApp: {{hInstApp}},
 
-		lpIDList: {{(nuint)lpIDList:X16}},
+		lpIDList: {{(ulong)lpIDList:X16}},
 
-		lpClass: {{(nuint)lpClass:X16}},
+		lpClass: {{(ulong)lpClass:X16}},
 
 		hKeyClass: {{hKeyClass}},
 

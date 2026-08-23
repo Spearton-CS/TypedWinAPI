@@ -131,7 +131,7 @@ void* Bits
 
 		BitsPixel: {{BitsPixel}},
 
-		Bits: {{(nuint)Bits:X16}}
+		Bits: {{(ulong)Bits:X16}}
 	}
 	""";
 

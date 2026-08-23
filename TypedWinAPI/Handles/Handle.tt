@@ -10,7 +10,7 @@
 		{
 #>
 /// <summary>
-/// <#= meta.XAML_Comment ?? $"Struct over <see cref=\"nuint\"/>, or <see cref=\"nuint\"/> or <see langword=\"void\"/>*. Abstraction over Win32 {meta.Name}" #>
+/// <#= meta.XAML_Comment ?? $"Struct over <see cref=\"ulong\"/>, or <see cref=\"ulong\"/> or <see langword=\"void\"/>*. Abstraction over Win32 {meta.Name}" #>
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -26,8 +26,8 @@ public unsafe readonly struct <#= meta.Name #> :
 <#+
 	}
 #>
-    IEqualityOperators<<#= meta.Name #>, nuint, bool>, IEquatable<nuint>,
-    IEqualityOperators<<#= meta.Name #>, nint, bool>, IEquatable<nint>,
+    IEqualityOperators<<#= meta.Name #>, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<<#= meta.Name #>, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
@@ -47,8 +47,8 @@ public unsafe readonly struct <#= meta.Name #> :
 <#+
 	}
 #>
-    IComparisonOperators<<#= meta.Name #>, nuint, bool>, IComparable<nuint>,
-    IComparisonOperators<<#= meta.Name #>, nint, bool>, IComparable<nint>
+    IComparisonOperators<<#= meta.Name #>, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<<#= meta.Name #>, long, bool>, IComparable<long>
 {
 	#region Construct
 
@@ -59,10 +59,10 @@ public unsafe readonly struct <#= meta.Name #> :
 	public <#= meta.Name #>(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public <#= meta.Name #>(nuint unsig) => UnsignedValue = unsig;
+	public <#= meta.Name #>(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public <#= meta.Name #>(nint sig) => SignedValue = sig;
+	public <#= meta.Name #>(long sig) => SignedValue = sig;
 <#+
 	foreach (string @base in meta.Base)
 	{
@@ -80,9 +80,9 @@ public unsafe readonly struct <#= meta.Name #> :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly nuint UnsignedValue;
+	[FieldOffset(0)] public readonly ulong UnsignedValue;
 
-	[FieldOffset(0)] public readonly nint SignedValue;
+	[FieldOffset(0)] public readonly long SignedValue;
 
 	#endregion
 
@@ -103,9 +103,9 @@ public unsafe readonly struct <#= meta.Name #> :
 <#+
 		}
 #>
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return this == unsig;
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return this == sig;
 		else
 			return false;
@@ -123,9 +123,9 @@ public unsafe readonly struct <#= meta.Name #> :
 	}
 #>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nuint other) => this == other;
+	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nint other) => this == other;
+	public readonly bool Equals(long other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(void* other) => this == other;
 
@@ -152,14 +152,14 @@ public unsafe readonly struct <#= meta.Name #> :
 	public static bool operator !=(<#= meta.Name #> a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(<#= meta.Name #> a, nuint b) => a.UnsignedValue == b;
+	public static bool operator ==(<#= meta.Name #> a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(<#= meta.Name #> a, nuint b) => a.UnsignedValue != b;
+	public static bool operator !=(<#= meta.Name #> a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(<#= meta.Name #> a, nint b) => a.SignedValue == b;
+	public static bool operator ==(<#= meta.Name #> a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(<#= meta.Name #> a, nint b) => a.SignedValue != b;
+	public static bool operator !=(<#= meta.Name #> a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -183,9 +183,9 @@ public unsafe readonly struct <#= meta.Name #> :
 <#+
 		}
 #>
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return CompareTo(unsig);
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return CompareTo(sig);
 		else
 			return 0;
@@ -203,11 +203,11 @@ public unsafe readonly struct <#= meta.Name #> :
 	}
 #>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nuint other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nint other) => SignedValue.CompareTo(other);
+	public readonly int CompareTo(long other) => SignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((nuint)other);
+	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(<#= meta.Name #> a, <#= meta.Name #> b) => a.PointerValue < b.PointerValue;
@@ -244,22 +244,22 @@ public unsafe readonly struct <#= meta.Name #> :
 	public static bool operator >=(<#= meta.Name #> a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(<#= meta.Name #> a, nuint b) => a.UnsignedValue < b;
+	public static bool operator <(<#= meta.Name #> a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(<#= meta.Name #> a, nuint b) => a.UnsignedValue > b;
+	public static bool operator >(<#= meta.Name #> a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(<#= meta.Name #> a, nuint b) => a.UnsignedValue <= b;
+	public static bool operator <=(<#= meta.Name #> a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(<#= meta.Name #> a, nuint b) => a.UnsignedValue >= b;
+	public static bool operator >=(<#= meta.Name #> a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(<#= meta.Name #> a, nint b) => a.SignedValue < b;
+	public static bool operator <(<#= meta.Name #> a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(<#= meta.Name #> a, nint b) => a.SignedValue > b;
+	public static bool operator >(<#= meta.Name #> a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(<#= meta.Name #> a, nint b) => a.SignedValue <= b;
+	public static bool operator <=(<#= meta.Name #> a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(<#= meta.Name #> a, nint b) => a.SignedValue >= b;
+	public static bool operator >=(<#= meta.Name #> a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -279,30 +279,30 @@ public unsafe readonly struct <#= meta.Name #> :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static <#= meta.Name #> Parse(string s, IFormatProvider? provider = null) => (<#= meta.Name #>)nuint.Parse(s, provider);
+    public static <#= meta.Name #> Parse(string s, IFormatProvider? provider = null) => (<#= meta.Name #>)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(string s, IFormatProvider? provider, scoped out <#= meta.Name #> result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static <#= meta.Name #> Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (<#= meta.Name #>)nuint.Parse(s, provider);
+    public static <#= meta.Name #> Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (<#= meta.Name #>)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out <#= meta.Name #> result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static <#= meta.Name #> Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (<#= meta.Name #>)nuint.Parse(s, provider);
+    public static <#= meta.Name #> Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (<#= meta.Name #>)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out <#= meta.Name #> result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<<#= meta.Name #>, ulong>(ref result));
     }
 
 	#endregion
@@ -322,9 +322,9 @@ public unsafe readonly struct <#= meta.Name #> :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator <#= meta.Name #>(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator <#= meta.Name #>(nuint unsig) => new(unsig);
+    public static explicit operator <#= meta.Name #>(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator <#= meta.Name #>(nint sig) => new(sig);
+    public static explicit operator <#= meta.Name #>(long sig) => new(sig);
 
 <#+
 	foreach (string @base in meta.Base)
@@ -338,9 +338,9 @@ public unsafe readonly struct <#= meta.Name #> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(<#= meta.Name #> h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(<#= meta.Name #> h) => h.UnsignedValue;
+    public static explicit operator ulong(<#= meta.Name #> h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(<#= meta.Name #> h) => h.SignedValue;
+    public static explicit operator long(<#= meta.Name #> h) => h.SignedValue;
 
 	#endregion
 }

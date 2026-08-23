@@ -8,7 +8,7 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 ProcessHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 ProcessHandle
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -17,8 +17,8 @@ namespace TypedWinAPI.Shell32;
 public unsafe readonly struct ProcessHandle :
 	IEqualityOperators<ProcessHandle, ProcessHandle, bool>, IEquatable<ProcessHandle>,
 	IEqualityOperators<ProcessHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<ProcessHandle, nuint, bool>, IEquatable<nuint>,
-    IEqualityOperators<ProcessHandle, nint, bool>, IEquatable<nint>,
+    IEqualityOperators<ProcessHandle, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<ProcessHandle, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
@@ -31,8 +31,8 @@ public unsafe readonly struct ProcessHandle :
 
 	IComparisonOperators<ProcessHandle, ProcessHandle, bool>, IComparable<ProcessHandle>,
 	IComparisonOperators<ProcessHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<ProcessHandle, nuint, bool>, IComparable<nuint>,
-    IComparisonOperators<ProcessHandle, nint, bool>, IComparable<nint>
+    IComparisonOperators<ProcessHandle, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<ProcessHandle, long, bool>, IComparable<long>
 {
 	#region Construct
 
@@ -43,10 +43,10 @@ public unsafe readonly struct ProcessHandle :
 	public ProcessHandle(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(nuint unsig) => UnsignedValue = unsig;
+	public ProcessHandle(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(nint sig) => SignedValue = sig;
+	public ProcessHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public ProcessHandle(Handle @base) => PointerValue = @base.PointerValue;
@@ -57,9 +57,9 @@ public unsafe readonly struct ProcessHandle :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly nuint UnsignedValue;
+	[FieldOffset(0)] public readonly ulong UnsignedValue;
 
-	[FieldOffset(0)] public readonly nint SignedValue;
+	[FieldOffset(0)] public readonly long SignedValue;
 
 	#endregion
 
@@ -73,9 +73,9 @@ public unsafe readonly struct ProcessHandle :
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return this == unsig;
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return this == sig;
 		else
 			return false;
@@ -86,9 +86,9 @@ public unsafe readonly struct ProcessHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nuint other) => this == other;
+	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(nint other) => this == other;
+	public readonly bool Equals(long other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(void* other) => this == other;
 
@@ -108,14 +108,14 @@ public unsafe readonly struct ProcessHandle :
 	public static bool operator !=(ProcessHandle a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, nuint b) => a.UnsignedValue == b;
+	public static bool operator ==(ProcessHandle a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, nuint b) => a.UnsignedValue != b;
+	public static bool operator !=(ProcessHandle a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, nint b) => a.SignedValue == b;
+	public static bool operator ==(ProcessHandle a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, nint b) => a.SignedValue != b;
+	public static bool operator !=(ProcessHandle a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -132,9 +132,9 @@ public unsafe readonly struct ProcessHandle :
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
-		else if (obj is nuint unsig)
+		else if (obj is ulong unsig)
 			return CompareTo(unsig);
-		else if (obj is nint sig)
+		else if (obj is long sig)
 			return CompareTo(sig);
 		else
 			return 0;
@@ -145,11 +145,11 @@ public unsafe readonly struct ProcessHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nuint other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(nint other) => SignedValue.CompareTo(other);
+	public readonly int CompareTo(long other) => SignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((nuint)other);
+	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(ProcessHandle a, ProcessHandle b) => a.PointerValue < b.PointerValue;
@@ -179,22 +179,22 @@ public unsafe readonly struct ProcessHandle :
 	public static bool operator >=(ProcessHandle a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, nuint b) => a.UnsignedValue < b;
+	public static bool operator <(ProcessHandle a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, nuint b) => a.UnsignedValue > b;
+	public static bool operator >(ProcessHandle a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, nuint b) => a.UnsignedValue <= b;
+	public static bool operator <=(ProcessHandle a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, nuint b) => a.UnsignedValue >= b;
+	public static bool operator >=(ProcessHandle a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, nint b) => a.SignedValue < b;
+	public static bool operator <(ProcessHandle a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, nint b) => a.SignedValue > b;
+	public static bool operator >(ProcessHandle a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, nint b) => a.SignedValue <= b;
+	public static bool operator <=(ProcessHandle a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, nint b) => a.SignedValue >= b;
+	public static bool operator >=(ProcessHandle a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly struct ProcessHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(string s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(string s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(string s, IFormatProvider? provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
     }
 
 	#endregion
@@ -250,18 +250,18 @@ public unsafe readonly struct ProcessHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator ProcessHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ProcessHandle(nuint unsig) => new(unsig);
+    public static explicit operator ProcessHandle(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ProcessHandle(nint sig) => new(sig);
+    public static explicit operator ProcessHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Handle(ProcessHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(ProcessHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(ProcessHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(ProcessHandle h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(ProcessHandle h) => h.SignedValue;
+    public static explicit operator long(ProcessHandle h) => h.SignedValue;
 
 	#endregion
 }

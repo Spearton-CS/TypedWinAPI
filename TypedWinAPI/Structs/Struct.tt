@@ -43,7 +43,7 @@ public class Field(
 	public override string ToString()
 	{
 		if (Type.EndsWith("*") || Type.StartsWith("delegate*"))
-			return $"(nuint){Name}:X16";
+			return $"(ulong){Name}:X16";
 		else if (Type.StartsWith("fixed"))
 			return $"\"{Type}[{Size}]\"";
 		else

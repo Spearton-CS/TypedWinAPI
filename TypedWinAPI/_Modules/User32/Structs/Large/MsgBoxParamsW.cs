@@ -10,7 +10,7 @@ unsafe partial struct MsgBoxParamsW
         char* lpszCaption,
         MessageBoxStyle dwStyle,
         char* lpszIcon,
-        nuint dwContextHelpId,
+        ulong dwContextHelpId,
         delegate* unmanaged[Stdcall]<HelpInfo*, void> lpfnMsgBoxCallback,
         Kernel32.LanguageId dwLanguageId)
     {

@@ -8,7 +8,7 @@ namespace TypedWinAPI.User32;
 /// </summary>
 partial struct KeyEventArgsFlags
 {
-    public const nint
+    public const long
         RepeatCountMask = 0x0000_FFFF,
         ScanCodeMask = 0x00FF_0000,
         ExtendedKeyMask = 0x0100_0000,
@@ -22,7 +22,7 @@ partial struct KeyEventArgsFlags
     public readonly int RepeatCount
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (int)((nint)lParam & RepeatCountMask);
+        get => (int)((long)lParam & RepeatCountMask);
     }
 
     /// <summary>
@@ -31,7 +31,7 @@ partial struct KeyEventArgsFlags
     public readonly byte ScanCode
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (byte)(((nint)lParam & ScanCodeMask) >> 16);
+        get => (byte)(((long)lParam & ScanCodeMask) >> 16);
     }
 
     /// <summary>
@@ -40,7 +40,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsExtendedKey
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((nint)lParam & ExtendedKeyMask) != 0;
+        get => ((long)lParam & ExtendedKeyMask) != 0;
     }
 
     /// <summary>
@@ -49,7 +49,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsAltDown
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((nint)lParam & ContextCodeMask) != 0;
+        get => ((long)lParam & ContextCodeMask) != 0;
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsRepeat
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((nint)lParam & PreviousStateMask) != 0;
+        get => ((long)lParam & PreviousStateMask) != 0;
     }
 
     /// <summary>
@@ -67,6 +67,6 @@ partial struct KeyEventArgsFlags
     public readonly bool IsReleased
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((nint)lParam & TransitionStateMask) != 0;
+        get => ((long)lParam & TransitionStateMask) != 0;
     }
 }
