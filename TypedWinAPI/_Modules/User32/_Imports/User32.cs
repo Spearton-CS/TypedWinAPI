@@ -16,11 +16,11 @@ public static unsafe partial class User32
 
     /// <summary> Loads the specified cursor resource from the executable file associated with an application instance. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HCursor LoadCursorW(HInstance instanceHandle, char* cursorNamePointer);
+    public static partial CursorHandle LoadCursorW(InstanceHandle instanceHandle, char* cursorNamePointer);
 #if ManagedStrings
     /// <summary> Loads the specified cursor resource using a managed string. </summary>
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    public static partial HCursor LoadCursorW(HInstance instanceHandle, string cursorNameString);
+    public static partial CursorHandle LoadCursorW(InstanceHandle instanceHandle, string cursorNameString);
 #endif
 
 #endregion

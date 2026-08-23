@@ -9,10 +9,7 @@
 
 	Generate(
 	new Handle(
-		"HDC", null,
-		["Handle"]),
-	new Handle(
-		"HObj", null,
+		"ObjectHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

@@ -9,23 +9,23 @@
 
 	Generate(
 	new Handle(
-		"HRegion", null,
-		["HObj", "Handle"]),
+		"RegionHandle", null,
+		["ObjectHandle", "Handle"]),
 	new Handle(
-		"HPen", null,
-		["HObj", "Handle"]),
+		"PenHandle", null,
+		["ObjectHandle", "Handle"]),
 	new Handle(
-		"HPalette", null,
-		["HObj", "Handle"]),
+		"PaletteHandle", null,
+		["ObjectHandle", "Handle"]),
 	new Handle(
-		"HFont", null,
-		["HObj", "Handle"]),
+		"FontHandle", null,
+		["ObjectHandle", "Handle"]),
 	new Handle(
-		"HBrush", null,
-		["HObj", "Handle"]),
+		"BrushHandle", null,
+		["ObjectHandle", "Handle"]),
 	new Handle(
-		"HBitmap", null,
-		["HObj", "Handle"]));
+		"BitmapHandle", null,
+		["ObjectHandle", "Handle"]));
 
 	AfterGenerate();
 #>

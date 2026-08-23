@@ -9,7 +9,7 @@
 
 	Generate(
 	new Handle(
-		"HProcess", null,
+		"ProcessHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

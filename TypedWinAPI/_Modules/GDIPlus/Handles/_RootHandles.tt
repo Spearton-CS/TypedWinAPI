@@ -9,37 +9,37 @@
 
 	Generate(
 	new Handle(
-		"HSessionToken", null,
+		"SessionTokenHandle", null,
 		["Handle"]),
 	new Handle(
-		"HPen", null,
+		"PenHandle", null,
 		["Handle"]),
 	new Handle(
-		"HPath", null,
+		"PathHandle", null,
 		["Handle"]),
 	new Handle(
-		"HMatrix", null,
+		"MatrixHandle", null,
 		["Handle"]),
 	new Handle(
-		"HGraphics", null,
+		"GraphicsHandle", null,
 		["Handle"]),
 	new Handle(
-		"HImage", null,
+		"ImageHandle", null,
 		["Handle"]),
 	new Handle(
-		"HStringFormat", null,
+		"StringFormatHandle", null,
 		["Handle"]),
 	new Handle(
-		"HBrush", null,
+		"BrushHandle", null,
 		["Handle"]),
 	new Handle(
-		"HFontFamily", null,
+		"FontFamilyHandle", null,
 		["Handle"]),
 	new Handle(
-		"HFontCollection", null,
+		"FontCollectionHandle", null,
 		["Handle"]),
 	new Handle(
-		"HFont", null,
+		"FontHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

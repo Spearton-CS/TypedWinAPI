@@ -17,9 +17,9 @@ public unsafe partial struct CreateStructW
 
 	public CreateStructW(
 void* lpCreateParams,
-HInstance hInstance,
-HMenu hMenu,
-HWND hwndParent,
+InstanceHandle hInstance,
+MenuHandle hMenu,
+WindowHandle hwndParent,
 int cy,
 int cx,
 int y,
@@ -62,11 +62,11 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(0)] public void* lpCreateParams;
 
-	[FieldOffset(8)] public HInstance hInstance;
+	[FieldOffset(8)] public InstanceHandle hInstance;
 
-	[FieldOffset(16)] public HMenu hMenu;
+	[FieldOffset(16)] public MenuHandle hMenu;
 
-	[FieldOffset(24)] public HWND hwndParent;
+	[FieldOffset(24)] public WindowHandle hwndParent;
 
 	[FieldOffset(32)] public int cy;
 
@@ -298,17 +298,17 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(4)] public ClassStyles style;
 
-	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc;
+	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc;
 
 	[FieldOffset(16)] public int cbClsExtra;
 
 	[FieldOffset(20)] public int cbWndExtra;
 
-	[FieldOffset(24)] public HInstance hInstance;
+	[FieldOffset(24)] public InstanceHandle hInstance;
 
-	[FieldOffset(32)] public HIcon hIcon;
+	[FieldOffset(32)] public IconHandle hIcon;
 
-	[FieldOffset(40)] public HCursor hCursor;
+	[FieldOffset(40)] public CursorHandle hCursor;
 
 	[FieldOffset(48)] public Handle hbrBackground;
 
@@ -316,7 +316,7 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(64)] public char* lpszClassName;
 
-	[FieldOffset(72)] public HIcon hIconSm;
+	[FieldOffset(72)] public IconHandle hIconSm;
 
 	#endregion
 
@@ -437,9 +437,9 @@ public unsafe partial struct MsgBoxParamsW
 
 	[FieldOffset(0)] public uint cbSize;
 
-	[FieldOffset(4)] public HWND hwndOwner;
+	[FieldOffset(4)] public WindowHandle hwndOwner;
 
-	[FieldOffset(12)] public HInstance hInstance;
+	[FieldOffset(12)] public InstanceHandle hInstance;
 
 	[FieldOffset(20)] public char* lpszText;
 

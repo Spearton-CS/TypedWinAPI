@@ -8,48 +8,48 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 HProcess
+/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 ProcessHandle
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct HProcess :
-	IEqualityOperators<HProcess, HProcess, bool>, IEquatable<HProcess>,
-	IEqualityOperators<HProcess, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<HProcess, nuint, bool>, IEquatable<nuint>,
-    IEqualityOperators<HProcess, nint, bool>, IEquatable<nint>,
+public unsafe readonly struct ProcessHandle :
+	IEqualityOperators<ProcessHandle, ProcessHandle, bool>, IEquatable<ProcessHandle>,
+	IEqualityOperators<ProcessHandle, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<ProcessHandle, nuint, bool>, IEquatable<nuint>,
+    IEqualityOperators<ProcessHandle, nint, bool>, IEquatable<nint>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<HProcess>, ISpanParsable<HProcess>, IUtf8SpanParsable<HProcess>,
+	IParsable<ProcessHandle>, ISpanParsable<ProcessHandle>, IUtf8SpanParsable<ProcessHandle>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<HProcess, HProcess, bool>, IComparable<HProcess>,
-	IComparisonOperators<HProcess, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<HProcess, nuint, bool>, IComparable<nuint>,
-    IComparisonOperators<HProcess, nint, bool>, IComparable<nint>
+	IComparisonOperators<ProcessHandle, ProcessHandle, bool>, IComparable<ProcessHandle>,
+	IComparisonOperators<ProcessHandle, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<ProcessHandle, nuint, bool>, IComparable<nuint>,
+    IComparisonOperators<ProcessHandle, nint, bool>, IComparable<nint>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HProcess() => PointerValue = null;
+	public ProcessHandle() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HProcess(void* ptr) => PointerValue = ptr;
+	public ProcessHandle(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HProcess(nuint unsig) => UnsignedValue = unsig;
+	public ProcessHandle(nuint unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HProcess(nint sig) => SignedValue = sig;
+	public ProcessHandle(nint sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HProcess(Handle @base) => PointerValue = @base.PointerValue;
+	public ProcessHandle(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -69,7 +69,7 @@ public unsafe readonly struct HProcess :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is HProcess other)
+		if (obj is ProcessHandle other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -82,7 +82,7 @@ public unsafe readonly struct HProcess :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HProcess other) => this == other;
+	public readonly bool Equals(ProcessHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,29 +93,29 @@ public unsafe readonly struct HProcess :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HProcess a, HProcess b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(ProcessHandle a, ProcessHandle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HProcess a, HProcess b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(ProcessHandle a, ProcessHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HProcess a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(ProcessHandle a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HProcess a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(ProcessHandle a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HProcess a, void* b) => a.PointerValue == b;
+	public static bool operator ==(ProcessHandle a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HProcess a, void* b) => a.PointerValue != b;
+	public static bool operator !=(ProcessHandle a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HProcess a, nuint b) => a.UnsignedValue == b;
+	public static bool operator ==(ProcessHandle a, nuint b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HProcess a, nuint b) => a.UnsignedValue != b;
+	public static bool operator !=(ProcessHandle a, nuint b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HProcess a, nint b) => a.SignedValue == b;
+	public static bool operator ==(ProcessHandle a, nint b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HProcess a, nint b) => a.SignedValue != b;
+	public static bool operator !=(ProcessHandle a, nint b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -128,7 +128,7 @@ public unsafe readonly struct HProcess :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is HProcess other)
+		if (obj is ProcessHandle other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -141,7 +141,7 @@ public unsafe readonly struct HProcess :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HProcess other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(ProcessHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,49 +152,49 @@ public unsafe readonly struct HProcess :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((nuint)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HProcess a, HProcess b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(ProcessHandle a, ProcessHandle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HProcess a, HProcess b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(ProcessHandle a, ProcessHandle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HProcess a, HProcess b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(ProcessHandle a, ProcessHandle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HProcess a, HProcess b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(ProcessHandle a, ProcessHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HProcess a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(ProcessHandle a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HProcess a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(ProcessHandle a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HProcess a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(ProcessHandle a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HProcess a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(ProcessHandle a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HProcess a, void* b) => a.PointerValue < b;
+	public static bool operator <(ProcessHandle a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HProcess a, void* b) => a.PointerValue > b;
+	public static bool operator >(ProcessHandle a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HProcess a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(ProcessHandle a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HProcess a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(ProcessHandle a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HProcess a, nuint b) => a.UnsignedValue < b;
+	public static bool operator <(ProcessHandle a, nuint b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HProcess a, nuint b) => a.UnsignedValue > b;
+	public static bool operator >(ProcessHandle a, nuint b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HProcess a, nuint b) => a.UnsignedValue <= b;
+	public static bool operator <=(ProcessHandle a, nuint b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HProcess a, nuint b) => a.UnsignedValue >= b;
+	public static bool operator >=(ProcessHandle a, nuint b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HProcess a, nint b) => a.SignedValue < b;
+	public static bool operator <(ProcessHandle a, nint b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HProcess a, nint b) => a.SignedValue > b;
+	public static bool operator >(ProcessHandle a, nint b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HProcess a, nint b) => a.SignedValue <= b;
+	public static bool operator <=(ProcessHandle a, nint b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HProcess a, nint b) => a.SignedValue >= b;
+	public static bool operator >=(ProcessHandle a, nint b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly struct HProcess :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HProcess Parse(string s, IFormatProvider? provider = null) => (HProcess)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(string s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out HProcess result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HProcess, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HProcess Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (HProcess)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out HProcess result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HProcess, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HProcess Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (HProcess)nuint.Parse(s, provider);
+    public static ProcessHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ProcessHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out HProcess result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out ProcessHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HProcess, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<ProcessHandle, nuint>(ref result));
     }
 
 	#endregion
@@ -246,22 +246,22 @@ public unsafe readonly struct HProcess :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HProcess(Handle @base) => new(@base);
+	public static explicit operator ProcessHandle(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HProcess(void* ptr) => new(ptr);
+    public static explicit operator ProcessHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HProcess(nuint unsig) => new(unsig);
+    public static explicit operator ProcessHandle(nuint unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HProcess(nint sig) => new(sig);
+    public static explicit operator ProcessHandle(nint sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(HProcess self) => new(self.PointerValue);
+	public static implicit operator Handle(ProcessHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(HProcess h) => h.PointerValue;
+    public static explicit operator void*(ProcessHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(HProcess h) => h.UnsignedValue;
+    public static explicit operator nuint(ProcessHandle h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(HProcess h) => h.SignedValue;
+    public static explicit operator nint(ProcessHandle h) => h.SignedValue;
 
 	#endregion
 }

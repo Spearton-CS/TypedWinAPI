@@ -7,18 +7,18 @@ unsafe partial class GDI32
     #region Create
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HDC CreateCompatibleDC(HDC hdc);
+    public static partial DeviceContextHandle CreateCompatibleDC(DeviceContextHandle hdc);
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HBitmap CreateCompatibleBitmap(HDC hdc, int cx, int cy);
+    public static partial BitmapHandle CreateCompatibleBitmap(DeviceContextHandle hdc, int cx, int cy);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HBrush CreateSolidBrush(ColorRef crColor);
+    public static partial BrushHandle CreateSolidBrush(ColorRef crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HPen CreatePen(PenStyle fnPenStyle, int nWidth, ColorRef crColor);
+    public static partial PenHandle CreatePen(PenStyle fnPenStyle, int nWidth, ColorRef crColor);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HFont CreateFontW(
+    public static partial FontHandle CreateFontW(
         int nHeight, int nWidth, int nEscapement, int nOrientation,
         FontWeight fnWeight, byte fdwItalic, byte fdwUnderline, byte fdwStrikeOut,
         FontCharSet fdwCharSet, FontOutputPrecision fdwOutputPrecision, FontClipPrecision fdwClipPrecision,
@@ -26,7 +26,7 @@ unsafe partial class GDI32
 
 #if ManagedStrings
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    public static partial HFont CreateFontW(
+    public static partial FontHandle CreateFontW(
         int nHeight, int nWidth, int nEscapement, int nOrientation,
         FontWeight fnWeight, byte fdwItalic, byte fdwUnderline, byte fdwStrikeOut,
         FontCharSet fdwCharSet, FontOutputPrecision fdwOutputPrecision, FontClipPrecision fdwClipPrecision,
@@ -38,15 +38,15 @@ unsafe partial class GDI32
     #region Delete
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DeleteObject(HObj ho);
+    public static partial Bool4 DeleteObject(ObjectHandle ho);
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool4 DeleteDC(HDC hdc);
+    public static partial Bool4 DeleteDC(DeviceContextHandle hdc);
 
     #endregion
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HObj SelectObject(HDC hdc, Handle h);
+    public static partial ObjectHandle SelectObject(DeviceContextHandle hdc, Handle h);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HObj GetStockObject(StockObjects i);
+    public static partial ObjectHandle GetStockObject(StockObjects i);
 }

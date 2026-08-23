@@ -8,48 +8,48 @@ using System.Numerics;
 namespace TypedWinAPI.SHCore;
 
 /// <summary>
-/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 HMonitor
+/// Struct over <see cref="nuint"/>, or <see cref="nuint"/> or <see langword="void"/>*. Abstraction over Win32 MonitorHandle
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct HMonitor :
-	IEqualityOperators<HMonitor, HMonitor, bool>, IEquatable<HMonitor>,
-	IEqualityOperators<HMonitor, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<HMonitor, nuint, bool>, IEquatable<nuint>,
-    IEqualityOperators<HMonitor, nint, bool>, IEquatable<nint>,
+public unsafe readonly struct MonitorHandle :
+	IEqualityOperators<MonitorHandle, MonitorHandle, bool>, IEquatable<MonitorHandle>,
+	IEqualityOperators<MonitorHandle, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<MonitorHandle, nuint, bool>, IEquatable<nuint>,
+    IEqualityOperators<MonitorHandle, nint, bool>, IEquatable<nint>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<HMonitor>, ISpanParsable<HMonitor>, IUtf8SpanParsable<HMonitor>,
+	IParsable<MonitorHandle>, ISpanParsable<MonitorHandle>, IUtf8SpanParsable<MonitorHandle>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<HMonitor, HMonitor, bool>, IComparable<HMonitor>,
-	IComparisonOperators<HMonitor, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<HMonitor, nuint, bool>, IComparable<nuint>,
-    IComparisonOperators<HMonitor, nint, bool>, IComparable<nint>
+	IComparisonOperators<MonitorHandle, MonitorHandle, bool>, IComparable<MonitorHandle>,
+	IComparisonOperators<MonitorHandle, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<MonitorHandle, nuint, bool>, IComparable<nuint>,
+    IComparisonOperators<MonitorHandle, nint, bool>, IComparable<nint>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMonitor() => PointerValue = null;
+	public MonitorHandle() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMonitor(void* ptr) => PointerValue = ptr;
+	public MonitorHandle(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMonitor(nuint unsig) => UnsignedValue = unsig;
+	public MonitorHandle(nuint unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMonitor(nint sig) => SignedValue = sig;
+	public MonitorHandle(nint sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMonitor(Handle @base) => PointerValue = @base.PointerValue;
+	public MonitorHandle(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -69,7 +69,7 @@ public unsafe readonly struct HMonitor :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is HMonitor other)
+		if (obj is MonitorHandle other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -82,7 +82,7 @@ public unsafe readonly struct HMonitor :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HMonitor other) => this == other;
+	public readonly bool Equals(MonitorHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,29 +93,29 @@ public unsafe readonly struct HMonitor :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMonitor a, HMonitor b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(MonitorHandle a, MonitorHandle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMonitor a, HMonitor b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(MonitorHandle a, MonitorHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMonitor a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(MonitorHandle a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMonitor a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(MonitorHandle a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMonitor a, void* b) => a.PointerValue == b;
+	public static bool operator ==(MonitorHandle a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMonitor a, void* b) => a.PointerValue != b;
+	public static bool operator !=(MonitorHandle a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMonitor a, nuint b) => a.UnsignedValue == b;
+	public static bool operator ==(MonitorHandle a, nuint b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMonitor a, nuint b) => a.UnsignedValue != b;
+	public static bool operator !=(MonitorHandle a, nuint b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMonitor a, nint b) => a.SignedValue == b;
+	public static bool operator ==(MonitorHandle a, nint b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMonitor a, nint b) => a.SignedValue != b;
+	public static bool operator !=(MonitorHandle a, nint b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -128,7 +128,7 @@ public unsafe readonly struct HMonitor :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is HMonitor other)
+		if (obj is MonitorHandle other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -141,7 +141,7 @@ public unsafe readonly struct HMonitor :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HMonitor other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(MonitorHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,49 +152,49 @@ public unsafe readonly struct HMonitor :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((nuint)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMonitor a, HMonitor b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(MonitorHandle a, MonitorHandle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMonitor a, HMonitor b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(MonitorHandle a, MonitorHandle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMonitor a, HMonitor b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(MonitorHandle a, MonitorHandle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMonitor a, HMonitor b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(MonitorHandle a, MonitorHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMonitor a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(MonitorHandle a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMonitor a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(MonitorHandle a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMonitor a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(MonitorHandle a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMonitor a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(MonitorHandle a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMonitor a, void* b) => a.PointerValue < b;
+	public static bool operator <(MonitorHandle a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMonitor a, void* b) => a.PointerValue > b;
+	public static bool operator >(MonitorHandle a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMonitor a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(MonitorHandle a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMonitor a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(MonitorHandle a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMonitor a, nuint b) => a.UnsignedValue < b;
+	public static bool operator <(MonitorHandle a, nuint b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMonitor a, nuint b) => a.UnsignedValue > b;
+	public static bool operator >(MonitorHandle a, nuint b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMonitor a, nuint b) => a.UnsignedValue <= b;
+	public static bool operator <=(MonitorHandle a, nuint b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMonitor a, nuint b) => a.UnsignedValue >= b;
+	public static bool operator >=(MonitorHandle a, nuint b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMonitor a, nint b) => a.SignedValue < b;
+	public static bool operator <(MonitorHandle a, nint b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMonitor a, nint b) => a.SignedValue > b;
+	public static bool operator >(MonitorHandle a, nint b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMonitor a, nint b) => a.SignedValue <= b;
+	public static bool operator <=(MonitorHandle a, nint b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMonitor a, nint b) => a.SignedValue >= b;
+	public static bool operator >=(MonitorHandle a, nint b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly struct HMonitor :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HMonitor Parse(string s, IFormatProvider? provider = null) => (HMonitor)nuint.Parse(s, provider);
+    public static MonitorHandle Parse(string s, IFormatProvider? provider = null) => (MonitorHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out HMonitor result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out MonitorHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HMonitor, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<MonitorHandle, nuint>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HMonitor Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (HMonitor)nuint.Parse(s, provider);
+    public static MonitorHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (MonitorHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out HMonitor result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out MonitorHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HMonitor, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<MonitorHandle, nuint>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static HMonitor Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (HMonitor)nuint.Parse(s, provider);
+    public static MonitorHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (MonitorHandle)nuint.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out HMonitor result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out MonitorHandle result)
     {
         Unsafe.SkipInit(out result);
-        return nuint.TryParse(s, provider, out Unsafe.As<HMonitor, nuint>(ref result));
+        return nuint.TryParse(s, provider, out Unsafe.As<MonitorHandle, nuint>(ref result));
     }
 
 	#endregion
@@ -246,22 +246,22 @@ public unsafe readonly struct HMonitor :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HMonitor(Handle @base) => new(@base);
+	public static explicit operator MonitorHandle(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HMonitor(void* ptr) => new(ptr);
+    public static explicit operator MonitorHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HMonitor(nuint unsig) => new(unsig);
+    public static explicit operator MonitorHandle(nuint unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator HMonitor(nint sig) => new(sig);
+    public static explicit operator MonitorHandle(nint sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(HMonitor self) => new(self.PointerValue);
+	public static implicit operator Handle(MonitorHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(HMonitor h) => h.PointerValue;
+    public static explicit operator void*(MonitorHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nuint(HMonitor h) => h.UnsignedValue;
+    public static explicit operator nuint(MonitorHandle h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator nint(HMonitor h) => h.SignedValue;
+    public static explicit operator nint(MonitorHandle h) => h.SignedValue;
 
 	#endregion
 }

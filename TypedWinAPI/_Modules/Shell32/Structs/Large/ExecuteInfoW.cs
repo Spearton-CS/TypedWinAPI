@@ -5,20 +5,20 @@ unsafe partial struct ExecuteInfoW
     public ExecuteInfoW() => this.cbSize = 120;
     public ExecuteInfoW(
         ExecuteMask fMask,
-        User32.HWND hwnd,
+        User32.WindowHandle hwnd,
         char* lpVerb,
         char* lpFile,
         char* lpParameters,
         char* lpDirectory,
         User32.ShowWindowCommand nShow,
-        HInstance hInstApp,
+        InstanceHandle hInstApp,
         SHItemID* lpIDList,
         char* lpClass,
-        HKey hKeyClass,
+        KeyHandle hKeyClass,
         User32.HotKey dwHotKey,
-        User32.HIcon hIcon,
-        SHCore.HMonitor hMonitor,
-        HProcess hProcess)
+        User32.IconHandle hIcon,
+        SHCore.MonitorHandle hMonitor,
+        ProcessHandle hProcess)
     {
         this.cbSize = 120;
         this.fMask = fMask;

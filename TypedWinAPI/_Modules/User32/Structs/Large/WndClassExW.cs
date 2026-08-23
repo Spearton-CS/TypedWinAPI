@@ -5,16 +5,16 @@ unsafe partial struct WndClassExW
     public WndClassExW() => this.cbSize = 80;
     public WndClassExW(
         ClassStyles style,
-        delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc,
+        delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, WParam, LParam, LResult> lpfnWndProc,
         int cbClsExtra,
         int cbWndExtra,
-        HInstance hInstance,
-        HIcon hIcon,
-        HCursor hCursor,
+        InstanceHandle hInstance,
+        IconHandle hIcon,
+        CursorHandle hCursor,
         Handle hbrBackground,
         char* lpszMenuName,
         char* lpszClassName,
-        HIcon hIconSm)
+        IconHandle hIconSm)
     {
         this.cbSize = 80;
         this.style = style;

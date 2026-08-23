@@ -21,7 +21,7 @@
 		StructFlags.ReadOnly | StructFlags.ConstructorOverride,
 		new Field("cbSize", "uint", 0, 4, true),
 		new Field("dwFlags", "TrackMouseEventFlags", 4, 4, true),
-		new Field("hwndTrack", "HWND", 8, 8, true),
+		new Field("hwndTrack", "WindowHandle", 8, 8, true),
 		new Field("dwHoverTime", "uint", 16, 4, true)),
 	new Struct(
 		"MinMaxInfo",
@@ -38,7 +38,7 @@
 		null,
 		40,
 		StructFlags.None,
-		new Field("hwnd", "HWND", 0, 8, false),
+		new Field("hwnd", "WindowHandle", 0, 8, false),
 		new Field("message", "uint", 8, 4, false),
 		new Field("wParam", "WParam", 12, 8, false),
 		new Field("lParam", "LParam", 20, 8, false),
@@ -53,8 +53,8 @@
 		new Field("iContextType", "HelpInfoContextType", 4, 4, false),
 		new Field("iCtrlId", "int", 8, 4, false),
 		new Field("hItemHandle", "Handle", 16, 8, false),
-		new Field("hItemHWND", "HWND", 16, 8, false),
-		new Field("hItemHMenu", "HMenu", 16, 8, false),
+		new Field("hItemHWND", "WindowHandle", 16, 8, false),
+		new Field("hItemHMenu", "MenuHandle", 16, 8, false),
 		new Field("dwContextId", "nuint", 24, 8, false),
 		new Field("mousePos", "Point", 32, 8, false)));
 

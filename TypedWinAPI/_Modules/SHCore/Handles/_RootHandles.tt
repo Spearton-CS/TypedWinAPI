@@ -9,7 +9,7 @@
 
 	Generate(
 	new Handle(
-		"HMonitor", null,
+		"MonitorHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

@@ -10,9 +10,9 @@ public static unsafe partial class MSimg32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool4 AlphaBlend(
-        GDI32.HDC hdcDest,
+        DeviceContextHandle hdcDest,
         int xDest, int yDest, int wDest, int hDest,
-        GDI32.HDC hdcSrc,
+        DeviceContextHandle hdcSrc,
         int xSrc, int ySrc, int wSrc, int hSrc,
         BlendFunction blendFunction);
 

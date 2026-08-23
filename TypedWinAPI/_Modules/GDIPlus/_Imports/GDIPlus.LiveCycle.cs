@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.GDI32;
+
 namespace TypedWinAPI.GDIPlus;
 
 unsafe partial class GDIPlus
@@ -7,60 +9,60 @@ unsafe partial class GDIPlus
     #region Create
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateFromHDC")]
-    public static partial Status CreateFromHDC(GDI32.HDC hdc, out HGraphics graphics);
+    public static partial Status CreateFromHDC(DeviceContextHandle hdc, out GraphicsHandle graphics);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateBitmapFromHBITMAP")]
-    public static partial Status CreateBitmapFromHBITMAP(GDI32.HBitmap hbm, GDI32.HPalette hpal, out HBitmap bitmap);
+    public static partial Status CreateBitmapFrom(GDI32.BitmapHandle hbm, GDI32.PaletteHandle hpal, out BitmapHandle bitmap);
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateBitmapFromScan0")]
-    public static partial Status CreateBitmapFromScan(
+    public static partial Status CreateBitmapFrom(
         int width, int height,
         int stride, PixelFormat format,
-        byte* scan0, out HBitmap bitmap);
+        byte* scan0, out BitmapHandle bitmap);
 
     /// <summary> Creates a pen object with a specified color and width. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreatePen1")]
-    public static partial Status CreatePen(Color color, float width, Unit unit, out HPen pen);
+    public static partial Status CreatePen(Color color, float width, Unit unit, out PenHandle pen);
 
     /// <summary> Creates a solid color brush. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateSolidFill")]
-    public static partial Status CreateSolidBrush(Color color, out HBrush brush);
+    public static partial Status CreateSolidBrush(Color color, out BrushHandle brush);
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateLineBrushI")]
     public static partial Status CreateLineBrush(
         in Point pt1, in Point pt2,
         Color color1, Color color2,
-        WrapMode wrapMode, out HBrush brush);
+        WrapMode wrapMode, out BrushHandle brush);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateFontFamilyFromName")]
-    public static partial Status CreateFontFamilyFromName(char* name, HFontCollection fontCollection, out HFontFamily fontFamily);
+    public static partial Status CreateFontFamilyFromName(char* name, FontCollectionHandle fontCollection, out FontFamilyHandle fontFamily);
 #if ManagedStrings
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateFontFamilyFromName", StringMarshalling = StringMarshalling.Utf16)]
-    public static partial Status CreateFontFamilyFromName(string name, HFontCollection fontCollection, out HFontFamily fontFamily);
+    public static partial Status CreateFontFamilyFromName(string name, FontCollectionHandle fontCollection, out FontFamilyHandle fontFamily);
 #endif
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateFont")]
     public static partial Status CreateFont(
-        HFontFamily fontFamily,
+        FontFamilyHandle fontFamily,
         float emSize, FontStyle style, Unit unit,
-        out HFont font);
+        out FontHandle font);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreatePath")]
-    public static partial Status CreatePath(FillMode fillMode, out HPath path);
+    public static partial Status CreatePath(FillMode fillMode, out PathHandle path);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateStringFormat")]
-    public static partial Status CreateStringFormat(StringFormatAttributes formatAttributes, Kernel32.LanguageId language, out HStringFormat format);
+    public static partial Status CreateStringFormat(StringFormatAttributes formatAttributes, Kernel32.LanguageId language, out StringFormatHandle format);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipCreateMatrix")]
-    public static partial Status CreateMatrix(out HMatrix matrix);
+    public static partial Status CreateMatrix(out MatrixHandle matrix);
 
     #endregion
 
     #region Load
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipLoadImageFromFile")]
-    public static partial Status LoadImageFromFile(char* filename, out HImage image);
+    public static partial Status LoadImageFromFile(char* filename, out ImageHandle image);
 #if ManagedStrings
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipLoadImageFromFile", StringMarshalling = StringMarshalling.Utf16)]
-    public static partial Status LoadImageFromFile(string filename, out HImage image);
+    public static partial Status LoadImageFromFile(string filename, out ImageHandle image);
 #endif
 
 #endregion
@@ -68,37 +70,37 @@ unsafe partial class GDIPlus
     #region Delete
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteGraphics")]
-    public static partial Status DeleteGraphics(HGraphics graphics);
+    public static partial Status DeleteGraphics(GraphicsHandle graphics);
 
     /// <summary> Cleans up the pen object and releases its native memory. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeletePen")]
-    public static partial Status DeletePen(HPen pen);
+    public static partial Status DeletePen(PenHandle pen);
 
     /// <summary> Cleans up the brush object. </summary>
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteBrush")]
-    public static partial Status DeleteBrush(HBrush brush);
+    public static partial Status DeleteBrush(BrushHandle brush);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteFont")]
-    public static partial Status DeleteFont(HFont font);
+    public static partial Status DeleteFont(FontHandle font);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteFontFamily")]
-    public static partial Status DeleteFontFamily(HFontFamily fontFamily);
+    public static partial Status DeleteFontFamily(FontFamilyHandle fontFamily);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeletePath")]
-    public static partial Status DeletePath(HPath path);
+    public static partial Status DeletePath(PathHandle path);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteStringFormat")]
-    public static partial Status DeleteStringFormat(HStringFormat format);
+    public static partial Status DeleteStringFormat(StringFormatHandle format);
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDeleteMatrix")]
-    public static partial Status DeleteMatrix(HMatrix matrix);
+    public static partial Status DeleteMatrix(MatrixHandle matrix);
 
     #endregion
 
     #region Dispose
 
     [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipDisposeImage")]
-    public static partial Status DisposeImage(HImage image);
+    public static partial Status DisposeImage(ImageHandle image);
 
     #endregion
 }

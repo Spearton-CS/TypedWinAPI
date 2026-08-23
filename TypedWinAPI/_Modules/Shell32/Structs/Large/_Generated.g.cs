@@ -20,7 +20,7 @@ public unsafe partial struct ExecuteInfoW
 
 	[FieldOffset(8)] public ExecuteMask fMask;
 
-	[FieldOffset(16)] public User32.HWND hwnd;
+	[FieldOffset(16)] public User32.WindowHandle hwnd;
 
 	[FieldOffset(24)] public char* lpVerb;
 
@@ -32,21 +32,21 @@ public unsafe partial struct ExecuteInfoW
 
 	[FieldOffset(56)] public User32.ShowWindowCommand nShow;
 
-	[FieldOffset(64)] public HInstance hInstApp;
+	[FieldOffset(64)] public InstanceHandle hInstApp;
 
 	[FieldOffset(72)] public SHItemID* lpIDList;
 
 	[FieldOffset(80)] public char* lpClass;
 
-	[FieldOffset(88)] public HKey hKeyClass;
+	[FieldOffset(88)] public KeyHandle hKeyClass;
 
 	[FieldOffset(96)] public User32.HotKey dwHotKey;
 
-	[FieldOffset(104)] public User32.HIcon hIcon;
+	[FieldOffset(104)] public User32.IconHandle hIcon;
 
-	[FieldOffset(104)] public SHCore.HMonitor hMonitor;
+	[FieldOffset(104)] public SHCore.MonitorHandle hMonitor;
 
-	[FieldOffset(112)] public HProcess hProcess;
+	[FieldOffset(112)] public ProcessHandle hProcess;
 
 	#endregion
 

@@ -30,7 +30,7 @@ public static unsafe partial class SHCore
     /// <param name="dpiY">Receives the vertical DPI value.</param>
     /// <returns>An HRESULT value: S_OK on success; otherwise an error code.</returns>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial HResult GetDpiForMonitor(HMonitor hmon, MonitorDpiType dpiType, out uint dpiX, out uint dpiY);
+    public static partial HResult GetDpiForMonitor(MonitorHandle hmon, MonitorDpiType dpiType, out uint dpiX, out uint dpiY);
 
     #endregion
 }

@@ -8,45 +8,45 @@ using System.Numerics;
 namespace TypedWinAPI.User32;
 
 /// <summary>
-/// Struct over <see cref="ushort"/>, or <see cref="ushort"/> or <see langword="void"/>*. Abstraction over Win32 ATOM
+/// Struct over <see cref="ushort"/>, or <see cref="ushort"/> or <see langword="void"/>*. Abstraction over Win32 Atom
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 2),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X4\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct ATOM :
-	IEqualityOperators<ATOM, ATOM, bool>, IEquatable<ATOM>,
-	IEqualityOperators<ATOM, Handle16, bool>, IEquatable<Handle16>,
-    IEqualityOperators<ATOM, ushort, bool>, IEquatable<ushort>,
-    IEqualityOperators<ATOM, short, bool>, IEquatable<short>,
+public unsafe readonly struct Atom :
+	IEqualityOperators<Atom, Atom, bool>, IEquatable<Atom>,
+	IEqualityOperators<Atom, Handle16, bool>, IEquatable<Handle16>,
+    IEqualityOperators<Atom, ushort, bool>, IEquatable<ushort>,
+    IEqualityOperators<Atom, short, bool>, IEquatable<short>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<ATOM>, ISpanParsable<ATOM>, IUtf8SpanParsable<ATOM>,
+	IParsable<Atom>, ISpanParsable<Atom>, IUtf8SpanParsable<Atom>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<ATOM, ATOM, bool>, IComparable<ATOM>,
-	IComparisonOperators<ATOM, Handle16, bool>, IComparable<Handle16>,
-    IComparisonOperators<ATOM, ushort, bool>, IComparable<ushort>,
-    IComparisonOperators<ATOM, short, bool>, IComparable<short>
+	IComparisonOperators<Atom, Atom, bool>, IComparable<Atom>,
+	IComparisonOperators<Atom, Handle16, bool>, IComparable<Handle16>,
+    IComparisonOperators<Atom, ushort, bool>, IComparable<ushort>,
+    IComparisonOperators<Atom, short, bool>, IComparable<short>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ATOM() => UnsignedValue = 0;
+	public Atom() => UnsignedValue = 0;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ATOM(ushort unsig) => UnsignedValue = unsig;
+	public Atom(ushort unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ATOM(short sig) => SignedValue = sig;
+	public Atom(short sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ATOM(Handle16 @base) => UnsignedValue = @base.UnsignedValue;
+	public Atom(Handle16 @base) => UnsignedValue = @base.UnsignedValue;
 
 	#endregion
 
@@ -64,7 +64,7 @@ public unsafe readonly struct ATOM :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is ATOM other)
+		if (obj is Atom other)
 			return this == other;
 		else if (obj is Handle16 @Handle16)
 			return this == @Handle16;
@@ -77,7 +77,7 @@ public unsafe readonly struct ATOM :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ATOM other) => this == other;
+	public readonly bool Equals(Atom other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle16 other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -86,24 +86,24 @@ public unsafe readonly struct ATOM :
 	public readonly bool Equals(short other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ATOM a, ATOM b) => a.UnsignedValue == b.UnsignedValue;
+	public static bool operator ==(Atom a, Atom b) => a.UnsignedValue == b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ATOM a, ATOM b) => a.UnsignedValue != b.UnsignedValue;
+	public static bool operator !=(Atom a, Atom b) => a.UnsignedValue != b.UnsignedValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ATOM a, Handle16 b) => a.UnsignedValue == b.UnsignedValue;
+	public static bool operator ==(Atom a, Handle16 b) => a.UnsignedValue == b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ATOM a, Handle16 b) => a.UnsignedValue != b.UnsignedValue;
+	public static bool operator !=(Atom a, Handle16 b) => a.UnsignedValue != b.UnsignedValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ATOM a, ushort b) => a.UnsignedValue == b;
+	public static bool operator ==(Atom a, ushort b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ATOM a, ushort b) => a.UnsignedValue != b;
+	public static bool operator !=(Atom a, ushort b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ATOM a, short b) => a.SignedValue == b;
+	public static bool operator ==(Atom a, short b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ATOM a, short b) => a.SignedValue != b;
+	public static bool operator !=(Atom a, short b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -116,7 +116,7 @@ public unsafe readonly struct ATOM :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is ATOM other)
+		if (obj is Atom other)
 			return CompareTo(other);
 		else if (obj is Handle16 @Handle16)
 			return CompareTo(@Handle16);
@@ -129,7 +129,7 @@ public unsafe readonly struct ATOM :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(ATOM other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(Atom other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle16 other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -138,40 +138,40 @@ public unsafe readonly struct ATOM :
 	public readonly int CompareTo(short other) => SignedValue.CompareTo(other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ATOM a, ATOM b) => a.UnsignedValue < b.UnsignedValue;
+	public static bool operator <(Atom a, Atom b) => a.UnsignedValue < b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ATOM a, ATOM b) => a.UnsignedValue > b.UnsignedValue;
+	public static bool operator >(Atom a, Atom b) => a.UnsignedValue > b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ATOM a, ATOM b) => a.UnsignedValue <= b.UnsignedValue;
+	public static bool operator <=(Atom a, Atom b) => a.UnsignedValue <= b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ATOM a, ATOM b) => a.UnsignedValue >= b.UnsignedValue;
+	public static bool operator >=(Atom a, Atom b) => a.UnsignedValue >= b.UnsignedValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ATOM a, Handle16 b) => a.UnsignedValue < b.UnsignedValue;
+	public static bool operator <(Atom a, Handle16 b) => a.UnsignedValue < b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ATOM a, Handle16 b) => a.UnsignedValue > b.UnsignedValue;
+	public static bool operator >(Atom a, Handle16 b) => a.UnsignedValue > b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ATOM a, Handle16 b) => a.UnsignedValue <= b.UnsignedValue;
+	public static bool operator <=(Atom a, Handle16 b) => a.UnsignedValue <= b.UnsignedValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ATOM a, Handle16 b) => a.UnsignedValue >= b.UnsignedValue;
+	public static bool operator >=(Atom a, Handle16 b) => a.UnsignedValue >= b.UnsignedValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ATOM a, ushort b) => a.UnsignedValue < b;
+	public static bool operator <(Atom a, ushort b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ATOM a, ushort b) => a.UnsignedValue > b;
+	public static bool operator >(Atom a, ushort b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ATOM a, ushort b) => a.UnsignedValue <= b;
+	public static bool operator <=(Atom a, ushort b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ATOM a, ushort b) => a.UnsignedValue >= b;
+	public static bool operator >=(Atom a, ushort b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ATOM a, short b) => a.SignedValue < b;
+	public static bool operator <(Atom a, short b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ATOM a, short b) => a.SignedValue > b;
+	public static bool operator >(Atom a, short b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ATOM a, short b) => a.SignedValue <= b;
+	public static bool operator <=(Atom a, short b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ATOM a, short b) => a.SignedValue >= b;
+	public static bool operator >=(Atom a, short b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -191,30 +191,30 @@ public unsafe readonly struct ATOM :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ATOM Parse(string s, IFormatProvider? provider = null) => (ATOM)ushort.Parse(s, provider);
+    public static Atom Parse(string s, IFormatProvider? provider = null) => (Atom)ushort.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out ATOM result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out Atom result)
     {
         Unsafe.SkipInit(out result);
-        return ushort.TryParse(s, provider, out Unsafe.As<ATOM, ushort>(ref result));
+        return ushort.TryParse(s, provider, out Unsafe.As<Atom, ushort>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ATOM Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ATOM)ushort.Parse(s, provider);
+    public static Atom Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (Atom)ushort.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out ATOM result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out Atom result)
     {
         Unsafe.SkipInit(out result);
-        return ushort.TryParse(s, provider, out Unsafe.As<ATOM, ushort>(ref result));
+        return ushort.TryParse(s, provider, out Unsafe.As<Atom, ushort>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ATOM Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ATOM)ushort.Parse(s, provider);
+    public static Atom Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (Atom)ushort.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out ATOM result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out Atom result)
     {
         Unsafe.SkipInit(out result);
-        return ushort.TryParse(s, provider, out Unsafe.As<ATOM, ushort>(ref result));
+        return ushort.TryParse(s, provider, out Unsafe.As<Atom, ushort>(ref result));
     }
 
 	#endregion
@@ -223,22 +223,22 @@ public unsafe readonly struct ATOM :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator ATOM(Handle16 @base) => new(@base);
+	public static explicit operator Atom(Handle16 @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ATOM(void* ptr) => new((ushort)ptr);
+    public static explicit operator Atom(void* ptr) => new((ushort)ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ATOM(ushort unsig) => new(unsig);
+    public static explicit operator Atom(ushort unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ATOM(short sig) => new(sig);
+    public static explicit operator Atom(short sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle16(ATOM self) => new(self.UnsignedValue);
+	public static implicit operator Handle16(Atom self) => new(self.UnsignedValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(ATOM h) => (void*)h.UnsignedValue;
+    public static explicit operator void*(Atom h) => (void*)h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ushort(ATOM h) => h.UnsignedValue;
+    public static explicit operator ushort(Atom h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator short(ATOM h) => h.SignedValue;
+    public static explicit operator short(Atom h) => h.SignedValue;
 
 	#endregion
 }

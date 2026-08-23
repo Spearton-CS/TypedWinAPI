@@ -18,7 +18,7 @@ unsafe partial class User32
     #region DPI (Windows 10 and 11 only)
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial uint GetDpiForWindow(HWND hwnd);
+    public static partial uint GetDpiForWindow(WindowHandle hwnd);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool4 SetProcessDpiAwarenessContext(DpiAwarenessContext value);

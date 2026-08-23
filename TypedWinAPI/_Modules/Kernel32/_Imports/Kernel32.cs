@@ -17,14 +17,14 @@ public static unsafe partial class Kernel32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool4 DeviceIoControl(
-        HDevice hDevice, DeviceIoControlCode dwIoControlCode,
+        DeviceHandle hDevice, DeviceIoControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Bool4 DeviceIoControl(
-    HDevice hDevice, DiskControlCode dwIoControlCode,
+    DeviceHandle hDevice, DiskControlCode dwIoControlCode,
     void* lpInBuffer, uint nInBufferSize,
     void* lpOutBuffer, uint nOutBufferSize,
     out uint lpBytesReturned, void* lpOverlapped)
@@ -34,7 +34,7 @@ public static unsafe partial class Kernel32
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Bool4 DeviceIoControl(
-        HDevice hDevice, FsControlCode dwIoControlCode,
+        DeviceHandle hDevice, FsControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped)
@@ -44,7 +44,7 @@ public static unsafe partial class Kernel32
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Bool4 DeviceIoControl(
-        HDevice hDevice, MountMgrControlCode dwIoControlCode,
+        DeviceHandle hDevice, MountMgrControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped)
@@ -54,7 +54,7 @@ public static unsafe partial class Kernel32
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Bool4 DeviceIoControl(
-        HDevice hDevice, StorageControlCode dwIoControlCode,
+        DeviceHandle hDevice, StorageControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped)
@@ -64,7 +64,7 @@ public static unsafe partial class Kernel32
             out lpBytesReturned, lpOverlapped);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Bool4 DeviceIoControl(
-        HDevice hDevice, VideoControlCode dwIoControlCode,
+        DeviceHandle hDevice, VideoControlCode dwIoControlCode,
         void* lpInBuffer, uint nInBufferSize,
         void* lpOutBuffer, uint nOutBufferSize,
         out uint lpBytesReturned, void* lpOverlapped)
@@ -81,15 +81,15 @@ public static unsafe partial class Kernel32
     /// </summary>
     /// <param name="lpModuleName">The name of the loaded module (either a .dll or .exe file).</param>
     /// <returns>A <see cref="Handle"/> to the module, or a null handle if the function fails.</returns>
-    [LibraryImport(Kernel32.DLL, SetLastError = true)]
-    public static partial HModule GetModuleHandleW(char* lpModuleName);
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial ModuleHandle GetModuleHandleW(char* lpModuleName);
 #if ManagedStrings
     /// <summary>
     /// Retrieves a module handle for the specified module using a managed string.
     /// </summary>
     /// <param name="lpModuleName">The name of the loaded module.</param>
     /// <returns>A <see cref="Handle"/> to the module.</returns>
-    [LibraryImport(Kernel32.DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    public static partial HModule GetModuleHandleW(string lpModuleName);
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial ModuleHandle GetModuleHandleW(string lpModuleName);
 #endif
 }

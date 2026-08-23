@@ -9,16 +9,16 @@
 
 	Generate(
 	new Handle(
-		"HWND", null,
+		"WindowHandle", null,
 		["Handle"]),
 	new Handle(
-		"HMenu", null,
+		"MenuHandle", null,
 		["Handle"]),
 	new Handle(
-		"HCursor", null,
+		"CursorHandle", null,
 		["Handle"]),
 	new Handle(
-		"HIcon", null,
+		"IconHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

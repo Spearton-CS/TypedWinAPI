@@ -8,12 +8,13 @@
 	BeforeGenerate("TypedWinAPI");
 
 	Generate(
-	new Handle("HModule", "Handle to loaded module (.DLL or .EXE)", ["Handle"]),
-	new Handle("HInstance", "Handle to loaded instance (main .EXE)", ["HModule", "Handle"]),
-	new Handle("HGlobal", "Handle to global heap", ["Handle"]),
-	new Handle("HLocal", "Handle to local heap", ["Handle"]),
-	new Handle("HKey", "Handle to registry key", ["Handle"]),
-	new Handle("HRsrc", "Handle to resource of module", ["Handle"])
+	new Handle("ModuleHandle", "Handle to loaded module (.DLL or .EXE)", ["Handle"]),
+	new Handle("InstanceHandle", "Handle to loaded instance (main .EXE)", ["ModuleHandle", "Handle"]),
+	new Handle("GlobalHeapHandle", "Handle to global heap", ["Handle"]),
+	new Handle("LocalHeapHandle", "Handle to local heap", ["Handle"]),
+	new Handle("KeyHandle", "Handle to registry key", ["Handle"]),
+	new Handle("ResourceHandle", "Handle to resource of module", ["Handle"]),
+	new Handle("DeviceContextHandle", null, ["Handle"])
 	);
 
 	AfterGenerate();

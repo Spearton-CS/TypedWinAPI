@@ -4,8 +4,8 @@ unsafe partial struct MsgBoxParamsW
 {
     public MsgBoxParamsW() => this.cbSize = 68;
     public MsgBoxParamsW(
-        HWND hwndOwner,
-        HInstance hInstance,
+        WindowHandle hwndOwner,
+        InstanceHandle hInstance,
         char* lpszText,
         char* lpszCaption,
         MessageBoxStyle dwStyle,
