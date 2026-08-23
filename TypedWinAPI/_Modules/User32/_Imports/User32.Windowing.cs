@@ -7,23 +7,23 @@ unsafe partial class User32
     #region Registration and unregistration
 
     /// <summary> Registers a window class for subsequent use in calls to the CreateWindowExW function. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial Atom RegisterClassExW(in WndClassExW classEx);
+    [LibraryImport(DLL, EntryPoint = "RegisterClassExW", SetLastError = true)]
+    public static partial Atom RegisterClass(in WndClassExW classEx);
 
     #endregion
 
     #region Creation
 
     /// <summary> Creates an overlapped, pop-up, or child window with an extended window style. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial WindowHandle CreateWindowExW(
+    [LibraryImport(DLL, EntryPoint = "CreateWindowExW", SetLastError = true)]
+    public static partial WindowHandle CreateWindow(
         WindowExStyles exStyle, char* classNamePointer, char* windowNamePointer, WindowStyles style,
         int x, int y, int width, int height, WindowHandle parentHWND, MenuHandle menuHandle, InstanceHandle instanceHandle, void* paramPointer);
 
 #if ManagedStrings
     /// <summary> Creates a window using managed strings for class and window names. </summary>
-    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    public static partial WindowHandle CreateWindowExW(
+    [LibraryImport(DLL, EntryPoint = "CreateWindowExW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial WindowHandle CreateWindow(
         WindowExStyles exStyle, string? classNameString, string? windowNameString, WindowStyles style,
         int x, int y, int width, int height, WindowHandle parentHWND, MenuHandle menuHandle, InstanceHandle instanceHandle, void* paramPointer);
 #endif
@@ -41,32 +41,32 @@ unsafe partial class User32
     #region WndProc
 
     /// <summary> Calls the default window procedure to provide default processing for any window messages. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial SignedResult64 DefWindowProcW(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
+    [LibraryImport(DLL, EntryPoint = "DefWindowProcW", SetLastError = true)]
+    public static partial SignedResult64 DefWindowProc(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
 
     /// <summary> Indicates to the system that a thread has made a request to terminate (quit). </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial void PostQuitMessage(int exitCode);
 
     /// <summary> Retrieves a message from the calling thread's message queue. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 GetMessageW(out MSG msgOut, WindowHandle hwnd, uint msgFilterMin, uint msgFilterMax);
+    [LibraryImport(DLL, EntryPoint = "GetMessageW", SetLastError = true)]
+    public static partial Bool32 GetMessage(out MSG msgOut, WindowHandle hwnd, uint msgFilterMin, uint msgFilterMax);
     /// <summary> Translates virtual-key messages into character messages. </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool32 TranslateMessage(in MSG msgIn);
     /// <summary> Dispatches a message to a window procedure. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial SignedResult64 DispatchMessageW(in MSG msgIn);
+    [LibraryImport(DLL, EntryPoint = "DispatchMessageW", SetLastError = true)]
+    public static partial SignedResult64 DispatchMessage(in MSG msgIn);
     /// <summary> Places (posts) a message in the message queue associated with the thread that created the specified window. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 PostMessageW(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
+    [LibraryImport(DLL, EntryPoint = "PostMessageW", SetLastError = true)]
+    public static partial Bool32 PostMessage(WindowHandle hwnd, WndProcMsgType msg, SignedParam64 wParam, UnsignedParam64 lParam);
 
     /// <summary> Retrieves information about the specified window. </summary>
-    [LibraryImport(DLL, SetLastError = true, EntryPoint = "GetWindowLongPtrW")]
-    public static partial void* GetWindowLongPtrW(WindowHandle hwnd, WindowLongIndex index);
+    [LibraryImport(DLL, EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
+    public static partial void* GetWindowLongPtr(WindowHandle hwnd, WindowLongIndex index);
     /// <summary> Changes an attribute of the specified window. </summary>
-    [LibraryImport(DLL, SetLastError = true, EntryPoint = "SetWindowLongPtrW")]
-    public static partial void* SetWindowLongPtrW(WindowHandle hwnd, WindowLongIndex index, long newLong);
+    [LibraryImport(DLL, EntryPoint = "SetWindowLongPtrW", SetLastError = true)]
+    public static partial void* SetWindowLongPtr(WindowHandle hwnd, WindowLongIndex index, long newLong);
 
     #endregion
 
@@ -94,34 +94,34 @@ unsafe partial class User32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool32 GetClientRect(WindowHandle hwnd, out Rectangle32 rectOut);
     /// <summary> Calculates the required size of the window rectangle, based on the desired client-rectangle size. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 AdjustWindowRectEx(ref Rectangle32 rectRef, WindowStyles style, Bool32 menuFlag, WindowExStyles exStyle);
+    [LibraryImport(DLL, EntryPoint = "AdjustWindowRectEx", SetLastError = true)]
+    public static partial Bool32 AdjustWindowRect(ref Rectangle32 rectRef, WindowStyles style, Bool32 menuFlag, WindowExStyles exStyle);
 
     #endregion
 
     #region Non-Client area
 
     /// <summary> Changes the text of the specified window's title bar (if it has one). </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial void SetWindowTextW(WindowHandle hwnd, char* textPointer);
+    [LibraryImport(DLL, EntryPoint = "SetWindowTextW", SetLastError = true)]
+    public static partial void SetWindowText(WindowHandle hwnd, char* textPointer);
 #if ManagedStrings
     /// <summary> Changes the window text using a managed string. </summary>
-    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    public static partial void SetWindowTextW(WindowHandle hwnd, string textString);
+    [LibraryImport(DLL, EntryPoint = "SetWindowTextW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial void SetWindowText(WindowHandle hwnd, string textString);
 #endif
 
     /// <summary> Copies the text of the specified window's title bar into a buffer. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial int GetWindowTextW(WindowHandle hwnd, char* stringPointer, int maxCount);
+    [LibraryImport(DLL, EntryPoint = "GetWindowTextW", SetLastError = true)]
+    public static partial int GetWindowText(WindowHandle hwnd, char* stringPointer, int maxCount);
 #if ManagedObjects
     /// <summary> Copies the window text into a managed char array. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial int GetWindowTextW(WindowHandle hwnd, [Out] char[] stringOut, int maxCount);
+    [LibraryImport(DLL, EntryPoint = "GetWindowTextW", SetLastError = true)]
+    public static partial int GetWindowText(WindowHandle hwnd, [Out] char[] stringOut, int maxCount);
 #endif
 
     /// <summary> Retrieves the length, in characters, of the specified window's title bar text. </summary>
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial int GetWindowTextLengthW(WindowHandle hwnd);
+    [LibraryImport(DLL, EntryPoint = "GetWindowTextLengthW", SetLastError = true)]
+    public static partial int GetWindowTextLength(WindowHandle hwnd);
 
     #endregion
 
@@ -144,11 +144,11 @@ unsafe partial class User32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial Bool32 EnumChildWindows(WindowHandle parentHWND, delegate* unmanaged[Fastcall]<WindowHandle, UnsignedParam64, Bool32> enumFuncPointer, UnsignedParam64 lParam);
 
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial WindowHandle FindWindowExW(WindowHandle parentHWND, WindowHandle childAfterHWND, char* className, char* windowText);
+    [LibraryImport(DLL, EntryPoint = "FindWindowExW", SetLastError = true)]
+    public static partial WindowHandle FindWindow(WindowHandle parentHWND, WindowHandle childAfterHWND, char* className, char* windowText);
 #if ManagedStrings
-    [LibraryImport(DLL, StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
-    public static partial WindowHandle FindWindowExW(WindowHandle parentHWND, WindowHandle childAfterHWND, string? className, string? windowText);
+    [LibraryImport(DLL, EntryPoint = "FindWindowExW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    public static partial WindowHandle FindWindow(WindowHandle parentHWND, WindowHandle childAfterHWND, string? className, string? windowText);
 #endif
 
     [LibraryImport(DLL, SetLastError = true)]
