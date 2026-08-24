@@ -4,9 +4,9 @@ namespace TypedWinAPI.GDIPlus;
 
 unsafe partial class GDIPlus
 {
-    [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipTranslateWorldTransform")]
+    [LibraryImport(DLL, EntryPoint = "GdipTranslateWorldTransform")]
     public static partial Status TranslateWorldTransform(GraphicsHandle graphics, float dx, float dy, MatrixOrder order);
 
-    [LibraryImport(DLL, SetLastError = true, EntryPoint = "GdipScaleWorldTransform")]
+    [LibraryImport(DLL, EntryPoint = "GdipScaleWorldTransform")]
     public static partial Status ScaleWorldTransform(GraphicsHandle graphics, float sx, float sy, MatrixOrder order);
 }

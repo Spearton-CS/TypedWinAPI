@@ -4,10 +4,10 @@ namespace TypedWinAPI.GDI32;
 
 unsafe partial class GDI32
 {
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial BitmapHandle CreateDIBSection(
+    [LibraryImport(DLL, EntryPoint = "CreateDIBSection", SetLastError = true)]
+    public static partial BitmapHandle CreateDeviceIndependentBitmapSection(
         DeviceContextHandle hdc,
-        ref BitmapInfoHeader pbmi,
+        in BitmapInfoHeader pbmi,
         DibIUsage iUsage,
         out byte* ppvBits,
         Handle hSection, uint dwOffset);
