@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace TypedWinAPI.GDI32;
 
@@ -44,9 +45,24 @@ unsafe partial class GDI32
 
     #endregion
 
-    [LibraryImport(DLL, SetLastError = true)]
-    public static partial ObjectHandle SelectObject(DeviceContextHandle hdc, Handle h);
+    [LibraryImport(DLL, EntryPoint = "SelectObject", SetLastError = true)]
+    private static partial ObjectHandle SelectObjectRaw(DeviceContextHandle hdc, ObjectHandle h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ObjectHandle SelectObject(DeviceContextHandle hdc, PenHandle pen)
+        => SelectObjectRaw(hdc, pen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ObjectHandle SelectObject(DeviceContextHandle hdc, BrushHandle brush)
+        => SelectObjectRaw(hdc, brush);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ObjectHandle SelectObject(DeviceContextHandle hdc, FontHandle font)
+        => SelectObjectRaw(hdc, font);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ObjectHandle SelectObject(DeviceContextHandle hdc, BitmapHandle bmp)
+        => SelectObjectRaw(hdc, bmp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ObjectHandle SelectObject(DeviceContextHandle hdc, RegionHandle rgn)
+        => SelectObjectRaw(hdc, rgn);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial ObjectHandle GetStockObject(StockObjects i);
+    public static partial ObjectHandle GetStockObject(this StockObjects i);
 }

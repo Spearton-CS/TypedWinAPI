@@ -14,7 +14,7 @@ namespace TypedWinAPI.Shell32;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct ProcessHandle :
+public unsafe readonly partial struct ProcessHandle :
 	IEqualityOperators<ProcessHandle, ProcessHandle, bool>, IEquatable<ProcessHandle>,
 	IEqualityOperators<ProcessHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<ProcessHandle, ulong, bool>, IEquatable<ulong>,

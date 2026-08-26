@@ -14,7 +14,7 @@ namespace TypedWinAPI.SHCore;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct MonitorHandle :
+public unsafe readonly partial struct MonitorHandle :
 	IEqualityOperators<MonitorHandle, MonitorHandle, bool>, IEquatable<MonitorHandle>,
 	IEqualityOperators<MonitorHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<MonitorHandle, ulong, bool>, IEquatable<ulong>,

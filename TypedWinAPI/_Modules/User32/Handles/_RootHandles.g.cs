@@ -14,7 +14,7 @@ namespace TypedWinAPI.User32;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct WindowHandle :
+public unsafe readonly partial struct WindowHandle :
 	IEqualityOperators<WindowHandle, WindowHandle, bool>, IEquatable<WindowHandle>,
 	IEqualityOperators<WindowHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<WindowHandle, ulong, bool>, IEquatable<ulong>,
@@ -272,7 +272,7 @@ public unsafe readonly struct WindowHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct MenuHandle :
+public unsafe readonly partial struct MenuHandle :
 	IEqualityOperators<MenuHandle, MenuHandle, bool>, IEquatable<MenuHandle>,
 	IEqualityOperators<MenuHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<MenuHandle, ulong, bool>, IEquatable<ulong>,
@@ -530,7 +530,7 @@ public unsafe readonly struct MenuHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct CursorHandle :
+public unsafe readonly partial struct CursorHandle :
 	IEqualityOperators<CursorHandle, CursorHandle, bool>, IEquatable<CursorHandle>,
 	IEqualityOperators<CursorHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<CursorHandle, ulong, bool>, IEquatable<ulong>,
@@ -788,7 +788,7 @@ public unsafe readonly struct CursorHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct IconHandle :
+public unsafe readonly partial struct IconHandle :
 	IEqualityOperators<IconHandle, IconHandle, bool>, IEquatable<IconHandle>,
 	IEqualityOperators<IconHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<IconHandle, ulong, bool>, IEquatable<ulong>,

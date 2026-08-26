@@ -14,7 +14,7 @@ namespace TypedWinAPI.GDI32;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct RegionHandle :
+public unsafe readonly partial struct RegionHandle :
 	IEqualityOperators<RegionHandle, RegionHandle, bool>, IEquatable<RegionHandle>,
 	IEqualityOperators<RegionHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<RegionHandle, Handle, bool>, IEquatable<Handle>,
@@ -302,7 +302,7 @@ public unsafe readonly struct RegionHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct PenHandle :
+public unsafe readonly partial struct PenHandle :
 	IEqualityOperators<PenHandle, PenHandle, bool>, IEquatable<PenHandle>,
 	IEqualityOperators<PenHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<PenHandle, Handle, bool>, IEquatable<Handle>,
@@ -590,7 +590,7 @@ public unsafe readonly struct PenHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct PaletteHandle :
+public unsafe readonly partial struct PaletteHandle :
 	IEqualityOperators<PaletteHandle, PaletteHandle, bool>, IEquatable<PaletteHandle>,
 	IEqualityOperators<PaletteHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<PaletteHandle, Handle, bool>, IEquatable<Handle>,
@@ -878,7 +878,7 @@ public unsafe readonly struct PaletteHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct FontHandle :
+public unsafe readonly partial struct FontHandle :
 	IEqualityOperators<FontHandle, FontHandle, bool>, IEquatable<FontHandle>,
 	IEqualityOperators<FontHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<FontHandle, Handle, bool>, IEquatable<Handle>,
@@ -1166,7 +1166,7 @@ public unsafe readonly struct FontHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct BrushHandle :
+public unsafe readonly partial struct BrushHandle :
 	IEqualityOperators<BrushHandle, BrushHandle, bool>, IEquatable<BrushHandle>,
 	IEqualityOperators<BrushHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<BrushHandle, Handle, bool>, IEquatable<Handle>,
@@ -1454,7 +1454,7 @@ public unsafe readonly struct BrushHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct BitmapHandle :
+public unsafe readonly partial struct BitmapHandle :
 	IEqualityOperators<BitmapHandle, BitmapHandle, bool>, IEquatable<BitmapHandle>,
 	IEqualityOperators<BitmapHandle, ObjectHandle, bool>, IEquatable<ObjectHandle>,
 	IEqualityOperators<BitmapHandle, Handle, bool>, IEquatable<Handle>,

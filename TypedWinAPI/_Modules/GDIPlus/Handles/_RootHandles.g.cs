@@ -14,7 +14,7 @@ namespace TypedWinAPI.GDIPlus;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct SessionTokenHandle :
+public unsafe readonly partial struct SessionTokenHandle :
 	IEqualityOperators<SessionTokenHandle, SessionTokenHandle, bool>, IEquatable<SessionTokenHandle>,
 	IEqualityOperators<SessionTokenHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<SessionTokenHandle, ulong, bool>, IEquatable<ulong>,
@@ -272,7 +272,7 @@ public unsafe readonly struct SessionTokenHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct PenHandle :
+public unsafe readonly partial struct PenHandle :
 	IEqualityOperators<PenHandle, PenHandle, bool>, IEquatable<PenHandle>,
 	IEqualityOperators<PenHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<PenHandle, ulong, bool>, IEquatable<ulong>,
@@ -530,7 +530,7 @@ public unsafe readonly struct PenHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct PathHandle :
+public unsafe readonly partial struct PathHandle :
 	IEqualityOperators<PathHandle, PathHandle, bool>, IEquatable<PathHandle>,
 	IEqualityOperators<PathHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<PathHandle, ulong, bool>, IEquatable<ulong>,
@@ -788,7 +788,7 @@ public unsafe readonly struct PathHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct MatrixHandle :
+public unsafe readonly partial struct MatrixHandle :
 	IEqualityOperators<MatrixHandle, MatrixHandle, bool>, IEquatable<MatrixHandle>,
 	IEqualityOperators<MatrixHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<MatrixHandle, ulong, bool>, IEquatable<ulong>,
@@ -1046,7 +1046,7 @@ public unsafe readonly struct MatrixHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct GraphicsHandle :
+public unsafe readonly partial struct GraphicsHandle :
 	IEqualityOperators<GraphicsHandle, GraphicsHandle, bool>, IEquatable<GraphicsHandle>,
 	IEqualityOperators<GraphicsHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<GraphicsHandle, ulong, bool>, IEquatable<ulong>,
@@ -1304,7 +1304,7 @@ public unsafe readonly struct GraphicsHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct ImageHandle :
+public unsafe readonly partial struct ImageHandle :
 	IEqualityOperators<ImageHandle, ImageHandle, bool>, IEquatable<ImageHandle>,
 	IEqualityOperators<ImageHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<ImageHandle, ulong, bool>, IEquatable<ulong>,
@@ -1562,7 +1562,7 @@ public unsafe readonly struct ImageHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct StringFormatHandle :
+public unsafe readonly partial struct StringFormatHandle :
 	IEqualityOperators<StringFormatHandle, StringFormatHandle, bool>, IEquatable<StringFormatHandle>,
 	IEqualityOperators<StringFormatHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<StringFormatHandle, ulong, bool>, IEquatable<ulong>,
@@ -1820,7 +1820,7 @@ public unsafe readonly struct StringFormatHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct BrushHandle :
+public unsafe readonly partial struct BrushHandle :
 	IEqualityOperators<BrushHandle, BrushHandle, bool>, IEquatable<BrushHandle>,
 	IEqualityOperators<BrushHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<BrushHandle, ulong, bool>, IEquatable<ulong>,
@@ -2078,7 +2078,7 @@ public unsafe readonly struct BrushHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct FontFamilyHandle :
+public unsafe readonly partial struct FontFamilyHandle :
 	IEqualityOperators<FontFamilyHandle, FontFamilyHandle, bool>, IEquatable<FontFamilyHandle>,
 	IEqualityOperators<FontFamilyHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<FontFamilyHandle, ulong, bool>, IEquatable<ulong>,
@@ -2336,7 +2336,7 @@ public unsafe readonly struct FontFamilyHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct FontCollectionHandle :
+public unsafe readonly partial struct FontCollectionHandle :
 	IEqualityOperators<FontCollectionHandle, FontCollectionHandle, bool>, IEquatable<FontCollectionHandle>,
 	IEqualityOperators<FontCollectionHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<FontCollectionHandle, ulong, bool>, IEquatable<ulong>,
@@ -2594,7 +2594,7 @@ public unsafe readonly struct FontCollectionHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct FontHandle :
+public unsafe readonly partial struct FontHandle :
 	IEqualityOperators<FontHandle, FontHandle, bool>, IEquatable<FontHandle>,
 	IEqualityOperators<FontHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<FontHandle, ulong, bool>, IEquatable<ulong>,

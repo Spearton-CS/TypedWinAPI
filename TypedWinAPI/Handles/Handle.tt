@@ -16,7 +16,7 @@
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct <#= meta.Name #> :
+public unsafe readonly partial struct <#= meta.Name #> :
 	IEqualityOperators<<#= meta.Name #>, <#= meta.Name #>, bool>, IEquatable<<#= meta.Name #>>,
 <#+
 	foreach (string @base in meta.Base)

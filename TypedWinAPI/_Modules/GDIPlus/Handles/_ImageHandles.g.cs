@@ -14,7 +14,7 @@ namespace TypedWinAPI.GDIPlus;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct BitmapHandle :
+public unsafe readonly partial struct BitmapHandle :
 	IEqualityOperators<BitmapHandle, BitmapHandle, bool>, IEquatable<BitmapHandle>,
 	IEqualityOperators<BitmapHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<BitmapHandle, ulong, bool>, IEquatable<ulong>,

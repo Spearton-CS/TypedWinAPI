@@ -10,7 +10,10 @@
 	Generate(
 	new Handle(
 		"ObjectHandle", null,
-		["Handle"]));
+		["Handle"]),
+	new Handle(
+		"GraphicsHandle", null,
+		["DeviceContextHandle"]));
 
 	AfterGenerate();
 #>

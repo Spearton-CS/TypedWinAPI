@@ -14,7 +14,7 @@ namespace TypedWinAPI;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct ModuleHandle :
+public unsafe readonly partial struct ModuleHandle :
 	IEqualityOperators<ModuleHandle, ModuleHandle, bool>, IEquatable<ModuleHandle>,
 	IEqualityOperators<ModuleHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<ModuleHandle, ulong, bool>, IEquatable<ulong>,
@@ -272,7 +272,7 @@ public unsafe readonly struct ModuleHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct InstanceHandle :
+public unsafe readonly partial struct InstanceHandle :
 	IEqualityOperators<InstanceHandle, InstanceHandle, bool>, IEquatable<InstanceHandle>,
 	IEqualityOperators<InstanceHandle, ModuleHandle, bool>, IEquatable<ModuleHandle>,
 	IEqualityOperators<InstanceHandle, Handle, bool>, IEquatable<Handle>,
@@ -560,7 +560,7 @@ public unsafe readonly struct InstanceHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct GlobalHeapHandle :
+public unsafe readonly partial struct GlobalHeapHandle :
 	IEqualityOperators<GlobalHeapHandle, GlobalHeapHandle, bool>, IEquatable<GlobalHeapHandle>,
 	IEqualityOperators<GlobalHeapHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<GlobalHeapHandle, ulong, bool>, IEquatable<ulong>,
@@ -818,7 +818,7 @@ public unsafe readonly struct GlobalHeapHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct LocalHeapHandle :
+public unsafe readonly partial struct LocalHeapHandle :
 	IEqualityOperators<LocalHeapHandle, LocalHeapHandle, bool>, IEquatable<LocalHeapHandle>,
 	IEqualityOperators<LocalHeapHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<LocalHeapHandle, ulong, bool>, IEquatable<ulong>,
@@ -1076,7 +1076,7 @@ public unsafe readonly struct LocalHeapHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct KeyHandle :
+public unsafe readonly partial struct KeyHandle :
 	IEqualityOperators<KeyHandle, KeyHandle, bool>, IEquatable<KeyHandle>,
 	IEqualityOperators<KeyHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<KeyHandle, ulong, bool>, IEquatable<ulong>,
@@ -1334,7 +1334,7 @@ public unsafe readonly struct KeyHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct ResourceHandle :
+public unsafe readonly partial struct ResourceHandle :
 	IEqualityOperators<ResourceHandle, ResourceHandle, bool>, IEquatable<ResourceHandle>,
 	IEqualityOperators<ResourceHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<ResourceHandle, ulong, bool>, IEquatable<ulong>,
@@ -1592,7 +1592,7 @@ public unsafe readonly struct ResourceHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct DeviceContextHandle :
+public unsafe readonly partial struct DeviceContextHandle :
 	IEqualityOperators<DeviceContextHandle, DeviceContextHandle, bool>, IEquatable<DeviceContextHandle>,
 	IEqualityOperators<DeviceContextHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<DeviceContextHandle, ulong, bool>, IEquatable<ulong>,

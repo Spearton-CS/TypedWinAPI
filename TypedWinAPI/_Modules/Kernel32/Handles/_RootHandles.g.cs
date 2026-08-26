@@ -14,7 +14,7 @@ namespace TypedWinAPI.Kernel32;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct DeviceHandle :
+public unsafe readonly partial struct DeviceHandle :
 	IEqualityOperators<DeviceHandle, DeviceHandle, bool>, IEquatable<DeviceHandle>,
 	IEqualityOperators<DeviceHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<DeviceHandle, ulong, bool>, IEquatable<ulong>,
@@ -272,7 +272,7 @@ public unsafe readonly struct DeviceHandle :
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct FileHandle :
+public unsafe readonly partial struct FileHandle :
 	IEqualityOperators<FileHandle, FileHandle, bool>, IEquatable<FileHandle>,
 	IEqualityOperators<FileHandle, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<FileHandle, ulong, bool>, IEquatable<ulong>,

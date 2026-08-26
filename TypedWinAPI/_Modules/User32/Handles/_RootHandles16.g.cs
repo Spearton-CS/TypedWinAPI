@@ -14,7 +14,7 @@ namespace TypedWinAPI.User32;
 	DebuggerDisplay("{UnsignedValue.ToString(\"X4\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly struct Atom :
+public unsafe readonly partial struct Atom :
 	IEqualityOperators<Atom, Atom, bool>, IEquatable<Atom>,
 	IEqualityOperators<Atom, Handle16, bool>, IEquatable<Handle16>,
     IEqualityOperators<Atom, ushort, bool>, IEquatable<ushort>,
