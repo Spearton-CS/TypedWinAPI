@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace TypedWinAPI;
+namespace TypedWinAPI.GDI32;
 
 partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<ColorBGRX, ColorRGBX, bool>
 {
