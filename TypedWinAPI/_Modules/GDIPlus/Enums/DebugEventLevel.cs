@@ -5,9 +5,9 @@
 /// </summary>
 public enum DebugEventLevel : int
 {
-    /// <summary> No debug events. </summary>
-    None = 0,
-
     /// <summary> Report only fatal errors. </summary>
-    Fatal = 1
+    Fatal = 0,
+
+    /// <summary> Report warnings and fatal errors. </summary>
+    Warning = 1
 }

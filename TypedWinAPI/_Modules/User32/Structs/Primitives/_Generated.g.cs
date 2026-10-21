@@ -34,7 +34,7 @@ public unsafe readonly partial struct HotKey :
 
 	[FieldOffset(0)] public readonly VirtualKey VirtualKey;
 
-	[FieldOffset(1)] public readonly HotKeyModifier Modifier;
+	[FieldOffset(1)] public readonly SetHotKeyModifier Modifier;
 
 	#endregion
 

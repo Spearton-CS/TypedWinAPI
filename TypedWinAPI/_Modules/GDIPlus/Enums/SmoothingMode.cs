@@ -8,5 +8,6 @@ public enum SmoothingMode : int
     HighQuality = 2,
     None = 3,
     AntiAlias = 4,
-    Circular = 5
+    AntiAlias8x4 = 5,
+    AntiAlias8x8 = 6
 }

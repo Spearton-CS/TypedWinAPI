@@ -52,10 +52,10 @@ public enum WndProcMsgType : uint
     EndSession = 0x0016,
     /// <summary>Sent to a window when the ShowWindow function is called.</summary>
     ShowWindow = 0x0018,
-    /// <summary>Sent to the parent window of a system-defined control before the system draws the control.</summary>
-    CtlColor = 0x0019,
     /// <summary>Sent to all top-level windows after the SetLocaleInfo function changes the system locale or after the user changes settings in Control Panel.</summary>
     SettingChange = 0x001A,
+    /// <summary>Sent to all top-level windows when the user changes device-mode settings.</summary>
+    DevModeChange = 0x001B,
     /// <summary>Sent to both the application being activated and the application being deactivated.</summary>
     ActivateApp = 0x001C,
     /// <summary>Sent to a window when the font used by the window is about to change.</summary>
@@ -74,8 +74,10 @@ public enum WndProcMsgType : uint
     QueuedSync = 0x0025,
     /// <summary>Sent to a window when the size or position of the window is about to change. Allows restricting window bounds.</summary>
     GetMinMaxInfo = 0x0024,
-    CtlColorMsgBox = 0x135,
-    CtlColorDlg = 0x0138,
+    /// <summary>Sent to a window when the SetWindowLong function is about to change one or more of the window's styles.</summary>
+    StyleChanging = 0x007C,
+    /// <summary>Sent to a window after the SetWindowLong function has changed one or more of the window's styles.</summary>
+    StyleChanged = 0x007D,
 
     #endregion
 
@@ -117,7 +119,6 @@ public enum WndProcMsgType : uint
     WindowPosChanging = 0x0046,
     /// <summary>Sent to a window whose size or position has changed as a result of a call to the SetWindowPos function or another window-management function.</summary>
     WindowPosChanged = 0x0047,
-
     /// <summary>Sent by the Windows or TaskBar for getting window's icon. If not proceed - Alt+Tab and TaskBar can just loose any icons</summary>
     GetIcon = 0x007F,
     /// <summary>For dynamic changing of window's icon</summary>
@@ -127,6 +128,12 @@ public enum WndProcMsgType : uint
 
     #region Infrastructure & Communication
 
+    /// <summary>Sent to an application to request that it draw a portion of its client area.</summary>
+    PaintIcon = 0x0026,
+    /// <summary>Sent when an application passes data to another application.</summary>
+    CopyData = 0x004A,
+    /// <summary>Posted to an application when a user cancels the application's journaling activities.</summary>
+    CancelJournal = 0x004B,
     /// <summary>Sent by a common control to its parent window when an event has occurred or the control requires some information.</summary>
     Notify = 0x004E,
     /// <summary>Sent to a window when the user selects a new input language.</summary>
@@ -139,6 +146,8 @@ public enum WndProcMsgType : uint
     Help = 0x0053,
     /// <summary>Sent to all windows when the user logs on or off.</summary>
     UserChanged = 0x0054,
+    /// <summary>Determines if a window accepts ANSI or Unicode structures in the WM_NOTIFY notification message.</summary>
+    NotifyFormat = 0x0055,
     /// <summary>Sent to a window when the system detects that the monitor display resolution or color depth has changed.</summary>
     DisplayChange = 0x007E,
     /// <summary>Sent to a window when the user clicks the right mouse button or presses Shift+F10 over it.</summary>
@@ -160,33 +169,59 @@ public enum WndProcMsgType : uint
     NcPaint = 0x0085,
     /// <summary>Sent to a window when its non-client area needs to be changed to indicate an active or inactive state.</summary>
     NcActivate = 0x0086,
-    /// <summary>Sent to the parent window of a control when the control is about to be drawn (Standard Controls dynamic styling).</summary>
+    /// <summary>Sent to the parent window of a control when the control is about to be drawn.</summary>
     GetDlgCode = 0x0087,
+    /// <summary>Used to synchronize painting while navigating menus.</summary>
+    SyncPaint = 0x0088,
     /// <summary>Sent to a window when the mouse pointer moves within its non-client area.</summary>
     NcMouseMove = 0x00A0,
-    /// <summary>Sent when the user presses the left mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user presses the left mouse button while the cursor is within the non-client area.</summary>
     NcLButtonDown = 0x00A1,
-    /// <summary>Sent when the user releases the left mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user releases the left mouse button while the cursor is within the non-client area.</summary>
     NcLButtonUp = 0x00A2,
-    /// <summary>Sent when the user double-clicks the left mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user double-clicks the left mouse button while the cursor is within the non-client area.</summary>
     NcLButtonDblClk = 0x00A3,
-    /// <summary>Sent when the user presses the right mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user presses the right mouse button while the cursor is within the non-client area.</summary>
     NcRButtonDown = 0x00A4,
-    /// <summary>Sent when the user releases the right mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user releases the right mouse button while the cursor is within the non-client area.</summary>
     NcRButtonUp = 0x00A5,
-    /// <summary>Sent when the user double-clicks the right mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user double-clicks the right mouse button while the cursor is within the non-client area.</summary>
     NcRButtonDblClk = 0x00A6,
-    /// <summary>Sent when the user presses the middle mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user presses the middle mouse button while the cursor is within the non-client area.</summary>
     NcMButtonDown = 0x00A7,
-    /// <summary>Sent when the user releases the middle mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user releases the middle mouse button while the cursor is within the non-client area.</summary>
     NcMButtonUp = 0x00A8,
-    /// <summary>Sent when the user double-clicks the middle mouse button while the cursor is within the non-client area of a window.</summary>
+    /// <summary>Sent when the user double-clicks the middle mouse button while the cursor is within the non-client area.</summary>
     NcMButtonDblClk = 0x00A9,
-
+    /// <summary>Sent when the user presses the first or second X button while the cursor is in the nonclient area of a window.</summary>
+    NcXButtonDown = 0x00AB,
+    /// <summary>Sent when the user releases the first or second X button while the cursor is in the nonclient area of a window.</summary>
+    NcXButtonUp = 0x00AC,
+    /// <summary>Sent when the user double-clicks the first or second X button while the cursor is in the nonclient area of a window.</summary>
+    NcXButtonDblClk = 0x00AD,
     /// <summary>Undocumented XP/Vista/Win7/10/11 Internal theme message for drawing caption headers.</summary>
     NcUahDrawCaption = 0x00AE,
     /// <summary>Undocumented XP/Vista/Win7/10/11 Internal theme message for drawing window frames.</summary>
     NcUahDrawFrame = 0x00AF,
+
+    #endregion
+
+    #region Standard Controls Colors
+
+    /// <summary>Sent to the parent window of a message box before the system draws the message box.</summary>
+    CtlColorMsgBox = 0x0132,
+    /// <summary>Sent to the parent window of an edit control before the system draws the edit control.</summary>
+    CtlColorEdit = 0x0133,
+    /// <summary>Sent to the parent window of a list box before the system draws the list box.</summary>
+    CtlColorListBox = 0x0134,
+    /// <summary>Sent to the parent window of a button before the system draws the button.</summary>
+    CtlColorBtn = 0x0135,
+    /// <summary>Sent to a dialog box before the system draws the dialog box.</summary>
+    CtlColorDlg = 0x0136,
+    /// <summary>Sent to the parent window of a scroll bar control before the system draws the scroll bar.</summary>
+    CtlColorScrollbar = 0x0137,
+    /// <summary>Sent to the parent window of a static control before the system draws the static control.</summary>
+    CtlColorStatic = 0x0138,
 
     #endregion
 
@@ -208,21 +243,37 @@ public enum WndProcMsgType : uint
     SysChar = 0x0106,
     /// <summary>Sent to the window with the keyboard focus when the user releases a dead key.</summary>
     SysDeadChar = 0x0107,
+    /// <summary>Sent to the window with the keyboard focus when a WM_KEYDOWN message is translated by the TranslateMessage function (Unicode counterpart of WM_CHAR).</summary>
+    UniChar = 0x0109,
 
     #endregion
 
     #region Input Method Editor (IME) & Raw Input
 
+    /// <summary>Sent immediately before the IME generates the composition string as a result of a keystroke.</summary>
+    ImeStartComposition = 0x010D,
+    /// <summary>Sent to an application when the IME ends composition.</summary>
+    ImeEndComposition = 0x010E,
     /// <summary>Sent to the window when the IME composition status changes.</summary>
     ImeComposition = 0x010F,
-    /// <summary>Sent to an application when the IME generates a character.</summary>
-    ImeChar = 0x0286,
     /// <summary>Sent to an application to provide IME window positioning and execution context data.</summary>
     ImeSetContext = 0x0281,
     /// <summary>Sent to an application when an IME window changes state.</summary>
     ImeNotify = 0x0282,
     /// <summary>Sent to an application to direct the IME window to perform a command.</summary>
     ImeControl = 0x0283,
+    /// <summary>Sent to an application when the IME window finds no space to expand the area for the composition window.</summary>
+    ImeCompositionFull = 0x0284,
+    /// <summary>Sent to an application when the operating system is about to change the current IME.</summary>
+    ImeSelect = 0x0285,
+    /// <summary>Sent to an application when the IME generates a character.</summary>
+    ImeChar = 0x0286,
+    /// <summary>Sent to an application to request information from the application.</summary>
+    ImeRequest = 0x0288,
+    /// <summary>Sent to an application by the IME to notify the application of a key press.</summary>
+    ImeKeydown = 0x0290,
+    /// <summary>Sent to an application by the IME to notify the application of a key release.</summary>
+    ImeKeyup = 0x0291,
     /// <summary>Sent to the window that is receiving raw input from a HID device (Mouse/Keyboard/Gamepad).</summary>
     Input = 0x00FF,
 
@@ -230,6 +281,8 @@ public enum WndProcMsgType : uint
 
     #region UI commands & System menus
 
+    /// <summary>Sent to the dialog box procedure immediately before a dialog box is displayed.</summary>
+    InitDialog = 0x0110,
     /// <summary>Sent when the user selects a command item from a menu, when a control sends a notification message to its parent window, or when an accelerator keystroke is translated.</summary>
     Command = 0x0111,
     /// <summary>Sent when the user selects a command from the Window menu (formerly known as the system or control menu) or when the user chooses the maximize button, minimize button, restore button, or close button.</summary>
@@ -240,16 +293,6 @@ public enum WndProcMsgType : uint
     HScroll = 0x0114,
     /// <summary>Sent when a vertical scroll bar receives a scroll event.</summary>
     VScroll = 0x0115,
-    /// <summary>Sent when a menu is about to become active.</summary>
-    InitMenu = 0x0116,
-    /// <summary>Sent when a drop-down menu or submenu is about to become active.</summary>
-    InitMenuPopup = 0x0117,
-    /// <summary>Sent when the user selects a menu item.</summary>
-    MenuSelect = 0x011F,
-    /// <summary>Sent when a menu character is pressed that doesn't match any mnemonic.</summary>
-    MenuChar = 0x0120,
-    /// <summary>Sent to the window that owns a list box when the list box is entering an idle state.</summary>
-    EnterIdle = 0x0121,
 
     #endregion
 
@@ -277,10 +320,22 @@ public enum WndProcMsgType : uint
     MButtonDblClk = 0x0209,
     /// <summary>Sent to the focus window when the mouse wheel is rotated.</summary>
     MouseWheel = 0x020A,
+    /// <summary>Sent when the user presses the first or second X button while the cursor is in the client area.</summary>
+    XButtonDown = 0x020B,
+    /// <summary>Sent when the user releases the first or second X button while the cursor is in the client area.</summary>
+    XButtonUp = 0x020C,
+    /// <summary>Sent when the user double-clicks the first or second X button while the cursor is in the client area.</summary>
+    XButtonDblClk = 0x020D,
     /// <summary>Sent to the focus window when the mouse horizontal wheel is tilted or rotated.</summary>
     MouseHWheel = 0x020E,
+    /// <summary>Posted to a window when the cursor hovers over the client area of the window for the period of time specified in a prior call to TrackMouseEvent.</summary>
     MouseHover = 0x02A1,
+    /// <summary>Posted to a window when the cursor leaves the client area of the window specified in a prior call to TrackMouseEvent.</summary>
     MouseLeave = 0x02A3,
+    /// <summary>Posted to a window when the cursor hovers over the non-client area of the window.</summary>
+    NCMouseHover = 0x02A0,
+    /// <summary>Posted to a window when the cursor leaves the non-client area of the window.</summary>
+    NCMouseLeave = 0x02A2,
 
     #endregion
 
@@ -297,16 +352,28 @@ public enum WndProcMsgType : uint
 
     #region Window sizing & Drag-drop state
 
+    /// <summary>Sent to the parent window of a child window when the child window is created or destroyed, or when the user clicks a mouse button while the cursor is over the child window.</summary>
+    ParentNotify = 0x0210,
+    /// <summary>Informs an application's main window procedure that a menu modal loop has been entered.</summary>
+    EnterMenuLoop = 0x0211,
+    /// <summary>Informs an application's main window procedure that a menu modal loop has been exited.</summary>
+    ExitMenuLoop = 0x0212,
+    /// <summary>Sent to an application when the right or left arrow key is used to switch between the menu bar and the system menu.</summary>
+    NextMenu = 0x0213,
     /// <summary>Sent to a window that the user is resizing. Inspecting this allows changing resize behavior dynamically.</summary>
     Sizing = 0x0214,
+    /// <summary>Sent to the window that is losing the mouse capture.</summary>
+    CaptureChanged = 0x0215,
+    /// <summary>Sent to a window that the user is moving.</summary>
+    Moving = 0x0216,
+    /// <summary>Notifies an application of a change to the hardware configuration of a device or the computer.</summary>
+    DeviceChange = 0x0219,
     /// <summary>Sent once to a window after it enters the moving or sizing modal loop.</summary>
     EnterSizeMove = 0x0231,
     /// <summary>Sent once to a window after it exits the moving or sizing modal loop.</summary>
     ExitSizeMove = 0x0232,
-    /// <summary>Sent to a window that the user is moving.</summary>
-    Moving = 0x0216,
-    /// <summary>Sent to the parent window of a child window when the child window is created or destroyed, or when the user clicks a mouse button while the cursor is over the child window.</summary>
-    ParentNotify = 0x0210,
+    /// <summary>Sent when the user drops a file on the window of an application that has registered itself as a recipient of dropped files.</summary>
+    DropFiles = 0x0233,
 
     #endregion
 
@@ -314,14 +381,24 @@ public enum WndProcMsgType : uint
 
     /// <summary>Sent when the effective dots per inch (dpi) for a window has changed.</summary>
     DpiChanged = 0x02E0,
+    /// <summary>Sent to child windows immediately before their parent's DPI changes.</summary>
+    DpiChangedBeforeParent = 0x02E2,
+    /// <summary>Sent to child windows immediately after their parent's DPI changes.</summary>
+    DpiChangedAfterParent = 0x02E3,
+    /// <summary>Sent to a window to query the size of a window's client area when DPI scaling occurs.</summary>
+    GetDpiScaledSize = 0x02E4,
     /// <summary>Sent to all top-level windows when the Desktop Window Manager (DWM) composition state changes (e.g., Aero/Acrylic toggles).</summary>
     DwmCompositionChanged = 0x031E,
+    /// <summary>Sent to a window when its non-client area needs to be painted by the DWM.</summary>
+    DwmNCPaint = 0x031F,
+    /// <summary>Sent to all top-level windows when the colorization color has changed.</summary>
+    DwmColorizationColorChanged = 0x0320,
+    /// <summary>Sent to a window when its maximized state has changed.</summary>
+    DwmWindowMaximizedChange = 0x0321,
     /// <summary>Sent to all windows when the user changes the current OS visual style theme.</summary>
     ThemeChanged = 0x031A,
     /// <summary>Sent to a window when the layout of the title bar buttons is requested (e.g., Windows 11 Snap Layouts metrics).</summary>
     GetTitleBarInfoEx = 0x033F,
-    DpiChangedBeforeParent = 0x02E2,
-    DpiChangedAfterParent = 0x02E3,
 
     #endregion
 
@@ -340,23 +417,45 @@ public enum WndProcMsgType : uint
     Print = 0x0317,
     /// <summary>Requests that a window draw its client area into a specified device context (typically for printing/screenshots).</summary>
     PrintClient = 0x0318,
+    /// <summary>Notifies a window that the user generated an application command event, for example, by clicking an application command button using the mouse or typing an application command key on the keyboard.</summary>
+    AppCommand = 0x0319,
 
     #endregion
 
     #region Clipboard
 
-    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and the clipboard application's client area needs repainting.</summary>
-    PaintClipboard = 0x0309,
-    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and the clipboard application's client area is destroyed.</summary>
-    DestroyClipboard = 0x0307,
-    /// <summary>Sent to the clipboard owner when the clipboard is emptied by a call to the EmptyClipboard function.</summary>
-    Clear = 0x0303,
     /// <summary>An application sends the WM_CUT message to an edit control or combo box to delete the current selection and copy it to the clipboard.</summary>
     Cut = 0x0300,
     /// <summary>An application sends the WM_COPY message to an edit control or combo box to copy the current selection to the clipboard.</summary>
     Copy = 0x0301,
     /// <summary>An application sends the WM_PASTE message to an edit control or combo box to copy the current content of the clipboard into the control.</summary>
     Paste = 0x0302,
+    /// <summary>An application sends the WM_CLEAR message to an edit control or combo box to delete (clear) the current selection, if any, from the edit control.</summary>
+    Clear = 0x0303,
+    /// <summary>An application sends the WM_UNDO message to an edit control to undo the last operation.</summary>
+    Undo = 0x0304,
+    /// <summary>Sent to the clipboard owner if it has delayed rendering a specific clipboard format and if an application has requested data in that format.</summary>
+    RenderFormat = 0x0305,
+    /// <summary>Sent to the clipboard owner before it is destroyed, if the clipboard owner has delayed rendering one or more clipboard formats.</summary>
+    RenderAllFormats = 0x0306,
+    /// <summary>Sent to the clipboard owner when a call to the EmptyClipboard function empties the clipboard.</summary>
+    DestroyClipboard = 0x0307,
+    /// <summary>Sent to the first window in the clipboard viewer chain when the content of the clipboard changes.</summary>
+    DrawClipboard = 0x0308,
+    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and the clipboard application's client area needs repainting.</summary>
+    PaintClipboard = 0x0309,
+    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and an event occurs in the clipboard viewer's vertical scroll bar.</summary>
+    VScrollClipboard = 0x030A,
+    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and the clipboard viewer's client area has changed size.</summary>
+    SizeClipboard = 0x030B,
+    /// <summary>Sent to the clipboard owner by a clipboard viewer window to request the name of a CF_OWNERDISPLAY clipboard format.</summary>
+    AskCbFormatName = 0x030C,
+    /// <summary>Sent to the first window in the clipboard viewer chain when a window is being removed from the chain.</summary>
+    ChangeCbChain = 0x030D,
+    /// <summary>Sent to the clipboard owner when the clipboard contains data in the CF_OWNERDISPLAY format and an event occurs in the clipboard viewer's horizontal scroll bar.</summary>
+    HScrollClipboard = 0x030E,
+    /// <summary>Sent when the contents of the clipboard have changed.</summary>
+    ClipboardUpdate = 0x031D,
 
     #endregion
 
@@ -385,11 +484,11 @@ public enum WndProcDialogMsgType : uint
     /// <summary>Sent to a dialog box to force it to re-evaluate its layout and control positioning.</summary>
     Reposition = 0x0403, // DM_REPOSITION
 
-    /// <summary>Sent to the dialog box procedure to initiate dialog initialization before display.</summary>
+    /// <summary>Sent to the dialog box procedure immediately before a dialog box is displayed. Dialog box procedures typically use this message to initialize controls and carry out any other initialization tasks.</summary>
     InitDialog = 0x0110, // WM_INITDIALOG
 
-    /// <summary>Sent to the dialog box to determine the next control to receive focus based on the TAB key navigation.</summary>
-    NextDlgCtl = 0x0028, // WM_NEXTDLGPROC / WM_NEXTDLGCTL
+    /// <summary>Sent to a dialog box procedure to set the keyboard focus to a different control in the dialog box.</summary>
+    NextDlgCtl = 0x0028, // WM_NEXTDLGCTL
 
     /// <summary>Internal dialog engine message for initializing 3D container rendering hooks (legacy but sent by Win11 for compatibility).</summary>
     W32CtlContainer = 0x0119, // WM_WTHREEDCONTAINER (Overrides WM_GESTURE in dialog context)
@@ -404,7 +503,9 @@ public enum WndProcDialogMsgType : uint
 /// </summary>
 public enum WndProcMenuMsgType : uint
 {
+    /// <summary>Sent when a menu is about to become active. It occurs when the user clicks an item on the menu bar or presses a menu key.</summary>
     InitMenu = 0x0116,
+
     /// <summary>Sent when a drop-down menu or submenu is about to be displayed. Allows dynamic modification of items.</summary>
     InitMenuPopup = 0x0117,
 
@@ -414,22 +515,32 @@ public enum WndProcMenuMsgType : uint
     /// <summary>Sent when a menu character is pressed that does not match any mnemonic character defined for the current menu.</summary>
     MenuChar = 0x0120,
 
+    /// <summary>Sent to the owner window of a modal dialog box or menu that is entering an idle state.</summary>
     EnterIdle = 0x0121,
 
-    /// <summary>Sent to the owner window when a popup menu has been systematically destroyed.</summary>
-    UninitMenuPopup = 0x0125,
-
-    /// <summary>Sent when the user loops through menu items via keyboard or touch swipe navigation.</summary>
-    MenuDrag = 0x0123,
-
-    /// <summary></summary>
+    /// <summary>Sent when the user releases the right mouse button while the cursor is on a menu item.</summary>
     MenuRButtonUp = 0x0122,
 
-    /// <summary>Sent to the window procedure of a menu's owner when the user releases the right mouse button while the cursor is over a menu item.</summary>
+    /// <summary>Sent to the owner of a drag-and-drop menu when the user drags a menu item.</summary>
+    MenuDrag = 0x0123,
+
+    /// <summary>Sent to the owner of a drag-and-drop menu when the mouse cursor enters a menu item or moves from the center of the item to the top or bottom of the item.</summary>
     MenuGetObject = 0x0124,
 
-    /// <summary>Sent to the owner window when a menu command is processed via a keyboard shortcut accelerator.</summary>
-    MenuCommand = 0x0126
+    /// <summary>Sent when a drop-down menu or submenu has been destroyed.</summary>
+    UninitMenuPopup = 0x0125,
+
+    /// <summary>Sent when the user makes a selection from a menu.</summary>
+    MenuCommand = 0x0126,
+
+    /// <summary>Notifies an application's main window procedure that a menu modal loop has been entered.</summary>
+    EnterMenuLoop = 0x0211,
+
+    /// <summary>Notifies an application's main window procedure that a menu modal loop has been exited.</summary>
+    ExitMenuLoop = 0x0212,
+
+    /// <summary>Sent to an application when the right or left arrow key is used to switch between the menu bar and the system menu.</summary>
+    NextMenu = 0x0213
 }
 
 /// <summary>
@@ -438,39 +549,39 @@ public enum WndProcMenuMsgType : uint
 /// </summary>
 public enum WndProcMdiMsgType : uint
 {
-    /// <summary>Creates an MDI child window.</summary>
-    Create = 0x0220, // WM_MDICREATE
+    /// <summary>An application sends the WM_MDICREATE message to a multiple-document interface (MDI) client window to create an MDI child window.</summary>
+    Create = 0x0220,
 
-    /// <summary>Destroys an MDI child window.</summary>
-    Destroy = 0x0221, // WM_MDIDESTROY
+    /// <summary>An application sends the WM_MDIDESTROY message to a multiple-document interface (MDI) client window to close an MDI child window.</summary>
+    Destroy = 0x0221,
 
-    /// <summary>Activates a alternative MDI child window.</summary>
-    Activate = 0x0222, // WM_MDIACTIVATE
+    /// <summary>An application sends the WM_MDIACTIVATE message to a multiple-document interface (MDI) client window to instruct the client window to activate a different MDI child window.</summary>
+    Activate = 0x0222,
 
-    /// <summary>Restores an MDI child window from maximized or minimized state.</summary>
-    Restore = 0x0223, // WM_MDIRESTORE
+    /// <summary>An application sends the WM_MDIRESTORE message to a multiple-document interface (MDI) client window to restore an MDI child window from maximized or minimized size.</summary>
+    Restore = 0x0223,
 
-    /// <summary>Activates the next MDI child window in the Z-order chain.</summary>
-    Next = 0x0224, // WM_MDINEXT
+    /// <summary>An application sends the WM_MDINEXT message to a multiple-document interface (MDI) client window to activate the next or previous child window.</summary>
+    Next = 0x0224,
 
-    /// <summary>Maximizes an MDI child window.</summary>
-    Maximize = 0x0225, // WM_MDIMAXIMIZE
+    /// <summary>An application sends the WM_MDIMAXIMIZE message to a multiple-document interface (MDI) client window to maximize an MDI child window.</summary>
+    Maximize = 0x0225,
 
-    /// <summary>Arranges all the child windows of an MDI client window in a cascade layout.</summary>
-    Cascade = 0x0226, // WM_MDICASCADE
+    /// <summary>An application sends the WM_MDICASCADE message to a multiple-document interface (MDI) client window to arrange all its child windows in a cascade format.</summary>
+    Cascade = 0x0226,
 
-    /// <summary>Arranges all the child windows of an MDI client window in a tile layout.</summary>
-    Tile = 0x0227, // WM_MDITILE
+    /// <summary>An application sends the WM_MDITILE message to a multiple-document interface (MDI) client window to arrange all of its MDI child windows in a tile format.</summary>
+    Tile = 0x0227,
 
-    /// <summary>Arranges all minimized MDI child windows. It does not affect child windows that are not minimized.</summary>
-    IconArrange = 0x0228, // WM_MDIICONARRANGE
+    /// <summary>An application sends the WM_MDIICONARRANGE message to a multiple-document interface (MDI) client window to arrange all minimized MDI child windows.</summary>
+    IconArrange = 0x0228,
 
-    /// <summary>Retrieves the handle to the active MDI child window.</summary>
-    GetActive = 0x0229, // WM_MDIGETACTIVE
+    /// <summary>An application sends the WM_MDIGETACTIVE message to a multiple-document interface (MDI) client window to retrieve the handle to the active MDI child window.</summary>
+    GetActive = 0x0229,
 
-    /// <summary>Replaces the menu of an MDI frame window, a whole menu bar, or a specific popup menu drop-down.</summary>
-    SetMenu = 0x0230, // WM_MDISETMENU
+    /// <summary>An application sends the WM_MDISETMENU message to a multiple-document interface (MDI) client window to replace the entire menu of an MDI frame window, to replace the Window menu of the frame window, or both.</summary>
+    SetMenu = 0x0230,
 
-    /// <summary>Refreshes the menu bar of the MDI frame window, updating the window list dynamically.</summary>
-    RefreshMenu = 0x0234 // WM_MDIREFRESHMENU
+    /// <summary>An application sends the WM_MDIREFRESHMENU message to a multiple-document interface (MDI) client window to refresh the window menu of the MDI frame window.</summary>
+    RefreshMenu = 0x0234
 }

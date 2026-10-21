@@ -5,36 +5,9 @@
 /// </summary>
 public enum SystemMetricIndex : uint
 {
-    /// <summary> Width of the screen of the primary display monitor, in pixels. </summary>
-    CXSCREEN = 0,
-    /// <summary> Height of the screen of the primary display monitor, in pixels. </summary>
-    CYSCREEN = 1,
-    /// <summary> Width of a vertical scroll bar, in pixels. </summary>
-    CXVSCROLL = 2,
-    /// <summary> Height of a horizontal scroll bar, in pixels. </summary>
-    CYHSCROLL = 3,
-    /// <summary> Height of a caption area, in pixels. </summary>
-    CYCAPTION = 4,
-    /// <summary> Width of a window border, in pixels. </summary>
-    CXBORDER = 5,
-    /// <summary> Height of a window border, in pixels. </summary>
-    CYBORDER = 6,
-    /// <summary> Width of a fixed frame border, in pixels. </summary>
-    CXDLGFRAME = 7,
-    /// <summary> Height of a fixed frame border, in pixels. </summary>
-    CYDLGFRAME = 8,
-    /// <summary> Default width of an icon, in pixels. </summary>
-    CXICON = 11,
-    /// <summary> Default height of an icon, in pixels. </summary>
-    CYICON = 12,
-    /// <summary> Default width of a cursor, in pixels. </summary>
-    CXCURSOR = 13,
-    /// <summary> Default height of a cursor, in pixels. </summary>
-    CYCURSOR = 14,
-    /// <summary> Height of a single-line menu bar, in pixels. </summary>
-    CYMENU = 15,
-    /// <summary> Width of the client area for a full-screen window on the primary display monitor, in pixels. </summary>
-    CXFULLSCREEN = 16,
-    /// <summary> Height of the client area for a full-screen window on the primary display monitor, in pixels. </summary>
-    CYFULLSCREEN = 17
+    CXSCREEN = 0, CYSCREEN = 1, CXVSCROLL = 2, CYHSCROLL = 3, CYCAPTION = 4, CXBORDER = 5, CYBORDER = 6, CXDLGFRAME = 7, CYDLGFRAME = 8, CYVTHUMB = 9, CXHTHUMB = 10, CXICON = 11, CYICON = 12, CXCURSOR = 13, CYCURSOR = 14, CYMENU = 15, CXFULLSCREEN = 16, CYFULLSCREEN = 17, CYKANJIWINDOW = 18, MOUSEPRESENT = 19, CYVSCROLL = 20, CXHSCROLL = 21, DEBUG = 22, SWAPBUTTON = 23,
+    CXMIN = 28, CYMIN = 29, CXSIZE = 30, CYSIZE = 31, CXSIZEFRAME = 32, CYSIZEFRAME = 33, CXMINTRACK = 34, CYMINTRACK = 35, CXDOUBLECLK = 36, CYDOUBLECLK = 37, CXICONSPACING = 38, CYICONSPACING = 39, MENUDROPALIGNMENT = 40, PENWINDOWS = 41, DBCSENABLED = 42, CMMOUSEBUTTONS = 43, SECURE = 44, CXEDGE = 45, CYEDGE = 46, CXMINSPACING = 47, CYMINSPACING = 48, CXSMICON = 49, CYSMICON = 50, CYSMCAPTION = 51,
+    CXMESSELBOX = 52, CYMESSELBOX = 53, MIDEASTENABLED = 74,
+    NETWORK = 63, CLEANBOOT = 67, CXDRAG = 68, CYDRAG = 69, SHOWSOUNDS = 70, CXMENUCHECK = 71, CYMENUCHECK = 72, SLOWMACHINE = 73, MOUSEWHEELPRESENT = 75,
+    XVIRTUALSCREEN = 76, YVIRTUALSCREEN = 77, CXVIRTUALSCREEN = 78, CYVIRTUALSCREEN = 79, CMONITORS = 80, SAMEDISPLAYFORMAT = 81, IMMENABLED = 82, CXFOCUSBORDER = 83, CYFOCUSBORDER = 84, TABLETPC = 86, MEDIACENTER = 87, STARTER = 88, SERVERR2 = 89, MOUSEHORIZONTALWHEELPRESENT = 91, CXPADDEDBORDER = 92, DIGITIZER = 94, MAXIMUMTOUCHES = 95
 }

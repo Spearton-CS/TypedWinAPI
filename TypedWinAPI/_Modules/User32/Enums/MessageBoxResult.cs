@@ -9,6 +9,9 @@ public enum MessageBoxResult : int
     Ignore = 5,
     Yes = 6,
     No = 7,
+    Close = 8,
+    Help = 9,
     TryAgain = 10,
-    Continue = 11
+    Continue = 11,
+    Timeout = 32000 // IDTIMEOUT
 }

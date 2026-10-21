@@ -5,10 +5,9 @@
 /// </summary>
 public enum ShowWindowReason : int
 {
-    /// <summary> The window is being shown or hidden as a result of a call to the ShowWindow function. </summary>
     DirectCall = 0,
-    /// <summary> The window's owner window is being minimized, or a pop-up window is being hidden. </summary>
     ParentClosing = 1,
-    /// <summary> The window's owner window is being restored, or a pop-up window is being shown. </summary>
-    ParentOpening = 2
+    OtherZoom = 2, // SW_OTHERZOOM
+    ParentOpening = 3,
+    OtherUnzoom = 4 // SW_OTHERUNZOOM
 }

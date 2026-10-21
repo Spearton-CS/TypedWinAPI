@@ -47,7 +47,7 @@ unsafe partial class GDIPlus
     public static partial Status GdipCreatePath(FillMode fillMode, out GpPath path);
 
     [LibraryImport(DLL)]
-    public static partial Status GdipCreateStringFormat(StringFormatAttributes formatAttributes, Kernel32.LANGID language, out GpStringFormat format);
+    public static partial Status GdipCreateStringFormat(StringFormatFlags formatAttributes, Kernel32.LANGID language, out GpStringFormat format);
 
     [LibraryImport(DLL)]
     public static partial Status GdipCreateMatrix(out GpMatrix matrix);

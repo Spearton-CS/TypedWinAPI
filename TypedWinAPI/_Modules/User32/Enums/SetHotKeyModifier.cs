@@ -1,7 +1,7 @@
 ﻿namespace TypedWinAPI.User32;
 
 [Flags]
-public enum HotKeyModifier : byte
+public enum SetHotKeyModifier : byte
 {
     None = 0x00,
     Shift = 0x01, // HOTKEYF_SHIFT

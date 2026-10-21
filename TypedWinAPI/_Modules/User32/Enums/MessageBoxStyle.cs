@@ -24,12 +24,21 @@ public enum MessageBoxStyle : uint
 
     // Default Button
     DefButton1 = 0x00000000,
-    DefButton2 = 0x000000100,
-    DefButton3 = 0x000000200,
-    DefButton4 = 0x000000300,
+    DefButton2 = 0x00000100,
+    DefButton3 = 0x00000200,
+    DefButton4 = 0x00000300,
 
     // Modality
     AppModal = 0x00000000,
     SystemModal = 0x00001000,
-    TaskModal = 0x00002000
+    TaskModal = 0x00002000,
+
+    // Options
+    Help = 0x00004000, // MB_HELP
+    SetForeground = 0x00010000, // MB_SETFOREGROUND
+    DefaultDesktopOnly = 0x00020000, // MB_DEFAULT_DESKTOP_ONLY
+    TopMost = 0x00040000, // MB_TOPMOST
+    Right = 0x00080000, // MB_RIGHT
+    RtlReading = 0x00100000, // MB_RTLREADING
+    ServiceNotification = 0x00200000 // MB_SERVICE_NOTIFICATION
 }
