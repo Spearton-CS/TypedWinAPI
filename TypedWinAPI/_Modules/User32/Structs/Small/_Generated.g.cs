@@ -17,7 +17,7 @@ public unsafe readonly partial struct KeyEventArgsFlags :
 	#region Construct
 
 	public KeyEventArgsFlags(
-SignedParam64 lParam
+LPARAM lParam
 	)
 	{
 		this.lParam = lParam;
@@ -28,7 +28,7 @@ SignedParam64 lParam
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly SignedParam64 lParam;
+	[FieldOffset(0)] public readonly LPARAM lParam;
 
 	#endregion
 
@@ -73,11 +73,11 @@ SignedParam64 lParam
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 TrackMouseEvent
+/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 TRACKMOUSEEVENT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe readonly partial struct TrackMouseEvent :
-	IEqualityOperators<TrackMouseEvent, TrackMouseEvent, bool>, IEquatable<TrackMouseEvent>
+public unsafe readonly partial struct TRACKMOUSEEVENT :
+	IEqualityOperators<TRACKMOUSEEVENT, TRACKMOUSEEVENT, bool>, IEquatable<TRACKMOUSEEVENT>
 {
 
 	#region Fields
@@ -86,7 +86,7 @@ public unsafe readonly partial struct TrackMouseEvent :
 
 	[FieldOffset(4)] public readonly TrackMouseEventFlags dwFlags;
 
-	[FieldOffset(8)] public readonly WindowHandle hwndTrack;
+	[FieldOffset(8)] public readonly HWND hwndTrack;
 
 	[FieldOffset(16)] public readonly uint dwHoverTime;
 
@@ -96,13 +96,13 @@ public unsafe readonly partial struct TrackMouseEvent :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is TrackMouseEvent other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is TRACKMOUSEEVENT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(TrackMouseEvent other) => this == other;
+	public readonly bool Equals(TRACKMOUSEEVENT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(TrackMouseEvent a, TrackMouseEvent b)
+	public static bool operator ==(TRACKMOUSEEVENT a, TRACKMOUSEEVENT b)
 	{
 		return
 		a.cbSize == b.cbSize &&
@@ -115,7 +115,7 @@ public unsafe readonly partial struct TrackMouseEvent :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(TrackMouseEvent a, TrackMouseEvent b)
+	public static bool operator !=(TRACKMOUSEEVENT a, TRACKMOUSEEVENT b)
 	{
 		return
 		!(a.cbSize == b.cbSize) ||
@@ -135,7 +135,7 @@ public unsafe readonly partial struct TrackMouseEvent :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	TrackMouseEvent
+	TRACKMOUSEEVENT
 	{
 		cbSize: {{cbSize}},
 
@@ -151,20 +151,20 @@ public unsafe readonly partial struct TrackMouseEvent :
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 MinMaxInfo
+/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 MINMAXINFO
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct MinMaxInfo :
-	IEqualityOperators<MinMaxInfo, MinMaxInfo, bool>, IEquatable<MinMaxInfo>
+public unsafe partial struct MINMAXINFO :
+	IEqualityOperators<MINMAXINFO, MINMAXINFO, bool>, IEquatable<MINMAXINFO>
 {
 	#region Construct
 
-	public MinMaxInfo(
-Point32 ptReserved,
-Point32 ptMaxSize,
-Point32 ptMaxPosition,
-Point32 ptMinTrackSize,
-Point32 ptMaxTrackSize
+	public MINMAXINFO(
+POINT ptReserved,
+POINT ptMaxSize,
+POINT ptMaxPosition,
+POINT ptMinTrackSize,
+POINT ptMaxTrackSize
 	)
 	{
 		this.ptReserved = ptReserved;
@@ -183,15 +183,15 @@ Point32 ptMaxTrackSize
 
 	#region Fields
 
-	[FieldOffset(0)] public Point32 ptReserved;
+	[FieldOffset(0)] public POINT ptReserved;
 
-	[FieldOffset(8)] public Point32 ptMaxSize;
+	[FieldOffset(8)] public POINT ptMaxSize;
 
-	[FieldOffset(16)] public Point32 ptMaxPosition;
+	[FieldOffset(16)] public POINT ptMaxPosition;
 
-	[FieldOffset(24)] public Point32 ptMinTrackSize;
+	[FieldOffset(24)] public POINT ptMinTrackSize;
 
-	[FieldOffset(32)] public Point32 ptMaxTrackSize;
+	[FieldOffset(32)] public POINT ptMaxTrackSize;
 
 	#endregion
 
@@ -199,13 +199,13 @@ Point32 ptMaxTrackSize
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is MinMaxInfo other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is MINMAXINFO other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(MinMaxInfo other) => this == other;
+	public readonly bool Equals(MINMAXINFO other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MinMaxInfo a, MinMaxInfo b)
+	public static bool operator ==(MINMAXINFO a, MINMAXINFO b)
 	{
 		return
 		a.ptReserved == b.ptReserved &&
@@ -220,7 +220,7 @@ Point32 ptMaxTrackSize
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MinMaxInfo a, MinMaxInfo b)
+	public static bool operator !=(MINMAXINFO a, MINMAXINFO b)
 	{
 		return
 		!(a.ptReserved == b.ptReserved) ||
@@ -242,7 +242,7 @@ Point32 ptMaxTrackSize
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	MinMaxInfo
+	MINMAXINFO
 	{
 		ptReserved: {{ptReserved}},
 
@@ -260,21 +260,21 @@ Point32 ptMaxTrackSize
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 MSG
+/// Blittable (unmanaged) small struct with size 48. Abstraction over Win32 MSG
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 40)]
+[StructLayout(LayoutKind.Explicit, Size = 48)]
 public unsafe partial struct MSG :
 	IEqualityOperators<MSG, MSG, bool>, IEquatable<MSG>
 {
 	#region Construct
 
 	public MSG(
-WindowHandle hwnd,
+HWND hwnd,
 uint message,
-UnsignedParam64 wParam,
-SignedParam64 lParam,
+LPARAM wParam,
+WPARAM lParam,
 uint time,
-Point32 pt
+POINT pt
 	)
 	{
 		this.hwnd = hwnd;
@@ -295,17 +295,17 @@ Point32 pt
 
 	#region Fields
 
-	[FieldOffset(0)] public WindowHandle hwnd;
+	[FieldOffset(0)] public HWND hwnd;
 
 	[FieldOffset(8)] public uint message;
 
-	[FieldOffset(12)] public UnsignedParam64 wParam;
+	[FieldOffset(16)] public LPARAM wParam;
 
-	[FieldOffset(20)] public SignedParam64 lParam;
+	[FieldOffset(24)] public WPARAM lParam;
 
-	[FieldOffset(28)] public uint time;
+	[FieldOffset(32)] public uint time;
 
-	[FieldOffset(32)] public Point32 pt;
+	[FieldOffset(36)] public POINT pt;
 
 	#endregion
 
@@ -380,11 +380,11 @@ Point32 pt
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 HelpInfo
+/// Blittable (unmanaged) small struct with size 40. Abstraction over Win32 HELPINFO
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct HelpInfo :
-	IEqualityOperators<HelpInfo, HelpInfo, bool>, IEquatable<HelpInfo>
+public unsafe partial struct HELPINFO :
+	IEqualityOperators<HELPINFO, HELPINFO, bool>, IEquatable<HELPINFO>
 {
 
 	#region Fields
@@ -397,13 +397,13 @@ public unsafe partial struct HelpInfo :
 
 	[FieldOffset(16)] public Handle hItemHandle;
 
-	[FieldOffset(16)] public WindowHandle hItemHWND;
+	[FieldOffset(16)] public HWND hItemHWND;
 
-	[FieldOffset(16)] public MenuHandle hItemHMenu;
+	[FieldOffset(16)] public HMENU hItemHMenu;
 
 	[FieldOffset(24)] public ulong dwContextId;
 
-	[FieldOffset(32)] public Point32 mousePos;
+	[FieldOffset(32)] public POINT MousePos;
 
 	#endregion
 
@@ -411,13 +411,13 @@ public unsafe partial struct HelpInfo :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is HelpInfo other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is HELPINFO other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HelpInfo other) => this == other;
+	public readonly bool Equals(HELPINFO other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HelpInfo a, HelpInfo b)
+	public static bool operator ==(HELPINFO a, HELPINFO b)
 	{
 		return
 		a.cbSize == b.cbSize &&
@@ -430,11 +430,11 @@ public unsafe partial struct HelpInfo :
 
 		a.dwContextId == b.dwContextId &&
 
-		a.mousePos == b.mousePos
+		a.MousePos == b.MousePos
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HelpInfo a, HelpInfo b)
+	public static bool operator !=(HELPINFO a, HELPINFO b)
 	{
 		return
 		!(a.cbSize == b.cbSize) ||
@@ -447,7 +447,7 @@ public unsafe partial struct HelpInfo :
 
 		!(a.dwContextId == b.dwContextId) ||
 
-		!(a.mousePos == b.mousePos)
+		!(a.MousePos == b.MousePos)
 ;
 	}
 
@@ -458,7 +458,7 @@ public unsafe partial struct HelpInfo :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	HelpInfo
+	HELPINFO
 	{
 		cbSize: {{cbSize}},
 
@@ -474,7 +474,7 @@ public unsafe partial struct HelpInfo :
 
 		dwContextId: {{dwContextId}},
 
-		mousePos: {{mousePos}}
+		MousePos: {{MousePos}}
 	}
 	""";
 

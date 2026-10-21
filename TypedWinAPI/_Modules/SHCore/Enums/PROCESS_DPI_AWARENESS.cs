@@ -1,11 +1,11 @@
-﻿namespace TypedWinAPI;
+﻿namespace TypedWinAPI.SHCore;
 
 /// <summary>
 /// Defines DPI-awareness levels for a process that control how Windows scales the process on displays with different
 /// DPI settings.
 /// </summary>
 /// <remarks>Used with Windows DPI APIs to control scaling behavior</remarks>
-public enum DpiAwareness
+public enum PROCESS_DPI_AWARENESS
 {
     Invalid = -1,
     /// <summary>

@@ -9,14 +9,14 @@
 
 	Generate(
 	new Struct(
-		"Rectangle32",
+		"RECT",
 		null,
 		16,
 		StructFlags.ReadOnly,
-		new Field("Left", "int", 0, 4, true),
-		new Field("Top", "int", 4, 4, true),
-		new Field("Right", "int", 8, 4, true),
-		new Field("Bottom", "int", 12, 4, true)));
+		new Field("left", "int", 0, 4, true),
+		new Field("top", "int", 4, 4, true),
+		new Field("right", "int", 8, 4, true),
+		new Field("bottom", "int", 12, 4, true)));
 
 	AfterGenerate();
 #>

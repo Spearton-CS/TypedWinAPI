@@ -11,7 +11,7 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	<Version>1.0.2</Version>
+	<Version>1.0.3</Version>
     <Title>TypedWinAPI</Title>
     <Authors>Spearton-CS</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -24,10 +24,22 @@
     <PackageTags>windows;nativeaot;unsafe;api;winapi;zero;cost;abstraction;.net10;.net;10</PackageTags>
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
-	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.1 and 1.0.0)</PackageReleaseNotes>
+	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.2). Now all names are identical to WinAPI</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="_Modules\DWMAPI\**" />
+    <Compile Remove="_Modules\IMM32\**" />
+    <Compile Remove="_Modules\UXTheme\**" />
+    <EmbeddedResource Remove="_Modules\DWMAPI\**" />
+    <EmbeddedResource Remove="_Modules\IMM32\**" />
+    <EmbeddedResource Remove="_Modules\UXTheme\**" />
+    <None Remove="_Modules\DWMAPI\**" />
+    <None Remove="_Modules\IMM32\**" />
+    <None Remove="_Modules\UXTheme\**" />
+  </ItemGroup>
 
 	<ItemGroup>
 		<None Include="$(SolutionDir)LICENSE.txt" Pack="true" PackagePath="" />
@@ -164,26 +176,9 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="_Modules\ADVAPI32\Enums\" />
-    <Folder Include="_Modules\ADVAPI32\Handles\" />
-    <Folder Include="_Modules\ADVAPI32\Structs\Large\" />
-    <Folder Include="_Modules\ADVAPI32\Structs\Primitives\" />
-    <Folder Include="_Modules\ADVAPI32\Structs\Small\" />
-    <Folder Include="_Modules\ADVAPI32\_Imports\" />
-    <Folder Include="_Modules\DWMAPI\Enums\" />
-    <Folder Include="_Modules\DWMAPI\Handles\" />
-    <Folder Include="_Modules\DWMAPI\Structs\Large\" />
-    <Folder Include="_Modules\DWMAPI\Structs\Primitives\" />
-    <Folder Include="_Modules\DWMAPI\Structs\Small\" />
-    <Folder Include="_Modules\DWMAPI\_Imports\" />
+    <Folder Include="Enums\" />
     <Folder Include="_Modules\GDI32\Structs\Large\" />
     <Folder Include="_Modules\GDIPlus\Structs\Large\" />
-    <Folder Include="_Modules\IMM32\Enums\" />
-    <Folder Include="_Modules\IMM32\Handles\" />
-    <Folder Include="_Modules\IMM32\Structs\Large\" />
-    <Folder Include="_Modules\IMM32\Structs\Primitives\" />
-    <Folder Include="_Modules\IMM32\Structs\Small\" />
-    <Folder Include="_Modules\IMM32\_Imports\" />
     <Folder Include="_Modules\MSimg32\Enums\" />
     <Folder Include="_Modules\MSimg32\Handles\" />
     <Folder Include="_Modules\MSimg32\Structs\Large\" />
@@ -192,12 +187,6 @@ Compatible with NativeAOT and trimming.</Description>
     <Folder Include="_Modules\SHCore\Structs\Primitives\" />
     <Folder Include="_Modules\SHCore\Structs\Small\" />
     <Folder Include="_Modules\Shell32\Structs\Small\" />
-    <Folder Include="_Modules\UXTheme\Enums\" />
-    <Folder Include="_Modules\UXTheme\Handles\" />
-    <Folder Include="_Modules\UXTheme\Structs\Large\" />
-    <Folder Include="_Modules\UXTheme\Structs\Primitives\" />
-    <Folder Include="_Modules\UXTheme\Structs\Small\" />
-    <Folder Include="_Modules\UXTheme\_Imports\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -2,16 +2,16 @@
 
 namespace TypedWinAPI.GDIPlus;
 
-partial struct GraphicsContainerState
+partial struct GraphicsContainer
 {
-    public static GraphicsContainerState Invalid
+    public static GraphicsContainer Invalid
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(0);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(GraphicsContainerState state) => state.Raw;
+    public static explicit operator uint(GraphicsContainer state) => state.Raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GraphicsContainerState(uint raw) => new(raw);
+    public static explicit operator GraphicsContainer(uint raw) => new(raw);
 }

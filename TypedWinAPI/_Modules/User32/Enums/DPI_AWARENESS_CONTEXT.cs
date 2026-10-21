@@ -1,6 +1,6 @@
 ﻿namespace TypedWinAPI.User32;
 
-public enum DpiAwarenessContext : long
+public enum DPI_AWARENESS_CONTEXT : long
 {
     Unaware = -1,
     SystemAware = -2,

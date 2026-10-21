@@ -9,11 +9,11 @@
 
 	Generate(
 	new Handle(
-		"ObjectHandle", null,
+		"HGDIOBJ", null,
 		["Handle"]),
 	new Handle(
 		"GraphicsHandle", null,
-		["DeviceContextHandle"]));
+		["HDC"]));
 
 	AfterGenerate();
 #>

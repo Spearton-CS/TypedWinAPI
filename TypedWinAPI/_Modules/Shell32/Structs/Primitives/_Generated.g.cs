@@ -8,15 +8,15 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 2. Abstraction over Win32 SHItemID
+/// Blittable (unmanaged) primitive (read-only) struct with size 2. Abstraction over Win32 SHITEMID
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 2)]
-public unsafe readonly partial struct SHItemID :
-	IEqualityOperators<SHItemID, SHItemID, bool>, IEquatable<SHItemID>
+public unsafe readonly partial struct SHITEMID :
+	IEqualityOperators<SHITEMID, SHITEMID, bool>, IEquatable<SHITEMID>
 {
 	#region Construct
 
-	public SHItemID(
+	public SHITEMID(
 	ushort cb
 	)
 	{
@@ -36,20 +36,20 @@ public unsafe readonly partial struct SHItemID :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SHItemID other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is SHITEMID other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SHItemID other) => this == other;
+	public readonly bool Equals(SHITEMID other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SHItemID a, SHItemID b)
+	public static bool operator ==(SHITEMID a, SHITEMID b)
 	{
 		return
 		a.cb == b.cb
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SHItemID a, SHItemID b)
+	public static bool operator !=(SHITEMID a, SHITEMID b)
 	{
 		return
 		!(a.cb == b.cb)
@@ -63,7 +63,7 @@ public unsafe readonly partial struct SHItemID :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	SHItemID
+	SHITEMID
 	{
 		cb: {{cb}}
 	}

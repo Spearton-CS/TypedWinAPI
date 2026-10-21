@@ -11,12 +11,12 @@ namespace TypedWinAPI.GDI32;
 /// BGRX (0xXXRRGGBB) color format
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct ColorBGRX :
-	IEqualityOperators<ColorBGRX, ColorBGRX, bool>, IEquatable<ColorBGRX>
+public unsafe readonly partial struct RGBQUAD :
+	IEqualityOperators<RGBQUAD, RGBQUAD, bool>, IEquatable<RGBQUAD>
 {
 	#region Construct
 
-	public ColorBGRX(
+	public RGBQUAD(
 	uint Raw
 	)
 	{
@@ -30,13 +30,13 @@ public unsafe readonly partial struct ColorBGRX :
 
 	[FieldOffset(0)] public readonly uint Raw;
 
-	[FieldOffset(0)] public readonly byte B;
+	[FieldOffset(0)] public readonly byte rgbBlue;
 
-	[FieldOffset(1)] public readonly byte G;
+	[FieldOffset(1)] public readonly byte rgbGreen;
 
-	[FieldOffset(2)] public readonly byte R;
+	[FieldOffset(2)] public readonly byte rgbRed;
 
-	[FieldOffset(3)] public readonly byte X;
+	[FieldOffset(3)] public readonly byte rgbReserved;
 
 	#endregion
 
@@ -44,20 +44,20 @@ public unsafe readonly partial struct ColorBGRX :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is ColorBGRX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is RGBQUAD other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ColorBGRX other) => this == other;
+	public readonly bool Equals(RGBQUAD other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ColorBGRX a, ColorBGRX b)
+	public static bool operator ==(RGBQUAD a, RGBQUAD b)
 	{
 		return
 		a.Raw == b.Raw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ColorBGRX a, ColorBGRX b)
+	public static bool operator !=(RGBQUAD a, RGBQUAD b)
 	{
 		return
 		!(a.Raw == b.Raw)
@@ -71,17 +71,17 @@ public unsafe readonly partial struct ColorBGRX :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	ColorBGRX
+	RGBQUAD
 	{
 		Raw: {{Raw}},
 
-		B: {{B}},
+		rgbBlue: {{rgbBlue}},
 
-		G: {{G}},
+		rgbGreen: {{rgbGreen}},
 
-		R: {{R}},
+		rgbRed: {{rgbRed}},
 
-		X: {{X}}
+		rgbReserved: {{rgbReserved}}
 	}
 	""";
 

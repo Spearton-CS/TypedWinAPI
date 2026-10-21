@@ -1,6 +1,6 @@
 ﻿namespace TypedWinAPI.GDI32;
 
-partial struct BitmapInfoHeader
+partial struct BITMAPINFOHEADER
 {
-    public BitmapInfoHeader() => SizeOf = 40;
+    public BITMAPINFOHEADER() => biSize = 40;
 }

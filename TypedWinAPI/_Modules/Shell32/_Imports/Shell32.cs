@@ -8,8 +8,8 @@ public static unsafe partial class Shell32
 
     #region Execution and operations
 
-    [LibraryImport(DLL, EntryPoint = "ShellExecuteW", SetLastError = true)]
-    public static partial Bool32 ShellExecute(in ExecuteInfoW pExecInfo);
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL ShellExecuteExW(in SHELLEXECUTEINFOW pExecInfo);
 
     #endregion
 

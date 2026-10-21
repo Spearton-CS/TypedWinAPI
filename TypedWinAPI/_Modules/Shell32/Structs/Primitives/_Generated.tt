@@ -9,7 +9,7 @@
 
 	Generate(
 	new Struct(
-		"SHItemID",
+		"SHITEMID",
 		null,
 		2,
 		StructFlags.ReadOnly,

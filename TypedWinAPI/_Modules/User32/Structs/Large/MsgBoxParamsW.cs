@@ -1,20 +1,19 @@
 ﻿namespace TypedWinAPI.User32;
 
-unsafe partial struct MsgBoxParamsW
+unsafe partial struct MSGBOXPARAMSW
 {
-    public MsgBoxParamsW() => this.cbSize = 68;
-    public MsgBoxParamsW(
-        WindowHandle hwndOwner,
-        InstanceHandle hInstance,
+    public MSGBOXPARAMSW() => this.cbSize = 68;
+    public MSGBOXPARAMSW(
+        HWND hwndOwner,
+        HINSTANCE hInstance,
         char* lpszText,
         char* lpszCaption,
         MessageBoxStyle dwStyle,
         char* lpszIcon,
         ulong dwContextHelpId,
-        delegate* unmanaged[Stdcall]<HelpInfo*, void> lpfnMsgBoxCallback,
-        Kernel32.LanguageId dwLanguageId)
+        delegate* unmanaged[Stdcall]<HELPINFO*, void> lpfnMsgBoxCallback,
+        Kernel32.LANGID dwLanguageId) : this()
     {
-        this.cbSize = 68;
         this.hwndOwner = hwndOwner;
         this.hInstance = hInstance;
         this.lpszText = lpszText;

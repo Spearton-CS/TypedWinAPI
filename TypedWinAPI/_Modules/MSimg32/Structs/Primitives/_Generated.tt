@@ -9,7 +9,7 @@
 
 	Generate(
 	new Struct(
-		"BlendFunction",
+		"BLENDFUNCTION",
 		null,
 		4,
 		StructFlags.ReadOnly | StructFlags.ConstructorOverride,

@@ -8,45 +8,45 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Blittable (unmanaged) large struct with size 120. Abstraction over Win32 ExecuteInfoW
+/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 SHELLEXECUTEINFOW
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 120)]
-public unsafe partial struct ExecuteInfoW
+[StructLayout(LayoutKind.Explicit, Size = 112)]
+public unsafe partial struct SHELLEXECUTEINFOW
 {
 
 	#region Fields
 
 	[FieldOffset(0)] public readonly uint cbSize;
 
-	[FieldOffset(8)] public ExecuteMask fMask;
+	[FieldOffset(4)] public ExecuteMask fMask;
 
-	[FieldOffset(16)] public User32.WindowHandle hwnd;
+	[FieldOffset(8)] public User32.HWND hwnd;
 
-	[FieldOffset(24)] public char* lpVerb;
+	[FieldOffset(16)] public char* lpVerb;
 
-	[FieldOffset(32)] public char* lpFile;
+	[FieldOffset(24)] public char* lpFile;
 
-	[FieldOffset(40)] public char* lpParameters;
+	[FieldOffset(32)] public char* lpParameters;
 
-	[FieldOffset(48)] public char* lpDirectory;
+	[FieldOffset(40)] public char* lpDirectory;
 
-	[FieldOffset(56)] public User32.ShowWindowCommand nShow;
+	[FieldOffset(48)] public User32.ShowWindowCommand nShow;
 
-	[FieldOffset(64)] public InstanceHandle hInstApp;
+	[FieldOffset(56)] public HINSTANCE hInstApp;
 
-	[FieldOffset(72)] public SHItemID* lpIDList;
+	[FieldOffset(64)] public SHITEMID* lpIDList;
 
-	[FieldOffset(80)] public char* lpClass;
+	[FieldOffset(72)] public char* lpClass;
 
-	[FieldOffset(88)] public KeyHandle hKeyClass;
+	[FieldOffset(80)] public KeyHandle hKeyClass;
 
-	[FieldOffset(96)] public User32.HotKey dwHotKey;
+	[FieldOffset(88)] public User32.HotKey dwHotKey;
 
-	[FieldOffset(104)] public User32.IconHandle hIcon;
+	[FieldOffset(96)] public User32.HICON hIcon;
 
-	[FieldOffset(104)] public SHCore.MonitorHandle hMonitor;
+	[FieldOffset(96)] public SHCore.HMONITOR hMonitor;
 
-	[FieldOffset(112)] public ProcessHandle hProcess;
+	[FieldOffset(104)] public ProcessHandle hProcess;
 
 	#endregion
 
@@ -54,13 +54,13 @@ public unsafe partial struct ExecuteInfoW
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is ExecuteInfoW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is SHELLEXECUTEINFOW other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in ExecuteInfoW other) => this == other;
+	public readonly bool Equals(scoped in SHELLEXECUTEINFOW other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in ExecuteInfoW a, scoped in ExecuteInfoW b)
+	public static bool operator ==(scoped in SHELLEXECUTEINFOW a, scoped in SHELLEXECUTEINFOW b)
 	{
 		return
 		a.cbSize == b.cbSize &&
@@ -95,7 +95,7 @@ public unsafe partial struct ExecuteInfoW
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in ExecuteInfoW a, scoped in ExecuteInfoW b)
+	public static bool operator !=(scoped in SHELLEXECUTEINFOW a, scoped in SHELLEXECUTEINFOW b)
 	{
 		return
 		!(a.cbSize == b.cbSize) ||
@@ -137,7 +137,7 @@ public unsafe partial struct ExecuteInfoW
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	ExecuteInfoW
+	SHELLEXECUTEINFOW
 	{
 		cbSize: {{cbSize}},
 

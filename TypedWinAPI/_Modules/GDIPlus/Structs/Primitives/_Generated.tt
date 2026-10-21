@@ -9,20 +9,27 @@
 
 	Generate(
 	new Struct(
-		"GraphicsContainerState",
+		"GraphicsContainer",
 		null,
 		4,
 		StructFlags.ReadOnly,
 		new Field("Raw", "uint", 0, 4, true)),
 	new Struct(
-		"Point32F",
+		"PointF",
 		null,
 		8,
 		StructFlags.ReadOnly,
 		new Field("X", "float", 0, 4, true),
 		new Field("Y", "float", 4, 4, true)),
 	new Struct(
-		"ColorBGRA",
+		"SizeF",
+		null,
+		8,
+		StructFlags.ReadOnly,
+		new Field("Width", "float", 0, 4, true),
+		new Field("Height", "float", 4, 4, true)),
+	new Struct(
+		"ARGB",
 		null,
 		4,
 		StructFlags.ReadOnly,

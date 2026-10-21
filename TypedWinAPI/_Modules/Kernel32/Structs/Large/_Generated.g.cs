@@ -8,10 +8,10 @@ using System.Numerics;
 namespace TypedWinAPI.Kernel32;
 
 /// <summary>
-/// Blittable (unmanaged) large struct with size 48. Abstraction over Win32 VideoModeInformation
+/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 VIDEO_MODE_INFORMATION
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 48)]
-public unsafe partial struct VideoModeInformation
+[StructLayout(LayoutKind.Explicit, Size = 80)]
+public unsafe partial struct VIDEO_MODE_INFORMATION
 {
 
 	#region Fields
@@ -24,21 +24,37 @@ public unsafe partial struct VideoModeInformation
 
 	[FieldOffset(12)] public uint VisScreenHeight;
 
-	[FieldOffset(16)] public uint BitsPerPlane;
+	[FieldOffset(16)] public uint ScreenStride;
 
-	[FieldOffset(20)] public uint NumberOfPlanes;
+	[FieldOffset(20)] public uint NumberOfColorPlanes;
 
-	[FieldOffset(24)] public uint Frequency;
+	[FieldOffset(24)] public uint BitsPerPlane;
 
-	[FieldOffset(28)] public uint XMillimeter;
+	[FieldOffset(28)] public uint Frequency;
 
-	[FieldOffset(32)] public uint YMillimeter;
+	[FieldOffset(32)] public uint XMillimeter;
 
-	[FieldOffset(36)] public uint NumberOfButtons;
+	[FieldOffset(36)] public uint YMillimeter;
 
-	[FieldOffset(40)] public uint NumberOfPointerButtons;
+	[FieldOffset(40)] public uint NumberOfRedBits;
 
-	[FieldOffset(44)] public Bool32 Interlaced;
+	[FieldOffset(44)] public uint NumberOfGreenBits;
+
+	[FieldOffset(48)] public uint NumberOfBlueBits;
+
+	[FieldOffset(52)] public uint RedMask;
+
+	[FieldOffset(56)] public uint GreenMask;
+
+	[FieldOffset(60)] public uint BlueMask;
+
+	[FieldOffset(64)] public VideoModeAttributeFlags AttributeFlags;
+
+	[FieldOffset(68)] public uint VideoMemoryBitmapWidth;
+
+	[FieldOffset(72)] public uint VideoMemoryBitmapHeight;
+
+	[FieldOffset(76)] public uint DriverSpecificAttributeFlags;
 
 	#endregion
 
@@ -46,13 +62,13 @@ public unsafe partial struct VideoModeInformation
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is VideoModeInformation other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is VIDEO_MODE_INFORMATION other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in VideoModeInformation other) => this == other;
+	public readonly bool Equals(scoped in VIDEO_MODE_INFORMATION other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in VideoModeInformation a, scoped in VideoModeInformation b)
+	public static bool operator ==(scoped in VIDEO_MODE_INFORMATION a, scoped in VIDEO_MODE_INFORMATION b)
 	{
 		return
 		a.Length == b.Length &&
@@ -63,9 +79,11 @@ public unsafe partial struct VideoModeInformation
 
 		a.VisScreenHeight == b.VisScreenHeight &&
 
-		a.BitsPerPlane == b.BitsPerPlane &&
+		a.ScreenStride == b.ScreenStride &&
 
-		a.NumberOfPlanes == b.NumberOfPlanes &&
+		a.NumberOfColorPlanes == b.NumberOfColorPlanes &&
+
+		a.BitsPerPlane == b.BitsPerPlane &&
 
 		a.Frequency == b.Frequency &&
 
@@ -73,15 +91,29 @@ public unsafe partial struct VideoModeInformation
 
 		a.YMillimeter == b.YMillimeter &&
 
-		a.NumberOfButtons == b.NumberOfButtons &&
+		a.NumberOfRedBits == b.NumberOfRedBits &&
 
-		a.NumberOfPointerButtons == b.NumberOfPointerButtons &&
+		a.NumberOfGreenBits == b.NumberOfGreenBits &&
 
-		a.Interlaced == b.Interlaced
+		a.NumberOfBlueBits == b.NumberOfBlueBits &&
+
+		a.RedMask == b.RedMask &&
+
+		a.GreenMask == b.GreenMask &&
+
+		a.BlueMask == b.BlueMask &&
+
+		a.AttributeFlags == b.AttributeFlags &&
+
+		a.VideoMemoryBitmapWidth == b.VideoMemoryBitmapWidth &&
+
+		a.VideoMemoryBitmapHeight == b.VideoMemoryBitmapHeight &&
+
+		a.DriverSpecificAttributeFlags == b.DriverSpecificAttributeFlags
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in VideoModeInformation a, scoped in VideoModeInformation b)
+	public static bool operator !=(scoped in VIDEO_MODE_INFORMATION a, scoped in VIDEO_MODE_INFORMATION b)
 	{
 		return
 		!(a.Length == b.Length) ||
@@ -92,9 +124,11 @@ public unsafe partial struct VideoModeInformation
 
 		!(a.VisScreenHeight == b.VisScreenHeight) ||
 
-		!(a.BitsPerPlane == b.BitsPerPlane) ||
+		!(a.ScreenStride == b.ScreenStride) ||
 
-		!(a.NumberOfPlanes == b.NumberOfPlanes) ||
+		!(a.NumberOfColorPlanes == b.NumberOfColorPlanes) ||
+
+		!(a.BitsPerPlane == b.BitsPerPlane) ||
 
 		!(a.Frequency == b.Frequency) ||
 
@@ -102,11 +136,25 @@ public unsafe partial struct VideoModeInformation
 
 		!(a.YMillimeter == b.YMillimeter) ||
 
-		!(a.NumberOfButtons == b.NumberOfButtons) ||
+		!(a.NumberOfRedBits == b.NumberOfRedBits) ||
 
-		!(a.NumberOfPointerButtons == b.NumberOfPointerButtons) ||
+		!(a.NumberOfGreenBits == b.NumberOfGreenBits) ||
 
-		!(a.Interlaced == b.Interlaced)
+		!(a.NumberOfBlueBits == b.NumberOfBlueBits) ||
+
+		!(a.RedMask == b.RedMask) ||
+
+		!(a.GreenMask == b.GreenMask) ||
+
+		!(a.BlueMask == b.BlueMask) ||
+
+		!(a.AttributeFlags == b.AttributeFlags) ||
+
+		!(a.VideoMemoryBitmapWidth == b.VideoMemoryBitmapWidth) ||
+
+		!(a.VideoMemoryBitmapHeight == b.VideoMemoryBitmapHeight) ||
+
+		!(a.DriverSpecificAttributeFlags == b.DriverSpecificAttributeFlags)
 ;
 	}
 
@@ -117,7 +165,7 @@ public unsafe partial struct VideoModeInformation
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	VideoModeInformation
+	VIDEO_MODE_INFORMATION
 	{
 		Length: {{Length}},
 
@@ -127,9 +175,11 @@ public unsafe partial struct VideoModeInformation
 
 		VisScreenHeight: {{VisScreenHeight}},
 
-		BitsPerPlane: {{BitsPerPlane}},
+		ScreenStride: {{ScreenStride}},
 
-		NumberOfPlanes: {{NumberOfPlanes}},
+		NumberOfColorPlanes: {{NumberOfColorPlanes}},
+
+		BitsPerPlane: {{BitsPerPlane}},
 
 		Frequency: {{Frequency}},
 
@@ -137,11 +187,25 @@ public unsafe partial struct VideoModeInformation
 
 		YMillimeter: {{YMillimeter}},
 
-		NumberOfButtons: {{NumberOfButtons}},
+		NumberOfRedBits: {{NumberOfRedBits}},
 
-		NumberOfPointerButtons: {{NumberOfPointerButtons}},
+		NumberOfGreenBits: {{NumberOfGreenBits}},
 
-		Interlaced: {{Interlaced}}
+		NumberOfBlueBits: {{NumberOfBlueBits}},
+
+		RedMask: {{RedMask}},
+
+		GreenMask: {{GreenMask}},
+
+		BlueMask: {{BlueMask}},
+
+		AttributeFlags: {{AttributeFlags}},
+
+		VideoMemoryBitmapWidth: {{VideoMemoryBitmapWidth}},
+
+		VideoMemoryBitmapHeight: {{VideoMemoryBitmapHeight}},
+
+		DriverSpecificAttributeFlags: {{DriverSpecificAttributeFlags}}
 	}
 	""";
 
@@ -149,14 +213,14 @@ public unsafe partial struct VideoModeInformation
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DriveLayoutGpt
+/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_GPT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct DriveLayoutGpt
+public unsafe partial struct DRIVE_LAYOUT_INFORMATION_GPT
 {
 	#region Construct
 
-	public DriveLayoutGpt(
+	public DRIVE_LAYOUT_INFORMATION_GPT(
 Guid DiskId,
 long StartingUsableOffset,
 long UsableLength,
@@ -191,13 +255,13 @@ uint MaxPartitionCount
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DriveLayoutGpt other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_GPT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DriveLayoutGpt other) => this == other;
+	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_GPT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DriveLayoutGpt a, scoped in DriveLayoutGpt b)
+	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_GPT a, scoped in DRIVE_LAYOUT_INFORMATION_GPT b)
 	{
 		return
 		a.DiskId == b.DiskId &&
@@ -210,7 +274,7 @@ uint MaxPartitionCount
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DriveLayoutGpt a, scoped in DriveLayoutGpt b)
+	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_GPT a, scoped in DRIVE_LAYOUT_INFORMATION_GPT b)
 	{
 		return
 		!(a.DiskId == b.DiskId) ||
@@ -230,7 +294,7 @@ uint MaxPartitionCount
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DriveLayoutGpt
+	DRIVE_LAYOUT_INFORMATION_GPT
 	{
 		DiskId: {{DiskId}},
 
@@ -246,14 +310,14 @@ uint MaxPartitionCount
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DriveLayoutMbr
+/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_MBR
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct DriveLayoutMbr
+public unsafe partial struct DRIVE_LAYOUT_INFORMATION_MBR
 {
 	#region Construct
 
-	public DriveLayoutMbr(
+	public DRIVE_LAYOUT_INFORMATION_MBR(
 uint Signature,
 uint CheckSum
 	)
@@ -278,13 +342,13 @@ uint CheckSum
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DriveLayoutMbr other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_MBR other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DriveLayoutMbr other) => this == other;
+	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_MBR other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DriveLayoutMbr a, scoped in DriveLayoutMbr b)
+	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_MBR a, scoped in DRIVE_LAYOUT_INFORMATION_MBR b)
 	{
 		return
 		a.Signature == b.Signature &&
@@ -293,7 +357,7 @@ uint CheckSum
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DriveLayoutMbr a, scoped in DriveLayoutMbr b)
+	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_MBR a, scoped in DRIVE_LAYOUT_INFORMATION_MBR b)
 	{
 		return
 		!(a.Signature == b.Signature) ||
@@ -309,7 +373,7 @@ uint CheckSum
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DriveLayoutMbr
+	DRIVE_LAYOUT_INFORMATION_MBR
 	{
 		Signature: {{Signature}},
 
@@ -321,10 +385,10 @@ uint CheckSum
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 192. Abstraction over Win32 DriveLayoutInformationEx
+/// Blittable (unmanaged) large struct with size 192. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_EX
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 192)]
-public unsafe partial struct DriveLayoutInformationEx
+public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
 {
 
 	#region Fields
@@ -333,11 +397,11 @@ public unsafe partial struct DriveLayoutInformationEx
 
 	[FieldOffset(4)] public uint PartitionCount;
 
-	[FieldOffset(8)] public DriveLayoutMbr Mbr;
+	[FieldOffset(8)] public DRIVE_LAYOUT_INFORMATION_MBR Mbr;
 
-	[FieldOffset(8)] public DriveLayoutGpt Gpt;
+	[FieldOffset(8)] public DRIVE_LAYOUT_INFORMATION_GPT Gpt;
 
-	[FieldOffset(48)] public PartitionInformationEx FirstEntry;
+	[FieldOffset(48)] public PARTITION_INFORMATION_EX PartitionEntry;
 
 	#endregion
 
@@ -345,13 +409,13 @@ public unsafe partial struct DriveLayoutInformationEx
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DriveLayoutInformationEx other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_EX other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DriveLayoutInformationEx other) => this == other;
+	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_EX other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DriveLayoutInformationEx a, scoped in DriveLayoutInformationEx b)
+	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_EX a, scoped in DRIVE_LAYOUT_INFORMATION_EX b)
 	{
 		return
 		a.PartitionStyle == b.PartitionStyle &&
@@ -360,11 +424,11 @@ public unsafe partial struct DriveLayoutInformationEx
 
 		a.Mbr == b.Mbr &&
 
-		a.FirstEntry == b.FirstEntry
+		a.PartitionEntry == b.PartitionEntry
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DriveLayoutInformationEx a, scoped in DriveLayoutInformationEx b)
+	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_EX a, scoped in DRIVE_LAYOUT_INFORMATION_EX b)
 	{
 		return
 		!(a.PartitionStyle == b.PartitionStyle) ||
@@ -373,7 +437,7 @@ public unsafe partial struct DriveLayoutInformationEx
 
 		!(a.Mbr == b.Mbr) ||
 
-		!(a.FirstEntry == b.FirstEntry)
+		!(a.PartitionEntry == b.PartitionEntry)
 ;
 	}
 
@@ -384,7 +448,7 @@ public unsafe partial struct DriveLayoutInformationEx
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DriveLayoutInformationEx
+	DRIVE_LAYOUT_INFORMATION_EX
 	{
 		PartitionStyle: {{PartitionStyle}},
 
@@ -394,7 +458,7 @@ public unsafe partial struct DriveLayoutInformationEx
 
 		Gpt: {{Gpt}},
 
-		FirstEntry: {{FirstEntry}}
+		PartitionEntry: {{PartitionEntry}}
 	}
 	""";
 
@@ -402,10 +466,10 @@ public unsafe partial struct DriveLayoutInformationEx
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PartitionInformationGpt
+/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PARTITION_INFORMATION_GPT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 112)]
-public unsafe partial struct PartitionInformationGpt
+public unsafe partial struct PARTITION_INFORMATION_GPT
 {
 
 	#region Fields
@@ -424,13 +488,13 @@ public unsafe partial struct PartitionInformationGpt
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PartitionInformationGpt other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_GPT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PartitionInformationGpt other) => this == other;
+	public readonly bool Equals(scoped in PARTITION_INFORMATION_GPT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PartitionInformationGpt a, scoped in PartitionInformationGpt b)
+	public static bool operator ==(scoped in PARTITION_INFORMATION_GPT a, scoped in PARTITION_INFORMATION_GPT b)
 	{
 		return
 		a.PartitionType == b.PartitionType &&
@@ -443,7 +507,7 @@ public unsafe partial struct PartitionInformationGpt
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PartitionInformationGpt a, scoped in PartitionInformationGpt b)
+	public static bool operator !=(scoped in PARTITION_INFORMATION_GPT a, scoped in PARTITION_INFORMATION_GPT b)
 	{
 		return
 		!(a.PartitionType == b.PartitionType) ||
@@ -463,7 +527,7 @@ public unsafe partial struct PartitionInformationGpt
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PartitionInformationGpt
+	PARTITION_INFORMATION_GPT
 	{
 		PartitionType: {{PartitionType}},
 
@@ -479,17 +543,17 @@ public unsafe partial struct PartitionInformationGpt
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PartitionInformationMbr
+/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PARTITION_INFORMATION_MBR
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 112)]
-public unsafe partial struct PartitionInformationMbr
+public unsafe partial struct PARTITION_INFORMATION_MBR
 {
 	#region Construct
 
-	public PartitionInformationMbr(
+	public PARTITION_INFORMATION_MBR(
 PartitionType PartitionType,
-Bool8 BootIndicator,
-Bool8 RecognizedPartition,
+BOOLEAN BootIndicator,
+BOOLEAN RecognizedPartition,
 uint HiddenSectors,
 Guid PartitionId
 	)
@@ -512,9 +576,9 @@ Guid PartitionId
 
 	[FieldOffset(0)] public PartitionType PartitionType;
 
-	[FieldOffset(1)] public Bool8 BootIndicator;
+	[FieldOffset(1)] public BOOLEAN BootIndicator;
 
-	[FieldOffset(2)] public Bool8 RecognizedPartition;
+	[FieldOffset(2)] public BOOLEAN RecognizedPartition;
 
 	[FieldOffset(4)] public uint HiddenSectors;
 
@@ -526,13 +590,13 @@ Guid PartitionId
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PartitionInformationMbr other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_MBR other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PartitionInformationMbr other) => this == other;
+	public readonly bool Equals(scoped in PARTITION_INFORMATION_MBR other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PartitionInformationMbr a, scoped in PartitionInformationMbr b)
+	public static bool operator ==(scoped in PARTITION_INFORMATION_MBR a, scoped in PARTITION_INFORMATION_MBR b)
 	{
 		return
 		a.PartitionType == b.PartitionType &&
@@ -547,7 +611,7 @@ Guid PartitionId
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PartitionInformationMbr a, scoped in PartitionInformationMbr b)
+	public static bool operator !=(scoped in PARTITION_INFORMATION_MBR a, scoped in PARTITION_INFORMATION_MBR b)
 	{
 		return
 		!(a.PartitionType == b.PartitionType) ||
@@ -569,7 +633,7 @@ Guid PartitionId
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PartitionInformationMbr
+	PARTITION_INFORMATION_MBR
 	{
 		PartitionType: {{PartitionType}},
 
@@ -587,10 +651,10 @@ Guid PartitionId
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 144. Abstraction over Win32 PartitionInformationEx
+/// Blittable (unmanaged) large struct with size 144. Abstraction over Win32 PARTITION_INFORMATION_EX
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 144)]
-public unsafe partial struct PartitionInformationEx
+public unsafe partial struct PARTITION_INFORMATION_EX
 {
 
 	#region Fields
@@ -603,11 +667,11 @@ public unsafe partial struct PartitionInformationEx
 
 	[FieldOffset(24)] public uint PartitionNumber;
 
-	[FieldOffset(28)] public Bool8 RewritePartition;
+	[FieldOffset(28)] public BOOLEAN RewritePartition;
 
-	[FieldOffset(32)] public PartitionInformationMbr Mbr;
+	[FieldOffset(32)] public PARTITION_INFORMATION_MBR Mbr;
 
-	[FieldOffset(32)] public PartitionInformationGpt Gpt;
+	[FieldOffset(32)] public PARTITION_INFORMATION_GPT Gpt;
 
 	#endregion
 
@@ -615,13 +679,13 @@ public unsafe partial struct PartitionInformationEx
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PartitionInformationEx other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_EX other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PartitionInformationEx other) => this == other;
+	public readonly bool Equals(scoped in PARTITION_INFORMATION_EX other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PartitionInformationEx a, scoped in PartitionInformationEx b)
+	public static bool operator ==(scoped in PARTITION_INFORMATION_EX a, scoped in PARTITION_INFORMATION_EX b)
 	{
 		return
 		a.PartitionStyle == b.PartitionStyle &&
@@ -638,7 +702,7 @@ public unsafe partial struct PartitionInformationEx
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PartitionInformationEx a, scoped in PartitionInformationEx b)
+	public static bool operator !=(scoped in PARTITION_INFORMATION_EX a, scoped in PARTITION_INFORMATION_EX b)
 	{
 		return
 		!(a.PartitionStyle == b.PartitionStyle) ||
@@ -662,7 +726,7 @@ public unsafe partial struct PartitionInformationEx
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PartitionInformationEx
+	PARTITION_INFORMATION_EX
 	{
 		PartitionStyle: {{PartitionStyle}},
 

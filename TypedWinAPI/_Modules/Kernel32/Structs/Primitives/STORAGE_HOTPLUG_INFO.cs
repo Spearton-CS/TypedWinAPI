@@ -1,9 +1,9 @@
 ﻿namespace TypedWinAPI.Kernel32;
 
-partial struct StorageHotplugInfo
+partial struct STORAGE_HOTPLUG_INFO
 {
-    public StorageHotplugInfo() => Size = 8;
-    public StorageHotplugInfo(Bool8 mediaRemovable, Bool8 mediaHotplug, Bool8 deviceHotplug, Bool8 writeCacheEnableOverride)
+    public STORAGE_HOTPLUG_INFO() => Size = 8;
+    public STORAGE_HOTPLUG_INFO(BOOLEAN mediaRemovable, BOOLEAN mediaHotplug, BOOLEAN deviceHotplug, BOOLEAN writeCacheEnableOverride)
     {
         MediaRemovable = mediaRemovable;
         MediaHotplug = mediaHotplug;

@@ -8,11 +8,11 @@ using System.Numerics;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 ResultCode
+/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 HRESULT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct ResultCode :
-	IEqualityOperators<ResultCode, ResultCode, bool>, IEquatable<ResultCode>
+public unsafe readonly partial struct HRESULT :
+	IEqualityOperators<HRESULT, HRESULT, bool>, IEquatable<HRESULT>
 {
 
 	#region Fields
@@ -26,22 +26,22 @@ public unsafe readonly partial struct ResultCode :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 Point32
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 POINT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct Point32 :
-	IEqualityOperators<Point32, Point32, bool>, IEquatable<Point32>
+public unsafe readonly partial struct POINT :
+	IEqualityOperators<POINT, POINT, bool>, IEquatable<POINT>
 {
 	#region Construct
 
-	public Point32(
-	int X,
-	int Y
+	public POINT(
+	int x,
+	int y
 	)
 	{
-		this.X = X;
+		this.x = x;
 
-		this.Y = Y;
+		this.y = y;
 
 	}
 
@@ -49,9 +49,9 @@ public unsafe readonly partial struct Point32 :
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly int X;
+	[FieldOffset(0)] public readonly int x;
 
-	[FieldOffset(4)] public readonly int Y;
+	[FieldOffset(4)] public readonly int y;
 
 	#endregion
 
@@ -59,27 +59,27 @@ public unsafe readonly partial struct Point32 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is Point32 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is POINT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Point32 other) => this == other;
+	public readonly bool Equals(POINT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(Point32 a, Point32 b)
+	public static bool operator ==(POINT a, POINT b)
 	{
 		return
-		a.X == b.X &&
+		a.x == b.x &&
 
-		a.Y == b.Y
+		a.y == b.y
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(Point32 a, Point32 b)
+	public static bool operator !=(POINT a, POINT b)
 	{
 		return
-		!(a.X == b.X) &&
+		!(a.x == b.x) &&
 
-		!(a.Y == b.Y)
+		!(a.y == b.y)
 ;
 	}
 
@@ -90,11 +90,11 @@ public unsafe readonly partial struct Point32 :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	Point32
+	POINT
 	{
-		X: {{X}},
+		x: {{x}},
 
-		Y: {{Y}}
+		y: {{y}}
 	}
 	""";
 
@@ -103,22 +103,22 @@ public unsafe readonly partial struct Point32 :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 Size32
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 SIZE
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct Size32 :
-	IEqualityOperators<Size32, Size32, bool>, IEquatable<Size32>
+public unsafe readonly partial struct SIZE :
+	IEqualityOperators<SIZE, SIZE, bool>, IEquatable<SIZE>
 {
 	#region Construct
 
-	public Size32(
-	int Width,
-	int Height
+	public SIZE(
+	int cx,
+	int cy
 	)
 	{
-		this.Width = Width;
+		this.cx = cx;
 
-		this.Height = Height;
+		this.cy = cy;
 
 	}
 
@@ -126,9 +126,9 @@ public unsafe readonly partial struct Size32 :
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly int Width;
+	[FieldOffset(0)] public readonly int cx;
 
-	[FieldOffset(4)] public readonly int Height;
+	[FieldOffset(4)] public readonly int cy;
 
 	#endregion
 
@@ -136,27 +136,27 @@ public unsafe readonly partial struct Size32 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is Size32 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is SIZE other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Size32 other) => this == other;
+	public readonly bool Equals(SIZE other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(Size32 a, Size32 b)
+	public static bool operator ==(SIZE a, SIZE b)
 	{
 		return
-		a.Width == b.Width &&
+		a.cx == b.cx &&
 
-		a.Height == b.Height
+		a.cy == b.cy
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(Size32 a, Size32 b)
+	public static bool operator !=(SIZE a, SIZE b)
 	{
 		return
-		!(a.Width == b.Width) &&
+		!(a.cx == b.cx) &&
 
-		!(a.Height == b.Height)
+		!(a.cy == b.cy)
 ;
 	}
 
@@ -167,11 +167,11 @@ public unsafe readonly partial struct Size32 :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	Size32
+	SIZE
 	{
-		Width: {{Width}},
+		cx: {{cx}},
 
-		Height: {{Height}}
+		cy: {{cy}}
 	}
 	""";
 
@@ -180,22 +180,22 @@ public unsafe readonly partial struct Size32 :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 Point16
+/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 POINTS
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct Point16 :
-	IEqualityOperators<Point16, Point16, bool>, IEquatable<Point16>
+public unsafe readonly partial struct POINTS :
+	IEqualityOperators<POINTS, POINTS, bool>, IEquatable<POINTS>
 {
 	#region Construct
 
-	public Point16(
-	short X,
-	short Y
+	public POINTS(
+	short x,
+	short y
 	)
 	{
-		this.X = X;
+		this.x = x;
 
-		this.Y = Y;
+		this.y = y;
 
 	}
 
@@ -203,9 +203,9 @@ public unsafe readonly partial struct Point16 :
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly short X;
+	[FieldOffset(0)] public readonly short x;
 
-	[FieldOffset(2)] public readonly short Y;
+	[FieldOffset(2)] public readonly short y;
 
 	#endregion
 
@@ -213,27 +213,27 @@ public unsafe readonly partial struct Point16 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is Point16 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is POINTS other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Point16 other) => this == other;
+	public readonly bool Equals(POINTS other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(Point16 a, Point16 b)
+	public static bool operator ==(POINTS a, POINTS b)
 	{
 		return
-		a.X == b.X &&
+		a.x == b.x &&
 
-		a.Y == b.Y
+		a.y == b.y
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(Point16 a, Point16 b)
+	public static bool operator !=(POINTS a, POINTS b)
 	{
 		return
-		!(a.X == b.X) &&
+		!(a.x == b.x) &&
 
-		!(a.Y == b.Y)
+		!(a.y == b.y)
 ;
 	}
 
@@ -244,11 +244,11 @@ public unsafe readonly partial struct Point16 :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	Point16
+	POINTS
 	{
-		X: {{X}},
+		x: {{x}},
 
-		Y: {{Y}}
+		y: {{y}}
 	}
 	""";
 
@@ -260,12 +260,12 @@ public unsafe readonly partial struct Point16 :
 /// RGBX (0xXXBBGGRR) color format
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct ColorRGBX :
-	IEqualityOperators<ColorRGBX, ColorRGBX, bool>, IEquatable<ColorRGBX>
+public unsafe readonly partial struct COLORREF :
+	IEqualityOperators<COLORREF, COLORREF, bool>, IEquatable<COLORREF>
 {
 	#region Construct
 
-	public ColorRGBX(
+	public COLORREF(
 	uint Raw
 	)
 	{
@@ -293,20 +293,20 @@ public unsafe readonly partial struct ColorRGBX :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is ColorRGBX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is COLORREF other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ColorRGBX other) => this == other;
+	public readonly bool Equals(COLORREF other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ColorRGBX a, ColorRGBX b)
+	public static bool operator ==(COLORREF a, COLORREF b)
 	{
 		return
 		a.Raw == b.Raw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ColorRGBX a, ColorRGBX b)
+	public static bool operator !=(COLORREF a, COLORREF b)
 	{
 		return
 		!(a.Raw == b.Raw)
@@ -320,7 +320,7 @@ public unsafe readonly partial struct ColorRGBX :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	ColorRGBX
+	COLORREF
 	{
 		Raw: {{Raw}},
 
@@ -339,11 +339,11 @@ public unsafe readonly partial struct ColorRGBX :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 SignedParam64
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 WPARAM
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct SignedParam64 :
-	IEqualityOperators<SignedParam64, SignedParam64, bool>, IEquatable<SignedParam64>
+public unsafe readonly partial struct WPARAM :
+	IEqualityOperators<WPARAM, WPARAM, bool>, IEquatable<WPARAM>
 {
 
 	#region Fields
@@ -364,20 +364,20 @@ public unsafe readonly partial struct SignedParam64 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SignedParam64 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is WPARAM other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SignedParam64 other) => this == other;
+	public readonly bool Equals(WPARAM other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SignedParam64 a, SignedParam64 b)
+	public static bool operator ==(WPARAM a, WPARAM b)
 	{
 		return
 		a.SignedValue == b.SignedValue
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SignedParam64 a, SignedParam64 b)
+	public static bool operator !=(WPARAM a, WPARAM b)
 	{
 		return
 		!(a.SignedValue == b.SignedValue)
@@ -388,11 +388,11 @@ public unsafe readonly partial struct SignedParam64 :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 SignedResult64
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 LRESULT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct SignedResult64 :
-	IEqualityOperators<SignedResult64, SignedResult64, bool>, IEquatable<SignedResult64>
+public unsafe readonly partial struct LRESULT :
+	IEqualityOperators<LRESULT, LRESULT, bool>, IEquatable<LRESULT>
 {
 
 	#region Fields
@@ -413,20 +413,20 @@ public unsafe readonly partial struct SignedResult64 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SignedResult64 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is LRESULT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SignedResult64 other) => this == other;
+	public readonly bool Equals(LRESULT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SignedResult64 a, SignedResult64 b)
+	public static bool operator ==(LRESULT a, LRESULT b)
 	{
 		return
 		a.SignedValue == b.SignedValue
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SignedResult64 a, SignedResult64 b)
+	public static bool operator !=(LRESULT a, LRESULT b)
 	{
 		return
 		!(a.SignedValue == b.SignedValue)
@@ -437,11 +437,11 @@ public unsafe readonly partial struct SignedResult64 :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 UnsignedParam64
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 LPARAM
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct UnsignedParam64 :
-	IEqualityOperators<UnsignedParam64, UnsignedParam64, bool>, IEquatable<UnsignedParam64>
+public unsafe readonly partial struct LPARAM :
+	IEqualityOperators<LPARAM, LPARAM, bool>, IEquatable<LPARAM>
 {
 
 	#region Fields
@@ -462,20 +462,20 @@ public unsafe readonly partial struct UnsignedParam64 :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is UnsignedParam64 other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is LPARAM other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(UnsignedParam64 other) => this == other;
+	public readonly bool Equals(LPARAM other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(UnsignedParam64 a, UnsignedParam64 b)
+	public static bool operator ==(LPARAM a, LPARAM b)
 	{
 		return
 		a.SignedValue == b.SignedValue
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(UnsignedParam64 a, UnsignedParam64 b)
+	public static bool operator !=(LPARAM a, LPARAM b)
 	{
 		return
 		!(a.SignedValue == b.SignedValue)

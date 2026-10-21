@@ -6,7 +6,7 @@
 /// <remarks>Values are expressed in dots per inch (DPI). Use EFFECTIVE_DPI for UI scaling, ANGULAR_DPI for
 /// angular/optical rendering, and RAW_DPI for the monitor's EDID-reported native DPI, which may differ from logical or
 /// OS-scaled DPI.</remarks>
-public enum MonitorDpiType
+public enum MONITOR_DPI_TYPE
 {
     /// <summary>
     /// The effective DPI used to determine the scale factor for UI elements.

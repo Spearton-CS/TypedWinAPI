@@ -5,37 +5,34 @@ namespace TypedWinAPI.GDI32;
 
 unsafe partial class GDI32
 {
-    [LibraryImport(DLL, EntryPoint = "BitBlt", SetLastError = true)]
-    public static partial Bool32 BitBlockTransfer(
-        DeviceContextHandle hdcDest, int xDest, int yDest, int w, int h,
-        DeviceContextHandle hdcSource, int xSrc, int ySrc, TernaryRasterOperations rop);
-    [LibraryImport(DLL, EntryPoint = "PatBlt", SetLastError = true)]
-    public static partial Bool32 PatternBlockTransfer(DeviceContextHandle hdc,
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL BitBlt(
+        HDC hdcDest, int xDest, int yDest, int w, int h,
+        HDC hdcSource, int xSrc, int ySrc, TernaryRasterOperations rop);
+    [LibraryImport(DLL,  SetLastError = true)]
+    public static partial BOOL PatBlt(HDC hdc,
         int x, int y, int w, int h,
         TernaryRasterOperations rop);
 
-    [LibraryImport(DLL, EntryPoint = "SetBkMode", SetLastError = true)]
-    public static partial BackgroundMode SetBackgroundMode(DeviceContextHandle hdc, BackgroundMode mode);
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BackgroundMode SetBkMode(HDC hdc, BackgroundMode mode);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 Rectangle(DeviceContextHandle hdc, int left, int top, int right, int bottom);
+    public static partial BOOL Rectangle(HDC hdc, int left, int top, int right, int bottom);
 
-    [LibraryImport(DLL, EntryPoint = "MoveToEx", SetLastError = true)]
-    public static partial Bool32 MoveTo(DeviceContextHandle hdc, int x, int y, Point32* lpPoint = null);
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL MoveToEx(HDC hdc, int x, int y, POINT* lpPoint = null);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool32 MoveTo(DeviceContextHandle hdc, int x, int y, out Point32 lpPoint)
+    public static BOOL MoveToEx(HDC hdc, int x, int y, out POINT lpPoint)
     {
         Unsafe.SkipInit(out lpPoint);
-        fixed (Point32* ptr = &lpPoint)
-            return MoveTo(hdc, x, y, ptr);
+        fixed (POINT* ptr = &lpPoint)
+            return MoveToEx(hdc, x, y, ptr);
     }
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Bool32 MoveTo(DeviceContextHandle hdc, int x, int y)
-        => MoveTo(hdc, x, y);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 LineTo(DeviceContextHandle hdc, int x, int y);
+    public static partial BOOL LineTo(HDC hdc, int x, int y);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 Ellipse(DeviceContextHandle hdc, int left, int top, int right, int bottom);
+    public static partial BOOL Ellipse(HDC hdc, int left, int top, int right, int bottom);
 }

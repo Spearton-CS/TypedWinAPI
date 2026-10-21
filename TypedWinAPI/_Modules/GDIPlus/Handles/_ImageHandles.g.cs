@@ -8,48 +8,48 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 BitmapHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpBitmap
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct BitmapHandle :
-	IEqualityOperators<BitmapHandle, BitmapHandle, bool>, IEquatable<BitmapHandle>,
-	IEqualityOperators<BitmapHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<BitmapHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<BitmapHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpBitmap :
+	IEqualityOperators<GpBitmap, GpBitmap, bool>, IEquatable<GpBitmap>,
+	IEqualityOperators<GpBitmap, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpBitmap, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpBitmap, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<BitmapHandle>, ISpanParsable<BitmapHandle>, IUtf8SpanParsable<BitmapHandle>,
+	IParsable<GpBitmap>, ISpanParsable<GpBitmap>, IUtf8SpanParsable<GpBitmap>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<BitmapHandle, BitmapHandle, bool>, IComparable<BitmapHandle>,
-	IComparisonOperators<BitmapHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<BitmapHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<BitmapHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpBitmap, GpBitmap, bool>, IComparable<GpBitmap>,
+	IComparisonOperators<GpBitmap, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpBitmap, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpBitmap, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle() => PointerValue = null;
+	public GpBitmap() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(void* ptr) => PointerValue = ptr;
+	public GpBitmap(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpBitmap(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(long sig) => SignedValue = sig;
+	public GpBitmap(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BitmapHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpBitmap(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -69,7 +69,7 @@ public unsafe readonly partial struct BitmapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is BitmapHandle other)
+		if (obj is GpBitmap other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -82,7 +82,7 @@ public unsafe readonly partial struct BitmapHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(BitmapHandle other) => this == other;
+	public readonly bool Equals(GpBitmap other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,29 +93,29 @@ public unsafe readonly partial struct BitmapHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, BitmapHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpBitmap a, GpBitmap b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, BitmapHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpBitmap a, GpBitmap b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpBitmap a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpBitmap a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpBitmap a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpBitmap a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpBitmap a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpBitmap a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BitmapHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpBitmap a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BitmapHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpBitmap a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -128,7 +128,7 @@ public unsafe readonly partial struct BitmapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is BitmapHandle other)
+		if (obj is GpBitmap other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -141,7 +141,7 @@ public unsafe readonly partial struct BitmapHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(BitmapHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpBitmap other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,49 +152,49 @@ public unsafe readonly partial struct BitmapHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, BitmapHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpBitmap a, GpBitmap b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, BitmapHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpBitmap a, GpBitmap b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, BitmapHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpBitmap a, GpBitmap b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, BitmapHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpBitmap a, GpBitmap b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpBitmap a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpBitmap a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpBitmap a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpBitmap a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpBitmap a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpBitmap a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpBitmap a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpBitmap a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpBitmap a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpBitmap a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpBitmap a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpBitmap a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BitmapHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpBitmap a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BitmapHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpBitmap a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BitmapHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpBitmap a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BitmapHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpBitmap a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly partial struct BitmapHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(string s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
+    public static GpBitmap Parse(string s, IFormatProvider? provider = null) => (GpBitmap)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out BitmapHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpBitmap result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBitmap, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
+    public static GpBitmap Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpBitmap)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out BitmapHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpBitmap result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBitmap, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BitmapHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (BitmapHandle)ulong.Parse(s, provider);
+    public static GpBitmap Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpBitmap)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out BitmapHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpBitmap result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BitmapHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBitmap, ulong>(ref result));
     }
 
 	#endregion
@@ -246,22 +246,22 @@ public unsafe readonly partial struct BitmapHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator BitmapHandle(Handle @base) => new(@base);
+	public static explicit operator GpBitmap(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BitmapHandle(void* ptr) => new(ptr);
+    public static explicit operator GpBitmap(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BitmapHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpBitmap(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BitmapHandle(long sig) => new(sig);
+    public static explicit operator GpBitmap(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(BitmapHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpBitmap self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(BitmapHandle h) => h.PointerValue;
+    public static explicit operator void*(GpBitmap h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(BitmapHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpBitmap h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(BitmapHandle h) => h.SignedValue;
+    public static explicit operator long(GpBitmap h) => h.SignedValue;
 
 	#endregion
 }

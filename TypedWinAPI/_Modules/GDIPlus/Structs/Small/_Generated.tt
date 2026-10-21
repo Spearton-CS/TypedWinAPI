@@ -9,28 +9,28 @@
 
 	Generate(
 	new Struct(
-		"Rectangle32F",
+		"RectF",
 		null,
 		16,
 		StructFlags.ConstructorOverride | StructFlags.ReadOnly,
-		new Field("Location", "Point32F", 0, 8, false),
+		new Field("Location", "PointF", 0, 8, false),
 		new Field("X", "float", 0, 4, false),
 		new Field("Y", "float", 4, 4, false),
 		new Field("Width", "float", 8, 4, false),
 		new Field("Height", "float", 12, 4, false)),
 		
 	new Struct(
-		"StartupInput",
+		"GdiplusStartupInput",
 		null,
 		24,
 		StructFlags.None,
 		new Field("GdiplusVersion", "uint", 0, 4, false), //1
 		new Field("DebugEventCallback", "delegate* unmanaged<DebugEventLevel, long, void>", 8, 8, false),
-		new Field("SuppressBackgroundThread", "Bool32", 16, 4, false),
-		new Field("SuppressExternalCodecs", "Bool32", 20, 4, false)),
+		new Field("SuppressBackgroundThread", "BOOL", 16, 4, false),
+		new Field("SuppressExternalCodecs", "BOOL", 20, 4, false)),
 		
 	new Struct(
-		"StartupOutput",
+		"GdiplusStartupOutput",
 		null,
 		16,
 		StructFlags.ReadOnly,

@@ -8,18 +8,18 @@ using System.Numerics;
 namespace TypedWinAPI.User32;
 
 /// <summary>
-/// Blittable (unmanaged) large struct with size 72. Abstraction over Win32 CreateStructW
+/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 CREATESTRUCTW
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 72)]
-public unsafe partial struct CreateStructW
+[StructLayout(LayoutKind.Explicit, Size = 80)]
+public unsafe partial struct CREATESTRUCTW
 {
 	#region Construct
 
-	public CreateStructW(
+	public CREATESTRUCTW(
 void* lpCreateParams,
-InstanceHandle hInstance,
-MenuHandle hMenu,
-WindowHandle hwndParent,
+HINSTANCE hInstance,
+HMENU hMenu,
+HWND hwndParent,
 int cy,
 int cx,
 int y,
@@ -62,11 +62,11 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(0)] public void* lpCreateParams;
 
-	[FieldOffset(8)] public InstanceHandle hInstance;
+	[FieldOffset(8)] public HINSTANCE hInstance;
 
-	[FieldOffset(16)] public MenuHandle hMenu;
+	[FieldOffset(16)] public HMENU hMenu;
 
-	[FieldOffset(24)] public WindowHandle hwndParent;
+	[FieldOffset(24)] public HWND hwndParent;
 
 	[FieldOffset(32)] public int cy;
 
@@ -78,11 +78,11 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(48)] public WindowStyles style;
 
-	[FieldOffset(52)] public char* lpszName;
+	[FieldOffset(56)] public char* lpszName;
 
-	[FieldOffset(60)] public char* lpszClass;
+	[FieldOffset(64)] public char* lpszClass;
 
-	[FieldOffset(68)] public WindowExStyles dwExStyle;
+	[FieldOffset(72)] public WindowExStyles dwExStyle;
 
 	#endregion
 
@@ -90,13 +90,13 @@ WindowExStyles dwExStyle
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is CreateStructW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is CREATESTRUCTW other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in CreateStructW other) => this == other;
+	public readonly bool Equals(scoped in CREATESTRUCTW other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in CreateStructW a, scoped in CreateStructW b)
+	public static bool operator ==(scoped in CREATESTRUCTW a, scoped in CREATESTRUCTW b)
 	{
 		return
 		a.lpCreateParams == b.lpCreateParams &&
@@ -125,7 +125,7 @@ WindowExStyles dwExStyle
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in CreateStructW a, scoped in CreateStructW b)
+	public static bool operator !=(scoped in CREATESTRUCTW a, scoped in CREATESTRUCTW b)
 	{
 		return
 		!(a.lpCreateParams == b.lpCreateParams) ||
@@ -161,7 +161,7 @@ WindowExStyles dwExStyle
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	CreateStructW
+	CREATESTRUCTW
 	{
 		lpCreateParams: {{(ulong)lpCreateParams:X16}},
 
@@ -193,25 +193,25 @@ WindowExStyles dwExStyle
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 72. Abstraction over Win32 PaintStruct
+/// Blittable (unmanaged) large struct with size 72. Abstraction over Win32 PAINTSTRUCT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 72)]
-public unsafe partial struct PaintStruct
+public unsafe partial struct PAINTSTRUCT
 {
 
 	#region Fields
 
 	[FieldOffset(0)] public Handle hdc;
 
-	[FieldOffset(8)] public Bool32 fErase;
+	[FieldOffset(8)] public BOOL fErase;
 
-	[FieldOffset(12)] public Rectangle32 rcPaint;
+	[FieldOffset(12)] public RECT rcPaint;
 
-	[FieldOffset(28)] public Bool32 fRestore;
+	[FieldOffset(28)] public BOOL fRestore;
 
-	[FieldOffset(32)] public Bool32 fIncUpdate;
+	[FieldOffset(32)] public BOOL fIncUpdate;
 
-	[FieldOffset(40)] public fixed byte rgbReserved[32];
+	[FieldOffset(36)] public fixed byte rgbReserved[32];
 
 	#endregion
 
@@ -219,13 +219,13 @@ public unsafe partial struct PaintStruct
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PaintStruct other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PAINTSTRUCT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PaintStruct other) => this == other;
+	public readonly bool Equals(scoped in PAINTSTRUCT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PaintStruct a, scoped in PaintStruct b)
+	public static bool operator ==(scoped in PAINTSTRUCT a, scoped in PAINTSTRUCT b)
 	{
 		return
 		a.hdc == b.hdc &&
@@ -242,7 +242,7 @@ public unsafe partial struct PaintStruct
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PaintStruct a, scoped in PaintStruct b)
+	public static bool operator !=(scoped in PAINTSTRUCT a, scoped in PAINTSTRUCT b)
 	{
 		return
 		!(a.hdc == b.hdc) ||
@@ -266,7 +266,7 @@ public unsafe partial struct PaintStruct
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PaintStruct
+	PAINTSTRUCT
 	{
 		hdc: {{hdc}},
 
@@ -286,10 +286,10 @@ public unsafe partial struct PaintStruct
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 WndClassExW
+/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 WNDCLASSEXW
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 80)]
-public unsafe partial struct WndClassExW
+public unsafe partial struct WNDCLASSEXW
 {
 
 	#region Fields
@@ -298,17 +298,17 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(4)] public ClassStyles style;
 
-	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, UnsignedParam64, SignedParam64, SignedResult64> lpfnWndProc;
+	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc;
 
 	[FieldOffset(16)] public int cbClsExtra;
 
 	[FieldOffset(20)] public int cbWndExtra;
 
-	[FieldOffset(24)] public InstanceHandle hInstance;
+	[FieldOffset(24)] public HINSTANCE hInstance;
 
-	[FieldOffset(32)] public IconHandle hIcon;
+	[FieldOffset(32)] public HICON hIcon;
 
-	[FieldOffset(40)] public CursorHandle hCursor;
+	[FieldOffset(40)] public HCURSOR hCursor;
 
 	[FieldOffset(48)] public Handle hbrBackground;
 
@@ -316,7 +316,7 @@ public unsafe partial struct WndClassExW
 
 	[FieldOffset(64)] public char* lpszClassName;
 
-	[FieldOffset(72)] public IconHandle hIconSm;
+	[FieldOffset(72)] public HICON hIconSm;
 
 	#endregion
 
@@ -324,13 +324,13 @@ public unsafe partial struct WndClassExW
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is WndClassExW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is WNDCLASSEXW other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in WndClassExW other) => this == other;
+	public readonly bool Equals(scoped in WNDCLASSEXW other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in WndClassExW a, scoped in WndClassExW b)
+	public static bool operator ==(scoped in WNDCLASSEXW a, scoped in WNDCLASSEXW b)
 	{
 		return
 		a.cbSize == b.cbSize &&
@@ -359,7 +359,7 @@ public unsafe partial struct WndClassExW
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in WndClassExW a, scoped in WndClassExW b)
+	public static bool operator !=(scoped in WNDCLASSEXW a, scoped in WNDCLASSEXW b)
 	{
 		return
 		!(a.cbSize == b.cbSize) ||
@@ -395,7 +395,7 @@ public unsafe partial struct WndClassExW
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	WndClassExW
+	WNDCLASSEXW
 	{
 		cbSize: {{cbSize}},
 
@@ -427,33 +427,33 @@ public unsafe partial struct WndClassExW
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 68. Abstraction over Win32 MsgBoxParamsW
+/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 MSGBOXPARAMSW
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 68)]
-public unsafe partial struct MsgBoxParamsW
+[StructLayout(LayoutKind.Explicit, Size = 80)]
+public unsafe partial struct MSGBOXPARAMSW
 {
 
 	#region Fields
 
 	[FieldOffset(0)] public uint cbSize;
 
-	[FieldOffset(4)] public WindowHandle hwndOwner;
+	[FieldOffset(8)] public HWND hwndOwner;
 
-	[FieldOffset(12)] public InstanceHandle hInstance;
+	[FieldOffset(16)] public HINSTANCE hInstance;
 
-	[FieldOffset(20)] public char* lpszText;
+	[FieldOffset(24)] public char* lpszText;
 
-	[FieldOffset(28)] public char* lpszCaption;
+	[FieldOffset(32)] public char* lpszCaption;
 
-	[FieldOffset(36)] public MessageBoxStyle dwStyle;
+	[FieldOffset(40)] public MessageBoxStyle dwStyle;
 
-	[FieldOffset(40)] public char* lpszIcon;
+	[FieldOffset(48)] public char* lpszIcon;
 
-	[FieldOffset(48)] public ulong dwContextHelpId;
+	[FieldOffset(56)] public ulong dwContextHelpId;
 
-	[FieldOffset(56)] public delegate* unmanaged[Stdcall]<HelpInfo*, void> lpfnMsgBoxCallback;
+	[FieldOffset(64)] public delegate* unmanaged[Stdcall]<HELPINFO*, void> lpfnMsgBoxCallback;
 
-	[FieldOffset(64)] public Kernel32.LanguageId dwLanguageId;
+	[FieldOffset(72)] public Kernel32.LANGID dwLanguageId;
 
 	#endregion
 
@@ -461,13 +461,13 @@ public unsafe partial struct MsgBoxParamsW
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is MsgBoxParamsW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is MSGBOXPARAMSW other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in MsgBoxParamsW other) => this == other;
+	public readonly bool Equals(scoped in MSGBOXPARAMSW other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in MsgBoxParamsW a, scoped in MsgBoxParamsW b)
+	public static bool operator ==(scoped in MSGBOXPARAMSW a, scoped in MSGBOXPARAMSW b)
 	{
 		return
 		a.cbSize == b.cbSize &&
@@ -492,7 +492,7 @@ public unsafe partial struct MsgBoxParamsW
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in MsgBoxParamsW a, scoped in MsgBoxParamsW b)
+	public static bool operator !=(scoped in MSGBOXPARAMSW a, scoped in MSGBOXPARAMSW b)
 	{
 		return
 		!(a.cbSize == b.cbSize) ||
@@ -524,7 +524,7 @@ public unsafe partial struct MsgBoxParamsW
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	MsgBoxParamsW
+	MSGBOXPARAMSW
 	{
 		cbSize: {{cbSize}},
 

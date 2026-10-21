@@ -1,8 +1,8 @@
 ﻿namespace TypedWinAPI.User32;
 
-partial struct PaintStruct
+partial struct PAINTSTRUCT
 {
-    public PaintStruct(Handle hdc, Bool32 fErase, Rectangle32 rcPaint, Bool32 fRestore, Bool32 fIncUpdate)
+    public PAINTSTRUCT(Handle hdc, BOOL fErase, RECT rcPaint, BOOL fRestore, BOOL fIncUpdate)
     {
         this.hdc = hdc;
         this.fErase = fErase;

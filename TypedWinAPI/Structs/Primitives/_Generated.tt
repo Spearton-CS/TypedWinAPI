@@ -9,7 +9,7 @@
 
 	Generate(
 	new Struct(
-		"ResultCode",
+		"HRESULT",
 		null,
 		4,
 		StructFlags.ToStringOverride | StructFlags.ConstructorOverride | StructFlags.EqualsOverride,
@@ -25,29 +25,29 @@
 			true)),
 
 	new Struct(
-		"Point32",
+		"POINT",
 		null,
 		8,
 		StructFlags.ReadOnly,
-		new Field("X", "int", 0, 4, true),
-		new Field("Y", "int", 4, 4, true)),
+		new Field("x", "int", 0, 4, true),
+		new Field("y", "int", 4, 4, true)),
 	new Struct(
-		"Size32",
+		"SIZE",
 		null,
 		8,
 		StructFlags.ReadOnly,
-		new Field("Width", "int", 0, 4, true),
-		new Field("Height", "int", 4, 4, true)),
+		new Field("cx", "int", 0, 4, true),
+		new Field("cy", "int", 4, 4, true)),
 	new Struct(
-		"Point16",
+		"POINTS",
 		null,
 		4,
 		StructFlags.ReadOnly,
-		new Field("X", "short", 0, 2, true),
-		new Field("Y", "short", 2, 2, true)),
+		new Field("x", "short", 0, 2, true),
+		new Field("y", "short", 2, 2, true)),
 
 	new Struct(
-		"ColorRGBX",
+		"COLORREF",
 		"RGBX (0xXXBBGGRR) color format",
 		4,
 		StructFlags.ReadOnly,
@@ -58,7 +58,7 @@
 		new Field("X", "byte", 3, 1, true)),
 
 	new Struct(
-		"SignedParam64",
+		"WPARAM",
 		null,
 		8,
 		StructFlags.ReadOnly |
@@ -70,7 +70,7 @@
 		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
-		"SignedResult64",
+		"LRESULT",
 		null,
 		8,
 		StructFlags.ReadOnly |
@@ -82,7 +82,7 @@
 		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
-		"UnsignedParam64",
+		"LPARAM",
 		null,
 		8,
 		StructFlags.ReadOnly |

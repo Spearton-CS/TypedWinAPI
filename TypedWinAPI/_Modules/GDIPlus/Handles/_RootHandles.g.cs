@@ -8,48 +8,48 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 SessionTokenHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpSessionToken
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct SessionTokenHandle :
-	IEqualityOperators<SessionTokenHandle, SessionTokenHandle, bool>, IEquatable<SessionTokenHandle>,
-	IEqualityOperators<SessionTokenHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<SessionTokenHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<SessionTokenHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpSessionToken :
+	IEqualityOperators<GpSessionToken, GpSessionToken, bool>, IEquatable<GpSessionToken>,
+	IEqualityOperators<GpSessionToken, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpSessionToken, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpSessionToken, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<SessionTokenHandle>, ISpanParsable<SessionTokenHandle>, IUtf8SpanParsable<SessionTokenHandle>,
+	IParsable<GpSessionToken>, ISpanParsable<GpSessionToken>, IUtf8SpanParsable<GpSessionToken>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<SessionTokenHandle, SessionTokenHandle, bool>, IComparable<SessionTokenHandle>,
-	IComparisonOperators<SessionTokenHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<SessionTokenHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<SessionTokenHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpSessionToken, GpSessionToken, bool>, IComparable<GpSessionToken>,
+	IComparisonOperators<GpSessionToken, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpSessionToken, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpSessionToken, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public SessionTokenHandle() => PointerValue = null;
+	public GpSessionToken() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public SessionTokenHandle(void* ptr) => PointerValue = ptr;
+	public GpSessionToken(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public SessionTokenHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpSessionToken(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public SessionTokenHandle(long sig) => SignedValue = sig;
+	public GpSessionToken(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public SessionTokenHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpSessionToken(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -69,7 +69,7 @@ public unsafe readonly partial struct SessionTokenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is SessionTokenHandle other)
+		if (obj is GpSessionToken other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -82,7 +82,7 @@ public unsafe readonly partial struct SessionTokenHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SessionTokenHandle other) => this == other;
+	public readonly bool Equals(GpSessionToken other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,29 +93,29 @@ public unsafe readonly partial struct SessionTokenHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpSessionToken a, GpSessionToken b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpSessionToken a, GpSessionToken b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SessionTokenHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpSessionToken a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SessionTokenHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpSessionToken a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SessionTokenHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpSessionToken a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SessionTokenHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpSessionToken a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SessionTokenHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpSessionToken a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SessionTokenHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpSessionToken a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SessionTokenHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpSessionToken a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SessionTokenHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpSessionToken a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -128,7 +128,7 @@ public unsafe readonly partial struct SessionTokenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is SessionTokenHandle other)
+		if (obj is GpSessionToken other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -141,7 +141,7 @@ public unsafe readonly partial struct SessionTokenHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(SessionTokenHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpSessionToken other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,49 +152,49 @@ public unsafe readonly partial struct SessionTokenHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpSessionToken a, GpSessionToken b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpSessionToken a, GpSessionToken b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpSessionToken a, GpSessionToken b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(SessionTokenHandle a, SessionTokenHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpSessionToken a, GpSessionToken b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(SessionTokenHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpSessionToken a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(SessionTokenHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpSessionToken a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(SessionTokenHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpSessionToken a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(SessionTokenHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpSessionToken a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(SessionTokenHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpSessionToken a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(SessionTokenHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpSessionToken a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(SessionTokenHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpSessionToken a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(SessionTokenHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpSessionToken a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(SessionTokenHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpSessionToken a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(SessionTokenHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpSessionToken a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(SessionTokenHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpSessionToken a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(SessionTokenHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpSessionToken a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(SessionTokenHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpSessionToken a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(SessionTokenHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpSessionToken a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(SessionTokenHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpSessionToken a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(SessionTokenHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpSessionToken a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly partial struct SessionTokenHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SessionTokenHandle Parse(string s, IFormatProvider? provider = null) => (SessionTokenHandle)ulong.Parse(s, provider);
+    public static GpSessionToken Parse(string s, IFormatProvider? provider = null) => (GpSessionToken)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out SessionTokenHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpSessionToken result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<SessionTokenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpSessionToken, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SessionTokenHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (SessionTokenHandle)ulong.Parse(s, provider);
+    public static GpSessionToken Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpSessionToken)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out SessionTokenHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpSessionToken result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<SessionTokenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpSessionToken, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SessionTokenHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (SessionTokenHandle)ulong.Parse(s, provider);
+    public static GpSessionToken Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpSessionToken)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out SessionTokenHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpSessionToken result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<SessionTokenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpSessionToken, ulong>(ref result));
     }
 
 	#endregion
@@ -246,68 +246,68 @@ public unsafe readonly partial struct SessionTokenHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator SessionTokenHandle(Handle @base) => new(@base);
+	public static explicit operator GpSessionToken(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator SessionTokenHandle(void* ptr) => new(ptr);
+    public static explicit operator GpSessionToken(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator SessionTokenHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpSessionToken(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator SessionTokenHandle(long sig) => new(sig);
+    public static explicit operator GpSessionToken(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(SessionTokenHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpSessionToken self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(SessionTokenHandle h) => h.PointerValue;
+    public static explicit operator void*(GpSessionToken h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(SessionTokenHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpSessionToken h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(SessionTokenHandle h) => h.SignedValue;
+    public static explicit operator long(GpSessionToken h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 PenHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpPen
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct PenHandle :
-	IEqualityOperators<PenHandle, PenHandle, bool>, IEquatable<PenHandle>,
-	IEqualityOperators<PenHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<PenHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<PenHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpPen :
+	IEqualityOperators<GpPen, GpPen, bool>, IEquatable<GpPen>,
+	IEqualityOperators<GpPen, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpPen, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpPen, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<PenHandle>, ISpanParsable<PenHandle>, IUtf8SpanParsable<PenHandle>,
+	IParsable<GpPen>, ISpanParsable<GpPen>, IUtf8SpanParsable<GpPen>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<PenHandle, PenHandle, bool>, IComparable<PenHandle>,
-	IComparisonOperators<PenHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<PenHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<PenHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpPen, GpPen, bool>, IComparable<GpPen>,
+	IComparisonOperators<GpPen, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpPen, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpPen, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PenHandle() => PointerValue = null;
+	public GpPen() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PenHandle(void* ptr) => PointerValue = ptr;
+	public GpPen(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PenHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpPen(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PenHandle(long sig) => SignedValue = sig;
+	public GpPen(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PenHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpPen(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -327,7 +327,7 @@ public unsafe readonly partial struct PenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is PenHandle other)
+		if (obj is GpPen other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -340,7 +340,7 @@ public unsafe readonly partial struct PenHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(PenHandle other) => this == other;
+	public readonly bool Equals(GpPen other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -351,29 +351,29 @@ public unsafe readonly partial struct PenHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PenHandle a, PenHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpPen a, GpPen b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PenHandle a, PenHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpPen a, GpPen b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PenHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpPen a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PenHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpPen a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PenHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpPen a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PenHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpPen a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PenHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpPen a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PenHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpPen a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PenHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpPen a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PenHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpPen a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -386,7 +386,7 @@ public unsafe readonly partial struct PenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is PenHandle other)
+		if (obj is GpPen other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -399,7 +399,7 @@ public unsafe readonly partial struct PenHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(PenHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpPen other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -410,49 +410,49 @@ public unsafe readonly partial struct PenHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PenHandle a, PenHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpPen a, GpPen b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PenHandle a, PenHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpPen a, GpPen b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PenHandle a, PenHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpPen a, GpPen b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PenHandle a, PenHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpPen a, GpPen b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PenHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpPen a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PenHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpPen a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PenHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpPen a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PenHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpPen a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PenHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpPen a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PenHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpPen a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PenHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpPen a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PenHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpPen a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PenHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpPen a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PenHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpPen a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PenHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpPen a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PenHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpPen a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PenHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpPen a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PenHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpPen a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PenHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpPen a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PenHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpPen a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -472,30 +472,30 @@ public unsafe readonly partial struct PenHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PenHandle Parse(string s, IFormatProvider? provider = null) => (PenHandle)ulong.Parse(s, provider);
+    public static GpPen Parse(string s, IFormatProvider? provider = null) => (GpPen)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out PenHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpPen result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPen, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PenHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (PenHandle)ulong.Parse(s, provider);
+    public static GpPen Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpPen)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out PenHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpPen result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPen, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PenHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (PenHandle)ulong.Parse(s, provider);
+    public static GpPen Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpPen)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out PenHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpPen result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PenHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPen, ulong>(ref result));
     }
 
 	#endregion
@@ -504,68 +504,68 @@ public unsafe readonly partial struct PenHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator PenHandle(Handle @base) => new(@base);
+	public static explicit operator GpPen(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PenHandle(void* ptr) => new(ptr);
+    public static explicit operator GpPen(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PenHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpPen(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PenHandle(long sig) => new(sig);
+    public static explicit operator GpPen(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(PenHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpPen self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(PenHandle h) => h.PointerValue;
+    public static explicit operator void*(GpPen h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(PenHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpPen h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(PenHandle h) => h.SignedValue;
+    public static explicit operator long(GpPen h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 PathHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpPath
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct PathHandle :
-	IEqualityOperators<PathHandle, PathHandle, bool>, IEquatable<PathHandle>,
-	IEqualityOperators<PathHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<PathHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<PathHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpPath :
+	IEqualityOperators<GpPath, GpPath, bool>, IEquatable<GpPath>,
+	IEqualityOperators<GpPath, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpPath, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpPath, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<PathHandle>, ISpanParsable<PathHandle>, IUtf8SpanParsable<PathHandle>,
+	IParsable<GpPath>, ISpanParsable<GpPath>, IUtf8SpanParsable<GpPath>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<PathHandle, PathHandle, bool>, IComparable<PathHandle>,
-	IComparisonOperators<PathHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<PathHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<PathHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpPath, GpPath, bool>, IComparable<GpPath>,
+	IComparisonOperators<GpPath, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpPath, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpPath, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PathHandle() => PointerValue = null;
+	public GpPath() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PathHandle(void* ptr) => PointerValue = ptr;
+	public GpPath(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PathHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpPath(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PathHandle(long sig) => SignedValue = sig;
+	public GpPath(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public PathHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpPath(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -585,7 +585,7 @@ public unsafe readonly partial struct PathHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is PathHandle other)
+		if (obj is GpPath other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -598,7 +598,7 @@ public unsafe readonly partial struct PathHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(PathHandle other) => this == other;
+	public readonly bool Equals(GpPath other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -609,29 +609,29 @@ public unsafe readonly partial struct PathHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PathHandle a, PathHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpPath a, GpPath b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PathHandle a, PathHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpPath a, GpPath b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PathHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpPath a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PathHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpPath a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PathHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpPath a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PathHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpPath a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PathHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpPath a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PathHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpPath a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PathHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpPath a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PathHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpPath a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -644,7 +644,7 @@ public unsafe readonly partial struct PathHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is PathHandle other)
+		if (obj is GpPath other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -657,7 +657,7 @@ public unsafe readonly partial struct PathHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(PathHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpPath other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -668,49 +668,49 @@ public unsafe readonly partial struct PathHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PathHandle a, PathHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpPath a, GpPath b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PathHandle a, PathHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpPath a, GpPath b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PathHandle a, PathHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpPath a, GpPath b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PathHandle a, PathHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpPath a, GpPath b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PathHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpPath a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PathHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpPath a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PathHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpPath a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PathHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpPath a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PathHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpPath a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PathHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpPath a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PathHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpPath a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PathHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpPath a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PathHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpPath a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PathHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpPath a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PathHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpPath a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PathHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpPath a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(PathHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpPath a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(PathHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpPath a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(PathHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpPath a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(PathHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpPath a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -730,30 +730,30 @@ public unsafe readonly partial struct PathHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PathHandle Parse(string s, IFormatProvider? provider = null) => (PathHandle)ulong.Parse(s, provider);
+    public static GpPath Parse(string s, IFormatProvider? provider = null) => (GpPath)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out PathHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpPath result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PathHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPath, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PathHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (PathHandle)ulong.Parse(s, provider);
+    public static GpPath Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpPath)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out PathHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpPath result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PathHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPath, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PathHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (PathHandle)ulong.Parse(s, provider);
+    public static GpPath Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpPath)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out PathHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpPath result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<PathHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpPath, ulong>(ref result));
     }
 
 	#endregion
@@ -762,68 +762,68 @@ public unsafe readonly partial struct PathHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator PathHandle(Handle @base) => new(@base);
+	public static explicit operator GpPath(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PathHandle(void* ptr) => new(ptr);
+    public static explicit operator GpPath(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PathHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpPath(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator PathHandle(long sig) => new(sig);
+    public static explicit operator GpPath(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(PathHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpPath self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(PathHandle h) => h.PointerValue;
+    public static explicit operator void*(GpPath h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(PathHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpPath h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(PathHandle h) => h.SignedValue;
+    public static explicit operator long(GpPath h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 MatrixHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpMatrix
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct MatrixHandle :
-	IEqualityOperators<MatrixHandle, MatrixHandle, bool>, IEquatable<MatrixHandle>,
-	IEqualityOperators<MatrixHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<MatrixHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<MatrixHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpMatrix :
+	IEqualityOperators<GpMatrix, GpMatrix, bool>, IEquatable<GpMatrix>,
+	IEqualityOperators<GpMatrix, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpMatrix, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpMatrix, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<MatrixHandle>, ISpanParsable<MatrixHandle>, IUtf8SpanParsable<MatrixHandle>,
+	IParsable<GpMatrix>, ISpanParsable<GpMatrix>, IUtf8SpanParsable<GpMatrix>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<MatrixHandle, MatrixHandle, bool>, IComparable<MatrixHandle>,
-	IComparisonOperators<MatrixHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<MatrixHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<MatrixHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpMatrix, GpMatrix, bool>, IComparable<GpMatrix>,
+	IComparisonOperators<GpMatrix, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpMatrix, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpMatrix, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public MatrixHandle() => PointerValue = null;
+	public GpMatrix() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public MatrixHandle(void* ptr) => PointerValue = ptr;
+	public GpMatrix(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public MatrixHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpMatrix(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public MatrixHandle(long sig) => SignedValue = sig;
+	public GpMatrix(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public MatrixHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpMatrix(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -843,7 +843,7 @@ public unsafe readonly partial struct MatrixHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is MatrixHandle other)
+		if (obj is GpMatrix other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -856,7 +856,7 @@ public unsafe readonly partial struct MatrixHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(MatrixHandle other) => this == other;
+	public readonly bool Equals(GpMatrix other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -867,29 +867,29 @@ public unsafe readonly partial struct MatrixHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MatrixHandle a, MatrixHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpMatrix a, GpMatrix b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MatrixHandle a, MatrixHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpMatrix a, GpMatrix b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MatrixHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpMatrix a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MatrixHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpMatrix a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MatrixHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpMatrix a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MatrixHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpMatrix a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MatrixHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpMatrix a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MatrixHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpMatrix a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MatrixHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpMatrix a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MatrixHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpMatrix a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -902,7 +902,7 @@ public unsafe readonly partial struct MatrixHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is MatrixHandle other)
+		if (obj is GpMatrix other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -915,7 +915,7 @@ public unsafe readonly partial struct MatrixHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(MatrixHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpMatrix other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -926,49 +926,49 @@ public unsafe readonly partial struct MatrixHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(MatrixHandle a, MatrixHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpMatrix a, GpMatrix b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(MatrixHandle a, MatrixHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpMatrix a, GpMatrix b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(MatrixHandle a, MatrixHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpMatrix a, GpMatrix b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(MatrixHandle a, MatrixHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpMatrix a, GpMatrix b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(MatrixHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpMatrix a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(MatrixHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpMatrix a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(MatrixHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpMatrix a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(MatrixHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpMatrix a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(MatrixHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpMatrix a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(MatrixHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpMatrix a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(MatrixHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpMatrix a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(MatrixHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpMatrix a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(MatrixHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpMatrix a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(MatrixHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpMatrix a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(MatrixHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpMatrix a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(MatrixHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpMatrix a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(MatrixHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpMatrix a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(MatrixHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpMatrix a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(MatrixHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpMatrix a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(MatrixHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpMatrix a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -988,30 +988,30 @@ public unsafe readonly partial struct MatrixHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static MatrixHandle Parse(string s, IFormatProvider? provider = null) => (MatrixHandle)ulong.Parse(s, provider);
+    public static GpMatrix Parse(string s, IFormatProvider? provider = null) => (GpMatrix)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out MatrixHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpMatrix result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<MatrixHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpMatrix, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static MatrixHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (MatrixHandle)ulong.Parse(s, provider);
+    public static GpMatrix Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpMatrix)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out MatrixHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpMatrix result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<MatrixHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpMatrix, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static MatrixHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (MatrixHandle)ulong.Parse(s, provider);
+    public static GpMatrix Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpMatrix)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out MatrixHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpMatrix result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<MatrixHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpMatrix, ulong>(ref result));
     }
 
 	#endregion
@@ -1020,68 +1020,68 @@ public unsafe readonly partial struct MatrixHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator MatrixHandle(Handle @base) => new(@base);
+	public static explicit operator GpMatrix(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator MatrixHandle(void* ptr) => new(ptr);
+    public static explicit operator GpMatrix(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator MatrixHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpMatrix(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator MatrixHandle(long sig) => new(sig);
+    public static explicit operator GpMatrix(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(MatrixHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpMatrix self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(MatrixHandle h) => h.PointerValue;
+    public static explicit operator void*(GpMatrix h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(MatrixHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpMatrix h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(MatrixHandle h) => h.SignedValue;
+    public static explicit operator long(GpMatrix h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GraphicsHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpGraphics
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct GraphicsHandle :
-	IEqualityOperators<GraphicsHandle, GraphicsHandle, bool>, IEquatable<GraphicsHandle>,
-	IEqualityOperators<GraphicsHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<GraphicsHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<GraphicsHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpGraphics :
+	IEqualityOperators<GpGraphics, GpGraphics, bool>, IEquatable<GpGraphics>,
+	IEqualityOperators<GpGraphics, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpGraphics, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpGraphics, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<GraphicsHandle>, ISpanParsable<GraphicsHandle>, IUtf8SpanParsable<GraphicsHandle>,
+	IParsable<GpGraphics>, ISpanParsable<GpGraphics>, IUtf8SpanParsable<GpGraphics>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<GraphicsHandle, GraphicsHandle, bool>, IComparable<GraphicsHandle>,
-	IComparisonOperators<GraphicsHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<GraphicsHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<GraphicsHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpGraphics, GpGraphics, bool>, IComparable<GpGraphics>,
+	IComparisonOperators<GpGraphics, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpGraphics, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpGraphics, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GraphicsHandle() => PointerValue = null;
+	public GpGraphics() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GraphicsHandle(void* ptr) => PointerValue = ptr;
+	public GpGraphics(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GraphicsHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpGraphics(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GraphicsHandle(long sig) => SignedValue = sig;
+	public GpGraphics(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GraphicsHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpGraphics(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -1101,7 +1101,7 @@ public unsafe readonly partial struct GraphicsHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is GraphicsHandle other)
+		if (obj is GpGraphics other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -1114,7 +1114,7 @@ public unsafe readonly partial struct GraphicsHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GraphicsHandle other) => this == other;
+	public readonly bool Equals(GpGraphics other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1125,29 +1125,29 @@ public unsafe readonly partial struct GraphicsHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsHandle a, GraphicsHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpGraphics a, GpGraphics b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsHandle a, GraphicsHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpGraphics a, GpGraphics b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpGraphics a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpGraphics a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpGraphics a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpGraphics a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpGraphics a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpGraphics a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GraphicsHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpGraphics a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GraphicsHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpGraphics a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -1160,7 +1160,7 @@ public unsafe readonly partial struct GraphicsHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is GraphicsHandle other)
+		if (obj is GpGraphics other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -1173,7 +1173,7 @@ public unsafe readonly partial struct GraphicsHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(GraphicsHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpGraphics other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1184,49 +1184,49 @@ public unsafe readonly partial struct GraphicsHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GraphicsHandle a, GraphicsHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpGraphics a, GpGraphics b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GraphicsHandle a, GraphicsHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpGraphics a, GpGraphics b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GraphicsHandle a, GraphicsHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpGraphics a, GpGraphics b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GraphicsHandle a, GraphicsHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpGraphics a, GpGraphics b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GraphicsHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpGraphics a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GraphicsHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpGraphics a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GraphicsHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpGraphics a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GraphicsHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpGraphics a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GraphicsHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpGraphics a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GraphicsHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpGraphics a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GraphicsHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpGraphics a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GraphicsHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpGraphics a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GraphicsHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpGraphics a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GraphicsHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpGraphics a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GraphicsHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpGraphics a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GraphicsHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpGraphics a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GraphicsHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpGraphics a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GraphicsHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpGraphics a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GraphicsHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpGraphics a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GraphicsHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpGraphics a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -1246,30 +1246,30 @@ public unsafe readonly partial struct GraphicsHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static GraphicsHandle Parse(string s, IFormatProvider? provider = null) => (GraphicsHandle)ulong.Parse(s, provider);
+    public static GpGraphics Parse(string s, IFormatProvider? provider = null) => (GpGraphics)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out GraphicsHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpGraphics result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<GraphicsHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpGraphics, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static GraphicsHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GraphicsHandle)ulong.Parse(s, provider);
+    public static GpGraphics Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpGraphics)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GraphicsHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpGraphics result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<GraphicsHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpGraphics, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static GraphicsHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GraphicsHandle)ulong.Parse(s, provider);
+    public static GpGraphics Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpGraphics)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GraphicsHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpGraphics result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<GraphicsHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpGraphics, ulong>(ref result));
     }
 
 	#endregion
@@ -1278,68 +1278,68 @@ public unsafe readonly partial struct GraphicsHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator GraphicsHandle(Handle @base) => new(@base);
+	public static explicit operator GpGraphics(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GraphicsHandle(void* ptr) => new(ptr);
+    public static explicit operator GpGraphics(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GraphicsHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpGraphics(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GraphicsHandle(long sig) => new(sig);
+    public static explicit operator GpGraphics(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(GraphicsHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpGraphics self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(GraphicsHandle h) => h.PointerValue;
+    public static explicit operator void*(GpGraphics h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(GraphicsHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpGraphics h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(GraphicsHandle h) => h.SignedValue;
+    public static explicit operator long(GpGraphics h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 ImageHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpImage
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct ImageHandle :
-	IEqualityOperators<ImageHandle, ImageHandle, bool>, IEquatable<ImageHandle>,
-	IEqualityOperators<ImageHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<ImageHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<ImageHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpImage :
+	IEqualityOperators<GpImage, GpImage, bool>, IEquatable<GpImage>,
+	IEqualityOperators<GpImage, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpImage, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpImage, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<ImageHandle>, ISpanParsable<ImageHandle>, IUtf8SpanParsable<ImageHandle>,
+	IParsable<GpImage>, ISpanParsable<GpImage>, IUtf8SpanParsable<GpImage>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<ImageHandle, ImageHandle, bool>, IComparable<ImageHandle>,
-	IComparisonOperators<ImageHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<ImageHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<ImageHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpImage, GpImage, bool>, IComparable<GpImage>,
+	IComparisonOperators<GpImage, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpImage, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpImage, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ImageHandle() => PointerValue = null;
+	public GpImage() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ImageHandle(void* ptr) => PointerValue = ptr;
+	public GpImage(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ImageHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpImage(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ImageHandle(long sig) => SignedValue = sig;
+	public GpImage(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ImageHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpImage(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -1359,7 +1359,7 @@ public unsafe readonly partial struct ImageHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is ImageHandle other)
+		if (obj is GpImage other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -1372,7 +1372,7 @@ public unsafe readonly partial struct ImageHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ImageHandle other) => this == other;
+	public readonly bool Equals(GpImage other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1383,29 +1383,29 @@ public unsafe readonly partial struct ImageHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ImageHandle a, ImageHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpImage a, GpImage b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ImageHandle a, ImageHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpImage a, GpImage b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ImageHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpImage a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ImageHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpImage a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ImageHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpImage a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ImageHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpImage a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ImageHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpImage a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ImageHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpImage a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ImageHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpImage a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ImageHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpImage a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -1418,7 +1418,7 @@ public unsafe readonly partial struct ImageHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is ImageHandle other)
+		if (obj is GpImage other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -1431,7 +1431,7 @@ public unsafe readonly partial struct ImageHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(ImageHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpImage other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1442,49 +1442,49 @@ public unsafe readonly partial struct ImageHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ImageHandle a, ImageHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpImage a, GpImage b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ImageHandle a, ImageHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpImage a, GpImage b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ImageHandle a, ImageHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpImage a, GpImage b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ImageHandle a, ImageHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpImage a, GpImage b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ImageHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpImage a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ImageHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpImage a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ImageHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpImage a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ImageHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpImage a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ImageHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpImage a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ImageHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpImage a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ImageHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpImage a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ImageHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpImage a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ImageHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpImage a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ImageHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpImage a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ImageHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpImage a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ImageHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpImage a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ImageHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpImage a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ImageHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpImage a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ImageHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpImage a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ImageHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpImage a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -1504,30 +1504,30 @@ public unsafe readonly partial struct ImageHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ImageHandle Parse(string s, IFormatProvider? provider = null) => (ImageHandle)ulong.Parse(s, provider);
+    public static GpImage Parse(string s, IFormatProvider? provider = null) => (GpImage)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out ImageHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpImage result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ImageHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpImage, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ImageHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ImageHandle)ulong.Parse(s, provider);
+    public static GpImage Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpImage)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out ImageHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpImage result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ImageHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpImage, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ImageHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ImageHandle)ulong.Parse(s, provider);
+    public static GpImage Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpImage)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out ImageHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpImage result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ImageHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpImage, ulong>(ref result));
     }
 
 	#endregion
@@ -1536,68 +1536,68 @@ public unsafe readonly partial struct ImageHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator ImageHandle(Handle @base) => new(@base);
+	public static explicit operator GpImage(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ImageHandle(void* ptr) => new(ptr);
+    public static explicit operator GpImage(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ImageHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpImage(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ImageHandle(long sig) => new(sig);
+    public static explicit operator GpImage(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(ImageHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpImage self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(ImageHandle h) => h.PointerValue;
+    public static explicit operator void*(GpImage h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(ImageHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpImage h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(ImageHandle h) => h.SignedValue;
+    public static explicit operator long(GpImage h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 StringFormatHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpStringFormat
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct StringFormatHandle :
-	IEqualityOperators<StringFormatHandle, StringFormatHandle, bool>, IEquatable<StringFormatHandle>,
-	IEqualityOperators<StringFormatHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<StringFormatHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<StringFormatHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpStringFormat :
+	IEqualityOperators<GpStringFormat, GpStringFormat, bool>, IEquatable<GpStringFormat>,
+	IEqualityOperators<GpStringFormat, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpStringFormat, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpStringFormat, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<StringFormatHandle>, ISpanParsable<StringFormatHandle>, IUtf8SpanParsable<StringFormatHandle>,
+	IParsable<GpStringFormat>, ISpanParsable<GpStringFormat>, IUtf8SpanParsable<GpStringFormat>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<StringFormatHandle, StringFormatHandle, bool>, IComparable<StringFormatHandle>,
-	IComparisonOperators<StringFormatHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<StringFormatHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<StringFormatHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpStringFormat, GpStringFormat, bool>, IComparable<GpStringFormat>,
+	IComparisonOperators<GpStringFormat, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpStringFormat, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpStringFormat, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public StringFormatHandle() => PointerValue = null;
+	public GpStringFormat() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public StringFormatHandle(void* ptr) => PointerValue = ptr;
+	public GpStringFormat(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public StringFormatHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpStringFormat(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public StringFormatHandle(long sig) => SignedValue = sig;
+	public GpStringFormat(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public StringFormatHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpStringFormat(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -1617,7 +1617,7 @@ public unsafe readonly partial struct StringFormatHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is StringFormatHandle other)
+		if (obj is GpStringFormat other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -1630,7 +1630,7 @@ public unsafe readonly partial struct StringFormatHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(StringFormatHandle other) => this == other;
+	public readonly bool Equals(GpStringFormat other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1641,29 +1641,29 @@ public unsafe readonly partial struct StringFormatHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StringFormatHandle a, StringFormatHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpStringFormat a, GpStringFormat b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StringFormatHandle a, StringFormatHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpStringFormat a, GpStringFormat b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StringFormatHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpStringFormat a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StringFormatHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpStringFormat a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StringFormatHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpStringFormat a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StringFormatHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpStringFormat a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StringFormatHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpStringFormat a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StringFormatHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpStringFormat a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StringFormatHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpStringFormat a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StringFormatHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpStringFormat a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -1676,7 +1676,7 @@ public unsafe readonly partial struct StringFormatHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is StringFormatHandle other)
+		if (obj is GpStringFormat other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -1689,7 +1689,7 @@ public unsafe readonly partial struct StringFormatHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(StringFormatHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpStringFormat other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1700,49 +1700,49 @@ public unsafe readonly partial struct StringFormatHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(StringFormatHandle a, StringFormatHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpStringFormat a, GpStringFormat b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(StringFormatHandle a, StringFormatHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpStringFormat a, GpStringFormat b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(StringFormatHandle a, StringFormatHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpStringFormat a, GpStringFormat b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(StringFormatHandle a, StringFormatHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpStringFormat a, GpStringFormat b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(StringFormatHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpStringFormat a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(StringFormatHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpStringFormat a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(StringFormatHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpStringFormat a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(StringFormatHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpStringFormat a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(StringFormatHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpStringFormat a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(StringFormatHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpStringFormat a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(StringFormatHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpStringFormat a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(StringFormatHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpStringFormat a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(StringFormatHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpStringFormat a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(StringFormatHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpStringFormat a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(StringFormatHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpStringFormat a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(StringFormatHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpStringFormat a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(StringFormatHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpStringFormat a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(StringFormatHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpStringFormat a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(StringFormatHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpStringFormat a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(StringFormatHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpStringFormat a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -1762,30 +1762,30 @@ public unsafe readonly partial struct StringFormatHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static StringFormatHandle Parse(string s, IFormatProvider? provider = null) => (StringFormatHandle)ulong.Parse(s, provider);
+    public static GpStringFormat Parse(string s, IFormatProvider? provider = null) => (GpStringFormat)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out StringFormatHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpStringFormat result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<StringFormatHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpStringFormat, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static StringFormatHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (StringFormatHandle)ulong.Parse(s, provider);
+    public static GpStringFormat Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpStringFormat)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out StringFormatHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpStringFormat result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<StringFormatHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpStringFormat, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static StringFormatHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (StringFormatHandle)ulong.Parse(s, provider);
+    public static GpStringFormat Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpStringFormat)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out StringFormatHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpStringFormat result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<StringFormatHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpStringFormat, ulong>(ref result));
     }
 
 	#endregion
@@ -1794,68 +1794,68 @@ public unsafe readonly partial struct StringFormatHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator StringFormatHandle(Handle @base) => new(@base);
+	public static explicit operator GpStringFormat(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator StringFormatHandle(void* ptr) => new(ptr);
+    public static explicit operator GpStringFormat(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator StringFormatHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpStringFormat(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator StringFormatHandle(long sig) => new(sig);
+    public static explicit operator GpStringFormat(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(StringFormatHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpStringFormat self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(StringFormatHandle h) => h.PointerValue;
+    public static explicit operator void*(GpStringFormat h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(StringFormatHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpStringFormat h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(StringFormatHandle h) => h.SignedValue;
+    public static explicit operator long(GpStringFormat h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 BrushHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpBrush
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct BrushHandle :
-	IEqualityOperators<BrushHandle, BrushHandle, bool>, IEquatable<BrushHandle>,
-	IEqualityOperators<BrushHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<BrushHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<BrushHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpBrush :
+	IEqualityOperators<GpBrush, GpBrush, bool>, IEquatable<GpBrush>,
+	IEqualityOperators<GpBrush, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpBrush, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpBrush, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<BrushHandle>, ISpanParsable<BrushHandle>, IUtf8SpanParsable<BrushHandle>,
+	IParsable<GpBrush>, ISpanParsable<GpBrush>, IUtf8SpanParsable<GpBrush>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<BrushHandle, BrushHandle, bool>, IComparable<BrushHandle>,
-	IComparisonOperators<BrushHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<BrushHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<BrushHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpBrush, GpBrush, bool>, IComparable<GpBrush>,
+	IComparisonOperators<GpBrush, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpBrush, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpBrush, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BrushHandle() => PointerValue = null;
+	public GpBrush() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BrushHandle(void* ptr) => PointerValue = ptr;
+	public GpBrush(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BrushHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpBrush(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BrushHandle(long sig) => SignedValue = sig;
+	public GpBrush(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public BrushHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpBrush(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -1875,7 +1875,7 @@ public unsafe readonly partial struct BrushHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is BrushHandle other)
+		if (obj is GpBrush other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -1888,7 +1888,7 @@ public unsafe readonly partial struct BrushHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(BrushHandle other) => this == other;
+	public readonly bool Equals(GpBrush other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1899,29 +1899,29 @@ public unsafe readonly partial struct BrushHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BrushHandle a, BrushHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpBrush a, GpBrush b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BrushHandle a, BrushHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpBrush a, GpBrush b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BrushHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpBrush a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BrushHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpBrush a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BrushHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpBrush a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BrushHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpBrush a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BrushHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpBrush a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BrushHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpBrush a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BrushHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpBrush a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BrushHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpBrush a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -1934,7 +1934,7 @@ public unsafe readonly partial struct BrushHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is BrushHandle other)
+		if (obj is GpBrush other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -1947,7 +1947,7 @@ public unsafe readonly partial struct BrushHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(BrushHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpBrush other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1958,49 +1958,49 @@ public unsafe readonly partial struct BrushHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BrushHandle a, BrushHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpBrush a, GpBrush b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BrushHandle a, BrushHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpBrush a, GpBrush b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BrushHandle a, BrushHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpBrush a, GpBrush b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BrushHandle a, BrushHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpBrush a, GpBrush b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BrushHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpBrush a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BrushHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpBrush a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BrushHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpBrush a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BrushHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpBrush a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BrushHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpBrush a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BrushHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpBrush a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BrushHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpBrush a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BrushHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpBrush a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BrushHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpBrush a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BrushHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpBrush a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BrushHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpBrush a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BrushHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpBrush a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(BrushHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpBrush a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(BrushHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpBrush a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(BrushHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpBrush a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(BrushHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpBrush a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -2020,30 +2020,30 @@ public unsafe readonly partial struct BrushHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BrushHandle Parse(string s, IFormatProvider? provider = null) => (BrushHandle)ulong.Parse(s, provider);
+    public static GpBrush Parse(string s, IFormatProvider? provider = null) => (GpBrush)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out BrushHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpBrush result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BrushHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBrush, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BrushHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (BrushHandle)ulong.Parse(s, provider);
+    public static GpBrush Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpBrush)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out BrushHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpBrush result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BrushHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBrush, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BrushHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (BrushHandle)ulong.Parse(s, provider);
+    public static GpBrush Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpBrush)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out BrushHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpBrush result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<BrushHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpBrush, ulong>(ref result));
     }
 
 	#endregion
@@ -2052,68 +2052,68 @@ public unsafe readonly partial struct BrushHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator BrushHandle(Handle @base) => new(@base);
+	public static explicit operator GpBrush(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BrushHandle(void* ptr) => new(ptr);
+    public static explicit operator GpBrush(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BrushHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpBrush(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BrushHandle(long sig) => new(sig);
+    public static explicit operator GpBrush(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(BrushHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpBrush self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(BrushHandle h) => h.PointerValue;
+    public static explicit operator void*(GpBrush h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(BrushHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpBrush h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(BrushHandle h) => h.SignedValue;
+    public static explicit operator long(GpBrush h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 FontFamilyHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpFontFamily
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct FontFamilyHandle :
-	IEqualityOperators<FontFamilyHandle, FontFamilyHandle, bool>, IEquatable<FontFamilyHandle>,
-	IEqualityOperators<FontFamilyHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<FontFamilyHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<FontFamilyHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpFontFamily :
+	IEqualityOperators<GpFontFamily, GpFontFamily, bool>, IEquatable<GpFontFamily>,
+	IEqualityOperators<GpFontFamily, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpFontFamily, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpFontFamily, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<FontFamilyHandle>, ISpanParsable<FontFamilyHandle>, IUtf8SpanParsable<FontFamilyHandle>,
+	IParsable<GpFontFamily>, ISpanParsable<GpFontFamily>, IUtf8SpanParsable<GpFontFamily>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<FontFamilyHandle, FontFamilyHandle, bool>, IComparable<FontFamilyHandle>,
-	IComparisonOperators<FontFamilyHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<FontFamilyHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<FontFamilyHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpFontFamily, GpFontFamily, bool>, IComparable<GpFontFamily>,
+	IComparisonOperators<GpFontFamily, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpFontFamily, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpFontFamily, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontFamilyHandle() => PointerValue = null;
+	public GpFontFamily() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontFamilyHandle(void* ptr) => PointerValue = ptr;
+	public GpFontFamily(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontFamilyHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpFontFamily(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontFamilyHandle(long sig) => SignedValue = sig;
+	public GpFontFamily(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontFamilyHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpFontFamily(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -2133,7 +2133,7 @@ public unsafe readonly partial struct FontFamilyHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is FontFamilyHandle other)
+		if (obj is GpFontFamily other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -2146,7 +2146,7 @@ public unsafe readonly partial struct FontFamilyHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FontFamilyHandle other) => this == other;
+	public readonly bool Equals(GpFontFamily other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2157,29 +2157,29 @@ public unsafe readonly partial struct FontFamilyHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFontFamily a, GpFontFamily b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFontFamily a, GpFontFamily b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontFamilyHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFontFamily a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontFamilyHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFontFamily a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontFamilyHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpFontFamily a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontFamilyHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpFontFamily a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontFamilyHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpFontFamily a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontFamilyHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpFontFamily a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontFamilyHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpFontFamily a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontFamilyHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpFontFamily a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -2192,7 +2192,7 @@ public unsafe readonly partial struct FontFamilyHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is FontFamilyHandle other)
+		if (obj is GpFontFamily other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -2205,7 +2205,7 @@ public unsafe readonly partial struct FontFamilyHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(FontFamilyHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpFontFamily other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2216,49 +2216,49 @@ public unsafe readonly partial struct FontFamilyHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFontFamily a, GpFontFamily b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFontFamily a, GpFontFamily b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFontFamily a, GpFontFamily b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontFamilyHandle a, FontFamilyHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFontFamily a, GpFontFamily b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontFamilyHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFontFamily a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontFamilyHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFontFamily a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontFamilyHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFontFamily a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontFamilyHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFontFamily a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontFamilyHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpFontFamily a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontFamilyHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpFontFamily a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontFamilyHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpFontFamily a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontFamilyHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpFontFamily a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontFamilyHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpFontFamily a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontFamilyHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpFontFamily a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontFamilyHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpFontFamily a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontFamilyHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpFontFamily a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontFamilyHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpFontFamily a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontFamilyHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpFontFamily a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontFamilyHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpFontFamily a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontFamilyHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpFontFamily a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -2278,30 +2278,30 @@ public unsafe readonly partial struct FontFamilyHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontFamilyHandle Parse(string s, IFormatProvider? provider = null) => (FontFamilyHandle)ulong.Parse(s, provider);
+    public static GpFontFamily Parse(string s, IFormatProvider? provider = null) => (GpFontFamily)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out FontFamilyHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpFontFamily result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontFamilyHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontFamily, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontFamilyHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (FontFamilyHandle)ulong.Parse(s, provider);
+    public static GpFontFamily Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpFontFamily)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out FontFamilyHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpFontFamily result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontFamilyHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontFamily, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontFamilyHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (FontFamilyHandle)ulong.Parse(s, provider);
+    public static GpFontFamily Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpFontFamily)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out FontFamilyHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpFontFamily result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontFamilyHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontFamily, ulong>(ref result));
     }
 
 	#endregion
@@ -2310,68 +2310,68 @@ public unsafe readonly partial struct FontFamilyHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator FontFamilyHandle(Handle @base) => new(@base);
+	public static explicit operator GpFontFamily(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontFamilyHandle(void* ptr) => new(ptr);
+    public static explicit operator GpFontFamily(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontFamilyHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpFontFamily(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontFamilyHandle(long sig) => new(sig);
+    public static explicit operator GpFontFamily(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(FontFamilyHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpFontFamily self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(FontFamilyHandle h) => h.PointerValue;
+    public static explicit operator void*(GpFontFamily h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(FontFamilyHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpFontFamily h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(FontFamilyHandle h) => h.SignedValue;
+    public static explicit operator long(GpFontFamily h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 FontCollectionHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpFontCollection
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct FontCollectionHandle :
-	IEqualityOperators<FontCollectionHandle, FontCollectionHandle, bool>, IEquatable<FontCollectionHandle>,
-	IEqualityOperators<FontCollectionHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<FontCollectionHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<FontCollectionHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpFontCollection :
+	IEqualityOperators<GpFontCollection, GpFontCollection, bool>, IEquatable<GpFontCollection>,
+	IEqualityOperators<GpFontCollection, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpFontCollection, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpFontCollection, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<FontCollectionHandle>, ISpanParsable<FontCollectionHandle>, IUtf8SpanParsable<FontCollectionHandle>,
+	IParsable<GpFontCollection>, ISpanParsable<GpFontCollection>, IUtf8SpanParsable<GpFontCollection>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<FontCollectionHandle, FontCollectionHandle, bool>, IComparable<FontCollectionHandle>,
-	IComparisonOperators<FontCollectionHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<FontCollectionHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<FontCollectionHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpFontCollection, GpFontCollection, bool>, IComparable<GpFontCollection>,
+	IComparisonOperators<GpFontCollection, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpFontCollection, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpFontCollection, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontCollectionHandle() => PointerValue = null;
+	public GpFontCollection() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontCollectionHandle(void* ptr) => PointerValue = ptr;
+	public GpFontCollection(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontCollectionHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpFontCollection(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontCollectionHandle(long sig) => SignedValue = sig;
+	public GpFontCollection(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontCollectionHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpFontCollection(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -2391,7 +2391,7 @@ public unsafe readonly partial struct FontCollectionHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is FontCollectionHandle other)
+		if (obj is GpFontCollection other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -2404,7 +2404,7 @@ public unsafe readonly partial struct FontCollectionHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FontCollectionHandle other) => this == other;
+	public readonly bool Equals(GpFontCollection other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2415,29 +2415,29 @@ public unsafe readonly partial struct FontCollectionHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFontCollection a, GpFontCollection b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFontCollection a, GpFontCollection b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontCollectionHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFontCollection a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontCollectionHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFontCollection a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontCollectionHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpFontCollection a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontCollectionHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpFontCollection a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontCollectionHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpFontCollection a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontCollectionHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpFontCollection a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontCollectionHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpFontCollection a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontCollectionHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpFontCollection a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -2450,7 +2450,7 @@ public unsafe readonly partial struct FontCollectionHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is FontCollectionHandle other)
+		if (obj is GpFontCollection other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -2463,7 +2463,7 @@ public unsafe readonly partial struct FontCollectionHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(FontCollectionHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpFontCollection other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2474,49 +2474,49 @@ public unsafe readonly partial struct FontCollectionHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFontCollection a, GpFontCollection b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFontCollection a, GpFontCollection b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFontCollection a, GpFontCollection b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontCollectionHandle a, FontCollectionHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFontCollection a, GpFontCollection b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontCollectionHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFontCollection a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontCollectionHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFontCollection a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontCollectionHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFontCollection a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontCollectionHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFontCollection a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontCollectionHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpFontCollection a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontCollectionHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpFontCollection a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontCollectionHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpFontCollection a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontCollectionHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpFontCollection a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontCollectionHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpFontCollection a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontCollectionHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpFontCollection a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontCollectionHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpFontCollection a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontCollectionHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpFontCollection a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontCollectionHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpFontCollection a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontCollectionHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpFontCollection a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontCollectionHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpFontCollection a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontCollectionHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpFontCollection a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -2536,30 +2536,30 @@ public unsafe readonly partial struct FontCollectionHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontCollectionHandle Parse(string s, IFormatProvider? provider = null) => (FontCollectionHandle)ulong.Parse(s, provider);
+    public static GpFontCollection Parse(string s, IFormatProvider? provider = null) => (GpFontCollection)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out FontCollectionHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpFontCollection result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontCollectionHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontCollection, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontCollectionHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (FontCollectionHandle)ulong.Parse(s, provider);
+    public static GpFontCollection Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpFontCollection)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out FontCollectionHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpFontCollection result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontCollectionHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontCollection, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontCollectionHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (FontCollectionHandle)ulong.Parse(s, provider);
+    public static GpFontCollection Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpFontCollection)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out FontCollectionHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpFontCollection result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontCollectionHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFontCollection, ulong>(ref result));
     }
 
 	#endregion
@@ -2568,68 +2568,68 @@ public unsafe readonly partial struct FontCollectionHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator FontCollectionHandle(Handle @base) => new(@base);
+	public static explicit operator GpFontCollection(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontCollectionHandle(void* ptr) => new(ptr);
+    public static explicit operator GpFontCollection(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontCollectionHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpFontCollection(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontCollectionHandle(long sig) => new(sig);
+    public static explicit operator GpFontCollection(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(FontCollectionHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpFontCollection self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(FontCollectionHandle h) => h.PointerValue;
+    public static explicit operator void*(GpFontCollection h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(FontCollectionHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpFontCollection h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(FontCollectionHandle h) => h.SignedValue;
+    public static explicit operator long(GpFontCollection h) => h.SignedValue;
 
 	#endregion
 }
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 FontHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 GpFont
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct FontHandle :
-	IEqualityOperators<FontHandle, FontHandle, bool>, IEquatable<FontHandle>,
-	IEqualityOperators<FontHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<FontHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<FontHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct GpFont :
+	IEqualityOperators<GpFont, GpFont, bool>, IEquatable<GpFont>,
+	IEqualityOperators<GpFont, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<GpFont, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<GpFont, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<FontHandle>, ISpanParsable<FontHandle>, IUtf8SpanParsable<FontHandle>,
+	IParsable<GpFont>, ISpanParsable<GpFont>, IUtf8SpanParsable<GpFont>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<FontHandle, FontHandle, bool>, IComparable<FontHandle>,
-	IComparisonOperators<FontHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<FontHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<FontHandle, long, bool>, IComparable<long>
+	IComparisonOperators<GpFont, GpFont, bool>, IComparable<GpFont>,
+	IComparisonOperators<GpFont, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<GpFont, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<GpFont, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontHandle() => PointerValue = null;
+	public GpFont() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontHandle(void* ptr) => PointerValue = ptr;
+	public GpFont(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontHandle(ulong unsig) => UnsignedValue = unsig;
+	public GpFont(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontHandle(long sig) => SignedValue = sig;
+	public GpFont(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FontHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GpFont(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -2649,7 +2649,7 @@ public unsafe readonly partial struct FontHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is FontHandle other)
+		if (obj is GpFont other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -2662,7 +2662,7 @@ public unsafe readonly partial struct FontHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FontHandle other) => this == other;
+	public readonly bool Equals(GpFont other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2673,29 +2673,29 @@ public unsafe readonly partial struct FontHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontHandle a, FontHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFont a, GpFont b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontHandle a, FontHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFont a, GpFont b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GpFont a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GpFont a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(GpFont a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(GpFont a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(GpFont a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(GpFont a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FontHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(GpFont a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FontHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(GpFont a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -2708,7 +2708,7 @@ public unsafe readonly partial struct FontHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is FontHandle other)
+		if (obj is GpFont other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -2721,7 +2721,7 @@ public unsafe readonly partial struct FontHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(FontHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(GpFont other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2732,49 +2732,49 @@ public unsafe readonly partial struct FontHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontHandle a, FontHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFont a, GpFont b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontHandle a, FontHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFont a, GpFont b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontHandle a, FontHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFont a, GpFont b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontHandle a, FontHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFont a, GpFont b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GpFont a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GpFont a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GpFont a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GpFont a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(GpFont a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(GpFont a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(GpFont a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(GpFont a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(GpFont a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(GpFont a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(GpFont a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(GpFont a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FontHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(GpFont a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FontHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(GpFont a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FontHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(GpFont a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FontHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(GpFont a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -2794,30 +2794,30 @@ public unsafe readonly partial struct FontHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontHandle Parse(string s, IFormatProvider? provider = null) => (FontHandle)ulong.Parse(s, provider);
+    public static GpFont Parse(string s, IFormatProvider? provider = null) => (GpFont)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out FontHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out GpFont result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFont, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (FontHandle)ulong.Parse(s, provider);
+    public static GpFont Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (GpFont)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out FontHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out GpFont result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFont, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static FontHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (FontHandle)ulong.Parse(s, provider);
+    public static GpFont Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (GpFont)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out FontHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out GpFont result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<FontHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<GpFont, ulong>(ref result));
     }
 
 	#endregion
@@ -2826,22 +2826,22 @@ public unsafe readonly partial struct FontHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator FontHandle(Handle @base) => new(@base);
+	public static explicit operator GpFont(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontHandle(void* ptr) => new(ptr);
+    public static explicit operator GpFont(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontHandle(ulong unsig) => new(unsig);
+    public static explicit operator GpFont(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FontHandle(long sig) => new(sig);
+    public static explicit operator GpFont(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(FontHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(GpFont self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(FontHandle h) => h.PointerValue;
+    public static explicit operator void*(GpFont h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(FontHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(GpFont h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(FontHandle h) => h.SignedValue;
+    public static explicit operator long(GpFont h) => h.SignedValue;
 
 	#endregion
 }

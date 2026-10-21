@@ -9,7 +9,7 @@
 
 	Generate(
 	new Handle(
-		"BitmapHandle", null,
+		"GpBitmap", null,
 		["Handle"]));
 
 	AfterGenerate();

@@ -4,21 +4,21 @@ namespace TypedWinAPI.GDIPlus;
 
 unsafe partial class GDIPlus
 {
-    [LibraryImport(DLL, EntryPoint = "GdipDrawLine")]
-    public static partial Status DrawLine(
-        GraphicsHandle graphics, PenHandle pen,
+    [LibraryImport(DLL)]
+    public static partial Status GdipDrawLine(
+        GpGraphics graphics, GpPen pen,
         float x1, float y1, float x2, float y2);
 
-    [LibraryImport(DLL, EntryPoint = "GdipDrawRectangle")]
-    public static partial Status DrawRectangle(
-        GraphicsHandle graphics, PenHandle pen,
+    [LibraryImport(DLL)]
+    public static partial Status GdipDrawRectangle(
+        GpGraphics graphics, GpPen pen,
         float x, float y, float width, float height);
 
-    [LibraryImport(DLL, EntryPoint = "GdipDrawPath")]
-    public static partial Status DrawPath(GraphicsHandle graphics, PenHandle pen, PathHandle path);
+    [LibraryImport(DLL)]
+    public static partial Status GdipDrawPath(GpGraphics graphics, GpPen pen, GpPath path);
 
-    [LibraryImport(DLL, EntryPoint = "GdipDrawEllipse")]
-    public static partial Status DrawEllipse(
-        GraphicsHandle graphics, PenHandle pen,
+    [LibraryImport(DLL)]
+    public static partial Status GdipDrawEllipse(
+        GpGraphics graphics, GpPen pen,
         float x, float y, float width, float height);
 }

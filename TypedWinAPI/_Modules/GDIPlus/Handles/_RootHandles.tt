@@ -9,37 +9,37 @@
 
 	Generate(
 	new Handle(
-		"SessionTokenHandle", null,
+		"GpSessionToken", null,
 		["Handle"]),
 	new Handle(
-		"PenHandle", null,
+		"GpPen", null,
 		["Handle"]),
 	new Handle(
-		"PathHandle", null,
+		"GpPath", null,
 		["Handle"]),
 	new Handle(
-		"MatrixHandle", null,
+		"GpMatrix", null,
 		["Handle"]),
 	new Handle(
-		"GraphicsHandle", null,
+		"GpGraphics", null,
 		["Handle"]),
 	new Handle(
-		"ImageHandle", null,
+		"GpImage", null,
 		["Handle"]),
 	new Handle(
-		"StringFormatHandle", null,
+		"GpStringFormat", null,
 		["Handle"]),
 	new Handle(
-		"BrushHandle", null,
+		"GpBrush", null,
 		["Handle"]),
 	new Handle(
-		"FontFamilyHandle", null,
+		"GpFontFamily", null,
 		["Handle"]),
 	new Handle(
-		"FontCollectionHandle", null,
+		"GpFontCollection", null,
 		["Handle"]),
 	new Handle(
-		"FontHandle", null,
+		"GpFont", null,
 		["Handle"]));
 
 	AfterGenerate();

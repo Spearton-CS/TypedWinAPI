@@ -9,7 +9,7 @@
 
 	Generate(
 	new Handle(
-		"Atom", null,
+		"ATOM", null,
 		["Handle16"]));
 
 	AfterGenerate();

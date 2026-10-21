@@ -1,8 +1,8 @@
 ﻿namespace TypedWinAPI.GDIPlus;
 
-unsafe partial struct StartupOutput
+unsafe partial struct GdiplusStartupOutput
 {
-    public StartupOutput()
+    public GdiplusStartupOutput()
     {
         NotificationHook = null; NotificationUnhook = null;
     }

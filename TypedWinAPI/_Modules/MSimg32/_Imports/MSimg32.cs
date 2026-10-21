@@ -9,12 +9,12 @@ public static unsafe partial class MSimg32
     #region Transparency
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial Bool32 AlphaBlend(
-        DeviceContextHandle hdcDest,
+    public static partial BOOL AlphaBlend(
+        HDC hdcDest,
         int xDest, int yDest, int wDest, int hDest,
-        DeviceContextHandle hdcSrc,
+        HDC hdcSrc,
         int xSrc, int ySrc, int wSrc, int hSrc,
-        BlendFunction blendFunction);
+        BLENDFUNCTION blendFunction);
 
     #endregion
 

@@ -9,22 +9,22 @@
 
 	Generate(
 	new Struct(
-		"FsReparseDataBufferHeader",
+		"REPARSE_DATA_BUFFER_HEADER",
 		null,
 		8,
 		StructFlags.ReadOnly,
 		new Field("ReparseTag", "FsReparseTag", 0, 4, true),
 		new Field("ReparseDataLength", "ushort", 4, 2, true)),
 	new Struct(
-		"StorageHotplugInfo",
+		"STORAGE_HOTPLUG_INFO",
 		null,
 		8,
 		StructFlags.ConstructorOverride,
 		new Field("Size", "uint", 0, 4, true),
-		new Field("MediaRemovable", "Bool8", 4, 1, true),
-		new Field("MediaHotplug", "Bool8", 5, 1, true),
-		new Field("DeviceHotplug", "Bool8", 6, 1, true),
-		new Field("WriteCacheEnableOverride", "Bool8", 7, 1, true)),
+		new Field("MediaRemovable", "BOOLEAN", 4, 1, true),
+		new Field("MediaHotplug", "BOOLEAN", 5, 1, true),
+		new Field("DeviceHotplug", "BOOLEAN", 6, 1, true),
+		new Field("WriteCacheEnableOverride", "BOOLEAN", 7, 1, true)),
 	new Struct(
 		"DeviceIoControlCode",
 		null,

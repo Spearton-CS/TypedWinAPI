@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace TypedWinAPI;
 
-partial struct Rectangle32
+partial struct RECT
 {
-    [FieldOffset(0)] public readonly Point32 Location;
+    [FieldOffset(0)] public readonly POINT Location;
     [FieldOffset(0)] public readonly int X;
     [FieldOffset(4)] public readonly int Y;
 
@@ -13,16 +13,16 @@ partial struct Rectangle32
     public readonly int Width
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Right - Left;
+        get => right - left;
     }
     /// <summary> Gets the height of the rectangle (Bottom - Top). </summary>
     public readonly int Height
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Bottom - Top;
+        get => bottom - top;
     }
-    /// <summary> Gets the dimensions of the rectangle as a <see cref="Size32"/>. </summary>
-    public readonly Size32 Size
+    /// <summary> Gets the dimensions of the rectangle as a <see cref="SIZE"/>. </summary>
+    public readonly SIZE Size
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(Width, Height);
@@ -30,7 +30,7 @@ partial struct Rectangle32
 
     /// <summary> Creates a new <see cref="Rectangle"/> from the specified position and dimensions. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Rectangle32 FromXYWH(int x, int y, int width, int height) => new(x, y, x + width, y + height);
+    public static RECT FromXYWH(int x, int y, int width, int height) => new(x, y, x + width, y + height);
     /// <summary> Deconstructs the rectangle into its X, Y, Width, and Height components. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void ToXYWH(out int x, out int y, out int width, out int height)
@@ -41,7 +41,7 @@ partial struct Rectangle32
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void Deconstruct(out int left, out int top, out int right, out int bottom)
     {
-        left = Left; top = Top;
-        right = Right; bottom = Bottom;
+        left = this.left; top = this.top;
+        right = this.right; bottom = this.bottom;
     }
 }

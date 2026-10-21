@@ -1,8 +1,8 @@
 ﻿namespace TypedWinAPI.GDIPlus;
 
-unsafe partial struct StartupInput
+unsafe partial struct GdiplusStartupInput
 {
-    public StartupInput()
+    public GdiplusStartupInput()
     {
         GdiplusVersion = 1;
         DebugEventCallback = null;

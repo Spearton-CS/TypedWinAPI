@@ -8,15 +8,15 @@ using System.Numerics;
 namespace TypedWinAPI.Kernel32;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 20. Abstraction over Win32 DiskFormatParameters
+/// Blittable (unmanaged) small struct with size 20. Abstraction over Win32 FORMAT_PARAMETERS
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 20)]
-public unsafe partial struct DiskFormatParameters :
-	IEqualityOperators<DiskFormatParameters, DiskFormatParameters, bool>, IEquatable<DiskFormatParameters>
+public unsafe partial struct FORMAT_PARAMETERS :
+	IEqualityOperators<FORMAT_PARAMETERS, FORMAT_PARAMETERS, bool>, IEquatable<FORMAT_PARAMETERS>
 {
 	#region Construct
 
-	public DiskFormatParameters(
+	public FORMAT_PARAMETERS(
 MediaType MediaType,
 uint StartCylinderNumber,
 uint EndCylinderNumber,
@@ -56,13 +56,13 @@ uint EndHeadNumber
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DiskFormatParameters other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is FORMAT_PARAMETERS other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(DiskFormatParameters other) => this == other;
+	public readonly bool Equals(FORMAT_PARAMETERS other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(DiskFormatParameters a, DiskFormatParameters b)
+	public static bool operator ==(FORMAT_PARAMETERS a, FORMAT_PARAMETERS b)
 	{
 		return
 		a.MediaType == b.MediaType &&
@@ -77,7 +77,7 @@ uint EndHeadNumber
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(DiskFormatParameters a, DiskFormatParameters b)
+	public static bool operator !=(FORMAT_PARAMETERS a, FORMAT_PARAMETERS b)
 	{
 		return
 		!(a.MediaType == b.MediaType) ||
@@ -99,7 +99,7 @@ uint EndHeadNumber
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DiskFormatParameters
+	FORMAT_PARAMETERS
 	{
 		MediaType: {{MediaType}},
 
@@ -117,15 +117,15 @@ uint EndHeadNumber
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 DiskGeometry
+/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 DISK_GEOMETRY
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct DiskGeometry :
-	IEqualityOperators<DiskGeometry, DiskGeometry, bool>, IEquatable<DiskGeometry>
+public unsafe partial struct DISK_GEOMETRY :
+	IEqualityOperators<DISK_GEOMETRY, DISK_GEOMETRY, bool>, IEquatable<DISK_GEOMETRY>
 {
 	#region Construct
 
-	public DiskGeometry(
+	public DISK_GEOMETRY(
 long Cylinders,
 MediaType MediaType,
 uint TracksPerCylinder,
@@ -165,13 +165,13 @@ uint BytesPerSector
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DiskGeometry other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DISK_GEOMETRY other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(DiskGeometry other) => this == other;
+	public readonly bool Equals(DISK_GEOMETRY other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(DiskGeometry a, DiskGeometry b)
+	public static bool operator ==(DISK_GEOMETRY a, DISK_GEOMETRY b)
 	{
 		return
 		a.Cylinders == b.Cylinders &&
@@ -186,7 +186,7 @@ uint BytesPerSector
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(DiskGeometry a, DiskGeometry b)
+	public static bool operator !=(DISK_GEOMETRY a, DISK_GEOMETRY b)
 	{
 		return
 		!(a.Cylinders == b.Cylinders) ||
@@ -208,7 +208,7 @@ uint BytesPerSector
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DiskGeometry
+	DISK_GEOMETRY
 	{
 		Cylinders: {{Cylinders}},
 
@@ -226,16 +226,16 @@ uint BytesPerSector
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 DiskGeometryEx
+/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 DISK_GEOMETRY_EX
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct DiskGeometryEx :
-	IEqualityOperators<DiskGeometryEx, DiskGeometryEx, bool>, IEquatable<DiskGeometryEx>
+public unsafe partial struct DISK_GEOMETRY_EX :
+	IEqualityOperators<DISK_GEOMETRY_EX, DISK_GEOMETRY_EX, bool>, IEquatable<DISK_GEOMETRY_EX>
 {
 	#region Construct
 
-	public DiskGeometryEx(
-DiskGeometry Geometry,
+	public DISK_GEOMETRY_EX(
+DISK_GEOMETRY Geometry,
 long DiskSize
 	)
 	{
@@ -249,7 +249,7 @@ long DiskSize
 
 	#region Fields
 
-	[FieldOffset(0)] public DiskGeometry Geometry;
+	[FieldOffset(0)] public DISK_GEOMETRY Geometry;
 
 	[FieldOffset(24)] public long DiskSize;
 
@@ -259,13 +259,13 @@ long DiskSize
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DiskGeometryEx other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DISK_GEOMETRY_EX other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(DiskGeometryEx other) => this == other;
+	public readonly bool Equals(DISK_GEOMETRY_EX other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(DiskGeometryEx a, DiskGeometryEx b)
+	public static bool operator ==(DISK_GEOMETRY_EX a, DISK_GEOMETRY_EX b)
 	{
 		return
 		a.Geometry == b.Geometry &&
@@ -274,7 +274,7 @@ long DiskSize
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(DiskGeometryEx a, DiskGeometryEx b)
+	public static bool operator !=(DISK_GEOMETRY_EX a, DISK_GEOMETRY_EX b)
 	{
 		return
 		!(a.Geometry == b.Geometry) ||
@@ -290,7 +290,7 @@ long DiskSize
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DiskGeometryEx
+	DISK_GEOMETRY_EX
 	{
 		Geometry: {{Geometry}},
 
@@ -302,15 +302,15 @@ long DiskSize
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 FsFileZeroDataInformation
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 FILE_ZERO_DATA_INFORMATION
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct FsFileZeroDataInformation :
-	IEqualityOperators<FsFileZeroDataInformation, FsFileZeroDataInformation, bool>, IEquatable<FsFileZeroDataInformation>
+public unsafe partial struct FILE_ZERO_DATA_INFORMATION :
+	IEqualityOperators<FILE_ZERO_DATA_INFORMATION, FILE_ZERO_DATA_INFORMATION, bool>, IEquatable<FILE_ZERO_DATA_INFORMATION>
 {
 	#region Construct
 
-	public FsFileZeroDataInformation(
+	public FILE_ZERO_DATA_INFORMATION(
 long FileOffset,
 long BeyondFinalZero
 	)
@@ -335,13 +335,13 @@ long BeyondFinalZero
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is FsFileZeroDataInformation other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is FILE_ZERO_DATA_INFORMATION other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FsFileZeroDataInformation other) => this == other;
+	public readonly bool Equals(FILE_ZERO_DATA_INFORMATION other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FsFileZeroDataInformation a, FsFileZeroDataInformation b)
+	public static bool operator ==(FILE_ZERO_DATA_INFORMATION a, FILE_ZERO_DATA_INFORMATION b)
 	{
 		return
 		a.FileOffset == b.FileOffset &&
@@ -350,7 +350,7 @@ long BeyondFinalZero
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FsFileZeroDataInformation a, FsFileZeroDataInformation b)
+	public static bool operator !=(FILE_ZERO_DATA_INFORMATION a, FILE_ZERO_DATA_INFORMATION b)
 	{
 		return
 		!(a.FileOffset == b.FileOffset) ||
@@ -366,7 +366,7 @@ long BeyondFinalZero
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	FsFileZeroDataInformation
+	FILE_ZERO_DATA_INFORMATION
 	{
 		FileOffset: {{FileOffset}},
 
@@ -378,15 +378,15 @@ long BeyondFinalZero
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 FsMoveFileParams
+/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 MOVE_FILE_DATA
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct FsMoveFileParams :
-	IEqualityOperators<FsMoveFileParams, FsMoveFileParams, bool>, IEquatable<FsMoveFileParams>
+public unsafe partial struct MOVE_FILE_DATA :
+	IEqualityOperators<MOVE_FILE_DATA, MOVE_FILE_DATA, bool>, IEquatable<MOVE_FILE_DATA>
 {
 	#region Construct
 
-	public FsMoveFileParams(
+	public MOVE_FILE_DATA(
 Handle FileHandle,
 long StartingVcn,
 long StartingLcn,
@@ -421,13 +421,13 @@ uint ClusterCount
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is FsMoveFileParams other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is MOVE_FILE_DATA other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FsMoveFileParams other) => this == other;
+	public readonly bool Equals(MOVE_FILE_DATA other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FsMoveFileParams a, FsMoveFileParams b)
+	public static bool operator ==(MOVE_FILE_DATA a, MOVE_FILE_DATA b)
 	{
 		return
 		a.FileHandle == b.FileHandle &&
@@ -440,7 +440,7 @@ uint ClusterCount
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FsMoveFileParams a, FsMoveFileParams b)
+	public static bool operator !=(MOVE_FILE_DATA a, MOVE_FILE_DATA b)
 	{
 		return
 		!(a.FileHandle == b.FileHandle) ||
@@ -460,7 +460,7 @@ uint ClusterCount
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	FsMoveFileParams
+	MOVE_FILE_DATA
 	{
 		FileHandle: {{FileHandle}},
 
@@ -476,16 +476,16 @@ uint ClusterCount
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 FsReparseDataBuffer
+/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 REPARSE_DATA_BUFFER
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct FsReparseDataBuffer :
-	IEqualityOperators<FsReparseDataBuffer, FsReparseDataBuffer, bool>, IEquatable<FsReparseDataBuffer>
+public unsafe partial struct REPARSE_DATA_BUFFER :
+	IEqualityOperators<REPARSE_DATA_BUFFER, REPARSE_DATA_BUFFER, bool>, IEquatable<REPARSE_DATA_BUFFER>
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public FsReparseDataBufferHeader Header;
+	[FieldOffset(0)] public REPARSE_DATA_BUFFER_HEADER Header;
 
 	[FieldOffset(8)] public ushort SymlinkSubstituteNameOffset;
 
@@ -511,13 +511,13 @@ public unsafe partial struct FsReparseDataBuffer :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is FsReparseDataBuffer other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is REPARSE_DATA_BUFFER other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(FsReparseDataBuffer other) => this == other;
+	public readonly bool Equals(REPARSE_DATA_BUFFER other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FsReparseDataBuffer a, FsReparseDataBuffer b)
+	public static bool operator ==(REPARSE_DATA_BUFFER a, REPARSE_DATA_BUFFER b)
 	{
 		return
 		a.Header == b.Header &&
@@ -534,7 +534,7 @@ public unsafe partial struct FsReparseDataBuffer :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FsReparseDataBuffer a, FsReparseDataBuffer b)
+	public static bool operator !=(REPARSE_DATA_BUFFER a, REPARSE_DATA_BUFFER b)
 	{
 		return
 		!(a.Header == b.Header) ||
@@ -558,7 +558,7 @@ public unsafe partial struct FsReparseDataBuffer :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	FsReparseDataBuffer
+	REPARSE_DATA_BUFFER
 	{
 		Header: {{Header}},
 
@@ -586,19 +586,19 @@ public unsafe partial struct FsReparseDataBuffer :
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 MountMgrMountPoint
+/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 MOUNTMGR_MOUNT_POINT
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct MountMgrMountPoint :
-	IEqualityOperators<MountMgrMountPoint, MountMgrMountPoint, bool>, IEquatable<MountMgrMountPoint>
+public unsafe partial struct MOUNTMGR_MOUNT_POINT :
+	IEqualityOperators<MOUNTMGR_MOUNT_POINT, MOUNTMGR_MOUNT_POINT, bool>, IEquatable<MOUNTMGR_MOUNT_POINT>
 {
 	#region Construct
 
-	public MountMgrMountPoint(
+	public MOUNTMGR_MOUNT_POINT(
 uint SymbolicLinkNameOffset,
-uint SymbolicLinkNameLength,
+ushort SymbolicLinkNameLength,
 uint UniqueIdOffset,
-uint UniqueIdLength,
+ushort UniqueIdLength,
 uint DeviceNameOffset,
 ushort DeviceNameLength
 	)
@@ -623,11 +623,11 @@ ushort DeviceNameLength
 
 	[FieldOffset(0)] public uint SymbolicLinkNameOffset;
 
-	[FieldOffset(4)] public uint SymbolicLinkNameLength;
+	[FieldOffset(4)] public ushort SymbolicLinkNameLength;
 
 	[FieldOffset(8)] public uint UniqueIdOffset;
 
-	[FieldOffset(12)] public uint UniqueIdLength;
+	[FieldOffset(12)] public ushort UniqueIdLength;
 
 	[FieldOffset(16)] public uint DeviceNameOffset;
 
@@ -639,13 +639,13 @@ ushort DeviceNameLength
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is MountMgrMountPoint other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is MOUNTMGR_MOUNT_POINT other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(MountMgrMountPoint other) => this == other;
+	public readonly bool Equals(MOUNTMGR_MOUNT_POINT other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(MountMgrMountPoint a, MountMgrMountPoint b)
+	public static bool operator ==(MOUNTMGR_MOUNT_POINT a, MOUNTMGR_MOUNT_POINT b)
 	{
 		return
 		a.SymbolicLinkNameOffset == b.SymbolicLinkNameOffset &&
@@ -662,7 +662,7 @@ ushort DeviceNameLength
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(MountMgrMountPoint a, MountMgrMountPoint b)
+	public static bool operator !=(MOUNTMGR_MOUNT_POINT a, MOUNTMGR_MOUNT_POINT b)
 	{
 		return
 		!(a.SymbolicLinkNameOffset == b.SymbolicLinkNameOffset) ||
@@ -686,7 +686,7 @@ ushort DeviceNameLength
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	MountMgrMountPoint
+	MOUNTMGR_MOUNT_POINT
 	{
 		SymbolicLinkNameOffset: {{SymbolicLinkNameOffset}},
 
@@ -706,23 +706,23 @@ ushort DeviceNameLength
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 PartitionInformation
+/// Blittable (unmanaged) small struct with size 32. Abstraction over Win32 PARTITION_INFORMATION
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct PartitionInformation :
-	IEqualityOperators<PartitionInformation, PartitionInformation, bool>, IEquatable<PartitionInformation>
+public unsafe partial struct PARTITION_INFORMATION :
+	IEqualityOperators<PARTITION_INFORMATION, PARTITION_INFORMATION, bool>, IEquatable<PARTITION_INFORMATION>
 {
 	#region Construct
 
-	public PartitionInformation(
+	public PARTITION_INFORMATION(
 long StartingOffset,
 long PartitionLength,
 uint HiddenSectors,
 uint PartitionNumber,
 PartitionType PartitionType,
-Bool8 BootIndicator,
-Bool8 RecognizedPartition,
-Bool8 RewritePartition
+BOOLEAN BootIndicator,
+BOOLEAN RecognizedPartition,
+BOOLEAN RewritePartition
 	)
 	{
 		this.StartingOffset = StartingOffset;
@@ -757,11 +757,11 @@ Bool8 RewritePartition
 
 	[FieldOffset(24)] public PartitionType PartitionType;
 
-	[FieldOffset(25)] public Bool8 BootIndicator;
+	[FieldOffset(25)] public BOOLEAN BootIndicator;
 
-	[FieldOffset(26)] public Bool8 RecognizedPartition;
+	[FieldOffset(26)] public BOOLEAN RecognizedPartition;
 
-	[FieldOffset(27)] public Bool8 RewritePartition;
+	[FieldOffset(27)] public BOOLEAN RewritePartition;
 
 	#endregion
 
@@ -769,13 +769,13 @@ Bool8 RewritePartition
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PartitionInformation other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(PartitionInformation other) => this == other;
+	public readonly bool Equals(PARTITION_INFORMATION other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(PartitionInformation a, PartitionInformation b)
+	public static bool operator ==(PARTITION_INFORMATION a, PARTITION_INFORMATION b)
 	{
 		return
 		a.StartingOffset == b.StartingOffset &&
@@ -796,7 +796,7 @@ Bool8 RewritePartition
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(PartitionInformation a, PartitionInformation b)
+	public static bool operator !=(PARTITION_INFORMATION a, PARTITION_INFORMATION b)
 	{
 		return
 		!(a.StartingOffset == b.StartingOffset) ||
@@ -824,7 +824,7 @@ Bool8 RewritePartition
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PartitionInformation
+	PARTITION_INFORMATION
 	{
 		StartingOffset: {{StartingOffset}},
 
@@ -848,15 +848,15 @@ Bool8 RewritePartition
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 12. Abstraction over Win32 StorageDeviceNumber
+/// Blittable (unmanaged) small struct with size 12. Abstraction over Win32 STORAGE_DEVICE_NUMBER
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 12)]
-public unsafe partial struct StorageDeviceNumber :
-	IEqualityOperators<StorageDeviceNumber, StorageDeviceNumber, bool>, IEquatable<StorageDeviceNumber>
+public unsafe partial struct STORAGE_DEVICE_NUMBER :
+	IEqualityOperators<STORAGE_DEVICE_NUMBER, STORAGE_DEVICE_NUMBER, bool>, IEquatable<STORAGE_DEVICE_NUMBER>
 {
 	#region Construct
 
-	public StorageDeviceNumber(
+	public STORAGE_DEVICE_NUMBER(
 DeviceType DeviceType,
 uint DeviceNumber,
 uint PartitionNumber
@@ -886,13 +886,13 @@ uint PartitionNumber
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is StorageDeviceNumber other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is STORAGE_DEVICE_NUMBER other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(StorageDeviceNumber other) => this == other;
+	public readonly bool Equals(STORAGE_DEVICE_NUMBER other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StorageDeviceNumber a, StorageDeviceNumber b)
+	public static bool operator ==(STORAGE_DEVICE_NUMBER a, STORAGE_DEVICE_NUMBER b)
 	{
 		return
 		a.DeviceType == b.DeviceType &&
@@ -903,7 +903,7 @@ uint PartitionNumber
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StorageDeviceNumber a, StorageDeviceNumber b)
+	public static bool operator !=(STORAGE_DEVICE_NUMBER a, STORAGE_DEVICE_NUMBER b)
 	{
 		return
 		!(a.DeviceType == b.DeviceType) ||
@@ -921,7 +921,7 @@ uint PartitionNumber
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	StorageDeviceNumber
+	STORAGE_DEVICE_NUMBER
 	{
 		DeviceType: {{DeviceType}},
 
@@ -935,15 +935,15 @@ uint PartitionNumber
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 12. Abstraction over Win32 StoragePropertyQuery
+/// Blittable (unmanaged) small struct with size 12. Abstraction over Win32 STORAGE_PROPERTY_QUERY
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 12)]
-public unsafe partial struct StoragePropertyQuery :
-	IEqualityOperators<StoragePropertyQuery, StoragePropertyQuery, bool>, IEquatable<StoragePropertyQuery>
+public unsafe partial struct STORAGE_PROPERTY_QUERY :
+	IEqualityOperators<STORAGE_PROPERTY_QUERY, STORAGE_PROPERTY_QUERY, bool>, IEquatable<STORAGE_PROPERTY_QUERY>
 {
 	#region Construct
 
-	public StoragePropertyQuery(
+	public STORAGE_PROPERTY_QUERY(
 StoragePropertyId PropertyId,
 StorageQueryType QueryType,
 byte AdditionalParameters
@@ -973,13 +973,13 @@ byte AdditionalParameters
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is StoragePropertyQuery other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is STORAGE_PROPERTY_QUERY other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(StoragePropertyQuery other) => this == other;
+	public readonly bool Equals(STORAGE_PROPERTY_QUERY other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(StoragePropertyQuery a, StoragePropertyQuery b)
+	public static bool operator ==(STORAGE_PROPERTY_QUERY a, STORAGE_PROPERTY_QUERY b)
 	{
 		return
 		a.PropertyId == b.PropertyId &&
@@ -990,7 +990,7 @@ byte AdditionalParameters
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(StoragePropertyQuery a, StoragePropertyQuery b)
+	public static bool operator !=(STORAGE_PROPERTY_QUERY a, STORAGE_PROPERTY_QUERY b)
 	{
 		return
 		!(a.PropertyId == b.PropertyId) ||
@@ -1008,7 +1008,7 @@ byte AdditionalParameters
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	StoragePropertyQuery
+	STORAGE_PROPERTY_QUERY
 	{
 		PropertyId: {{PropertyId}},
 

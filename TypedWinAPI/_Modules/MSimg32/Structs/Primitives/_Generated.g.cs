@@ -8,11 +8,11 @@ using System.Numerics;
 namespace TypedWinAPI.MSimg32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 BlendFunction
+/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 BLENDFUNCTION
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct BlendFunction :
-	IEqualityOperators<BlendFunction, BlendFunction, bool>, IEquatable<BlendFunction>
+public unsafe readonly partial struct BLENDFUNCTION :
+	IEqualityOperators<BLENDFUNCTION, BLENDFUNCTION, bool>, IEquatable<BLENDFUNCTION>
 {
 
 	#region Fields
@@ -35,20 +35,20 @@ public unsafe readonly partial struct BlendFunction :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is BlendFunction other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is BLENDFUNCTION other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(BlendFunction other) => this == other;
+	public readonly bool Equals(BLENDFUNCTION other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BlendFunction a, BlendFunction b)
+	public static bool operator ==(BLENDFUNCTION a, BLENDFUNCTION b)
 	{
 		return
 		a.SignedRaw == b.SignedRaw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BlendFunction a, BlendFunction b)
+	public static bool operator !=(BLENDFUNCTION a, BLENDFUNCTION b)
 	{
 		return
 		!(a.SignedRaw == b.SignedRaw)
@@ -62,7 +62,7 @@ public unsafe readonly partial struct BlendFunction :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	BlendFunction
+	BLENDFUNCTION
 	{
 		SignedRaw: {{SignedRaw}},
 

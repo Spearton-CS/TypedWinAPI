@@ -1,20 +1,20 @@
 ﻿namespace TypedWinAPI.User32;
 
-unsafe partial struct WndClassExW
+unsafe partial struct WNDCLASSEXW
 {
-    public WndClassExW() => this.cbSize = 80;
-    public WndClassExW(
+    public WNDCLASSEXW() => this.cbSize = 80;
+    public WNDCLASSEXW(
         ClassStyles style,
-        delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, UnsignedParam64, SignedParam64, SignedResult64> lpfnWndProc,
+        delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc,
         int cbClsExtra,
         int cbWndExtra,
-        InstanceHandle hInstance,
-        IconHandle hIcon,
-        CursorHandle hCursor,
+        HINSTANCE hInstance,
+        HICON hIcon,
+        HCURSOR hCursor,
         Handle hbrBackground,
         char* lpszMenuName,
         char* lpszClassName,
-        IconHandle hIconSm)
+        HICON hIconSm)
     {
         this.cbSize = 80;
         this.style = style;

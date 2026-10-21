@@ -9,7 +9,7 @@
 
 	Generate(
 	new Struct(
-		"DiskFormatParameters",
+		"FORMAT_PARAMETERS",
 		null,
 		20,
 		StructFlags.None,
@@ -20,7 +20,7 @@
 		new Field("EndHeadNumber", "uint", 16, 4, false)),
 
 	new Struct(
-		"DiskGeometry",
+		"DISK_GEOMETRY",
 		null,
 		24,
 		StructFlags.None,
@@ -31,15 +31,15 @@
 		new Field("BytesPerSector", "uint", 20, 4, false)),
 
 	new Struct(
-		"DiskGeometryEx",
+		"DISK_GEOMETRY_EX",
 		null,
 		32,
 		StructFlags.None,
-		new Field("Geometry", "DiskGeometry", 0, 24, false),
+		new Field("Geometry", "DISK_GEOMETRY", 0, 24, false),
 		new Field("DiskSize", "long", 24, 8, false)),
 
 	new Struct(
-		"FsFileZeroDataInformation",
+		"FILE_ZERO_DATA_INFORMATION",
 		null,
 		16,
 		StructFlags.None,
@@ -47,7 +47,7 @@
 		new Field("BeyondFinalZero", "long", 8, 8, false)),
 	
 	new Struct(
-		"FsMoveFileParams",
+		"MOVE_FILE_DATA",
 		null,
 		32,
 		StructFlags.None,
@@ -57,11 +57,11 @@
 		new Field("ClusterCount", "uint", 24, 4, false)),
 	
 	new Struct(
-		"FsReparseDataBuffer",
+		"REPARSE_DATA_BUFFER",
 		null,
 		24,
 		StructFlags.ConstructorOverride,
-		new Field("Header", "FsReparseDataBufferHeader", 0, 8, false),
+		new Field("Header", "REPARSE_DATA_BUFFER_HEADER", 0, 8, false),
 
 		new Field("SymlinkSubstituteNameOffset", "ushort", 8, 2, false),
 		new Field("SymlinkSubstituteNameLength", "ushort", 10, 2, false),
@@ -76,19 +76,19 @@
 		new Field("MountPointPrintNameLength", "ushort", 14, 2, false)),
 	
 	new Struct(
-		"MountMgrMountPoint",
+		"MOUNTMGR_MOUNT_POINT",
 		null,
 		24,
 		StructFlags.None,
 		new Field("SymbolicLinkNameOffset", "uint", 0, 4, false),
-		new Field("SymbolicLinkNameLength", "uint", 4, 4, false),
+		new Field("SymbolicLinkNameLength", "ushort", 4, 2, false),
 		new Field("UniqueIdOffset", "uint", 8, 4, false),
-		new Field("UniqueIdLength", "uint", 12, 4, false),
+		new Field("UniqueIdLength", "ushort", 12, 2, false),
 		new Field("DeviceNameOffset", "uint", 16, 4, false),
 		new Field("DeviceNameLength", "ushort", 20, 2, false)),
 	
 	new Struct(
-		"PartitionInformation",
+		"PARTITION_INFORMATION",
 		null,
 		32,
 		StructFlags.None,
@@ -97,12 +97,12 @@
 		new Field("HiddenSectors", "uint", 16, 4, false),
 		new Field("PartitionNumber", "uint", 20, 4, false),
 		new Field("PartitionType", "PartitionType", 24, 1, false),
-		new Field("BootIndicator", "Bool8", 25, 1, false),
-		new Field("RecognizedPartition", "Bool8", 26, 1, false),
-		new Field("RewritePartition", "Bool8", 27, 1, false)),
+		new Field("BootIndicator", "BOOLEAN", 25, 1, false),
+		new Field("RecognizedPartition", "BOOLEAN", 26, 1, false),
+		new Field("RewritePartition", "BOOLEAN", 27, 1, false)),
 	
 	new Struct(
-		"StorageDeviceNumber",
+		"STORAGE_DEVICE_NUMBER",
 		null,
 		12,
 		StructFlags.None,
@@ -111,7 +111,7 @@
 		new Field("PartitionNumber", "uint", 8, 4, false)),
 	
 	new Struct(
-		"StoragePropertyQuery",
+		"STORAGE_PROPERTY_QUERY",
 		null,
 		12,
 		StructFlags.None,

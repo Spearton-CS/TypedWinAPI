@@ -1,9 +1,9 @@
 ﻿namespace TypedWinAPI.User32;
 
-partial struct TrackMouseEvent
+partial struct TRACKMOUSEEVENT
 {
-    public TrackMouseEvent() => cbSize = 24;
-    public TrackMouseEvent(TrackMouseEventFlags dwFlags, WindowHandle hwndTrack, uint dwHoverTime)
+    public TRACKMOUSEEVENT() => cbSize = 24;
+    public TRACKMOUSEEVENT(TrackMouseEventFlags dwFlags, HWND hwndTrack, uint dwHoverTime)
     {
         cbSize = 24;
         this.dwFlags = dwFlags;

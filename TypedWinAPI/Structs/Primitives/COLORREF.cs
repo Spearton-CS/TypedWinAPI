@@ -4,9 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI;
 
-partial struct ColorRGBX
+partial struct COLORREF
 {
-    public ColorRGBX(byte r, byte g, byte b, byte x = 0)
+    public COLORREF(byte r, byte g, byte b, byte x = 0)
     {
         R = r;
         G = g;
@@ -26,9 +26,9 @@ partial struct ColorRGBX
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ColorRGBX WithoutX() => new(Raw & 0x00FFFFFF);
+    public readonly COLORREF WithoutX() => new(Raw & 0x00FFFFFF);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly ColorRGBX WithX(byte x) => new(Raw | ((uint)x << 24));
+    public readonly COLORREF WithX(byte x) => new(Raw | ((uint)x << 24));
 
     #region From
 
@@ -38,7 +38,7 @@ partial struct ColorRGBX
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ColorRGBX FromBGRX(uint value, [ConstantExpected] bool keepX = false)
+    public static COLORREF FromBGRX(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX
             ? BinaryPrimitives.ReverseEndianness(value << 8) | (value & 0xFF000000)
             : BinaryPrimitives.ReverseEndianness(value << 8));
@@ -50,7 +50,7 @@ partial struct ColorRGBX
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ColorRGBX FromXRGB(uint value, [ConstantExpected] bool keepX = false)
+    public static COLORREF FromXRGB(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX
             ? (value >> 8) | (value << 24)
             : (value >> 8));
@@ -62,7 +62,7 @@ partial struct ColorRGBX
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ColorRGBX FromXBGR(uint value, [ConstantExpected] bool keepX = false)
+    public static COLORREF FromXBGR(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX
             ? BinaryPrimitives.ReverseEndianness(value)
             : BinaryPrimitives.ReverseEndianness(value) & 0x00FFFFFF);
@@ -107,9 +107,9 @@ partial struct ColorRGBX
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(ColorRGBX cref) => cref.Raw;
+    public static explicit operator uint(COLORREF cref) => cref.Raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ColorRGBX(uint raw) => new(raw);
+    public static explicit operator COLORREF(uint raw) => new(raw);
 
     #endregion
 }

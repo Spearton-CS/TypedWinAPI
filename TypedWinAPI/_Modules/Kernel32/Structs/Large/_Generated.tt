@@ -9,31 +9,42 @@
 
 	Generate(
 	new Struct(
-		"VideoModeInformation",
+		"VIDEO_MODE_INFORMATION",
 		null,
-		48,
+		80,
 		StructFlags.ConstructorOverride,
+
 		new Field("Length", "uint", 0, 4, false),
 		
 		new Field("ModeIndex", "VideoDisplayMode", 4, 4, false),
 		
 		new Field("VisScreenWidth", "uint", 8, 4, false),
 		new Field("VisScreenHeight", "uint", 12, 4, false),
+		new Field("ScreenStride", "uint", 16, 4, false),
 		
-		new Field("BitsPerPlane", "uint", 16, 4, false),
-		new Field("NumberOfPlanes", "uint", 20, 4, false),
+		new Field("NumberOfColorPlanes", "uint", 20, 4, false),
+		new Field("BitsPerPlane", "uint", 24, 4, false),
+		new Field("Frequency", "uint", 28, 4, false),
 		
-		new Field("Frequency", "uint", 24, 4, false),
+		new Field("XMillimeter", "uint", 32, 4, false),
+		new Field("YMillimeter", "uint", 36, 4, false),
 		
-		new Field("XMillimeter", "uint", 28, 4, false),
-		new Field("YMillimeter", "uint", 32, 4, false),
-		
-		new Field("NumberOfButtons", "uint", 36, 4, false),
-		new Field("NumberOfPointerButtons", "uint", 40, 4, false),
-		
-		new Field("Interlaced", "Bool32", 44, 4, false)),
+		new Field("NumberOfRedBits", "uint", 40, 4, false),
+		new Field("NumberOfGreenBits", "uint", 44, 4, false),
+		new Field("NumberOfBlueBits", "uint", 48, 4, false),
+
+		new Field("RedMask", "uint", 52, 4, false),
+		new Field("GreenMask", "uint", 56, 4, false),
+		new Field("BlueMask", "uint", 60, 4, false),
+
+		new Field("AttributeFlags", "VideoModeAttributeFlags", 64, 4, false),
+
+		new Field("VideoMemoryBitmapWidth", "uint", 68, 4, false),
+		new Field("VideoMemoryBitmapHeight", "uint", 72, 4, false),
+
+		new Field("DriverSpecificAttributeFlags", "uint", 76, 4, false)),
 	new Struct(
-		"DriveLayoutGpt",
+		"DRIVE_LAYOUT_INFORMATION_GPT",
 		null,
 		40,
 		StructFlags.None,
@@ -42,24 +53,24 @@
 		new Field("UsableLength", "long", 24, 8, false),
 		new Field("MaxPartitionCount", "uint", 32, 4, false)),
 	new Struct(
-		"DriveLayoutMbr",
+		"DRIVE_LAYOUT_INFORMATION_MBR",
 		null,
 		40,
 		StructFlags.None,
 		new Field("Signature", "uint", 0, 4, false),
 		new Field("CheckSum", "uint", 4, 4, false)),
 	new Struct(
-		"DriveLayoutInformationEx",
+		"DRIVE_LAYOUT_INFORMATION_EX",
 		null,
 		192,
 		StructFlags.ConstructorOverride,
 		new Field("PartitionStyle", "PartitionStyle", 0, 4, false),
 		new Field("PartitionCount", "uint", 4, 4, false),
-		new Field("Mbr", "DriveLayoutMbr", 8, 40, false),
-		new Field("Gpt", "DriveLayoutGpt", 8, 40, false),
-		new Field("FirstEntry", "PartitionInformationEx", 48, 144, false)),
+		new Field("Mbr", "DRIVE_LAYOUT_INFORMATION_MBR", 8, 40, false),
+		new Field("Gpt", "DRIVE_LAYOUT_INFORMATION_GPT", 8, 40, false),
+		new Field("PartitionEntry", "PARTITION_INFORMATION_EX", 48, 144, false)),
 	new Struct(
-		"PartitionInformationGpt",
+		"PARTITION_INFORMATION_GPT",
 		null,
 		112,
 		StructFlags.ConstructorOverride,
@@ -68,17 +79,17 @@
 		new Field("Attributes", "PartitionAttributes", 32, 8, false),
 		new Field("Name", "fixed char", 40, 36, false)),
 	new Struct(
-		"PartitionInformationMbr",
+		"PARTITION_INFORMATION_MBR",
 		null,
 		112,
 		StructFlags.None,
 		new Field("PartitionType", "PartitionType", 0, 1, false),
-		new Field("BootIndicator", "Bool8", 1, 1, false),
-		new Field("RecognizedPartition", "Bool8", 2, 1, false),
+		new Field("BootIndicator", "BOOLEAN", 1, 1, false),
+		new Field("RecognizedPartition", "BOOLEAN", 2, 1, false),
 		new Field("HiddenSectors", "uint", 4, 4, false),
 		new Field("PartitionId", "Guid", 8, 16, false)),
 	new Struct(
-		"PartitionInformationEx",
+		"PARTITION_INFORMATION_EX",
 		null,
 		144,
 		StructFlags.ConstructorOverride,
@@ -89,10 +100,10 @@
 		new Field("PartitionLength", "long", 16, 8, false),
 		new Field("PartitionNumber", "uint", 24, 4, false),
 		
-		new Field("RewritePartition", "Bool8", 28, 1, false),
+		new Field("RewritePartition", "BOOLEAN", 28, 1, false),
 		
-		new Field("Mbr", "PartitionInformationMbr", 32, 112, false),
-		new Field("Gpt", "PartitionInformationGpt", 32, 112, false)));
+		new Field("Mbr", "PARTITION_INFORMATION_MBR", 32, 112, false),
+		new Field("Gpt", "PARTITION_INFORMATION_GPT", 32, 112, false)));
 
 	AfterGenerate();
 #>

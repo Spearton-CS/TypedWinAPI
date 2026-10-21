@@ -1,26 +1,53 @@
 ﻿namespace TypedWinAPI.Shell32;
 
+/// <summary>
+/// Flags that indicate the content and validity of the other structure members.
+/// </summary>
 [Flags]
 public enum ExecuteMask : uint
 {
-    None = 0x00000000,
-    Class = 0x00000001, // Use lpClass field (Progid)
-    ClassKey = 0x00000003, // Use hkeyClass field (Registry key)
-    IdList = 0x00000004, // Use lpIDList field (PIDL)
-    InvokeIdList = 0x0000000C, // Invoke context menu using lpIDList
-    Icon = 0x00000010, // Use hIcon field
-    HotKey = 0x00000020, // Use dwHotKey field
-    NoCloseProcess = 0x00000040, // Returns valid process handle in hProcess
-    ConnectNetDrv = 0x00000080, // Validates and connects network drives
-    NoZoneChecks = 0x00000100, // Disables Zone Check prompts (e.g. internet file warnings)
-    FlagNoUi = 0x00000400, // Prevents error message dialogs
-    Unicode = 0x00004000, // Forces unicode interpretation inside shell
-    NoConsole = 0x00008000, // Prevents creating a console window for console apps
-    AsmvVerb = 0x00010000, // Application state management flags
-    DdeWait = 0x00000100, // Wait for DDE conversation to terminate
-    DoZoneChecks = 0x00800000, // Enforces security zone checks
-    NoAsync = 0x00100000, // Wait for execution to complete before returning
-    FlagHInstIsHInstance = 0x00000020, // Forces hInstApp to remain a handle rather than error status
-    WaitForInputIdle = 0x02000000, // Waits for new process to become idle before returning
-    FlagLogUsage = 0x04000000  // Logs application execution telemetry
+    /// <summary> Default. No special mask. </summary>
+    DEFAULT = 0x00000000,
+    /// <summary> Use the class name given by the lpClass member. </summary>
+    CLASSNAME = 0x00000001,
+    /// <summary> Use the class key given by the hkeyClass member. </summary>
+    CLASSKEY = 0x00000003,
+    /// <summary> Use the item identifier list given by the lpIDList member. </summary>
+    IDLIST = 0x00000004,
+    /// <summary> Use the item identifier list to invoke the application. </summary>
+    INVOKEIDLIST = 0x0000000c,
+    /// <summary> Use the icon given by the hIcon member. </summary>
+    ICON = 0x00000010,
+    /// <summary> Use the keyboard shortcut given by the dwHotKey member. </summary>
+    HOTKEY = 0x00000020,
+    /// <summary> Use to indicate that the hProcess member receives the process handle. </summary>
+    NOCLOSEPROCESS = 0x00000040,
+    /// <summary> Validate the share and connect to a drive letter. </summary>
+    CONNECTNETDRV = 0x00000080,
+    /// <summary> Wait for the DDE conversation to terminate before returning. </summary>
+    NOASYNC = 0x00000100,
+    /// <summary> Wait for the DDE conversation to terminate before returning. (Same as NOASYNC) </summary>
+    FLAG_DDEWAIT = 0x00000100,
+    /// <summary> Expand any environment variables specified in the string given by the lpFile or lpDirectory member. </summary>
+    DOENVSUBST = 0x00000200,
+    /// <summary> Do not display an error message box if an error occurs. </summary>
+    FLAG_NO_UI = 0x00000400,
+    /// <summary> Use this flag to indicate a Unicode application. </summary>
+    UNICODE = 0x00004000,
+    /// <summary> Use to create a console for the new process instead of having it inherit the parent's console. </summary>
+    NO_CONSOLE = 0x00008000,
+    /// <summary> The execution can be performed on a background thread. </summary>
+    ASYNCOK = 0x00100000,
+    /// <summary> Use the monitor given by the hMonitor member. </summary>
+    HMONITOR = 0x00200000,
+    /// <summary> Do not perform a zone check. </summary>
+    NOZONECHECKS = 0x00800000,
+    /// <summary> Do not query the class store for the application. </summary>
+    NOQUERYCLASSSTORE = 0x01000000,
+    /// <summary> Wait for the new process to become idle before returning. </summary>
+    WAITFORINPUTIDLE = 0x02000000,
+    /// <summary> Keep track of the number of times this application has been launched. </summary>
+    FLAG_LOG_USAGE = 0x04000000,
+    /// <summary> The hInstApp member is used to specify the IUnknown of an object that implements IServiceProvider. </summary>
+    FLAG_HINST_IS_SITE = 0x08000000,
 }
