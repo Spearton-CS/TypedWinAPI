@@ -7,11 +7,17 @@ unsafe partial class GDIPlus
     #region Clip
 
     [LibraryImport(DLL)]
-    public static partial int GdipSetClipRectI(GpGraphics graphics, int x, int y, int w, int h, CombineMode combineMode);
+    public static partial Status GdipSetClipRectI(GpGraphics graphics, int x, int y, int w, int h, CombineMode combineMode);
     [LibraryImport(DLL)]
-    public static partial int GdipSetClipRect(GpGraphics graphics, float x, float y, float w, float h, CombineMode combineMode);
+    public static partial Status GdipSetClipRect(GpGraphics graphics, float x, float y, float w, float h, CombineMode combineMode);
     [LibraryImport(DLL)]
-    public static partial int GdipResetClip(GpGraphics graphics);
+    public static partial Status GdipResetClip(GpGraphics graphics);
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipSetClipPath(GpGraphics graphics, GpPath path, CombineMode combineMode);
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipSetClipRegion(GpGraphics graphics, GpRegion region, CombineMode combineMode);
 
     #endregion
 

@@ -49,4 +49,13 @@ unsafe partial class GDI32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial HGDIOBJ GetStockObject(this StockObjects i);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial int SaveDC(HDC hdc);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL RestoreDC(HDC hdc, int nSavedDC);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial HBRUSH CreateHatchBrush(HatchStyle iHatch, COLORREF color);
 }

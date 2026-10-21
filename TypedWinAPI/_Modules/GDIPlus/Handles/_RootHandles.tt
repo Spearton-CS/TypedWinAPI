@@ -39,6 +39,9 @@
 		"GpFontCollection", null,
 		["Handle"]),
 	new Handle(
+		"GpRegion", null,
+		["Handle"]),
+	new Handle(
 		"GpFont", null,
 		["Handle"]));
 

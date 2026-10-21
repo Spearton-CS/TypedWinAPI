@@ -9,6 +9,9 @@ unsafe partial class GDIPlus
     [LibraryImport(DLL)]
     public static partial Status GdipGetImageHeight(GpImage image, out uint height);
 
+    [LibraryImport(DLL)]
+    public static partial Status GdipGetImageGraphicsContext(GpImage image, out GpGraphics graphics);
+
     #region Draw image
 
     [LibraryImport(DLL)]

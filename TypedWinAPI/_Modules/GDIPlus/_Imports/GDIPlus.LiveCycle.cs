@@ -101,4 +101,10 @@ unsafe partial class GDIPlus
     public static partial Status GdipDisposeImage(GpImage image);
 
     #endregion
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipCloneBrush(GpBrush brush, out GpBrush cloneBrush);
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipClonePen(GpPen pen, out GpPen clonePen);
 }

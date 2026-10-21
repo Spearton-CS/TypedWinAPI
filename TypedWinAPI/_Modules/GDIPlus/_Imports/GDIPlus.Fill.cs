@@ -19,4 +19,15 @@ unsafe partial class GDIPlus
     public static partial Status GdipFillEllipse(
         GpGraphics graphics, GpBrush brush,
         float x, float y, float width, float height);
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipFillPolygon(GpGraphics graphics, GpBrush brush, PointF* points, int count, FillMode fillMode);
+
+    [LibraryImport(DLL)]
+    public static partial Status GdipFillPie(GpGraphics graphics, GpBrush brush, float x, float y, float width, float height, float startAngle, float sweepAngle);
+
+#if ManagedObjects
+    [LibraryImport(DLL)]
+    public static partial Status GdipFillPolygon(GpGraphics graphics, GpBrush brush, [In] PointF[] points, int count, FillMode fillMode);
+#endif
 }

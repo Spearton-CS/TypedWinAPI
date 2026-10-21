@@ -9,4 +9,6 @@ unsafe partial class GDI32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial RegionType SelectClipRgn(HDC hdc, HRGN hrgn);
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial RegionType CombineRgn(HRGN hrgnDest, HRGN hrgnSrc1, HRGN hrgnSrc2, CombineRgnStyles iMode);
 }

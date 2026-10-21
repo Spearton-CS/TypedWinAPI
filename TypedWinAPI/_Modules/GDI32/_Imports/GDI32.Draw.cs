@@ -35,4 +35,30 @@ unsafe partial class GDI32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL Ellipse(HDC hdc, int left, int top, int right, int bottom);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL RoundRect(HDC hdc, int left, int top, int right, int bottom, int width, int height);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL Polygon(HDC hdc, POINT* apt, int cpt);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL Polyline(HDC hdc, POINT* apt, int cpt);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial COLORREF SetBkColor(HDC hdc, COLORREF color);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial COLORREF SetDCBrushColor(HDC hdc, COLORREF color);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial COLORREF SetDCPenColor(HDC hdc, COLORREF color);
+
+#if ManagedObjects
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL Polygon(HDC hdc, [In] POINT[] apt, int cpt);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL Polyline(HDC hdc, [In] POINT[] apt, int cpt);
+#endif
 }
