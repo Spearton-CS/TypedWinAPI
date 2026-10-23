@@ -14,8 +14,12 @@
 	new Handle("LocalHeapHandle", "Handle to local heap", ["Handle"]),
 	new Handle("KeyHandle", "Handle to registry key", ["Handle"]),
 	new Handle("ResourceHandle", "Handle to resource of module", ["Handle"]),
-	new Handle("HDC", null, ["Handle"])
-	);
+	new Handle("HDC", null, ["Handle"]),
+	new Handle("FileHandle", null, ["Handle"]),
+	new Handle("FileFindHandle", null, ["Handle"]),
+	new Handle("EventHandle", null, ["Handle"]),
+	new Handle("ThreadHandle", null, ["Handle"]),
+	new Handle("ProcessHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>

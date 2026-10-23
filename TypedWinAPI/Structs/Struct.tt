@@ -53,10 +53,10 @@ public class Field(
 	{
 		if (EqualsOverride is not null)
 			return EqualsOverride;
-		if (Type.StartsWith("Span")
-		|| Type.StartsWith("ReadOnlySpan")
-		|| Type.StartsWith("Memory")
-		|| Type.StartsWith("ReadOnlyMemory")
+		if (Type.StartsWith("Span<")
+		|| Type.StartsWith("ReadOnlySpan<")
+		|| Type.StartsWith("Memory<")
+		|| Type.StartsWith("ReadOnlyMemory<")
 		|| Type.EndsWith("[]"))
 			return $"a.{Name}.SequenceEqual(b.{Name})";
 		if (Type.StartsWith("fixed"))

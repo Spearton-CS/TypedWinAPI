@@ -43,6 +43,7 @@
 		new Field("VideoMemoryBitmapHeight", "uint", 72, 4, false),
 
 		new Field("DriverSpecificAttributeFlags", "uint", 76, 4, false)),
+	
 	new Struct(
 		"DRIVE_LAYOUT_INFORMATION_GPT",
 		null,
@@ -52,6 +53,7 @@
 		new Field("StartingUsableOffset", "long", 16, 8, false),
 		new Field("UsableLength", "long", 24, 8, false),
 		new Field("MaxPartitionCount", "uint", 32, 4, false)),
+	
 	new Struct(
 		"DRIVE_LAYOUT_INFORMATION_MBR",
 		null,
@@ -59,6 +61,7 @@
 		StructFlags.None,
 		new Field("Signature", "uint", 0, 4, false),
 		new Field("CheckSum", "uint", 4, 4, false)),
+	
 	new Struct(
 		"DRIVE_LAYOUT_INFORMATION_EX",
 		null,
@@ -69,6 +72,7 @@
 		new Field("Mbr", "DRIVE_LAYOUT_INFORMATION_MBR", 8, 40, false),
 		new Field("Gpt", "DRIVE_LAYOUT_INFORMATION_GPT", 8, 40, false),
 		new Field("PartitionEntry", "PARTITION_INFORMATION_EX", 48, 144, false)),
+	
 	new Struct(
 		"PARTITION_INFORMATION_GPT",
 		null,
@@ -78,6 +82,7 @@
 		new Field("PartitionId", "Guid", 16, 16, false),
 		new Field("Attributes", "PartitionAttributes", 32, 8, false),
 		new Field("Name", "fixed char", 40, 36, false)),
+	
 	new Struct(
 		"PARTITION_INFORMATION_MBR",
 		null,
@@ -88,6 +93,7 @@
 		new Field("RecognizedPartition", "BOOLEAN", 2, 1, false),
 		new Field("HiddenSectors", "uint", 4, 4, false),
 		new Field("PartitionId", "Guid", 8, 16, false)),
+	
 	new Struct(
 		"PARTITION_INFORMATION_EX",
 		null,
@@ -103,7 +109,50 @@
 		new Field("RewritePartition", "BOOLEAN", 28, 1, false),
 		
 		new Field("Mbr", "PARTITION_INFORMATION_MBR", 32, 112, false),
-		new Field("Gpt", "PARTITION_INFORMATION_GPT", 32, 112, false)));
+		new Field("Gpt", "PARTITION_INFORMATION_GPT", 32, 112, false)),
+	
+	new Struct(
+		"WIN32_FIND_DATAW",
+		"Contains information about the file that is found by the FindFirstFile or FindNextFile function.",
+		592,
+		StructFlags.ConstructorOverride,
+		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
+		new Field("ftCreationTime", "FILETIME", 4, 8, false), // FILETIME is 8 bytes
+		new Field("ftLastAccessTime", "FILETIME", 12, 8, false),
+		new Field("ftLastWriteTime", "FILETIME", 20, 8, false),
+		new Field("nFileSizeHigh", "uint", 28, 4, false),
+		new Field("nFileSizeLow", "uint", 32, 4, false),
+		new Field("dwReserved0", "uint", 36, 4, false),
+		new Field("dwReserved1", "uint", 40, 4, false),
+		// MAX_PATH = 260 chars * 2 bytes = 520 bytes
+		new Field("cFileName", "fixed char", 44, 520, false),
+		new Field("cAlternateFileName", "fixed char", 564, 28, false)),
+		
+	new Struct(
+		"STARTUPINFOW",
+		"Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time.",
+		104,
+		StructFlags.None,
+		new Field("cb", "uint", 0, 4, false),
+		// 4 bytes padding
+		new Field("lpReserved", "char*", 8, 8, false),
+		new Field("lpDesktop", "char*", 16, 8, false),
+		new Field("lpTitle", "char*", 24, 8, false),
+		new Field("dwX", "uint", 32, 4, false),
+		new Field("dwY", "uint", 36, 4, false),
+		new Field("dwXSize", "uint", 40, 4, false),
+		new Field("dwYSize", "uint", 44, 4, false),
+		new Field("dwXCountChars", "uint", 48, 4, false),
+		new Field("dwYCountChars", "uint", 52, 4, false),
+		new Field("dwFillAttribute", "uint", 56, 4, false),
+		new Field("dwFlags", "StartupInfoFlags", 60, 4, false),
+		new Field("wShowWindow", "ushort", 64, 2, false),
+		new Field("cbReserved2", "ushort", 66, 2, false),
+		// 4 bytes padding
+		new Field("lpReserved2", "byte*", 72, 8, false),
+		new Field("hStdInput", "FileHandle", 80, 8, false),
+		new Field("hStdOutput", "FileHandle", 88, 8, false),
+		new Field("hStdError", "FileHandle", 96, 8, false)));
 
 	AfterGenerate();
 #>

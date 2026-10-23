@@ -2,12 +2,47 @@
 
 namespace TypedWinAPI.User32;
 
-unsafe partial class User32
+/// <summary>
+/// Provides a comprehensive wrapper for user interface functions (user32.dll).
+/// </summary>
+public static unsafe partial class User32
 {
+    /// <summary>
+    /// The name of the native library.
+    /// </summary>
+    public const string DLL = "user32.dll";
+
+    #region System & environment
+
+    #region System metrics
+
+    /// <summary> Retrieves the specified system metric or system configuration setting. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial int GetSystemMetrics(SystemMetricIndex index);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial int GetSystemMetricsForDpi(SystemMetricIndex index, uint dpi);
+
+    #endregion
+
+    #region DPI (Windows 10 and 11 only)
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial uint GetDpiForWindow(HWND hwnd);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT value);
+
+    #endregion
+
+    #endregion
+
+    #region Windowing
+
     #region Registration and unregistration
 
     /// <summary> Registers a window class for subsequent use in calls to the CreateWindowExW function. </summary>
-    [LibraryImport(DLL,  SetLastError = true)]
+    [LibraryImport(DLL, SetLastError = true)]
     public static partial ATOM RegisterClassExW(in WNDCLASSEXW classEx);
 
     #endregion
@@ -49,7 +84,7 @@ unsafe partial class User32
     public static partial void PostQuitMessage(int exitCode);
 
     /// <summary> Retrieves a message from the calling thread's message queue. </summary>
-    [LibraryImport(DLL,  SetLastError = true)]
+    [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL GetMessageW(out MSG msgOut, HWND hwnd, uint msgFilterMin, uint msgFilterMax);
     /// <summary> Translates virtual-key messages into character messages. </summary>
     [LibraryImport(DLL, SetLastError = true)]
@@ -227,6 +262,21 @@ unsafe partial class User32
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial MessageBoxResult MessageBoxIndirectW(in MSGBOXPARAMSW mbpIn);
+
+    #endregion
+
+    #region Cursor
+
+    /// <summary> Loads the specified cursor resource from the executable file associated with an application instance. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial HCURSOR LoadCursorW(HINSTANCE instanceHandle, char* cursorNamePointer);
+#if ManagedStrings
+    /// <summary> Loads the specified cursor resource using a managed string. </summary>
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial HCURSOR LoadCursorW(HINSTANCE instanceHandle, string cursorNameString);
+#endif
+
+    #endregion
 
     #endregion
 }

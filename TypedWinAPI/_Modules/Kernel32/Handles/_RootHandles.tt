@@ -10,9 +10,6 @@
 	Generate(
 	new Handle(
 		"DeviceHandle", null,
-		["Handle"]),
-	new Handle(
-		"FileHandle", null,
 		["Handle"]));
 
 	AfterGenerate();

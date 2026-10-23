@@ -51,7 +51,7 @@
 		null,
 		32,
 		StructFlags.None,
-		new Field("FileHandle", "Handle", 0, 8, false),
+		new Field("FileHandle", "FileHandle", 0, 8, false),
 		new Field("StartingVcn", "long", 8, 8, false),
 		new Field("StartingLcn", "long", 16, 8, false),
 		new Field("ClusterCount", "uint", 24, 4, false)),
@@ -117,7 +117,76 @@
 		StructFlags.None,
 		new Field("PropertyId", "StoragePropertyId", 0, 4, false),
 		new Field("QueryType", "StorageQueryType", 4, 4, false),
-		new Field("AdditionalParameters", "byte", 8, 1, false)));
+		new Field("AdditionalParameters", "byte", 8, 1, false)),
+		
+	new Struct(
+		"OVERLAPPED",
+		"Contains information used in asynchronous (or overlapped) input and output (I/O).",
+		32,
+		StructFlags.None,
+		new Field("Internal", "ulong", 0, 8, false),
+		new Field("InternalHigh", "ulong", 8, 8, false),
+
+		new Field("Offset", "uint", 16, 4, false),
+		new Field("OffsetHigh", "uint", 20, 4, false),
+		new Field("Pointer", "void*", 16, 8, false),
+
+		new Field("hEvent", "EventHandle", 24, 8, false)),
+		
+	new Struct(
+		"SECURITY_ATTRIBUTES",
+		"Contains the security descriptor for an object and specifies whether the handle retrieved is inheritable.",
+		24,
+		StructFlags.None,
+		new Field("nLength", "uint", 0, 4, false),
+		new Field("lpSecurityDescriptor", "void*", 8, 8, false),
+		new Field("bInheritHandle", "BOOL", 16, 4, false)),
+	
+	new Struct(
+		"BY_HANDLE_FILE_INFORMATION",
+		null,
+		56,
+		StructFlags.None,
+		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
+		
+		new Field("ftCreationTime", "FILETIME", 8, 8, false),
+		new Field("ftLastAccessTime", "FILETIME", 16, 8, false),
+		new Field("ftLastWriteTime", "FILETIME", 24, 8, false),
+		
+		new Field("dwVolumeSerialNumber", "uint", 32, 4, false),
+
+		new Field("nFileSizeHigh", "uint", 36, 4, false),
+		new Field("nFileSizeLow", "uint", 40, 4, false),
+
+		new Field("nNumberOfLinks", "uint", 44, 4, false),
+
+		new Field("nFileIndexHigh", "uint", 48, 4, false),
+		new Field("nFileIndexLow", "uint", 52, 4, false)),
+		
+	new Struct(
+		"PROCESS_INFORMATION",
+		"Contains information about a newly created process and its primary thread.",
+		24,
+		StructFlags.None,
+		new Field("hProcess", "ProcessHandle", 0, 8, false),
+		new Field("hThread", "ThreadHandle", 8, 8, false),
+		new Field("dwProcessId", "uint", 16, 4, false),
+		new Field("dwThreadId", "uint", 20, 4, false)),
+	
+	new Struct(
+		"MEMORY_BASIC_INFORMATION",
+		"Contains information about a range of pages in the virtual address space of a process.",
+		48,
+		StructFlags.None,
+		new Field("BaseAddress", "void*", 0, 8, false),
+		new Field("AllocationBase", "void*", 8, 8, false),
+		new Field("AllocationProtect", "MemoryProtection", 16, 4, false),
+		new Field("PartitionId", "ushort", 20, 2, false), // Added in modern Windows SDK
+		// 2 bytes padding
+		new Field("RegionSize", "nuint", 24, 8, false),
+		new Field("State", "MemoryState", 32, 4, false),
+		new Field("Protect", "MemoryProtection", 36, 4, false),
+		new Field("Type", "MemoryType", 40, 4, false)));
 
 	AfterGenerate();
 #>

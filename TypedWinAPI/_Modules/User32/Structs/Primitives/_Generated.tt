@@ -16,7 +16,7 @@
 		new Field("Raw", "uint", 0, 4, true),
 		new Field("VirtualKeyRaw", "byte", 0, 1, true),
 		new Field("VirtualKey", "VirtualKey", 0, 1, true),
-		new Field("Modifier", "HotKeyModifier", 1, 1, true)));
+		new Field("Modifier", "SetHotKeyModifier", 1, 1, true)));
 
 	AfterGenerate();
 #>

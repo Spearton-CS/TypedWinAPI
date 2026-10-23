@@ -747,5 +747,381 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 	#endregion
 #endif
 }
+/// <summary>
+/// Contains information about the file that is found by the FindFirstFile or FindNextFile function.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 592)]
+public unsafe partial struct WIN32_FIND_DATAW
+{
+
+	#region Fields
+
+	[FieldOffset(0)] public FileAttributes dwFileAttributes;
+
+	[FieldOffset(4)] public FILETIME ftCreationTime;
+
+	[FieldOffset(12)] public FILETIME ftLastAccessTime;
+
+	[FieldOffset(20)] public FILETIME ftLastWriteTime;
+
+	[FieldOffset(28)] public uint nFileSizeHigh;
+
+	[FieldOffset(32)] public uint nFileSizeLow;
+
+	[FieldOffset(36)] public uint dwReserved0;
+
+	[FieldOffset(40)] public uint dwReserved1;
+
+	[FieldOffset(44)] public fixed char cFileName[520];
+
+	[FieldOffset(564)] public fixed char cAlternateFileName[28];
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is WIN32_FIND_DATAW other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in WIN32_FIND_DATAW other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in WIN32_FIND_DATAW a, scoped in WIN32_FIND_DATAW b)
+	{
+		return
+		a.dwFileAttributes == b.dwFileAttributes &&
+
+		a.ftCreationTime == b.ftCreationTime &&
+
+		a.ftLastAccessTime == b.ftLastAccessTime &&
+
+		a.ftLastWriteTime == b.ftLastWriteTime &&
+
+		a.nFileSizeHigh == b.nFileSizeHigh &&
+
+		a.nFileSizeLow == b.nFileSizeLow &&
+
+		a.dwReserved0 == b.dwReserved0 &&
+
+		a.dwReserved1 == b.dwReserved1 &&
+
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.cFileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cFileName[0], 520)) &&
+
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.cAlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cAlternateFileName[0], 28))
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in WIN32_FIND_DATAW a, scoped in WIN32_FIND_DATAW b)
+	{
+		return
+		!(a.dwFileAttributes == b.dwFileAttributes) ||
+
+		!(a.ftCreationTime == b.ftCreationTime) ||
+
+		!(a.ftLastAccessTime == b.ftLastAccessTime) ||
+
+		!(a.ftLastWriteTime == b.ftLastWriteTime) ||
+
+		!(a.nFileSizeHigh == b.nFileSizeHigh) ||
+
+		!(a.nFileSizeLow == b.nFileSizeLow) ||
+
+		!(a.dwReserved0 == b.dwReserved0) ||
+
+		!(a.dwReserved1 == b.dwReserved1) ||
+
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.cFileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cFileName[0], 520))) ||
+
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.cAlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cAlternateFileName[0], 28)))
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	WIN32_FIND_DATAW
+	{
+		dwFileAttributes: {{dwFileAttributes}},
+
+		ftCreationTime: {{ftCreationTime}},
+
+		ftLastAccessTime: {{ftLastAccessTime}},
+
+		ftLastWriteTime: {{ftLastWriteTime}},
+
+		nFileSizeHigh: {{nFileSizeHigh}},
+
+		nFileSizeLow: {{nFileSizeLow}},
+
+		dwReserved0: {{dwReserved0}},
+
+		dwReserved1: {{dwReserved1}},
+
+		cFileName: {{"fixed char[520]"}},
+
+		cAlternateFileName: {{"fixed char[28]"}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 104)]
+public unsafe partial struct STARTUPINFOW
+{
+	#region Construct
+
+	public STARTUPINFOW(
+uint cb,
+char* lpReserved,
+char* lpDesktop,
+char* lpTitle,
+uint dwX,
+uint dwY,
+uint dwXSize,
+uint dwYSize,
+uint dwXCountChars,
+uint dwYCountChars,
+uint dwFillAttribute,
+StartupInfoFlags dwFlags,
+ushort wShowWindow,
+ushort cbReserved2,
+byte* lpReserved2,
+FileHandle hStdInput,
+FileHandle hStdOutput,
+FileHandle hStdError
+	)
+	{
+		this.cb = cb;
+
+		this.lpReserved = lpReserved;
+
+		this.lpDesktop = lpDesktop;
+
+		this.lpTitle = lpTitle;
+
+		this.dwX = dwX;
+
+		this.dwY = dwY;
+
+		this.dwXSize = dwXSize;
+
+		this.dwYSize = dwYSize;
+
+		this.dwXCountChars = dwXCountChars;
+
+		this.dwYCountChars = dwYCountChars;
+
+		this.dwFillAttribute = dwFillAttribute;
+
+		this.dwFlags = dwFlags;
+
+		this.wShowWindow = wShowWindow;
+
+		this.cbReserved2 = cbReserved2;
+
+		this.lpReserved2 = lpReserved2;
+
+		this.hStdInput = hStdInput;
+
+		this.hStdOutput = hStdOutput;
+
+		this.hStdError = hStdError;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public uint cb;
+
+	[FieldOffset(8)] public char* lpReserved;
+
+	[FieldOffset(16)] public char* lpDesktop;
+
+	[FieldOffset(24)] public char* lpTitle;
+
+	[FieldOffset(32)] public uint dwX;
+
+	[FieldOffset(36)] public uint dwY;
+
+	[FieldOffset(40)] public uint dwXSize;
+
+	[FieldOffset(44)] public uint dwYSize;
+
+	[FieldOffset(48)] public uint dwXCountChars;
+
+	[FieldOffset(52)] public uint dwYCountChars;
+
+	[FieldOffset(56)] public uint dwFillAttribute;
+
+	[FieldOffset(60)] public StartupInfoFlags dwFlags;
+
+	[FieldOffset(64)] public ushort wShowWindow;
+
+	[FieldOffset(66)] public ushort cbReserved2;
+
+	[FieldOffset(72)] public byte* lpReserved2;
+
+	[FieldOffset(80)] public FileHandle hStdInput;
+
+	[FieldOffset(88)] public FileHandle hStdOutput;
+
+	[FieldOffset(96)] public FileHandle hStdError;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is STARTUPINFOW other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(scoped in STARTUPINFOW other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(scoped in STARTUPINFOW a, scoped in STARTUPINFOW b)
+	{
+		return
+		a.cb == b.cb &&
+
+		a.lpReserved == b.lpReserved &&
+
+		a.lpDesktop == b.lpDesktop &&
+
+		a.lpTitle == b.lpTitle &&
+
+		a.dwX == b.dwX &&
+
+		a.dwY == b.dwY &&
+
+		a.dwXSize == b.dwXSize &&
+
+		a.dwYSize == b.dwYSize &&
+
+		a.dwXCountChars == b.dwXCountChars &&
+
+		a.dwYCountChars == b.dwYCountChars &&
+
+		a.dwFillAttribute == b.dwFillAttribute &&
+
+		a.dwFlags == b.dwFlags &&
+
+		a.wShowWindow == b.wShowWindow &&
+
+		a.cbReserved2 == b.cbReserved2 &&
+
+		a.lpReserved2 == b.lpReserved2 &&
+
+		a.hStdInput == b.hStdInput &&
+
+		a.hStdOutput == b.hStdOutput &&
+
+		a.hStdError == b.hStdError
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(scoped in STARTUPINFOW a, scoped in STARTUPINFOW b)
+	{
+		return
+		!(a.cb == b.cb) ||
+
+		!(a.lpReserved == b.lpReserved) ||
+
+		!(a.lpDesktop == b.lpDesktop) ||
+
+		!(a.lpTitle == b.lpTitle) ||
+
+		!(a.dwX == b.dwX) ||
+
+		!(a.dwY == b.dwY) ||
+
+		!(a.dwXSize == b.dwXSize) ||
+
+		!(a.dwYSize == b.dwYSize) ||
+
+		!(a.dwXCountChars == b.dwXCountChars) ||
+
+		!(a.dwYCountChars == b.dwYCountChars) ||
+
+		!(a.dwFillAttribute == b.dwFillAttribute) ||
+
+		!(a.dwFlags == b.dwFlags) ||
+
+		!(a.wShowWindow == b.wShowWindow) ||
+
+		!(a.cbReserved2 == b.cbReserved2) ||
+
+		!(a.lpReserved2 == b.lpReserved2) ||
+
+		!(a.hStdInput == b.hStdInput) ||
+
+		!(a.hStdOutput == b.hStdOutput) ||
+
+		!(a.hStdError == b.hStdError)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	STARTUPINFOW
+	{
+		cb: {{cb}},
+
+		lpReserved: {{(ulong)lpReserved:X16}},
+
+		lpDesktop: {{(ulong)lpDesktop:X16}},
+
+		lpTitle: {{(ulong)lpTitle:X16}},
+
+		dwX: {{dwX}},
+
+		dwY: {{dwY}},
+
+		dwXSize: {{dwXSize}},
+
+		dwYSize: {{dwYSize}},
+
+		dwXCountChars: {{dwXCountChars}},
+
+		dwYCountChars: {{dwYCountChars}},
+
+		dwFillAttribute: {{dwFillAttribute}},
+
+		dwFlags: {{dwFlags}},
+
+		wShowWindow: {{wShowWindow}},
+
+		cbReserved2: {{cbReserved2}},
+
+		lpReserved2: {{(ulong)lpReserved2:X16}},
+
+		hStdInput: {{hStdInput}},
+
+		hStdOutput: {{hStdOutput}},
+
+		hStdError: {{hStdError}}
+	}
+	""";
+
+	#endregion
+#endif
+}
 #nullable disable
 

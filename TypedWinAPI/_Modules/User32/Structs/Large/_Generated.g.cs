@@ -201,7 +201,7 @@ public unsafe partial struct PAINTSTRUCT
 
 	#region Fields
 
-	[FieldOffset(0)] public Handle hdc;
+	[FieldOffset(0)] public HDC hdc;
 
 	[FieldOffset(8)] public BOOL fErase;
 
@@ -310,7 +310,7 @@ public unsafe partial struct WNDCLASSEXW
 
 	[FieldOffset(40)] public HCURSOR hCursor;
 
-	[FieldOffset(48)] public Handle hbrBackground;
+	[FieldOffset(48)] public GDI32.HBRUSH hbrBackground;
 
 	[FieldOffset(56)] public char* lpszMenuName;
 

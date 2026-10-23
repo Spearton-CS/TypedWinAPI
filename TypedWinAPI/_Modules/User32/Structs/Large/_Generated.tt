@@ -25,17 +25,19 @@
 		new Field("lpszName", "char*", 56, 8, false),
 		new Field("lpszClass", "char*", 64, 8, false),
 		new Field("dwExStyle", "WindowExStyles", 72, 4, false)),
+	
 	new Struct(
 		"PAINTSTRUCT",
 		null,
 		72,
 		StructFlags.ConstructorOverride,
-		new Field("hdc", "Handle", 0, 8, false),
+		new Field("hdc", "HDC", 0, 8, false),
 		new Field("fErase", "BOOL", 8, 4, false),
 		new Field("rcPaint", "RECT", 12, 16, false),
 		new Field("fRestore", "BOOL", 28, 4, false),
 		new Field("fIncUpdate", "BOOL", 32, 4, false),
 		new Field("rgbReserved", "fixed byte", 36, 32, false)),
+	
 	new Struct(
 		"WNDCLASSEXW",
 		null,
@@ -49,10 +51,11 @@
 		new Field("hInstance", "HINSTANCE", 24, 8, false),
 		new Field("hIcon", "HICON", 32, 8, false),
 		new Field("hCursor", "HCURSOR", 40, 8, false),
-		new Field("hbrBackground", "Handle", 48, 8, false),
+		new Field("hbrBackground", "GDI32.HBRUSH", 48, 8, false),
 		new Field("lpszMenuName", "char*", 56, 8, false),
 		new Field("lpszClassName", "char*", 64, 8, false),
 		new Field("hIconSm", "HICON", 72, 8, false)),
+	
 	new Struct(
 		"MSGBOXPARAMSW",
 		null,

@@ -387,7 +387,7 @@ public unsafe partial struct MOVE_FILE_DATA :
 	#region Construct
 
 	public MOVE_FILE_DATA(
-Handle FileHandle,
+FileHandle FileHandle,
 long StartingVcn,
 long StartingLcn,
 uint ClusterCount
@@ -407,7 +407,7 @@ uint ClusterCount
 
 	#region Fields
 
-	[FieldOffset(0)] public Handle FileHandle;
+	[FieldOffset(0)] public FileHandle FileHandle;
 
 	[FieldOffset(8)] public long StartingVcn;
 
@@ -1015,6 +1015,603 @@ byte AdditionalParameters
 		QueryType: {{QueryType}},
 
 		AdditionalParameters: {{AdditionalParameters}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 32)]
+public unsafe partial struct OVERLAPPED :
+	IEqualityOperators<OVERLAPPED, OVERLAPPED, bool>, IEquatable<OVERLAPPED>
+{
+	#region Construct
+
+	public OVERLAPPED(
+ulong Internal,
+ulong InternalHigh,
+void* Pointer,
+EventHandle hEvent
+	)
+	{
+		this.Internal = Internal;
+
+		this.InternalHigh = InternalHigh;
+
+		this.Pointer = Pointer;
+
+		this.hEvent = hEvent;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public ulong Internal;
+
+	[FieldOffset(8)] public ulong InternalHigh;
+
+	[FieldOffset(16)] public uint Offset;
+
+	[FieldOffset(20)] public uint OffsetHigh;
+
+	[FieldOffset(16)] public void* Pointer;
+
+	[FieldOffset(24)] public EventHandle hEvent;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is OVERLAPPED other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(OVERLAPPED other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(OVERLAPPED a, OVERLAPPED b)
+	{
+		return
+		a.Internal == b.Internal &&
+
+		a.InternalHigh == b.InternalHigh &&
+
+		a.Pointer == b.Pointer &&
+
+		a.hEvent == b.hEvent
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(OVERLAPPED a, OVERLAPPED b)
+	{
+		return
+		!(a.Internal == b.Internal) ||
+
+		!(a.InternalHigh == b.InternalHigh) ||
+
+		!(a.Pointer == b.Pointer) ||
+
+		!(a.hEvent == b.hEvent)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	OVERLAPPED
+	{
+		Internal: {{Internal}},
+
+		InternalHigh: {{InternalHigh}},
+
+		Offset: {{Offset}},
+
+		OffsetHigh: {{OffsetHigh}},
+
+		Pointer: {{(ulong)Pointer:X16}},
+
+		hEvent: {{hEvent}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Contains the security descriptor for an object and specifies whether the handle retrieved is inheritable.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct SECURITY_ATTRIBUTES :
+	IEqualityOperators<SECURITY_ATTRIBUTES, SECURITY_ATTRIBUTES, bool>, IEquatable<SECURITY_ATTRIBUTES>
+{
+	#region Construct
+
+	public SECURITY_ATTRIBUTES(
+uint nLength,
+void* lpSecurityDescriptor,
+BOOL bInheritHandle
+	)
+	{
+		this.nLength = nLength;
+
+		this.lpSecurityDescriptor = lpSecurityDescriptor;
+
+		this.bInheritHandle = bInheritHandle;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public uint nLength;
+
+	[FieldOffset(8)] public void* lpSecurityDescriptor;
+
+	[FieldOffset(16)] public BOOL bInheritHandle;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is SECURITY_ATTRIBUTES other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(SECURITY_ATTRIBUTES other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(SECURITY_ATTRIBUTES a, SECURITY_ATTRIBUTES b)
+	{
+		return
+		a.nLength == b.nLength &&
+
+		a.lpSecurityDescriptor == b.lpSecurityDescriptor &&
+
+		a.bInheritHandle == b.bInheritHandle
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(SECURITY_ATTRIBUTES a, SECURITY_ATTRIBUTES b)
+	{
+		return
+		!(a.nLength == b.nLength) ||
+
+		!(a.lpSecurityDescriptor == b.lpSecurityDescriptor) ||
+
+		!(a.bInheritHandle == b.bInheritHandle)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	SECURITY_ATTRIBUTES
+	{
+		nLength: {{nLength}},
+
+		lpSecurityDescriptor: {{(ulong)lpSecurityDescriptor:X16}},
+
+		bInheritHandle: {{bInheritHandle}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Blittable (unmanaged) small struct with size 56. Abstraction over Win32 BY_HANDLE_FILE_INFORMATION
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 56)]
+public unsafe partial struct BY_HANDLE_FILE_INFORMATION :
+	IEqualityOperators<BY_HANDLE_FILE_INFORMATION, BY_HANDLE_FILE_INFORMATION, bool>, IEquatable<BY_HANDLE_FILE_INFORMATION>
+{
+	#region Construct
+
+	public BY_HANDLE_FILE_INFORMATION(
+FileAttributes dwFileAttributes,
+FILETIME ftCreationTime,
+FILETIME ftLastAccessTime,
+FILETIME ftLastWriteTime,
+uint dwVolumeSerialNumber,
+uint nFileSizeHigh,
+uint nFileSizeLow,
+uint nNumberOfLinks,
+uint nFileIndexHigh,
+uint nFileIndexLow
+	)
+	{
+		this.dwFileAttributes = dwFileAttributes;
+
+		this.ftCreationTime = ftCreationTime;
+
+		this.ftLastAccessTime = ftLastAccessTime;
+
+		this.ftLastWriteTime = ftLastWriteTime;
+
+		this.dwVolumeSerialNumber = dwVolumeSerialNumber;
+
+		this.nFileSizeHigh = nFileSizeHigh;
+
+		this.nFileSizeLow = nFileSizeLow;
+
+		this.nNumberOfLinks = nNumberOfLinks;
+
+		this.nFileIndexHigh = nFileIndexHigh;
+
+		this.nFileIndexLow = nFileIndexLow;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public FileAttributes dwFileAttributes;
+
+	[FieldOffset(8)] public FILETIME ftCreationTime;
+
+	[FieldOffset(16)] public FILETIME ftLastAccessTime;
+
+	[FieldOffset(24)] public FILETIME ftLastWriteTime;
+
+	[FieldOffset(32)] public uint dwVolumeSerialNumber;
+
+	[FieldOffset(36)] public uint nFileSizeHigh;
+
+	[FieldOffset(40)] public uint nFileSizeLow;
+
+	[FieldOffset(44)] public uint nNumberOfLinks;
+
+	[FieldOffset(48)] public uint nFileIndexHigh;
+
+	[FieldOffset(52)] public uint nFileIndexLow;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is BY_HANDLE_FILE_INFORMATION other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(BY_HANDLE_FILE_INFORMATION other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(BY_HANDLE_FILE_INFORMATION a, BY_HANDLE_FILE_INFORMATION b)
+	{
+		return
+		a.dwFileAttributes == b.dwFileAttributes &&
+
+		a.ftCreationTime == b.ftCreationTime &&
+
+		a.ftLastAccessTime == b.ftLastAccessTime &&
+
+		a.ftLastWriteTime == b.ftLastWriteTime &&
+
+		a.dwVolumeSerialNumber == b.dwVolumeSerialNumber &&
+
+		a.nFileSizeHigh == b.nFileSizeHigh &&
+
+		a.nFileSizeLow == b.nFileSizeLow &&
+
+		a.nNumberOfLinks == b.nNumberOfLinks &&
+
+		a.nFileIndexHigh == b.nFileIndexHigh &&
+
+		a.nFileIndexLow == b.nFileIndexLow
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(BY_HANDLE_FILE_INFORMATION a, BY_HANDLE_FILE_INFORMATION b)
+	{
+		return
+		!(a.dwFileAttributes == b.dwFileAttributes) ||
+
+		!(a.ftCreationTime == b.ftCreationTime) ||
+
+		!(a.ftLastAccessTime == b.ftLastAccessTime) ||
+
+		!(a.ftLastWriteTime == b.ftLastWriteTime) ||
+
+		!(a.dwVolumeSerialNumber == b.dwVolumeSerialNumber) ||
+
+		!(a.nFileSizeHigh == b.nFileSizeHigh) ||
+
+		!(a.nFileSizeLow == b.nFileSizeLow) ||
+
+		!(a.nNumberOfLinks == b.nNumberOfLinks) ||
+
+		!(a.nFileIndexHigh == b.nFileIndexHigh) ||
+
+		!(a.nFileIndexLow == b.nFileIndexLow)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	BY_HANDLE_FILE_INFORMATION
+	{
+		dwFileAttributes: {{dwFileAttributes}},
+
+		ftCreationTime: {{ftCreationTime}},
+
+		ftLastAccessTime: {{ftLastAccessTime}},
+
+		ftLastWriteTime: {{ftLastWriteTime}},
+
+		dwVolumeSerialNumber: {{dwVolumeSerialNumber}},
+
+		nFileSizeHigh: {{nFileSizeHigh}},
+
+		nFileSizeLow: {{nFileSizeLow}},
+
+		nNumberOfLinks: {{nNumberOfLinks}},
+
+		nFileIndexHigh: {{nFileIndexHigh}},
+
+		nFileIndexLow: {{nFileIndexLow}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Contains information about a newly created process and its primary thread.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct PROCESS_INFORMATION :
+	IEqualityOperators<PROCESS_INFORMATION, PROCESS_INFORMATION, bool>, IEquatable<PROCESS_INFORMATION>
+{
+	#region Construct
+
+	public PROCESS_INFORMATION(
+ProcessHandle hProcess,
+ThreadHandle hThread,
+uint dwProcessId,
+uint dwThreadId
+	)
+	{
+		this.hProcess = hProcess;
+
+		this.hThread = hThread;
+
+		this.dwProcessId = dwProcessId;
+
+		this.dwThreadId = dwThreadId;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public ProcessHandle hProcess;
+
+	[FieldOffset(8)] public ThreadHandle hThread;
+
+	[FieldOffset(16)] public uint dwProcessId;
+
+	[FieldOffset(20)] public uint dwThreadId;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is PROCESS_INFORMATION other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(PROCESS_INFORMATION other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(PROCESS_INFORMATION a, PROCESS_INFORMATION b)
+	{
+		return
+		a.hProcess == b.hProcess &&
+
+		a.hThread == b.hThread &&
+
+		a.dwProcessId == b.dwProcessId &&
+
+		a.dwThreadId == b.dwThreadId
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(PROCESS_INFORMATION a, PROCESS_INFORMATION b)
+	{
+		return
+		!(a.hProcess == b.hProcess) ||
+
+		!(a.hThread == b.hThread) ||
+
+		!(a.dwProcessId == b.dwProcessId) ||
+
+		!(a.dwThreadId == b.dwThreadId)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	PROCESS_INFORMATION
+	{
+		hProcess: {{hProcess}},
+
+		hThread: {{hThread}},
+
+		dwProcessId: {{dwProcessId}},
+
+		dwThreadId: {{dwThreadId}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Contains information about a range of pages in the virtual address space of a process.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 48)]
+public unsafe partial struct MEMORY_BASIC_INFORMATION :
+	IEqualityOperators<MEMORY_BASIC_INFORMATION, MEMORY_BASIC_INFORMATION, bool>, IEquatable<MEMORY_BASIC_INFORMATION>
+{
+	#region Construct
+
+	public MEMORY_BASIC_INFORMATION(
+void* BaseAddress,
+void* AllocationBase,
+MemoryProtection AllocationProtect,
+ushort PartitionId,
+nuint RegionSize,
+MemoryState State,
+MemoryProtection Protect,
+MemoryType Type
+	)
+	{
+		this.BaseAddress = BaseAddress;
+
+		this.AllocationBase = AllocationBase;
+
+		this.AllocationProtect = AllocationProtect;
+
+		this.PartitionId = PartitionId;
+
+		this.RegionSize = RegionSize;
+
+		this.State = State;
+
+		this.Protect = Protect;
+
+		this.Type = Type;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public void* BaseAddress;
+
+	[FieldOffset(8)] public void* AllocationBase;
+
+	[FieldOffset(16)] public MemoryProtection AllocationProtect;
+
+	[FieldOffset(20)] public ushort PartitionId;
+
+	[FieldOffset(24)] public nuint RegionSize;
+
+	[FieldOffset(32)] public MemoryState State;
+
+	[FieldOffset(36)] public MemoryProtection Protect;
+
+	[FieldOffset(40)] public MemoryType Type;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is MEMORY_BASIC_INFORMATION other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(MEMORY_BASIC_INFORMATION other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(MEMORY_BASIC_INFORMATION a, MEMORY_BASIC_INFORMATION b)
+	{
+		return
+		a.BaseAddress == b.BaseAddress &&
+
+		a.AllocationBase == b.AllocationBase &&
+
+		a.AllocationProtect == b.AllocationProtect &&
+
+		a.PartitionId == b.PartitionId &&
+
+		a.RegionSize == b.RegionSize &&
+
+		a.State == b.State &&
+
+		a.Protect == b.Protect &&
+
+		a.Type == b.Type
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(MEMORY_BASIC_INFORMATION a, MEMORY_BASIC_INFORMATION b)
+	{
+		return
+		!(a.BaseAddress == b.BaseAddress) ||
+
+		!(a.AllocationBase == b.AllocationBase) ||
+
+		!(a.AllocationProtect == b.AllocationProtect) ||
+
+		!(a.PartitionId == b.PartitionId) ||
+
+		!(a.RegionSize == b.RegionSize) ||
+
+		!(a.State == b.State) ||
+
+		!(a.Protect == b.Protect) ||
+
+		!(a.Type == b.Type)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	MEMORY_BASIC_INFORMATION
+	{
+		BaseAddress: {{(ulong)BaseAddress:X16}},
+
+		AllocationBase: {{(ulong)AllocationBase:X16}},
+
+		AllocationProtect: {{AllocationProtect}},
+
+		PartitionId: {{PartitionId}},
+
+		RegionSize: {{RegionSize}},
+
+		State: {{State}},
+
+		Protect: {{Protect}},
+
+		Type: {{Type}}
 	}
 	""";
 

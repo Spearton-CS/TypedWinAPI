@@ -11,7 +11,7 @@ unsafe partial struct WNDCLASSEXW
         HINSTANCE hInstance,
         HICON hIcon,
         HCURSOR hCursor,
-        Handle hbrBackground,
+        GDI32.HBRUSH hbrBackground,
         char* lpszMenuName,
         char* lpszClassName,
         HICON hIconSm)
