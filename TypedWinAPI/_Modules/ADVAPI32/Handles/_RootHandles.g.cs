@@ -8,7 +8,7 @@ using System.Numerics;
 namespace TypedWinAPI.ADVAPI32;
 
 /// <summary>
-/// Handle to registry key
+/// HANDLE to registry key
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -16,7 +16,7 @@ namespace TypedWinAPI.ADVAPI32;
 	SkipLocalsInit]
 public unsafe readonly partial struct KeyHandle :
 	IEqualityOperators<KeyHandle, KeyHandle, bool>, IEquatable<KeyHandle>,
-	IEqualityOperators<KeyHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<KeyHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<KeyHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<KeyHandle, long, bool>, IEquatable<long>,
 
@@ -30,7 +30,7 @@ public unsafe readonly partial struct KeyHandle :
 #endif
 
 	IComparisonOperators<KeyHandle, KeyHandle, bool>, IComparable<KeyHandle>,
-	IComparisonOperators<KeyHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<KeyHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<KeyHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<KeyHandle, long, bool>, IComparable<long>
 {
@@ -49,7 +49,7 @@ public unsafe readonly partial struct KeyHandle :
 	public KeyHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public KeyHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public KeyHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -71,8 +71,8 @@ public unsafe readonly partial struct KeyHandle :
 	{
 		if (obj is KeyHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -84,7 +84,7 @@ public unsafe readonly partial struct KeyHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(KeyHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -98,9 +98,9 @@ public unsafe readonly partial struct KeyHandle :
 	public static bool operator !=(KeyHandle a, KeyHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(KeyHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(KeyHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(KeyHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(KeyHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(KeyHandle a, void* b) => a.PointerValue == b;
@@ -130,8 +130,8 @@ public unsafe readonly partial struct KeyHandle :
 	{
 		if (obj is KeyHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -143,7 +143,7 @@ public unsafe readonly partial struct KeyHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(KeyHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -161,13 +161,13 @@ public unsafe readonly partial struct KeyHandle :
 	public static bool operator >=(KeyHandle a, KeyHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(KeyHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(KeyHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(KeyHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(KeyHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(KeyHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(KeyHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(KeyHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(KeyHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(KeyHandle a, void* b) => a.PointerValue < b;
@@ -246,7 +246,7 @@ public unsafe readonly partial struct KeyHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator KeyHandle(Handle @base) => new(@base);
+	public static explicit operator KeyHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator KeyHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -255,7 +255,7 @@ public unsafe readonly partial struct KeyHandle :
     public static explicit operator KeyHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(KeyHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(KeyHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(KeyHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -274,7 +274,7 @@ public unsafe readonly partial struct KeyHandle :
 	SkipLocalsInit]
 public unsafe readonly partial struct TokenHandle :
 	IEqualityOperators<TokenHandle, TokenHandle, bool>, IEquatable<TokenHandle>,
-	IEqualityOperators<TokenHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<TokenHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<TokenHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<TokenHandle, long, bool>, IEquatable<long>,
 
@@ -288,7 +288,7 @@ public unsafe readonly partial struct TokenHandle :
 #endif
 
 	IComparisonOperators<TokenHandle, TokenHandle, bool>, IComparable<TokenHandle>,
-	IComparisonOperators<TokenHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<TokenHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<TokenHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<TokenHandle, long, bool>, IComparable<long>
 {
@@ -307,7 +307,7 @@ public unsafe readonly partial struct TokenHandle :
 	public TokenHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public TokenHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public TokenHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -329,8 +329,8 @@ public unsafe readonly partial struct TokenHandle :
 	{
 		if (obj is TokenHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -342,7 +342,7 @@ public unsafe readonly partial struct TokenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(TokenHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -356,9 +356,9 @@ public unsafe readonly partial struct TokenHandle :
 	public static bool operator !=(TokenHandle a, TokenHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(TokenHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(TokenHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(TokenHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(TokenHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(TokenHandle a, void* b) => a.PointerValue == b;
@@ -388,8 +388,8 @@ public unsafe readonly partial struct TokenHandle :
 	{
 		if (obj is TokenHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -401,7 +401,7 @@ public unsafe readonly partial struct TokenHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(TokenHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -419,13 +419,13 @@ public unsafe readonly partial struct TokenHandle :
 	public static bool operator >=(TokenHandle a, TokenHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(TokenHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(TokenHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(TokenHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(TokenHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(TokenHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(TokenHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(TokenHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(TokenHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(TokenHandle a, void* b) => a.PointerValue < b;
@@ -504,7 +504,7 @@ public unsafe readonly partial struct TokenHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator TokenHandle(Handle @base) => new(@base);
+	public static explicit operator TokenHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator TokenHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -513,7 +513,7 @@ public unsafe readonly partial struct TokenHandle :
     public static explicit operator TokenHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(TokenHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(TokenHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(TokenHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

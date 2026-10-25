@@ -354,7 +354,7 @@ public unsafe readonly partial struct WPARAM :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly Handle HandleValue;
+	[FieldOffset(0)] public readonly HANDLE HandleValue;
 
 	[FieldOffset(0)] public readonly Handle16 Handle16Value;
 
@@ -403,7 +403,7 @@ public unsafe readonly partial struct LRESULT :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly Handle HandleValue;
+	[FieldOffset(0)] public readonly HANDLE HandleValue;
 
 	[FieldOffset(0)] public readonly Handle16 Handle16Value;
 
@@ -452,7 +452,7 @@ public unsafe readonly partial struct LPARAM :
 
 	[FieldOffset(0)] public readonly void* PointerValue;
 
-	[FieldOffset(0)] public readonly Handle HandleValue;
+	[FieldOffset(0)] public readonly HANDLE HandleValue;
 
 	[FieldOffset(0)] public readonly Handle16 Handle16Value;
 

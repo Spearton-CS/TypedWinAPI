@@ -52,7 +52,7 @@
 		new Field("cbSize", "uint", 0, 4, false),
 		new Field("iContextType", "HelpInfoContextType", 4, 4, false),
 		new Field("iCtrlId", "int", 8, 4, false),
-		new Field("hItemHandle", "Handle", 16, 8, false),
+		new Field("hItemHandle", "HANDLE", 16, 8, false),
 		new Field("hItemHWND", "HWND", 16, 8, false),
 		new Field("hItemHMenu", "HMENU", 16, 8, false),
 		new Field("dwContextId", "ulong", 24, 8, false),

@@ -4,9 +4,9 @@
 <#@ import namespace="System.Text" #>
 <#@ import namespace="System.Collections.Generic" #>
 <#+
-	public void Generate(params Handle[] metas)
+	public void Generate(params HANDLE[] metas)
 	{
-		foreach (Handle meta in metas)
+		foreach (HANDLE meta in metas)
 		{
 #>
 /// <summary>
@@ -348,7 +348,7 @@ public void AfterGenerate()
 }
 #>
 <#+
-public class Handle(
+public class HANDLE(
 	string Name,
 	string? XAML_Comment,
 	string[] Base)

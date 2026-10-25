@@ -14,7 +14,7 @@ public static unsafe partial class Kernel32
     public const string DLL = "kernel32.dll";
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial BOOL CloseHandle(Handle hObject);
+    public static partial BOOL CloseHandle(HANDLE hObject);
 
     #region DeviceIoControl
 
@@ -88,7 +88,7 @@ public static unsafe partial class Kernel32
     /// Retrieves a module handle for the specified module.
     /// </summary>
     /// <param name="lpModuleName">The name of the loaded module (either a .dll or .exe file).</param>
-    /// <returns>A <see cref="Handle"/> to the module, or a null handle if the function fails.</returns>
+    /// <returns>A <see cref="HANDLE"/> to the module, or a null handle if the function fails.</returns>
     [LibraryImport(DLL,  SetLastError = true)]
     public static partial HMODULE GetModuleHandleW(char* lpModuleName);
 
@@ -106,7 +106,7 @@ public static unsafe partial class Kernel32
     /// Retrieves a module handle for the specified module using a managed string.
     /// </summary>
     /// <param name="lpModuleName">The name of the loaded module.</param>
-    /// <returns>A <see cref="Handle"/> to the module.</returns>
+    /// <returns>A <see cref="HANDLE"/> to the module.</returns>
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial HMODULE GetModuleHandleW(string lpModuleName);
 
@@ -316,17 +316,17 @@ public static unsafe partial class Kernel32
         ulong dwLength);
 
     [LibraryImport(DLL)]
-    public static partial Handle GetProcessHeap();
+    public static partial HANDLE GetProcessHeap();
 
     [LibraryImport(DLL, SetLastError = false)]
     public static partial void* HeapAlloc(
-        Handle hHeap,
+        HANDLE hHeap,
         uint dwFlags,
         ulong dwBytes);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL HeapFree(
-        Handle hHeap,
+        HANDLE hHeap,
         uint dwFlags,
         void* lpMem);
 
@@ -405,26 +405,26 @@ public static unsafe partial class Kernel32
     #region Wait Functions
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForSingleObject(Handle hHandle, uint dwMilliseconds);
+    public static partial WaitResult WaitForSingleObject(HANDLE hHandle, uint dwMilliseconds);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForSingleObjectEx(Handle hHandle, uint dwMilliseconds, BOOL bAlertable);
+    public static partial WaitResult WaitForSingleObjectEx(HANDLE hHandle, uint dwMilliseconds, BOOL bAlertable);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForMultipleObjects(uint nCount, Handle* lpHandles, BOOL bWaitAll, uint dwMilliseconds);
+    public static partial WaitResult WaitForMultipleObjects(uint nCount, HANDLE* lpHandles, BOOL bWaitAll, uint dwMilliseconds);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, Handle* lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
+    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, HANDLE* lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult SignalObjectAndWait(Handle hObjectToSignal, Handle hObjectToWaitOn, uint dwMilliseconds, BOOL bAlertable);
+    public static partial WaitResult SignalObjectAndWait(HANDLE hObjectToSignal, HANDLE hObjectToWaitOn, uint dwMilliseconds, BOOL bAlertable);
 
 #if ManagedObjects
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForMultipleObjects(uint nCount, [In] Handle[] lpHandles, BOOL bWaitAll, uint dwMilliseconds);
+    public static partial WaitResult WaitForMultipleObjects(uint nCount, [In] HANDLE[] lpHandles, BOOL bWaitAll, uint dwMilliseconds);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, [In] Handle[] lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
+    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, [In] HANDLE[] lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
 #endif
 
     #endregion

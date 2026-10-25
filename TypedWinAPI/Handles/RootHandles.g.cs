@@ -8,7 +8,7 @@ using System.Numerics;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Handle to global heap
+/// HANDLE to global heap
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -16,7 +16,7 @@ namespace TypedWinAPI;
 	SkipLocalsInit]
 public unsafe readonly partial struct GlobalHeapHandle :
 	IEqualityOperators<GlobalHeapHandle, GlobalHeapHandle, bool>, IEquatable<GlobalHeapHandle>,
-	IEqualityOperators<GlobalHeapHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<GlobalHeapHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<GlobalHeapHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<GlobalHeapHandle, long, bool>, IEquatable<long>,
 
@@ -30,7 +30,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 #endif
 
 	IComparisonOperators<GlobalHeapHandle, GlobalHeapHandle, bool>, IComparable<GlobalHeapHandle>,
-	IComparisonOperators<GlobalHeapHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<GlobalHeapHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<GlobalHeapHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<GlobalHeapHandle, long, bool>, IComparable<long>
 {
@@ -49,7 +49,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	public GlobalHeapHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public GlobalHeapHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public GlobalHeapHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -71,8 +71,8 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	{
 		if (obj is GlobalHeapHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -84,7 +84,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(GlobalHeapHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -98,9 +98,9 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	public static bool operator !=(GlobalHeapHandle a, GlobalHeapHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GlobalHeapHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(GlobalHeapHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GlobalHeapHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(GlobalHeapHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(GlobalHeapHandle a, void* b) => a.PointerValue == b;
@@ -130,8 +130,8 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	{
 		if (obj is GlobalHeapHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -143,7 +143,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(GlobalHeapHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -161,13 +161,13 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	public static bool operator >=(GlobalHeapHandle a, GlobalHeapHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(GlobalHeapHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(GlobalHeapHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(GlobalHeapHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(GlobalHeapHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(GlobalHeapHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(GlobalHeapHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(GlobalHeapHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(GlobalHeapHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(GlobalHeapHandle a, void* b) => a.PointerValue < b;
@@ -246,7 +246,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator GlobalHeapHandle(Handle @base) => new(@base);
+	public static explicit operator GlobalHeapHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator GlobalHeapHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -255,7 +255,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
     public static explicit operator GlobalHeapHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(GlobalHeapHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(GlobalHeapHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(GlobalHeapHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -266,7 +266,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	#endregion
 }
 /// <summary>
-/// Handle to local heap
+/// HANDLE to local heap
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
@@ -274,7 +274,7 @@ public unsafe readonly partial struct GlobalHeapHandle :
 	SkipLocalsInit]
 public unsafe readonly partial struct LocalHeapHandle :
 	IEqualityOperators<LocalHeapHandle, LocalHeapHandle, bool>, IEquatable<LocalHeapHandle>,
-	IEqualityOperators<LocalHeapHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<LocalHeapHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<LocalHeapHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<LocalHeapHandle, long, bool>, IEquatable<long>,
 
@@ -288,7 +288,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 #endif
 
 	IComparisonOperators<LocalHeapHandle, LocalHeapHandle, bool>, IComparable<LocalHeapHandle>,
-	IComparisonOperators<LocalHeapHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<LocalHeapHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<LocalHeapHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<LocalHeapHandle, long, bool>, IComparable<long>
 {
@@ -307,7 +307,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 	public LocalHeapHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public LocalHeapHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public LocalHeapHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -329,8 +329,8 @@ public unsafe readonly partial struct LocalHeapHandle :
 	{
 		if (obj is LocalHeapHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -342,7 +342,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(LocalHeapHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -356,9 +356,9 @@ public unsafe readonly partial struct LocalHeapHandle :
 	public static bool operator !=(LocalHeapHandle a, LocalHeapHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(LocalHeapHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(LocalHeapHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(LocalHeapHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(LocalHeapHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(LocalHeapHandle a, void* b) => a.PointerValue == b;
@@ -388,8 +388,8 @@ public unsafe readonly partial struct LocalHeapHandle :
 	{
 		if (obj is LocalHeapHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -401,7 +401,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(LocalHeapHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -419,13 +419,13 @@ public unsafe readonly partial struct LocalHeapHandle :
 	public static bool operator >=(LocalHeapHandle a, LocalHeapHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(LocalHeapHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(LocalHeapHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(LocalHeapHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(LocalHeapHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(LocalHeapHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(LocalHeapHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(LocalHeapHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(LocalHeapHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(LocalHeapHandle a, void* b) => a.PointerValue < b;
@@ -504,7 +504,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator LocalHeapHandle(Handle @base) => new(@base);
+	public static explicit operator LocalHeapHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator LocalHeapHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -513,7 +513,7 @@ public unsafe readonly partial struct LocalHeapHandle :
     public static explicit operator LocalHeapHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(LocalHeapHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(LocalHeapHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(LocalHeapHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -532,7 +532,7 @@ public unsafe readonly partial struct LocalHeapHandle :
 	SkipLocalsInit]
 public unsafe readonly partial struct FileHandle :
 	IEqualityOperators<FileHandle, FileHandle, bool>, IEquatable<FileHandle>,
-	IEqualityOperators<FileHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<FileHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<FileHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<FileHandle, long, bool>, IEquatable<long>,
 
@@ -546,7 +546,7 @@ public unsafe readonly partial struct FileHandle :
 #endif
 
 	IComparisonOperators<FileHandle, FileHandle, bool>, IComparable<FileHandle>,
-	IComparisonOperators<FileHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<FileHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<FileHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<FileHandle, long, bool>, IComparable<long>
 {
@@ -565,7 +565,7 @@ public unsafe readonly partial struct FileHandle :
 	public FileHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FileHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public FileHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -587,8 +587,8 @@ public unsafe readonly partial struct FileHandle :
 	{
 		if (obj is FileHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -600,7 +600,7 @@ public unsafe readonly partial struct FileHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(FileHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -614,9 +614,9 @@ public unsafe readonly partial struct FileHandle :
 	public static bool operator !=(FileHandle a, FileHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FileHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(FileHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FileHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(FileHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(FileHandle a, void* b) => a.PointerValue == b;
@@ -646,8 +646,8 @@ public unsafe readonly partial struct FileHandle :
 	{
 		if (obj is FileHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -659,7 +659,7 @@ public unsafe readonly partial struct FileHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(FileHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -677,13 +677,13 @@ public unsafe readonly partial struct FileHandle :
 	public static bool operator >=(FileHandle a, FileHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FileHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(FileHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FileHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(FileHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FileHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(FileHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FileHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(FileHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(FileHandle a, void* b) => a.PointerValue < b;
@@ -762,7 +762,7 @@ public unsafe readonly partial struct FileHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator FileHandle(Handle @base) => new(@base);
+	public static explicit operator FileHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator FileHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -771,7 +771,7 @@ public unsafe readonly partial struct FileHandle :
     public static explicit operator FileHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(FileHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(FileHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(FileHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -790,7 +790,7 @@ public unsafe readonly partial struct FileHandle :
 	SkipLocalsInit]
 public unsafe readonly partial struct FileFindHandle :
 	IEqualityOperators<FileFindHandle, FileFindHandle, bool>, IEquatable<FileFindHandle>,
-	IEqualityOperators<FileFindHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<FileFindHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<FileFindHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<FileFindHandle, long, bool>, IEquatable<long>,
 
@@ -804,7 +804,7 @@ public unsafe readonly partial struct FileFindHandle :
 #endif
 
 	IComparisonOperators<FileFindHandle, FileFindHandle, bool>, IComparable<FileFindHandle>,
-	IComparisonOperators<FileFindHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<FileFindHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<FileFindHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<FileFindHandle, long, bool>, IComparable<long>
 {
@@ -823,7 +823,7 @@ public unsafe readonly partial struct FileFindHandle :
 	public FileFindHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public FileFindHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public FileFindHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -845,8 +845,8 @@ public unsafe readonly partial struct FileFindHandle :
 	{
 		if (obj is FileFindHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -858,7 +858,7 @@ public unsafe readonly partial struct FileFindHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(FileFindHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -872,9 +872,9 @@ public unsafe readonly partial struct FileFindHandle :
 	public static bool operator !=(FileFindHandle a, FileFindHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(FileFindHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(FileFindHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(FileFindHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(FileFindHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(FileFindHandle a, void* b) => a.PointerValue == b;
@@ -904,8 +904,8 @@ public unsafe readonly partial struct FileFindHandle :
 	{
 		if (obj is FileFindHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -917,7 +917,7 @@ public unsafe readonly partial struct FileFindHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(FileFindHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -935,13 +935,13 @@ public unsafe readonly partial struct FileFindHandle :
 	public static bool operator >=(FileFindHandle a, FileFindHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(FileFindHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(FileFindHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(FileFindHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(FileFindHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(FileFindHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(FileFindHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(FileFindHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(FileFindHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(FileFindHandle a, void* b) => a.PointerValue < b;
@@ -1020,7 +1020,7 @@ public unsafe readonly partial struct FileFindHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator FileFindHandle(Handle @base) => new(@base);
+	public static explicit operator FileFindHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator FileFindHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1029,7 +1029,7 @@ public unsafe readonly partial struct FileFindHandle :
     public static explicit operator FileFindHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(FileFindHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(FileFindHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(FileFindHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

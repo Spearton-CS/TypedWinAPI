@@ -8,8 +8,8 @@
 	BeforeGenerate("TypedWinAPI.GDIPlus");
 
 	Generate(
-	new Handle("GpBitmap", null, ["GpImage"]));
+	new HANDLE("GpBitmap", null, ["GpImage"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>
+<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>

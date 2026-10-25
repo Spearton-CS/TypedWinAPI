@@ -395,7 +395,7 @@ public unsafe partial struct HELPINFO :
 
 	[FieldOffset(8)] public int iCtrlId;
 
-	[FieldOffset(16)] public Handle hItemHandle;
+	[FieldOffset(16)] public HANDLE hItemHandle;
 
 	[FieldOffset(16)] public HWND hItemHWND;
 

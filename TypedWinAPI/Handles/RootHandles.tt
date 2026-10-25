@@ -8,11 +8,11 @@
 	BeforeGenerate("TypedWinAPI");
 
 	Generate(
-	new Handle("GlobalHeapHandle", "Handle to global heap", ["Handle"]),
-	new Handle("LocalHeapHandle", "Handle to local heap", ["Handle"]),
-	new Handle("FileHandle", null, ["Handle"]),
-	new Handle("FileFindHandle", null, ["Handle"]));
+	new HANDLE("GlobalHeapHandle", "HANDLE to global heap", ["HANDLE"]),
+	new HANDLE("LocalHeapHandle", "HANDLE to local heap", ["HANDLE"]),
+	new HANDLE("FileHandle", null, ["HANDLE"]),
+	new HANDLE("FileFindHandle", null, ["HANDLE"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>
+<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>

@@ -16,7 +16,7 @@ namespace TypedWinAPI.Shell32;
 	SkipLocalsInit]
 public unsafe readonly partial struct NameMappingHandle :
 	IEqualityOperators<NameMappingHandle, NameMappingHandle, bool>, IEquatable<NameMappingHandle>,
-	IEqualityOperators<NameMappingHandle, Handle, bool>, IEquatable<Handle>,
+	IEqualityOperators<NameMappingHandle, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<NameMappingHandle, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<NameMappingHandle, long, bool>, IEquatable<long>,
 
@@ -30,7 +30,7 @@ public unsafe readonly partial struct NameMappingHandle :
 #endif
 
 	IComparisonOperators<NameMappingHandle, NameMappingHandle, bool>, IComparable<NameMappingHandle>,
-	IComparisonOperators<NameMappingHandle, Handle, bool>, IComparable<Handle>,
+	IComparisonOperators<NameMappingHandle, HANDLE, bool>, IComparable<HANDLE>,
     IComparisonOperators<NameMappingHandle, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<NameMappingHandle, long, bool>, IComparable<long>
 {
@@ -49,7 +49,7 @@ public unsafe readonly partial struct NameMappingHandle :
 	public NameMappingHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public NameMappingHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public NameMappingHandle(HANDLE @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -71,8 +71,8 @@ public unsafe readonly partial struct NameMappingHandle :
 	{
 		if (obj is NameMappingHandle other)
 			return this == other;
-		else if (obj is Handle @Handle)
-			return this == @Handle;
+		else if (obj is HANDLE @HANDLE)
+			return this == @HANDLE;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -84,7 +84,7 @@ public unsafe readonly partial struct NameMappingHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(NameMappingHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(Handle other) => this == other;
+	public readonly bool Equals(HANDLE other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -98,9 +98,9 @@ public unsafe readonly partial struct NameMappingHandle :
 	public static bool operator !=(NameMappingHandle a, NameMappingHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(NameMappingHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(NameMappingHandle a, HANDLE b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(NameMappingHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(NameMappingHandle a, HANDLE b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(NameMappingHandle a, void* b) => a.PointerValue == b;
@@ -130,8 +130,8 @@ public unsafe readonly partial struct NameMappingHandle :
 	{
 		if (obj is NameMappingHandle other)
 			return CompareTo(other);
-		else if (obj is Handle @Handle)
-			return CompareTo(@Handle);
+		else if (obj is HANDLE @HANDLE)
+			return CompareTo(@HANDLE);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -143,7 +143,7 @@ public unsafe readonly partial struct NameMappingHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(NameMappingHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -161,13 +161,13 @@ public unsafe readonly partial struct NameMappingHandle :
 	public static bool operator >=(NameMappingHandle a, NameMappingHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(NameMappingHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(NameMappingHandle a, HANDLE b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(NameMappingHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(NameMappingHandle a, HANDLE b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(NameMappingHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(NameMappingHandle a, HANDLE b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(NameMappingHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(NameMappingHandle a, HANDLE b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(NameMappingHandle a, void* b) => a.PointerValue < b;
@@ -246,7 +246,7 @@ public unsafe readonly partial struct NameMappingHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator NameMappingHandle(Handle @base) => new(@base);
+	public static explicit operator NameMappingHandle(HANDLE @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator NameMappingHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -255,7 +255,7 @@ public unsafe readonly partial struct NameMappingHandle :
     public static explicit operator NameMappingHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(NameMappingHandle self) => new(self.PointerValue);
+	public static implicit operator HANDLE(NameMappingHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(NameMappingHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

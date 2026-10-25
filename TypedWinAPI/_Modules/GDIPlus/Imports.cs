@@ -366,21 +366,21 @@ public static unsafe partial class GDIPlus
         GpGraphics graphics, GpImage image,
         float destX, float destY, float destWidth, float destHeight,
         float srcX, float srcY, float srcWidth, float srcHeight,
-        Unit srcUnit, Handle imageAttributes,
+        Unit srcUnit, HANDLE imageAttributes,
         delegate* unmanaged<void*, BOOL> callback = null, void* callbackData = null);
 
     [LibraryImport(DLL)]
     public static partial Status GdipDrawImagePointsRect(
         GpGraphics graphics, GpImage image, int count,
         float srcX, float srcY, float srcWidth, float srcHeight,
-        Unit srcUnit, Handle imageAttributes,
+        Unit srcUnit, HANDLE imageAttributes,
         delegate* unmanaged<void*, BOOL> callback = null, void* callbackData = null);
 
     [LibraryImport(DLL)]
     public static partial Status GdipDrawImageFX(
         GpGraphics graphics, GpImage image,
-        RectF* source, GpMatrix matrix, Handle effect,
-        Handle imageAttributes, Unit unit);
+        RectF* source, GpMatrix matrix, HANDLE effect,
+        HANDLE imageAttributes, Unit unit);
 
     #endregion
 

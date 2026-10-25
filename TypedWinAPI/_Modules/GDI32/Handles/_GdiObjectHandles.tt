@@ -8,25 +8,25 @@
 	BeforeGenerate("TypedWinAPI.GDI32");
 
 	Generate(
-	new Handle(
+	new HANDLE(
 		"HRGN", null,
-		["HGDIOBJ", "Handle"]),
-	new Handle(
+		["HGDIOBJ", "HANDLE"]),
+	new HANDLE(
 		"HPEN", null,
-		["HGDIOBJ", "Handle"]),
-	new Handle(
+		["HGDIOBJ", "HANDLE"]),
+	new HANDLE(
 		"HPALETTE", null,
-		["HGDIOBJ", "Handle"]),
-	new Handle(
+		["HGDIOBJ", "HANDLE"]),
+	new HANDLE(
 		"HFONT", null,
-		["HGDIOBJ", "Handle"]),
-	new Handle(
+		["HGDIOBJ", "HANDLE"]),
+	new HANDLE(
 		"HBRUSH", null,
-		["HGDIOBJ", "Handle"]),
-	new Handle(
+		["HGDIOBJ", "HANDLE"]),
+	new HANDLE(
 		"HBITMAP", null,
-		["HGDIOBJ", "Handle"]));
+		["HGDIOBJ", "HANDLE"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>
+<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>

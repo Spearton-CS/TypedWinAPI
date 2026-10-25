@@ -20,7 +20,7 @@ public static unsafe partial class SHCore
     /// <summary>
     /// Retrieves the DPI awareness of the specified process.
     /// </summary>
-    /// <param name="hProcess">Handle of the process. If null (or zero), retrieves the awareness of the current process.</param>
+    /// <param name="hProcess">HANDLE of the process. If null (or zero), retrieves the awareness of the current process.</param>
     /// <param name="value"></param>
     [LibraryImport(DLL)]
     public static partial HRESULT GetProcessDpiAwareness(ProcessHandle hProcess, out PROCESS_DPI_AWARENESS value);

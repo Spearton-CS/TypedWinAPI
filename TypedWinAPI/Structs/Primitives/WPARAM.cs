@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace TypedWinAPI;
 
 unsafe partial struct WPARAM :
-    IEqualityOperators<WPARAM, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<WPARAM, HANDLE, bool>, IEquatable<HANDLE>,
     IEqualityOperators<WPARAM, Handle16, bool>, IEquatable<Handle16>,
     IEqualityOperators<WPARAM, long, bool>, IEquatable<long>,
     IEqualityOperators<WPARAM, ulong, bool>, IEquatable<ulong>
@@ -16,7 +16,7 @@ unsafe partial struct WPARAM :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(Handle h) => HandleValue = h;
+    public WPARAM(HANDLE h) => HandleValue = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public WPARAM(Handle16 h) => Handle16Value = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -42,11 +42,11 @@ unsafe partial struct WPARAM :
     #region Equality
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(Handle other) => this == other;
+    public readonly bool Equals(HANDLE other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, Handle right) => left.HandleValue == right;
+    public static bool operator ==(WPARAM left, HANDLE right) => left.HandleValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, Handle right) => left.HandleValue != right;
+    public static bool operator !=(WPARAM left, HANDLE right) => left.HandleValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle16 other) => this == other;
@@ -90,9 +90,9 @@ unsafe partial struct WPARAM :
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle (WPARAM WParam) => WParam.HandleValue;
+    public static explicit operator HANDLE (WPARAM WParam) => WParam.HandleValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(Handle ptr) => new(ptr);
+    public static explicit operator WPARAM(HANDLE ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator Handle16(WPARAM WParam) => WParam.Handle16Value;

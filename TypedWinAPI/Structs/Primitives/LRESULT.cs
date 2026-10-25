@@ -15,7 +15,7 @@ unsafe partial struct LRESULT :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LRESULT(Handle h) => HandleValue = h;
+    public LRESULT(HANDLE h) => HandleValue = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LRESULT(Handle16 h) => Handle16Value = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -41,11 +41,11 @@ unsafe partial struct LRESULT :
     #region Equality
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(Handle other) => this == other;
+    public readonly bool Equals(HANDLE other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(LRESULT left, Handle right) => left.HandleValue == right;
+    public static bool operator ==(LRESULT left, HANDLE right) => left.HandleValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(LRESULT left, Handle right) => left.HandleValue != right;
+    public static bool operator !=(LRESULT left, HANDLE right) => left.HandleValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle16 other) => this == other;
@@ -89,9 +89,9 @@ unsafe partial struct LRESULT :
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle(LRESULT LResult) => LResult.HandleValue;
+    public static explicit operator HANDLE(LRESULT LResult) => LResult.HandleValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator LRESULT(Handle ptr) => new(ptr);
+    public static explicit operator LRESULT(HANDLE ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator Handle16(LRESULT LResult) => LResult.Handle16Value;

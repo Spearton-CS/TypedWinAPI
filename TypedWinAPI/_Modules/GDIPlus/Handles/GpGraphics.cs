@@ -155,7 +155,7 @@ unsafe partial struct GpGraphics : IDisposable
         GpImage image,
         float destX, float destY, float destWidth, float destHeight,
         float srcX, float srcY, float srcWidth, float srcHeight,
-        Unit srcUnit, Handle imageAttributes,
+        Unit srcUnit, HANDLE imageAttributes,
         delegate* unmanaged<void*, BOOL> callback = null, void* callbackData = null)
         => GDIPlus.GdipDrawImageRectRect(this, image, destX, destY, destWidth, destHeight, srcX, srcY, srcWidth, srcHeight, srcUnit, imageAttributes, callback, callbackData);
 
@@ -163,15 +163,15 @@ unsafe partial struct GpGraphics : IDisposable
     public readonly Status DrawImagePointsRect(
         GpImage image, int count,
         float srcX, float srcY, float srcWidth, float srcHeight,
-        Unit srcUnit, Handle imageAttributes,
+        Unit srcUnit, HANDLE imageAttributes,
         delegate* unmanaged<void*, BOOL> callback = null, void* callbackData = null)
         => GDIPlus.GdipDrawImagePointsRect(this, image, count, srcX, srcY, srcWidth, srcHeight, srcUnit, imageAttributes, callback, callbackData);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly Status DrawImageFX(
         GpImage image,
-        RectF* source, GpMatrix matrix, Handle effect,
-        Handle imageAttributes, Unit unit)
+        RectF* source, GpMatrix matrix, HANDLE effect,
+        HANDLE imageAttributes, Unit unit)
         => GDIPlus.GdipDrawImageFX(this, image, source, matrix, effect, imageAttributes, unit);
 
     #endregion

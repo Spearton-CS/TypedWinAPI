@@ -8,7 +8,7 @@
 	BeforeGenerate("TypedWinAPI.User32");
 
 	Generate(
-	new Handle(
+	new HANDLE(
 		"ATOM", null,
 		["Handle16"]));
 

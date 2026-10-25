@@ -24,7 +24,13 @@
     <PackageTags>windows;nativeaot;unsafe;api;winapi;zero;cost;abstraction;.net10;.net;10</PackageTags>
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
-	<PackageReleaseNotes>Stable version, break changes for previous version (1.0.2). Now all names are identical to WinAPI. Imported API was extended</PackageReleaseNotes>
+	<PackageReleaseNotes>
+		Stable release with breaking changes from 1.0.2.
+		- Strict 1-to-1 WinAPI naming: All structs, handles, and enums now strictly match native C headers.
+		- Handle Localization: Handles are now strongly typed and moved to their origin namespaces (e.g., ProcessHandle in Kernel32, TokenHandle in Advapi32, HDC in GDI32).
+		- Extended API Coverage: Expanded imports for Shell32, User32, MSimg32, and SHCore.
+		- Zero-Cost Safety: Replaced raw pointers with strict ref/in/out modifiers for non-nullable arguments. Fixed struct ABI layout bugs.
+	</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>

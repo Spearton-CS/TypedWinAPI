@@ -8,12 +8,12 @@
 	BeforeGenerate("TypedWinAPI.User32");
 
 	Generate(
-	new Handle("HWND", null, ["Handle"]),
-	new Handle("HMENU", null, ["Handle"]),
-	new Handle("HCURSOR", null, ["Handle"]),
-	new Handle("HICON", null, ["Handle"]),
-	new Handle("HMONITOR", null, ["Handle"]));
+	new HANDLE("HWND", null, ["HANDLE"]),
+	new HANDLE("HMENU", null, ["HANDLE"]),
+	new HANDLE("HCURSOR", null, ["HANDLE"]),
+	new HANDLE("HICON", null, ["HANDLE"]),
+	new HANDLE("HMONITOR", null, ["HANDLE"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>
+<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
