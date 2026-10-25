@@ -39,6 +39,22 @@ public static unsafe partial class User32
 
     #region Windowing
 
+    #region Device Context (DC)
+
+    /// <summary> Retrieves a handle to a device context (DC) for the client area of a specified window or for the entire screen. </summary>
+    [LibraryImport(DLL)]
+    public static partial HDC GetDC(HWND hwnd);
+
+    /// <summary> Retrieves a handle to a device context (DC) for the entire window, including title bar, menus, and scroll bars. </summary>
+    [LibraryImport(DLL)]
+    public static partial HDC GetWindowDC(HWND hwnd);
+
+    /// <summary> Releases a device context (DC), freeing it for use by other applications. </summary>
+    [LibraryImport(DLL)]
+    public static partial int ReleaseDC(HWND hwnd, HDC dcHandle);
+
+    #endregion
+
     #region Registration and unregistration
 
     /// <summary> Registers a window class for subsequent use in calls to the CreateWindowExW function. </summary>
@@ -96,6 +112,14 @@ public static unsafe partial class User32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL PostMessageW(HWND hwnd, WndProcMsgType msg, WPARAM wParam, LPARAM lParam);
 
+    /// <summary> Dispatches incoming nonqueued messages, checks the thread message queue for a posted message, and retrieves the message (if any exist). </summary>
+    [LibraryImport(DLL)]
+    public static partial BOOL PeekMessageW(out MSG msgOut, HWND hwnd, uint msgFilterMin, uint msgFilterMax, PeekMessageRemoveFlags removeMsg);
+
+    /// <summary> Sends the specified message to a window or windows. The function calls the window procedure and does not return until the window procedure has processed the message. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial LRESULT SendMessageW(HWND hwnd, WndProcMsgType msg, WPARAM wParam, LPARAM lParam);
+
     /// <summary> Retrieves information about the specified window. </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial void* GetWindowLongPtrW(HWND hwnd, WindowLongIndex index);
@@ -131,6 +155,18 @@ public static unsafe partial class User32
     /// <summary> Calculates the required size of the window rectangle, based on the desired client-rectangle size. </summary>
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL AdjustWindowRectEx(ref RECT rectRef, WindowStyles style, BOOL menuFlag, WindowExStyles exStyle);
+
+    #endregion
+
+    #region Coordinates & Mapping
+
+    /// <summary> Converts the client-area coordinates of a specified point to screen coordinates. </summary>
+    [LibraryImport(DLL)]
+    public static partial BOOL ClientToScreen(HWND hwnd, ref POINT pointRef);
+
+    /// <summary> Converts the screen coordinates of a specified point on the screen to client-area coordinates. </summary>
+    [LibraryImport(DLL)]
+    public static partial BOOL ScreenToClient(HWND hwnd, ref POINT pointRef);
 
     #endregion
 
@@ -230,6 +266,34 @@ public static unsafe partial class User32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL TrackMouseEvent(ref TRACKMOUSEEVENT eventTrackRef);
 
+    /// <summary> Sets the mouse capture to the specified window belonging to the current thread. </summary>
+    [LibraryImport(DLL)]
+    public static partial HWND SetCapture(HWND hwnd);
+
+    /// <summary> Releases the mouse capture from a window in the current thread and restores normal mouse input processing. </summary>
+    [LibraryImport(DLL)]
+    public static partial BOOL ReleaseCapture();
+
+    /// <summary> Determines whether a key is up or down at the time the function is called. </summary>
+    [LibraryImport(DLL)]
+    public static partial KeyState GetAsyncKeyState(VirtualKey vKey);
+
+    /// <summary> Retrieves the status of the specified virtual key. </summary>
+    [LibraryImport(DLL)]
+    public static partial KeyState GetKeyState(VirtualKey vKey);
+
+    /// <summary> Retrieves the position of the mouse cursor, in screen coordinates. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL GetCursorPos(out POINT pointOut);
+
+    /// <summary> Moves the cursor to the specified screen coordinates. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL SetCursorPos(int x, int y);
+
+    /// <summary> Sets the cursor shape. </summary>
+    [LibraryImport(DLL)]
+    public static partial HCURSOR SetCursor(HCURSOR cursorHandle);
+
     #endregion
 
     #region Layered windows
@@ -274,6 +338,19 @@ public static unsafe partial class User32
     /// <summary> Loads the specified cursor resource using a managed string. </summary>
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial HCURSOR LoadCursorW(HINSTANCE instanceHandle, string cursorNameString);
+#endif
+
+    #endregion
+
+    #region Icons
+
+    /// <summary> Loads the specified icon resource from the executable (.exe) file associated with an application instance. </summary>
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial HICON LoadIconW(HINSTANCE instanceHandle, char* iconNamePointer);
+
+#if ManagedStrings
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial HICON LoadIconW(HINSTANCE instanceHandle, string iconNameString);
 #endif
 
     #endregion
