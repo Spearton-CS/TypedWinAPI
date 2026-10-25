@@ -1490,7 +1490,7 @@ void* BaseAddress,
 void* AllocationBase,
 MemoryProtection AllocationProtect,
 ushort PartitionId,
-nuint RegionSize,
+ulong RegionSize,
 MemoryState State,
 MemoryProtection Protect,
 MemoryType Type
@@ -1526,7 +1526,7 @@ MemoryType Type
 
 	[FieldOffset(20)] public ushort PartitionId;
 
-	[FieldOffset(24)] public nuint RegionSize;
+	[FieldOffset(24)] public ulong RegionSize;
 
 	[FieldOffset(32)] public MemoryState State;
 
@@ -1612,6 +1612,126 @@ MemoryType Type
 		Protect: {{Protect}},
 
 		Type: {{Type}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Defines a critical section object used for intra-process thread synchronization.
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct CRITICAL_SECTION :
+	IEqualityOperators<CRITICAL_SECTION, CRITICAL_SECTION, bool>, IEquatable<CRITICAL_SECTION>
+{
+	#region Construct
+
+	public CRITICAL_SECTION(
+void* DebugInfo,
+int LockCount,
+int RecursionCount,
+ThreadHandle OwningThread,
+EventHandle LockSemaphore,
+ulong SpinCount
+	)
+	{
+		this.DebugInfo = DebugInfo;
+
+		this.LockCount = LockCount;
+
+		this.RecursionCount = RecursionCount;
+
+		this.OwningThread = OwningThread;
+
+		this.LockSemaphore = LockSemaphore;
+
+		this.SpinCount = SpinCount;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public void* DebugInfo;
+
+	[FieldOffset(8)] public int LockCount;
+
+	[FieldOffset(12)] public int RecursionCount;
+
+	[FieldOffset(16)] public ThreadHandle OwningThread;
+
+	[FieldOffset(24)] public EventHandle LockSemaphore;
+
+	[FieldOffset(32)] public ulong SpinCount;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is CRITICAL_SECTION other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(CRITICAL_SECTION other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(CRITICAL_SECTION a, CRITICAL_SECTION b)
+	{
+		return
+		a.DebugInfo == b.DebugInfo &&
+
+		a.LockCount == b.LockCount &&
+
+		a.RecursionCount == b.RecursionCount &&
+
+		a.OwningThread == b.OwningThread &&
+
+		a.LockSemaphore == b.LockSemaphore &&
+
+		a.SpinCount == b.SpinCount
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(CRITICAL_SECTION a, CRITICAL_SECTION b)
+	{
+		return
+		!(a.DebugInfo == b.DebugInfo) ||
+
+		!(a.LockCount == b.LockCount) ||
+
+		!(a.RecursionCount == b.RecursionCount) ||
+
+		!(a.OwningThread == b.OwningThread) ||
+
+		!(a.LockSemaphore == b.LockSemaphore) ||
+
+		!(a.SpinCount == b.SpinCount)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	CRITICAL_SECTION
+	{
+		DebugInfo: {{(ulong)DebugInfo:X16}},
+
+		LockCount: {{LockCount}},
+
+		RecursionCount: {{RecursionCount}},
+
+		OwningThread: {{OwningThread}},
+
+		LockSemaphore: {{LockSemaphore}},
+
+		SpinCount: {{SpinCount}}
 	}
 	""";
 

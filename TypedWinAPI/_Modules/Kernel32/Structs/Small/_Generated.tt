@@ -183,10 +183,22 @@
 		new Field("AllocationProtect", "MemoryProtection", 16, 4, false),
 		new Field("PartitionId", "ushort", 20, 2, false), // Added in modern Windows SDK
 		// 2 bytes padding
-		new Field("RegionSize", "nuint", 24, 8, false),
+		new Field("RegionSize", "ulong", 24, 8, false),
 		new Field("State", "MemoryState", 32, 4, false),
 		new Field("Protect", "MemoryProtection", 36, 4, false),
-		new Field("Type", "MemoryType", 40, 4, false)));
+		new Field("Type", "MemoryType", 40, 4, false)),
+		
+	new Struct(
+		"CRITICAL_SECTION",
+		"Defines a critical section object used for intra-process thread synchronization.",
+		40,
+		StructFlags.None,
+		new Field("DebugInfo", "void*", 0, 8, false),
+		new Field("LockCount", "int", 8, 4, false),
+		new Field("RecursionCount", "int", 12, 4, false),
+		new Field("OwningThread", "ThreadHandle", 16, 8, false),
+		new Field("LockSemaphore", "EventHandle", 24, 8, false),
+		new Field("SpinCount", "ulong", 32, 8, false)));
 
 	AfterGenerate();
 #>

@@ -1,0 +1,33 @@
+﻿<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI.MSimg32");
+
+	Generate(
+	new Struct(
+		"GRADIENT_TRIANGLE",
+		"Specifies the index of three vertices in the pVertex array in the GradientFill function.",
+		12,
+		StructFlags.None,
+		new Field("Vertex1", "uint", 0, 4, false),
+		new Field("Vertex2", "uint", 4, 4, false),
+		new Field("Vertex3", "uint", 8, 4, false)),
+	new Struct(
+		"TRIVERTEX",
+		"Contains color information and position information for GradientFill.",
+		16,
+		StructFlags.None,
+		new Field("x", "int", 0, 4, false),
+		new Field("y", "int", 4, 4, false),
+		new Field("Red", "ushort", 8, 2, false),
+		new Field("Green", "ushort", 10, 2, false),
+		new Field("Blue", "ushort", 12, 2, false),
+		new Field("Alpha", "ushort", 14, 2, false)));
+
+	AfterGenerate();
+#>
+<#@ include file="$(ProjectDir)/Structs/Small/Small.tt" #>

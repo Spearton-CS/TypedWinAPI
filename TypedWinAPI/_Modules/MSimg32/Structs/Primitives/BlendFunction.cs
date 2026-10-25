@@ -10,12 +10,12 @@ partial struct BLENDFUNCTION
     public BLENDFUNCTION(int sig) => SignedRaw = sig;
     public BLENDFUNCTION(byte constantAlpha, bool usePerPixelAlpha)
     {
-        BlendOp = 0; // AC_SRC_OVER
+        BlendOp = BlendOp.SourceOver;
         BlendFlags = 0;
         SourceConstantAlpha = constantAlpha;
-        AlphaFormat = usePerPixelAlpha ? (byte)1 : (byte)0;
+        AlphaFormat = usePerPixelAlpha ? AlphaFormat.SourceAlpha: AlphaFormat.None;
     }
-    public BLENDFUNCTION(byte blendOp, byte blendFlags, byte sourceConstantAlpha, byte alphaFormat)
+    public BLENDFUNCTION(BlendOp blendOp, byte blendFlags, byte sourceConstantAlpha, AlphaFormat alphaFormat)
     {
         BlendOp = blendOp;
         BlendFlags = blendFlags;

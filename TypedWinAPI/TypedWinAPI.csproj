@@ -137,6 +137,10 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
+    <None Update="_Modules\MSimg32\Structs\Small\_Generated.tt">
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+      <Generator>TextTemplatingFileGenerator</Generator>
+    </None>
     <None Update="_Modules\SHCore\Handles\_RootHandles.tt">
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -152,6 +156,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="_Modules\Shell32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\Shell32\Structs\Small\_Generated.tt">
+      <LastGenOutput>_Generated.g.cs</LastGenOutput>
+      <Generator>TextTemplatingFileGenerator</Generator>
     </None>
     <None Update="_Modules\User32\Handles\_RootHandles16.tt">
       <LastGenOutput>_RootHandles16.g.cs</LastGenOutput>
@@ -179,14 +187,11 @@ Compatible with NativeAOT and trimming.</Description>
     <Folder Include="Enums\" />
     <Folder Include="_Modules\GDI32\Structs\Large\" />
     <Folder Include="_Modules\GDIPlus\Structs\Large\" />
-    <Folder Include="_Modules\MSimg32\Enums\" />
     <Folder Include="_Modules\MSimg32\Handles\" />
     <Folder Include="_Modules\MSimg32\Structs\Large\" />
-    <Folder Include="_Modules\MSimg32\Structs\Small\" />
     <Folder Include="_Modules\SHCore\Structs\Large\" />
     <Folder Include="_Modules\SHCore\Structs\Primitives\" />
     <Folder Include="_Modules\SHCore\Structs\Small\" />
-    <Folder Include="_Modules\Shell32\Structs\Small\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -317,6 +322,11 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
+    <Compile Update="_Modules\MSimg32\Structs\Small\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
     <Compile Update="_Modules\SHCore\Handles\_RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -343,6 +353,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DependentUpon>Generated.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Shell32\Structs\Primitives\_Generated.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Shell32\Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>

@@ -292,28 +292,28 @@ public static unsafe partial class Kernel32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial void* VirtualAlloc(
         void* lpAddress,
-        nuint dwSize,
+        ulong dwSize,
         AllocationType flAllocationType,
         MemoryProtection flProtect);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL VirtualFree(
         void* lpAddress,
-        nuint dwSize,
+        ulong dwSize,
         FreeType dwFreeType);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL VirtualProtect(
         void* lpAddress,
-        nuint dwSize,
+        ulong dwSize,
         MemoryProtection flNewProtect,
         out MemoryProtection lpflOldProtect);
 
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial nuint VirtualQuery(
+    public static partial ulong VirtualQuery(
         void* lpAddress,
         out MEMORY_BASIC_INFORMATION lpBuffer,
-        nuint dwLength);
+        ulong dwLength);
 
     [LibraryImport(DLL)]
     public static partial Handle GetProcessHeap();
@@ -322,7 +322,7 @@ public static unsafe partial class Kernel32
     public static partial void* HeapAlloc(
         Handle hHeap,
         uint dwFlags,
-        nuint dwBytes);
+        ulong dwBytes);
 
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL HeapFree(
@@ -350,7 +350,7 @@ public static unsafe partial class Kernel32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial ThreadHandle CreateThread(
         SECURITY_ATTRIBUTES* lpThreadAttributes,
-        nuint dwStackSize,
+        ulong dwStackSize,
         delegate* unmanaged<void*, uint> lpStartAddress,
         void* lpParameter,
         uint dwCreationFlags,
@@ -383,11 +383,11 @@ public static unsafe partial class Kernel32
     [LibraryImport(DLL, SetLastError = true)]
     public static partial BOOL ResumeThread(ThreadHandle hThread);
 
-#if ManagedObjects
+#if ManagedObjects && ManagedStrings
     [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     public static partial BOOL CreateProcessW(
-        char[] lpApplicationName,
-        char* lpCommandLine,
+        string lpApplicationName,
+        [In, Out] char[] lpCommandLine,
         SECURITY_ATTRIBUTES* lpProcessAttributes,
         SECURITY_ATTRIBUTES* lpThreadAttributes,
         BOOL bInheritHandles,
@@ -397,6 +397,161 @@ public static unsafe partial class Kernel32
         STARTUPINFOW* lpStartupInfo,
         PROCESS_INFORMATION* lpProcessInformation);
 #endif
+
+    #endregion
+
+    #region Synchronization
+
+    #region Wait Functions
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForSingleObject(Handle hHandle, uint dwMilliseconds);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForSingleObjectEx(Handle hHandle, uint dwMilliseconds, BOOL bAlertable);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForMultipleObjects(uint nCount, Handle* lpHandles, BOOL bWaitAll, uint dwMilliseconds);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, Handle* lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult SignalObjectAndWait(Handle hObjectToSignal, Handle hObjectToWaitOn, uint dwMilliseconds, BOOL bAlertable);
+
+#if ManagedObjects
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForMultipleObjects(uint nCount, [In] Handle[] lpHandles, BOOL bWaitAll, uint dwMilliseconds);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial WaitResult WaitForMultipleObjectsEx(uint nCount, [In] Handle[] lpHandles, BOOL bWaitAll, uint dwMilliseconds, BOOL bAlertable);
+#endif
+
+    #endregion
+
+    #region Events
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial EventHandle CreateEventW(SECURITY_ATTRIBUTES* lpEventAttributes, BOOL bManualReset, BOOL bInitialState, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial EventHandle OpenEventW(uint dwDesiredAccess, BOOL bInheritHandle, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL SetEvent(EventHandle hEvent);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL ResetEvent(EventHandle hEvent);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL PulseEvent(EventHandle hEvent);
+
+#if ManagedStrings
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial EventHandle CreateEventW(SECURITY_ATTRIBUTES* lpEventAttributes, BOOL bManualReset, BOOL bInitialState, string lpName);
+
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial EventHandle OpenEventW(uint dwDesiredAccess, BOOL bInheritHandle, string lpName);
+#endif
+
+    #endregion
+
+    #region Mutexes
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial MutexHandle CreateMutexW(SECURITY_ATTRIBUTES* lpMutexAttributes, BOOL bInitialOwner, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial MutexHandle OpenMutexW(uint dwDesiredAccess, BOOL bInheritHandle, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL ReleaseMutex(MutexHandle hMutex);
+
+#if ManagedStrings
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial MutexHandle CreateMutexW(SECURITY_ATTRIBUTES* lpMutexAttributes, BOOL bInitialOwner, string lpName);
+
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial MutexHandle OpenMutexW(uint dwDesiredAccess, BOOL bInheritHandle, string lpName);
+#endif
+
+    #endregion
+
+    #region Semaphores
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial SemaphoreHandle CreateSemaphoreW(SECURITY_ATTRIBUTES* lpSemaphoreAttributes, int lInitialCount, int lMaximumCount, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial SemaphoreHandle OpenSemaphoreW(uint dwDesiredAccess, BOOL bInheritHandle, char* lpName);
+
+    [LibraryImport(DLL, SetLastError = true)]
+    public static partial BOOL ReleaseSemaphore(SemaphoreHandle hSemaphore, int lReleaseCount, int* lpPreviousCount);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static BOOL ReleaseSemaphore(SemaphoreHandle hSemaphore, int lReleaseCount, out int lpPreviousCount)
+    {
+        fixed (int* ptr = &lpPreviousCount)
+            return ReleaseSemaphore(hSemaphore, lReleaseCount, ptr);
+    }
+
+#if ManagedStrings
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial SemaphoreHandle CreateSemaphoreW(SECURITY_ATTRIBUTES* lpSemaphoreAttributes, int lInitialCount, int lMaximumCount, string lpName);
+
+    [LibraryImport(DLL, SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial SemaphoreHandle OpenSemaphoreW(uint dwDesiredAccess, BOOL bInheritHandle, string lpName);
+#endif
+
+    #endregion
+
+    #region Critical Sections
+
+    [LibraryImport(DLL)]
+    public static partial void InitializeCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void InitializeCriticalSection(out CRITICAL_SECTION lpCriticalSection)
+    {
+        fixed (CRITICAL_SECTION* ptr = &lpCriticalSection)
+            InitializeCriticalSection(ptr);
+    }
+
+    [LibraryImport(DLL)]
+    public static partial void EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void EnterCriticalSection(ref CRITICAL_SECTION lpCriticalSection)
+    {
+        fixed (CRITICAL_SECTION* ptr = &lpCriticalSection)
+            EnterCriticalSection(ptr);
+    }
+
+    [LibraryImport(DLL)]
+    public static partial BOOL TryEnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static BOOL TryEnterCriticalSection(ref CRITICAL_SECTION lpCriticalSection)
+    {
+        fixed (CRITICAL_SECTION* ptr = &lpCriticalSection)
+            return TryEnterCriticalSection(ptr);
+    }
+
+    [LibraryImport(DLL)]
+    public static partial void LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void LeaveCriticalSection(ref CRITICAL_SECTION lpCriticalSection)
+    {
+        fixed (CRITICAL_SECTION* ptr = &lpCriticalSection)
+            LeaveCriticalSection(ptr);
+    }
+
+    [LibraryImport(DLL)]
+    public static partial void DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void DeleteCriticalSection(ref CRITICAL_SECTION lpCriticalSection)
+    {
+        fixed (CRITICAL_SECTION* ptr = &lpCriticalSection)
+            DeleteCriticalSection(ptr);
+    }
+
+    #endregion
 
     #endregion
 }

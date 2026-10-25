@@ -19,7 +19,11 @@
 	new Handle("FileFindHandle", null, ["Handle"]),
 	new Handle("EventHandle", null, ["Handle"]),
 	new Handle("ThreadHandle", null, ["Handle"]),
-	new Handle("ProcessHandle", null, ["Handle"]));
+	new Handle("ProcessHandle", null, ["Handle"]),
+	new Handle("MutexHandle", null, ["Handle"]),
+	new Handle("SemaphoreHandle", null, ["Handle"]),
+	new Handle("TokenHandle", null, ["Handle"]),
+	new Handle("NameMappingHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>
