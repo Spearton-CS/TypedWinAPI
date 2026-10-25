@@ -1,23 +1,26 @@
-﻿namespace TypedWinAPI.Shell32;
+﻿using TypedWinAPI.User32;
+using TypedWinAPI.Kernel32;
+
+namespace TypedWinAPI.Shell32;
 
 unsafe partial struct SHELLEXECUTEINFOW
 {
     public SHELLEXECUTEINFOW() => this.cbSize = 112;
     public SHELLEXECUTEINFOW(
         ExecuteMask fMask,
-        User32.HWND hwnd,
+        HWND hwnd,
         char* lpVerb,
         char* lpFile,
         char* lpParameters,
         char* lpDirectory,
-        User32.ShowWindowCommand nShow,
+        ShowWindowCommand nShow,
         HINSTANCE hInstApp,
         SHITEMID* lpIDList,
         char* lpClass,
-        KeyHandle hKeyClass,
-        User32.HotKey dwHotKey,
-        User32.HICON hIcon,
-        SHCore.HMONITOR hMonitor,
+        ADVAPI32.KeyHandle hKeyClass,
+        HotKey dwHotKey,
+        HICON hIcon,
+        HMONITOR hMonitor,
         ProcessHandle hProcess) : this()
     {
         this.fMask = fMask;

@@ -1,4 +1,7 @@
-﻿namespace TypedWinAPI.User32;
+﻿using TypedWinAPI.GDI32;
+using TypedWinAPI.Kernel32;
+
+namespace TypedWinAPI.User32;
 
 unsafe partial struct WNDCLASSEXW
 {
@@ -11,7 +14,7 @@ unsafe partial struct WNDCLASSEXW
         HINSTANCE hInstance,
         HICON hIcon,
         HCURSOR hCursor,
-        GDI32.HBRUSH hbrBackground,
+        HBRUSH hbrBackground,
         char* lpszMenuName,
         char* lpszClassName,
         HICON hIconSm)

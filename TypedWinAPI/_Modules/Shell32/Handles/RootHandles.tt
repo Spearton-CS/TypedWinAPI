@@ -5,12 +5,10 @@
 <#@ import namespace="System.Collections.Generic" #>
 <#@ output extension=".g.cs" #>
 <#
-	BeforeGenerate("TypedWinAPI.SHCore");
+	BeforeGenerate("TypedWinAPI.Shell32");
 
 	Generate(
-	new Handle(
-		"HMONITOR", null,
-		["Handle"]));
+	new Handle("NameMappingHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>

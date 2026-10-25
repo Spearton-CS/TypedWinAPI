@@ -1,5 +1,8 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.User32;
+using TypedWinAPI.Kernel32;
+
 namespace TypedWinAPI.SHCore;
 
 public static unsafe partial class SHCore
@@ -27,5 +30,6 @@ public static unsafe partial class SHCore
     /// </summary>
     [LibraryImport(DLL)]
     public static partial HRESULT GetDpiForMonitor(HMONITOR hmon, MONITOR_DPI_TYPE dpiType, out uint dpiX, out uint dpiY);
+    
     #endregion
 }

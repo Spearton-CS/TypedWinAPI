@@ -1,4 +1,6 @@
-﻿namespace TypedWinAPI.User32;
+﻿using TypedWinAPI.Kernel32;
+
+namespace TypedWinAPI.User32;
 
 unsafe partial struct MSGBOXPARAMSW
 {
@@ -12,7 +14,7 @@ unsafe partial struct MSGBOXPARAMSW
         char* lpszIcon,
         ulong dwContextHelpId,
         delegate* unmanaged[Stdcall]<HELPINFO*, void> lpfnMsgBoxCallback,
-        Kernel32.LANGID dwLanguageId) : this()
+        LANGID dwLanguageId) : this()
     {
         this.hwndOwner = hwndOwner;
         this.hInstance = hInstance;

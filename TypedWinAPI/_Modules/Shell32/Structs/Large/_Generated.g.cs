@@ -32,21 +32,21 @@ public unsafe partial struct SHELLEXECUTEINFOW
 
 	[FieldOffset(48)] public User32.ShowWindowCommand nShow;
 
-	[FieldOffset(56)] public HINSTANCE hInstApp;
+	[FieldOffset(56)] public Kernel32.HINSTANCE hInstApp;
 
 	[FieldOffset(64)] public SHITEMID* lpIDList;
 
 	[FieldOffset(72)] public char* lpClass;
 
-	[FieldOffset(80)] public KeyHandle hKeyClass;
+	[FieldOffset(80)] public ADVAPI32.KeyHandle hKeyClass;
 
 	[FieldOffset(88)] public User32.HotKey dwHotKey;
 
 	[FieldOffset(96)] public User32.HICON hIcon;
 
-	[FieldOffset(96)] public SHCore.HMONITOR hMonitor;
+	[FieldOffset(96)] public User32.HMONITOR hMonitor;
 
-	[FieldOffset(104)] public ProcessHandle hProcess;
+	[FieldOffset(104)] public Kernel32.ProcessHandle hProcess;
 
 	#endregion
 

@@ -8,6 +8,7 @@
 	BeforeGenerate("TypedWinAPI.GDI32");
 
 	Generate(
+	new Handle("HDC", null, ["Handle"]),
 	new Handle(
 		"HGDIOBJ", null,
 		["Handle"]),

@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.GDI32;
+
 namespace TypedWinAPI.MSimg32;
 
 public static unsafe partial class MSimg32

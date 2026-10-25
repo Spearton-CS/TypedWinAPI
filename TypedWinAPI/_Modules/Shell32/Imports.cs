@@ -1,6 +1,8 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.ADVAPI32;
 using TypedWinAPI.User32;
+using TypedWinAPI.Kernel32;
 
 namespace TypedWinAPI.Shell32;
 

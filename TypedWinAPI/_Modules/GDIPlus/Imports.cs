@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.GDI32;
+
 namespace TypedWinAPI.GDIPlus;
 
 public static unsafe partial class GDIPlus
@@ -24,7 +26,7 @@ public static unsafe partial class GDIPlus
     public static partial Status GdipCreateFromHDC(HDC hdc, out GpGraphics graphics);
 
     [LibraryImport(DLL)]
-    public static partial Status GdipCreateBitmapFromHBITMAP(GDI32.HBITMAP hbm, GDI32.HPALETTE hpal, out GpBitmap bitmap);
+    public static partial Status GdipCreateBitmapFromHBITMAP(HBITMAP hbm, HPALETTE hpal, out GpBitmap bitmap);
     [LibraryImport(DLL)]
     public static partial Status GdipCreateBitmapFromScan0(
         int width, int height,

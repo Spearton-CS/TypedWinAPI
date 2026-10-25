@@ -8,48 +8,48 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 ProcessHandle
+/// Struct over <see cref="ulong"/>, or <see cref="ulong"/> or <see langword="void"/>*. Abstraction over Win32 NameMappingHandle
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8),
 	DebuggerDisplay("{UnsignedValue.ToString(\"X16\"),nq}"),
 	DebuggerStepThrough,
 	SkipLocalsInit]
-public unsafe readonly partial struct ProcessHandle :
-	IEqualityOperators<ProcessHandle, ProcessHandle, bool>, IEquatable<ProcessHandle>,
-	IEqualityOperators<ProcessHandle, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<ProcessHandle, ulong, bool>, IEquatable<ulong>,
-    IEqualityOperators<ProcessHandle, long, bool>, IEquatable<long>,
+public unsafe readonly partial struct NameMappingHandle :
+	IEqualityOperators<NameMappingHandle, NameMappingHandle, bool>, IEquatable<NameMappingHandle>,
+	IEqualityOperators<NameMappingHandle, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<NameMappingHandle, ulong, bool>, IEquatable<ulong>,
+    IEqualityOperators<NameMappingHandle, long, bool>, IEquatable<long>,
 
 #if ManagedObjects
 	IComparable,
 #endif
 
 #if ManagedStrings
-	IParsable<ProcessHandle>, ISpanParsable<ProcessHandle>, IUtf8SpanParsable<ProcessHandle>,
+	IParsable<NameMappingHandle>, ISpanParsable<NameMappingHandle>, IUtf8SpanParsable<NameMappingHandle>,
 	IFormattable, ISpanFormattable, IUtf8SpanFormattable,
 #endif
 
-	IComparisonOperators<ProcessHandle, ProcessHandle, bool>, IComparable<ProcessHandle>,
-	IComparisonOperators<ProcessHandle, Handle, bool>, IComparable<Handle>,
-    IComparisonOperators<ProcessHandle, ulong, bool>, IComparable<ulong>,
-    IComparisonOperators<ProcessHandle, long, bool>, IComparable<long>
+	IComparisonOperators<NameMappingHandle, NameMappingHandle, bool>, IComparable<NameMappingHandle>,
+	IComparisonOperators<NameMappingHandle, Handle, bool>, IComparable<Handle>,
+    IComparisonOperators<NameMappingHandle, ulong, bool>, IComparable<ulong>,
+    IComparisonOperators<NameMappingHandle, long, bool>, IComparable<long>
 {
 	#region Construct
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle() => PointerValue = null;
+	public NameMappingHandle() => PointerValue = null;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(void* ptr) => PointerValue = ptr;
+	public NameMappingHandle(void* ptr) => PointerValue = ptr;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(ulong unsig) => UnsignedValue = unsig;
+	public NameMappingHandle(ulong unsig) => UnsignedValue = unsig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(long sig) => SignedValue = sig;
+	public NameMappingHandle(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public ProcessHandle(Handle @base) => PointerValue = @base.PointerValue;
+	public NameMappingHandle(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -69,7 +69,7 @@ public unsafe readonly partial struct ProcessHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override bool Equals([NotNullWhen(true)] object? obj)
 	{
-		if (obj is ProcessHandle other)
+		if (obj is NameMappingHandle other)
 			return this == other;
 		else if (obj is Handle @Handle)
 			return this == @Handle;
@@ -82,7 +82,7 @@ public unsafe readonly partial struct ProcessHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ProcessHandle other) => this == other;
+	public readonly bool Equals(NameMappingHandle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,29 +93,29 @@ public unsafe readonly partial struct ProcessHandle :
 	public readonly bool Equals(void* other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, ProcessHandle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(NameMappingHandle a, NameMappingHandle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, ProcessHandle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(NameMappingHandle a, NameMappingHandle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, Handle b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(NameMappingHandle a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, Handle b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(NameMappingHandle a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, void* b) => a.PointerValue == b;
+	public static bool operator ==(NameMappingHandle a, void* b) => a.PointerValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, void* b) => a.PointerValue != b;
+	public static bool operator !=(NameMappingHandle a, void* b) => a.PointerValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, ulong b) => a.UnsignedValue == b;
+	public static bool operator ==(NameMappingHandle a, ulong b) => a.UnsignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, ulong b) => a.UnsignedValue != b;
+	public static bool operator !=(NameMappingHandle a, ulong b) => a.UnsignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ProcessHandle a, long b) => a.SignedValue == b;
+	public static bool operator ==(NameMappingHandle a, long b) => a.SignedValue == b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ProcessHandle a, long b) => a.SignedValue != b;
+	public static bool operator !=(NameMappingHandle a, long b) => a.SignedValue != b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override int GetHashCode() => UnsignedValue.GetHashCode();
@@ -128,7 +128,7 @@ public unsafe readonly partial struct ProcessHandle :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(object? obj)
 	{
-		if (obj is ProcessHandle other)
+		if (obj is NameMappingHandle other)
 			return CompareTo(other);
 		else if (obj is Handle @Handle)
 			return CompareTo(@Handle);
@@ -141,7 +141,7 @@ public unsafe readonly partial struct ProcessHandle :
 	}
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(ProcessHandle other) => UnsignedValue.CompareTo(other);
+	public readonly int CompareTo(NameMappingHandle other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,49 +152,49 @@ public unsafe readonly partial struct ProcessHandle :
 	public readonly int CompareTo(void* other) => UnsignedValue.CompareTo((ulong)other);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, ProcessHandle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(NameMappingHandle a, NameMappingHandle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, ProcessHandle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(NameMappingHandle a, NameMappingHandle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, ProcessHandle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(NameMappingHandle a, NameMappingHandle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, ProcessHandle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(NameMappingHandle a, NameMappingHandle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, Handle b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(NameMappingHandle a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, Handle b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(NameMappingHandle a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, Handle b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(NameMappingHandle a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, Handle b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(NameMappingHandle a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, void* b) => a.PointerValue < b;
+	public static bool operator <(NameMappingHandle a, void* b) => a.PointerValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, void* b) => a.PointerValue > b;
+	public static bool operator >(NameMappingHandle a, void* b) => a.PointerValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, void* b) => a.PointerValue <= b;
+	public static bool operator <=(NameMappingHandle a, void* b) => a.PointerValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, void* b) => a.PointerValue >= b;
+	public static bool operator >=(NameMappingHandle a, void* b) => a.PointerValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, ulong b) => a.UnsignedValue < b;
+	public static bool operator <(NameMappingHandle a, ulong b) => a.UnsignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, ulong b) => a.UnsignedValue > b;
+	public static bool operator >(NameMappingHandle a, ulong b) => a.UnsignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, ulong b) => a.UnsignedValue <= b;
+	public static bool operator <=(NameMappingHandle a, ulong b) => a.UnsignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, ulong b) => a.UnsignedValue >= b;
+	public static bool operator >=(NameMappingHandle a, ulong b) => a.UnsignedValue >= b;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(ProcessHandle a, long b) => a.SignedValue < b;
+	public static bool operator <(NameMappingHandle a, long b) => a.SignedValue < b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(ProcessHandle a, long b) => a.SignedValue > b;
+	public static bool operator >(NameMappingHandle a, long b) => a.SignedValue > b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(ProcessHandle a, long b) => a.SignedValue <= b;
+	public static bool operator <=(NameMappingHandle a, long b) => a.SignedValue <= b;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(ProcessHandle a, long b) => a.SignedValue >= b;
+	public static bool operator >=(NameMappingHandle a, long b) => a.SignedValue >= b;
 
 	#endregion
 
@@ -214,30 +214,30 @@ public unsafe readonly partial struct ProcessHandle :
         => UnsignedValue.TryFormat(destination, out written, format, provider);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(string s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
+    public static NameMappingHandle Parse(string s, IFormatProvider? provider = null) => (NameMappingHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string s, IFormatProvider? provider, scoped out ProcessHandle result)
+    public static bool TryParse(string s, IFormatProvider? provider, scoped out NameMappingHandle result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<NameMappingHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
+    public static NameMappingHandle Parse(ReadOnlySpan<char> s, IFormatProvider? provider = null) => (NameMappingHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out ProcessHandle result)
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out NameMappingHandle result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<NameMappingHandle, ulong>(ref result));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ProcessHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (ProcessHandle)ulong.Parse(s, provider);
+    public static NameMappingHandle Parse(ReadOnlySpan<byte> s, IFormatProvider? provider = null) => (NameMappingHandle)ulong.Parse(s, provider);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out ProcessHandle result)
+    public static bool TryParse(ReadOnlySpan<byte> s, IFormatProvider provider, scoped out NameMappingHandle result)
     {
         Unsafe.SkipInit(out result);
-        return ulong.TryParse(s, provider, out Unsafe.As<ProcessHandle, ulong>(ref result));
+        return ulong.TryParse(s, provider, out Unsafe.As<NameMappingHandle, ulong>(ref result));
     }
 
 	#endregion
@@ -246,22 +246,22 @@ public unsafe readonly partial struct ProcessHandle :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator ProcessHandle(Handle @base) => new(@base);
+	public static explicit operator NameMappingHandle(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ProcessHandle(void* ptr) => new(ptr);
+    public static explicit operator NameMappingHandle(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ProcessHandle(ulong unsig) => new(unsig);
+    public static explicit operator NameMappingHandle(ulong unsig) => new(unsig);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ProcessHandle(long sig) => new(sig);
+    public static explicit operator NameMappingHandle(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator Handle(ProcessHandle self) => new(self.PointerValue);
+	public static implicit operator Handle(NameMappingHandle self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(ProcessHandle h) => h.PointerValue;
+    public static explicit operator void*(NameMappingHandle h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(ProcessHandle h) => h.UnsignedValue;
+    public static explicit operator ulong(NameMappingHandle h) => h.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(ProcessHandle h) => h.SignedValue;
+    public static explicit operator long(NameMappingHandle h) => h.SignedValue;
 
 	#endregion
 }

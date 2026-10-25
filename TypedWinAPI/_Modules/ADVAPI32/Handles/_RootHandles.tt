@@ -5,12 +5,11 @@
 <#@ import namespace="System.Collections.Generic" #>
 <#@ output extension=".g.cs" #>
 <#
-	BeforeGenerate("TypedWinAPI.Shell32");
+	BeforeGenerate("TypedWinAPI.ADVAPI32");
 
 	Generate(
-	new Handle(
-		"ProcessHandle", null,
-		["Handle"]));
+	new Handle("KeyHandle", "Handle to registry key", ["Handle"]),
+	new Handle("TokenHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>

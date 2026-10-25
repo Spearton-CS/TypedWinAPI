@@ -1,6 +1,8 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
+using TypedWinAPI.GDI32;
+
 namespace TypedWinAPI.GDIPlus;
 
 unsafe partial struct GpGraphics : IDisposable

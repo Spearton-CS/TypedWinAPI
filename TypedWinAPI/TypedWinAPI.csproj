@@ -85,6 +85,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Structs\Struct.tt">
       <Generator></Generator>
     </None>
+    <None Update="_Modules\ADVAPI32\Handles\_RootHandles.tt">
+      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+      <Generator>TextTemplatingFileGenerator</Generator>
+    </None>
     <None Update="_Modules\GDI32\Handles\_GdiObjectHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_GdiObjectHandles.g.cs</LastGenOutput>
@@ -141,12 +145,8 @@ Compatible with NativeAOT and trimming.</Description>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
-    <None Update="_Modules\SHCore\Handles\_RootHandles.tt">
-      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
-      <Generator>TextTemplatingFileGenerator</Generator>
-    </None>
-    <None Update="_Modules\Shell32\Handles\_RootHandles.tt">
-      <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+    <None Update="_Modules\Shell32\Handles\RootHandles.tt">
+      <LastGenOutput>RootHandles.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
     <None Update="_Modules\Shell32\Structs\Large\_Generated.tt">
@@ -185,10 +185,13 @@ Compatible with NativeAOT and trimming.</Description>
 
   <ItemGroup>
     <Folder Include="Enums\" />
+    <Folder Include="_Modules\ADVAPI32\Enums\" />
+    <Folder Include="_Modules\ADVAPI32\Structs\" />
     <Folder Include="_Modules\GDI32\Structs\Large\" />
     <Folder Include="_Modules\GDIPlus\Structs\Large\" />
     <Folder Include="_Modules\MSimg32\Handles\" />
     <Folder Include="_Modules\MSimg32\Structs\Large\" />
+    <Folder Include="_Modules\SHCore\Handles\" />
     <Folder Include="_Modules\SHCore\Structs\Large\" />
     <Folder Include="_Modules\SHCore\Structs\Primitives\" />
     <Folder Include="_Modules\SHCore\Structs\Small\" />
@@ -236,6 +239,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\ADVAPI32\Handles\_RootHandles.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>_RootHandles.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDI32\Handles\_GdiObjectHandles.g.cs">
       <DesignTime>True</DesignTime>
@@ -327,15 +335,10 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
-    <Compile Update="_Modules\SHCore\Handles\_RootHandles.g.cs">
+    <Compile Update="_Modules\Shell32\Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>_RootHandles.tt</DependentUpon>
-    </Compile>
-    <Compile Update="_Modules\Shell32\Handles\_RootHandles.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>_RootHandles.tt</DependentUpon>
+      <DependentUpon>RootHandles.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Shell32\Structs\Large\_Generated.g.cs">
       <DesignTime>True</DesignTime>

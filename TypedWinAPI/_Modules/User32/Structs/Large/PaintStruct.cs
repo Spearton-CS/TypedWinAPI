@@ -1,4 +1,6 @@
-﻿namespace TypedWinAPI.User32;
+﻿using TypedWinAPI.GDI32;
+
+namespace TypedWinAPI.User32;
 
 partial struct PAINTSTRUCT
 {

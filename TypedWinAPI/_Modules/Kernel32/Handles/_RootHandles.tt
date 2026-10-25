@@ -8,9 +8,15 @@
 	BeforeGenerate("TypedWinAPI.Kernel32");
 
 	Generate(
-	new Handle(
-		"DeviceHandle", null,
-		["Handle"]));
+	new Handle("HMODULE", "Handle to loaded module (.DLL or .EXE)", ["Handle"]),
+	new Handle("HINSTANCE", "Handle to loaded instance (main .EXE)", ["HMODULE", "Handle"]),
+	new Handle("ResourceHandle", "Handle to resource of module", ["Handle"]),
+	new Handle("DeviceHandle", null, ["Handle"]),
+	new Handle("EventHandle", null, ["Handle"]),
+	new Handle("ThreadHandle", null, ["Handle"]),
+	new Handle("ProcessHandle", null, ["Handle"]),
+	new Handle("MutexHandle", null, ["Handle"]),
+	new Handle("SemaphoreHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>

@@ -1,5 +1,8 @@
 ﻿using System.Runtime.InteropServices;
 
+using TypedWinAPI.GDI32;
+using TypedWinAPI.Kernel32;
+
 namespace TypedWinAPI.User32;
 
 /// <summary>
@@ -256,7 +259,7 @@ public static unsafe partial class User32
 
     /// <summary> Fills a rectangle by using the specified brush. </summary>
     [LibraryImport(DLL, SetLastError = true)]
-    public static partial int FillRect(HDC dcHandle, in RECT rectIn, GDI32.HBRUSH brushHandle);
+    public static partial int FillRect(HDC dcHandle, in RECT rectIn, HBRUSH brushHandle);
 
     #endregion
 

@@ -17,7 +17,7 @@ public unsafe partial struct CREATESTRUCTW
 
 	public CREATESTRUCTW(
 void* lpCreateParams,
-HINSTANCE hInstance,
+Kernel32.HINSTANCE hInstance,
 HMENU hMenu,
 HWND hwndParent,
 int cy,
@@ -62,7 +62,7 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(0)] public void* lpCreateParams;
 
-	[FieldOffset(8)] public HINSTANCE hInstance;
+	[FieldOffset(8)] public Kernel32.HINSTANCE hInstance;
 
 	[FieldOffset(16)] public HMENU hMenu;
 
@@ -201,7 +201,7 @@ public unsafe partial struct PAINTSTRUCT
 
 	#region Fields
 
-	[FieldOffset(0)] public HDC hdc;
+	[FieldOffset(0)] public GDI32.HDC hdc;
 
 	[FieldOffset(8)] public BOOL fErase;
 
@@ -304,7 +304,7 @@ public unsafe partial struct WNDCLASSEXW
 
 	[FieldOffset(20)] public int cbWndExtra;
 
-	[FieldOffset(24)] public HINSTANCE hInstance;
+	[FieldOffset(24)] public Kernel32.HINSTANCE hInstance;
 
 	[FieldOffset(32)] public HICON hIcon;
 
@@ -439,7 +439,7 @@ public unsafe partial struct MSGBOXPARAMSW
 
 	[FieldOffset(8)] public HWND hwndOwner;
 
-	[FieldOffset(16)] public HINSTANCE hInstance;
+	[FieldOffset(16)] public Kernel32.HINSTANCE hInstance;
 
 	[FieldOffset(24)] public char* lpszText;
 
