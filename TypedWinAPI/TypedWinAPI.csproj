@@ -13,7 +13,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 	<Version>1.0.3</Version>
     <Title>TypedWinAPI</Title>
-    <Authors>Spearton-CS</Authors>
+    <Authors>SpeartonCS</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <IncludeSymbols>False</IncludeSymbols>
