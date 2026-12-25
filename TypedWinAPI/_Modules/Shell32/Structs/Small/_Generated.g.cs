@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
@@ -150,4 +151,5 @@ char* lpszProgressTitle
 #endif
 }
 #nullable disable
+
 

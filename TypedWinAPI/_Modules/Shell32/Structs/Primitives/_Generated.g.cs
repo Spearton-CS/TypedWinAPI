@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
@@ -74,4 +75,5 @@ public unsafe readonly partial struct SHITEMID :
 }
 
 #nullable disable
+
 

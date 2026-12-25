@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.MSimg32;
 
 /// <summary>
@@ -215,4 +216,5 @@ ushort Alpha
 #endif
 }
 #nullable disable
+
 

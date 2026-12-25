@@ -61,6 +61,9 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Common.tt">
+      <Generator></Generator>
+    </None>
     <None Update="Handles\Handle16.tt">
       <Generator></Generator>
     </None>
@@ -70,6 +73,13 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Handles\RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>RootHandles.g.cs</LastGenOutput>
+    </None>
+    <None Update="Imports\Imports.tt">
+      <Generator></Generator>
+    </None>
+    <None Update="Imports\Test.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Test.g.cs</LastGenOutput>
     </None>
     <None Update="Structs\Large\Large.tt">
       <Generator></Generator>
@@ -209,6 +219,11 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
     </None>
+    <None Include="Imports\Test.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Test.tt</DependentUpon>
+    </None>
     <None Include="Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -230,6 +245,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Imports\Test.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Test.tt</DependentUpon>
     </Compile>
     <Compile Update="Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>

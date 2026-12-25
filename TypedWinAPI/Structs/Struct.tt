@@ -3,28 +3,8 @@
 <#@ import namespace="System.Linq" #>
 <#@ import namespace="System.Text" #>
 <#@ import namespace="System.Collections.Generic" #>
+<#@ include file="$(ProjectDir)/Common.tt" #>
 <#+
-public void BeforeGenerate(string @namespace)
-{
-#>
-#nullable enable
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Numerics;
-
-namespace <#= @namespace #>;
-
-<#+
-}
-public void AfterGenerate()
-{
-#>
-#nullable disable
-<#+
-}
-
 public class Field(
 	string Name, string Type,
 	int Offset, int Size,

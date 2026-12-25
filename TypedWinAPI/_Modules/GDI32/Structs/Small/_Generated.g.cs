@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.GDI32;
 
 /// <summary>
@@ -314,4 +315,5 @@ int biClrImportant
 #endif
 }
 #nullable disable
+
 

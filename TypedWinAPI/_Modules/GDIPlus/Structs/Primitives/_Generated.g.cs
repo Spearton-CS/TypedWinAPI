@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
@@ -310,4 +311,5 @@ public unsafe readonly partial struct ARGB :
 }
 
 #nullable disable
+
 

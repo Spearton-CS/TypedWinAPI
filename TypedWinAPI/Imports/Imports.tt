@@ -1,0 +1,67 @@
+﻿<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="$(ProjectDir)/Common.tt" #>
+<#+
+public void Generate(string className, string libName, params Region[] regions)
+{
+#>
+public static unsafe partial class <#= className #>
+{
+	public const string LibName = "<#= libName #>";
+
+<#+
+	foreach (var region in regions)
+	{
+#>
+	#region <#= region.Name #>
+
+<#+
+		foreach (var import in region.Imports)
+		{
+#>
+	[LibraryImport(LibName<#= import.SetLastError ? ", SetLastError = true" : "" #><#= import.StringMarshalling is not null ? $", StringMarshalling = StringMarshalling.{import.StringMarshalling}" : "" #>)]
+	public static partial <#= import.ReturnType #> <#= import.Name #>(
+<#+
+			if (import.Params is not null) for (int i = 0, last = import.Params.Length - 1; i < import.Params.Length; i++)
+			{
+				var param = import.Params[i];
+#>
+		<#= param.Type #> <#= param.Name #><#= i != last ? "," : "" #>
+<#+
+			}
+#>
+	);
+<#+
+		}
+#>
+
+	#endregion
+<#+
+	}
+#>
+}
+
+<#+
+}
+
+public readonly record struct Region(string Name, params Import[] Imports);
+
+public readonly record struct Import(string Name, string ReturnType, Param[]? Params = null, bool SetLastError = false, StringMarshalling? StringMarshalling = null);
+
+public readonly record struct Param(string Name, string Type);
+
+public enum StringMarshalling
+{
+    /// <summary>
+    /// Use the platform-provided UTF-8 marshaller.
+    /// </summary>
+    Utf8,
+    /// <summary>
+    /// Use the platform-provided UTF-16 marshaller.
+    /// </summary>
+    Utf16,
+}
+#>

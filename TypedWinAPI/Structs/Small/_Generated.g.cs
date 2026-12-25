@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI;
 
 /// <summary>
@@ -106,4 +107,5 @@ int bottom
 #endif
 }
 #nullable disable
+
 

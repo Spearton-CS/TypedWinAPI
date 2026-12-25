@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
@@ -260,4 +261,5 @@ delegate* unmanaged<long, void> NotificationUnhook
 #endif
 }
 #nullable disable
+
 
