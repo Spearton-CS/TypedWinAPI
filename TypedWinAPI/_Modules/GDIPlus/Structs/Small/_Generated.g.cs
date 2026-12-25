@@ -97,7 +97,7 @@ public unsafe partial struct GdiplusStartupInput :
 
 	public GdiplusStartupInput(
 uint GdiplusVersion,
-delegate* unmanaged<DebugEventLevel, long, void> DebugEventCallback,
+delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback,
 BOOL SuppressBackgroundThread,
 BOOL SuppressExternalCodecs
 	)
@@ -118,7 +118,7 @@ BOOL SuppressExternalCodecs
 
 	[FieldOffset(0)] public uint GdiplusVersion;
 
-	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, long, void> DebugEventCallback;
+	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback;
 
 	[FieldOffset(16)] public BOOL SuppressBackgroundThread;
 
@@ -194,7 +194,7 @@ public unsafe readonly partial struct GdiplusStartupOutput :
 	#region Construct
 
 	public GdiplusStartupOutput(
-delegate* unmanaged<out long, delegate* unmanaged<void>, Status> NotificationHook,
+delegate* unmanaged<out ulong, Status> NotificationHook,
 delegate* unmanaged<long, void> NotificationUnhook
 	)
 	{
@@ -208,7 +208,7 @@ delegate* unmanaged<long, void> NotificationUnhook
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly delegate* unmanaged<out long, delegate* unmanaged<void>, Status> NotificationHook;
+	[FieldOffset(0)] public readonly delegate* unmanaged<out ulong, Status> NotificationHook;
 
 	[FieldOffset(8)] public readonly delegate* unmanaged<long, void> NotificationUnhook;
 

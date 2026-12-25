@@ -25,7 +25,7 @@
 		24,
 		StructFlags.None,
 		new Field("GdiplusVersion", "uint", 0, 4, false), //1
-		new Field("DebugEventCallback", "delegate* unmanaged<DebugEventLevel, long, void>", 8, 8, false),
+		new Field("DebugEventCallback", "delegate* unmanaged<DebugEventLevel, sbyte*, void>", 8, 8, false),
 		new Field("SuppressBackgroundThread", "BOOL", 16, 4, false),
 		new Field("SuppressExternalCodecs", "BOOL", 20, 4, false)),
 		
@@ -34,7 +34,7 @@
 		null,
 		16,
 		StructFlags.ReadOnly,
-		new Field("NotificationHook", "delegate* unmanaged<out long, delegate* unmanaged<void>, Status>", 0, 8, false),
+		new Field("NotificationHook", "delegate* unmanaged<out ulong, Status>", 0, 8, false),
 		new Field("NotificationUnhook", "delegate* unmanaged<long, void>", 8, 8, false)));
 
 	AfterGenerate();
