@@ -50,3 +50,47 @@ public enum FreeType : uint
     Decommit = 0x00004000,
     Release = 0x00008000
 }
+
+/// <summary>
+/// Options that control the behavior of <see cref="Kernel32.HeapAlloc"/>.
+/// </summary>
+[Flags]
+public enum HeapAllocFlags : uint
+{
+    /// <summary>
+    /// No special allocation options; uses default heap behavior.
+    /// </summary>
+    None = 0x00000000,
+
+    /// <summary>
+    /// Disables serialized access for this allocation. Not thread-safe, but avoids synchronization overhead.
+    /// </summary>
+    NoSerialize = 0x00000001,
+
+    /// <summary>
+    /// Raises a structured exception (SEH) instead of returning <see langword="null"/> if the allocation fails.
+    /// </summary>
+    GenerateExceptions = 0x00000004,
+
+    /// <summary>
+    /// Initializes the allocated memory block to zero.
+    /// </summary>
+    ZeroMemory = 0x00000008
+}
+
+/// <summary>
+/// Options that control the behavior of <see cref="Kernel32.HeapFree"/>.
+/// </summary>
+[Flags]
+public enum HeapFreeFlags : uint
+{
+    /// <summary>
+    /// No special deallocation options; uses default heap behavior.
+    /// </summary>
+    None = 0x00000000,
+
+    /// <summary>
+    /// Disables serialized access for this deallocation. Not thread-safe, but avoids synchronization overhead.
+    /// </summary>
+    NoSerialize = 0x00000001
+}

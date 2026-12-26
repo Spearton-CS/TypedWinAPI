@@ -15,6 +15,8 @@ internal unsafe class Program
         
     }
 
+    [RequiresUnreferencedCode("Calls System.Reflection.Assembly.GetExportedTypes()")]
+    [RequiresDynamicCode("Calls System.Reflection.MethodInfo.MakeGenericMethod(params Type[])")]
     static void Reflect()
     {
         using StreamWriter writer = new(File.Create("reflection.txt"), Encoding.UTF8) { AutoFlush = false };

@@ -37,6 +37,7 @@ partial struct COLORREF
     /// <param name="value">0xXXRRGGBB</param>
     /// <param name="keepX"></param>
     /// <returns></returns>
+    /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static COLORREF FromBGRX(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX

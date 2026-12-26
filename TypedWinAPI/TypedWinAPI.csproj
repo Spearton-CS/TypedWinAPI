@@ -7,7 +7,7 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
 	<IsAotCompatible>True</IsAotCompatible>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-	<NoWarn>$(NoWarn);CS1591</NoWarn>
+	<NoWarn>$(NoWarn);CS1591;CS8767;CS0661;CS0659;CS8909;CS0660;CA1067</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -26,11 +26,11 @@
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
 	<PackageReleaseNotes>
-		Stable release with breaking changes from 1.0.2.
-		- Strict 1-to-1 WinAPI naming: All structs, handles, and enums now strictly match native C headers.
-		- Handle Localization: Handles are now strongly typed and moved to their origin namespaces (e.g., ProcessHandle in Kernel32, TokenHandle in Advapi32, HDC in GDI32).
-		- Extended API Coverage: Expanded imports for Shell32, User32, MSimg32, and SHCore.
-		- Zero-Cost Safety: Replaced raw pointers with strict ref/in/out modifiers for non-nullable arguments. Fixed struct ABI layout bugs.
+		Stable release with SOME breaking changes from 1.0.3.
+		- Some strictly typed params|fields (e.g: Kernel32.ThreadCreationFlags)
+		- A "thousands" of overloads, math-complete grid of overloads per Import (T4-generated)
+		- T4 DllImport generation instead of LibraryImport ones
+		- Generally INTERNAL changes, such as T4-generation of Imports instead of manual C# LibraryImport
 	</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
 	<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
@@ -77,10 +77,6 @@ Compatible with NativeAOT and trimming.</Description>
     </None>
     <None Update="Imports\Imports.tt">
       <Generator></Generator>
-    </None>
-    <None Update="Imports\Test.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Test.g.cs</LastGenOutput>
     </None>
     <None Update="Structs\Large\Large.tt">
       <Generator></Generator>
@@ -141,6 +137,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="_Modules\Kernel32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\Kernel32\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\Kernel32\Structs\Large\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -220,11 +220,6 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
     </None>
-    <None Include="Imports\Test.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Test.tt</DependentUpon>
-    </None>
     <None Include="Structs\Small\_Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -246,11 +241,6 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
-    </Compile>
-    <Compile Update="Imports\Test.g.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Test.tt</DependentUpon>
     </Compile>
     <Compile Update="Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
@@ -321,6 +311,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Kernel32\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Kernel32\Structs\Large\Generated.g.cs">
       <DesignTime>True</DesignTime>

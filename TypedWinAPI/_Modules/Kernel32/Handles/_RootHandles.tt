@@ -16,7 +16,9 @@
 	new HANDLE("ThreadHandle", null, ["HANDLE"]),
 	new HANDLE("ProcessHandle", null, ["HANDLE"]),
 	new HANDLE("MutexHandle", null, ["HANDLE"]),
-	new HANDLE("SemaphoreHandle", null, ["HANDLE"]));
+	new HANDLE("SemaphoreHandle", null, ["HANDLE"]),
+	new HANDLE("HeapHandle", "HANDLE to process HEAP", ["HANDLE"])
+	);
 
 	AfterGenerate();
 #>

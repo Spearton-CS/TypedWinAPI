@@ -27,6 +27,28 @@ public enum ProcessCreationFlags : uint
     CreateNoWindow = 0x08000000
 }
 
+/// <summary>
+/// Flags that control the creation of a thread in <see cref="Kernel32.CreateThread"/>.
+/// </summary>
+[Flags]
+public enum ThreadCreationFlags : uint
+{
+    /// <summary>
+    /// The thread runs immediately after creation, and <c>dwStackSize</c> specifies the initial commit size of the stack.
+    /// </summary>
+    None = 0x00000000,
+
+    /// <summary>
+    /// The thread is created in a suspended state and does not run until <see cref="Kernel32.ResumeThread"/> is called.
+    /// </summary>
+    CreateSuspended = 0x00000004,
+
+    /// <summary>
+    /// The <c>dwStackSize</c> parameter specifies the initial reserve size of the stack instead of the commit size.
+    /// </summary>
+    StackSizeParamIsAReservation = 0x00010000
+}
+
 public enum WaitResult : uint
 {
     Object0 = 0x00000000,

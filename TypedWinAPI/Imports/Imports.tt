@@ -11,17 +11,32 @@ public void Generate(string className, string libName, params Region[] regions)
 public static unsafe partial class <#= className #>
 {
 	public const string LibName = "<#= libName #>";
-
+	<#+foreach (var region in regions) PrintRegion(region);#>
+}
 <#+
-	foreach (var region in regions)
-	{
-#>
-	#region <#= region.Name #>
+}
 
+public void PrintRegion(Region region)
+{
+#>
+
+	#region <#= region.Name #>
+	<#+if (region.SubRegions is not null) foreach (var subRegion in region.SubRegions) PrintRegion(subRegion);#>
 <#+
 		foreach (var import in region.Imports)
 		{
 #>
+
+<#+
+			if (import.IfPreprocessors is not null)
+			{
+#>
+
+#if <#= Join(import.IfPreprocessors, " && ") #>
+<#+
+			}
+#>
+
 	[LibraryImport(LibName<#= import.SetLastError ? ", SetLastError = true" : "" #><#= import.StringMarshalling is not null ? $", StringMarshalling = StringMarshalling.{import.StringMarshalling}" : "" #>)]
 	public static partial <#= import.ReturnType #> <#= import.Name #>(
 <#+
@@ -35,23 +50,49 @@ public static unsafe partial class <#= className #>
 #>
 	);
 <#+
+			if (import.IfPreprocessors is not null)
+			{
+#>
+
+#endif
+<#+
+			}
 		}
 #>
 
 	#endregion
 <#+
-	}
+}
 #>
-}
-
 <#+
+public static string Join(string[] parts, string limiter)
+{
+	StringBuilder sb = new();
+	for (int i = 0, last = parts.Length - 1; i < parts.Length; i++)
+	{
+		sb.Append(parts[i]);
+		if (i != last)
+			sb.Append(limiter);
+	}
+	return sb.ToString();
 }
 
-public readonly record struct Region(string Name, params Import[] Imports);
+public readonly record struct Region(
+	string Name,
+	Region[]? SubRegions,
+	params Import[] Imports);
 
-public readonly record struct Import(string Name, string ReturnType, Param[]? Params = null, bool SetLastError = false, StringMarshalling? StringMarshalling = null);
+public readonly record struct Import(
+	string Name,
+	string ReturnType,
+	Param[]? Params = null,
+	bool SetLastError = false,
+	StringMarshalling? StringMarshalling = null,
+	string[]? IfPreprocessors = null);
 
-public readonly record struct Param(string Name, string Type);
+public readonly record struct Param(
+	string Name,
+	string Type);
 
 public enum StringMarshalling
 {
