@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>net10.0-windows;net11.0-windows</TargetFrameworks>
+	<LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
@@ -75,8 +76,15 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>RootHandles.g.cs</LastGenOutput>
     </None>
+    <None Update="Imports\ImportsComplex.tt">
+      <Generator></Generator>
+    </None>
     <None Update="Imports\Imports.tt">
       <Generator></Generator>
+    </None>
+    <None Update="Imports\Test.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Test.g.cs</LastGenOutput>
     </None>
     <None Update="Structs\Large\Large.tt">
       <Generator></Generator>
@@ -241,6 +249,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Imports\Test.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Test.tt</DependentUpon>
     </Compile>
     <Compile Update="Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>

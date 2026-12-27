@@ -1,0 +1,102 @@
+﻿<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="$(ProjectDir)/Common.tt" #>
+<#+
+public void Generate(string className, string libName, params Region[] regions)
+{
+#>
+public static unsafe partial class <#= className #>
+{
+	public const string LibName = "<#= libName #>";
+<#+foreach (Region region in regions) GenerateRegion(region, 0);#>
+}
+<#+}#>
+<#+
+private void GenerateRegion(Region region, uint depth)
+{
+#>
+
+	#region #[<#=depth#>] [<#=region.Name#>]
+<#+
+	if (region.SubRegions is not null)
+	{
+		depth++;
+		foreach (Region subRegion in region.SubRegions)
+			GenerateRegion(subRegion, depth);
+	}
+#>
+
+	#endregion
+<#+}#>
+<#+
+public readonly record struct Region(
+	string Name,
+	Region[]? SubRegions,
+	params Import[] Imports);
+
+public readonly record struct Import(
+	string Name,
+	string ReturnType,
+	Param[]? Params = null,
+	bool SetLastError = false,
+	string? Comment = null,
+	IfPreprocessors IfPreprocessors = IfPreprocessors.None);
+		
+#region Params
+
+public abstract record Param(string Name, string? Comment = null);
+
+public sealed record ValueParam(string Name, string Type, string? Comment = null) : Param(Name, Comment);
+
+public sealed record PtrParam(string Name, string Type, Access Access, string? Comment = null) : Param(Name, Comment);
+
+public sealed record ArrayParam(string Name, string Type, Access Access, string? Comment = null) : Param(Name, Comment);
+
+public sealed record StringParam(string Name, StringMarshalling Marshalling, Access Access, string? Comment = null) : Param(Name, Comment);
+
+#endregion
+
+[Flags]
+public enum Access : uint
+{
+	In = 1U << 0,
+	Out = 1U << 1,
+
+	InOut = In | Out,
+
+	Opt = 1U << 2,
+
+	OptIn = Opt | In,
+	OptOut = Opt | Out,
+	OptInOut = Opt | InOut,
+
+	Escapes = 1U << 3,
+
+	InEscapes = In | Escapes,
+	OutEscapes = Out | Escapes,
+	InOutEscapes = InOut | Escapes,
+
+	OptInEscapes = OptIn | Escapes,
+	OptOutEscapes = OptOut | Escapes,
+	OptInOutEscapes = OptInOut | Escapes
+}
+
+[Flags]
+public enum IfPreprocessors : ulong
+{
+	None,
+
+	ManagedObjects = 1U << 0,
+	ManagedStrings = 1U << 1
+}
+
+public enum StringMarshalling
+{
+	None,
+    Utf8,
+    Utf16
+}
+#>
