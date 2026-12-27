@@ -28,10 +28,404 @@ private void GenerateRegion(Region region, uint depth)
 			GenerateRegion(subRegion, depth);
 	}
 #>
+<#+
+	foreach (Import import in region.Imports)
+	{
+#>
+
+		#region #[Import] [<#=import.Name#>]
+
+<#+
+GenerateRawImport(import);
+if (import.Params is not null) GenerateVariants(import);
+#>
+
+		#endregion
+<#+
+	}
+#>
 
 	#endregion
 <#+}#>
 <#+
+private void GenerateRawImport(Import import)
+{
+	ValueParam[]? rawParams = null;
+	if (import.Params is not null)
+	{
+		rawParams = new ValueParam[import.Params.Length];
+		for (int i = 0; i < import.Params.Length; i++)
+			rawParams[i] = ToRawValueParam(import.Params[i]);
+	}
+	if (import.SetLastError)
+	{
+#>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static <#= import.ReturnType #> <#= import.Name #>(
+			<#= Join(rawParams, ",\r\n\t\t\t") #>
+		)
+		{
+			int __lastError;
+<#+
+		if (import.ReturnType != "void")
+		{
+#>
+            <#= import.ReturnType #> __retVal;
+<#+
+		}
+#>
+            {
+                Marshal.SetLastSystemError(0);
+<#+
+		if (import.ReturnType != "void")
+		{
+#>
+                __retVal =
+<#+
+		}
+#>
+				__<#= import.Name #>(
+					<#= JoinNames(rawParams, ",\r\n\t\t\t\t\t") #>
+				);
+                __lastError = Marshal.GetLastSystemError();
+            }
+
+            Marshal.SetLastPInvokeError(__lastError);
+<#+
+		if (import.ReturnType != "void")
+		{
+#>
+            return __retVal;
+<#+
+		}
+#>
+
+			[DllImport(LibName, EntryPoint = "<#= import.Name #>", ExactSpelling = true)]
+			static extern <#= import.ReturnType #> __<#= import.Name #>(
+				<#= Join(rawParams, ",\r\n\t\t\t\t") #>
+			);
+		}
+<#+
+	}
+	else
+	{
+#>
+		[DllImport(LibName, EntryPoint = "<#= import.Name #>", ExactSpelling = true)]
+		public static extern <#= import.ReturnType #> <#= import.Name #>(
+			<#= Join(rawParams, ",\r\n\t\t\t") #>
+		);
+<#+
+	}
+}
+#>
+<#+
+private void GenerateVariants(Import import)
+{
+	int count = import.Params!.Length;
+	RawParam[][] paramVariants = new RawParam[count][];
+
+	bool hasAnyVariants = false;
+	for (int i = 0; i < count; i++)
+	{
+		paramVariants[i] = ToRaw(import.Params[i]);
+		if (paramVariants[i].Length > 1)
+			hasAnyVariants = true;
+	}
+	if (!hasAnyVariants) return;
+
+	int[] idx = new int[count];
+	RawParam[] selectedVariants = new RawParam[count];
+#>
+		#region [Variants]
+<#+
+	while (true)
+	{
+		//Increment RightToLeft (also skip all 0 (default))
+		int pos = count - 1;
+		while (pos >= 0)
+		{
+			if (++idx[pos] < paramVariants[pos].Length) break;
+			idx[pos] = 0;
+			--pos;
+		}
+		if (pos < 0) break;
+
+		//Fill selectedVariants using idx
+		for (int i = 0; i < count; i++)
+			selectedVariants[i] = paramVariants[i][idx[i]];
+
+		//Generate
+		GenerateRaw(import, selectedVariants);
+	}
+#>
+
+		#endregion
+<#+
+}
+#>
+<#+
+private void GenerateRaw(Import import, RawParam[] rawParams)
+{
+#>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static <#= import.ReturnType #> <#= import.Name #>(
+			<#= JoinSignatures(rawParams, ",\r\n\t\t\t") #>
+		)
+		{
+<#+
+	foreach (RawParam rawParam in rawParams) if (rawParam.PrepareLine is not null)
+	{
+#>
+			<#= rawParam.PrepareLine #>
+
+<#+
+	}
+#>
+<#+
+	foreach (RawParam rawParam in rawParams) if (rawParam.PinLine is not null)
+	{
+#>
+			<#= rawParam.PinLine #>
+<#+
+	}
+#>
+				<#= import.ReturnType == "void" ? "" : "return " #><#= import.Name #>(
+					<#= JoinCallArgs(rawParams, ",\r\n\t\t\t\t\t") #>
+				);
+		}
+<#+
+}
+#>
+<#+
+public string Join(ValueParam[]? rawParams, string limiter = ",\r\n")
+{
+	if (rawParams is null) return "";
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		sb.Append(rawParams[i].Type); sb.Append(' '); sb.Append(rawParams[i].Name);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+public string JoinNames(ValueParam[]? rawParams, string limiter = ",\r\n")
+{
+	if (rawParams is null) return "";
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		sb.Append(rawParams[i].Name);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+
+private string JoinSignatures(RawParam[] rawParams, string limiter = ",\r\n")
+{
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		sb.Append(rawParams[i].Signature);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+private string JoinCallArgs(RawParam[] rawParams, string limiter = ",\r\n")
+{
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		sb.Append(rawParams[i].CallArg);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+
+private ValueParam ToRawValueParam(Param param)
+{
+	if (param is VariableParam<ValueParam> vValParam)
+		param = vValParam.BaseParam;
+	else if (param is VariableParam<PtrParam> vPParam)
+		param = vPParam.BaseParam;
+	else if (param is VariableParam<ArrayParam> vAParam)
+		param = vAParam.BaseParam;
+	else if (param is VariableParam<StringParam> vSParam)
+		param = vSParam.BaseParam;
+
+	if (param is ValueParam valParam)
+		return valParam;
+	else if (param is PtrParam pParam)
+		return new ValueParam(pParam.Name, $"{pParam.Type}*", pParam.Comment);
+	else if (param is ArrayParam aParam)
+		return new ValueParam(aParam.Name, $"{aParam.Type}*", aParam.Comment);
+	else if (param is StringParam sParam)
+		return new ValueParam(sParam.Name, sParam.Utf8 ? "byte*" : "char*", sParam.Comment);
+	else
+		throw new("Unexpected Param type...");
+}
+
+private RawParam[] ToRaw(Param param)
+{
+	if (param is VariableParam<ValueParam> vVParam)
+		return ToRaw(vVParam);
+	else if (param is VariableParam<PtrParam> vPParam)
+		return ToRaw(vPParam);
+	else if (param is VariableParam<ArrayParam> vAParam)
+		return ToRaw(vAParam);
+	else if (param is VariableParam<StringParam> vSParam)
+		return ToRaw(vSParam);
+	else if (param is ValueParam vParam)
+	{
+		RawParam[] result = new RawParam[1];
+		result[0] = ToRaw(vParam, null);
+		return result;
+	}
+	else
+	{
+		RawParam[] result = new RawParam[2];
+
+		if (param is PtrParam pParam)
+			ToRaw(result, 0, pParam, null);
+		else if (param is ArrayParam aParam)
+			ToRaw(result, 0, aParam, null, null);
+		else if (param is StringParam sParam)
+			ToRaw(result, 0, sParam, null, null);
+		else
+			throw new("Unexpected Param type");
+
+		return result;
+	}
+}
+
+#region ToRaw
+
+private RawParam[] ToRaw(VariableParam<ValueParam> vVParam)
+{
+	RawParam[] result = new RawParam[vVParam.Variants.Length + 1];
+
+	ValueParam baseParam = vVParam.BaseParam;
+	result[0] = ToRaw(baseParam, null);
+
+	ValueParam[] variants = vVParam.Variants;
+	string convCode = vVParam.ConversionCode;
+	for (int i = 0; i < variants.Length; i++)
+		result[i + 1] = ToRaw(variants[i], convCode);
+
+	return result;
+}
+private RawParam ToRaw(ValueParam vParam, string? convCode)
+	=> new RawParam($"{vParam.Type} {vParam.Name}", convCode is null ? vParam.Name : convCode.Replace("{variant}", vParam.Name), null, null);
+
+private RawParam[] ToRaw(VariableParam<PtrParam> vPParam)
+{
+	RawParam[] result = new RawParam[(vPParam.Variants.Length * 2) + 2];
+
+	PtrParam baseParam = vPParam.BaseParam;
+	ToRaw(result, 0, baseParam, null);
+
+	PtrParam[] variants = vPParam.Variants;
+	string convCode = vPParam.ConversionCode;
+	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
+		ToRaw(result, j, variants[i], convCode);
+
+	return result;
+}
+private void ToRaw(RawParam[] output, int idx, PtrParam pParam, string? convCode)
+{
+	string
+		escapesMod = pParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+		accessMod;
+
+	if (pParam.Access.HasFlag(Access.In))
+		if (pParam.Access.HasFlag(Access.Out))
+			accessMod = "ref";
+		else
+			accessMod = "in";
+	else
+		accessMod = "out";
+
+	string?
+		prepareLine = (pParam.Access.HasFlag(Access.Out) && !pParam.Access.HasFlag(Access.In))
+			? $"Unsafe.SkipInit(out {pParam.Name});"
+			: null;
+	string
+		fixedName = $"fixed_{pParam.Name}",
+		fixedArg = convCode is null ? $"&{pParam.Name}" : $"&({convCode.Replace("{variant}", pParam.Name)})";
+
+	output[idx] = new RawParam($"{pParam.Type}* {pParam.Name}", convCode is null ? pParam.Name : convCode.Replace("{variant}", pParam.Name), null, null);
+	output[idx + 1] = new RawParam($"{escapesMod}{accessMod} {pParam.Type} {pParam.Name}", fixedName, prepareLine, $"fixed ({pParam.Type}* {fixedName} = {fixedArg})");
+}
+
+private RawParam[] ToRaw(VariableParam<ArrayParam> vAParam)
+{
+	RawParam[] result = new RawParam[(vAParam.Variants.Length * 2) + 2];
+
+	ArrayParam baseParam = vAParam.BaseParam;
+	ToRaw(result, 0, baseParam, null, null);
+
+	ArrayParam[] variants = vAParam.Variants;
+	string convCode = vAParam.ConversionCode;
+	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
+		ToRaw(result, j, variants[i], convCode, baseParam.Type);
+
+	return result;
+}
+private void ToRaw(RawParam[] output, int idx, ArrayParam aParam, string? convCode, string? basePtrType)
+{
+	string
+		fixedName = $"fixed_{aParam.Name}",
+		fixedArg = convCode is null ? aParam.Name : convCode.Replace("{variant}", aParam.Name);
+
+	output[idx] = new RawParam(
+		$"{aParam.Type}* {aParam.Name}",
+		(basePtrType is null || basePtrType == aParam.Type) ? aParam.Name : $"({basePtrType}*){aParam.Name}",
+		null, null);
+
+	output[idx + 1] = new RawParam(
+		aParam.Access.HasFlag(Access.Out) ? $"Span<{aParam.Type}> {aParam.Name}" : $"ReadOnlySpan<{aParam.Type}> {aParam.Name}",
+		(basePtrType is null || basePtrType == aParam.Type) ? fixedName : $"({basePtrType}*){fixedName}",
+		null,
+		$"fixed ({aParam.Type}* {fixedName} = {fixedArg})");
+}
+
+private RawParam[] ToRaw(VariableParam<StringParam> vSParam)
+{
+	RawParam[] result = new RawParam[(vSParam.Variants.Length * 2) + 2];
+
+	StringParam baseParam = vSParam.BaseParam;
+	ToRaw(result, 0, baseParam, null, null);
+
+	StringParam[] variants = vSParam.Variants;
+	string
+		convCode = vSParam.ConversionCode,
+		basePtrType = baseParam.Utf8 ? "byte" : "char";
+	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
+		ToRaw(result, j, variants[i], convCode, basePtrType);
+
+	return result;
+}
+private void ToRaw(RawParam[] output, int idx, StringParam sParam, string? convCode, string? basePtrType)
+{
+	string
+		charType = sParam.Utf8 ? "byte" : "char",
+		fixedName = $"fixed_{sParam.Name}",
+		fixedArg = convCode is null ? sParam.Name : convCode.Replace("{variant}", sParam.Name);
+
+	output[idx] = new RawParam($"{charType}* {sParam.Name}",
+		(basePtrType is null || basePtrType == charType) ? sParam.Name : $"({basePtrType}*){sParam.Name}",
+		null, null);
+
+	output[idx + 1] = new RawParam(
+		sParam.Access.HasFlag(Access.Out) ? $"Span<{charType}> {sParam.Name}" : $"ReadOnlySpan<{charType}> {sParam.Name}",
+		(basePtrType is null || basePtrType == charType) ? fixedName : $"({basePtrType}*){fixedName}",
+		null,
+		$"fixed ({charType}* {fixedName} = {fixedArg})");
+}
+
+#endregion
+
 public readonly record struct Region(
 	string Name,
 	Region[]? SubRegions,
@@ -55,7 +449,12 @@ public sealed record PtrParam(string Name, string Type, Access Access, string? C
 
 public sealed record ArrayParam(string Name, string Type, Access Access, string? Comment = null) : Param(Name, Comment);
 
-public sealed record StringParam(string Name, StringMarshalling Marshalling, Access Access, string? Comment = null) : Param(Name, Comment);
+public sealed record StringParam(string Name, bool Utf8, Access Access, string? Comment = null) : Param(Name, Comment);
+
+public sealed record VariableParam<TParam>(TParam BaseParam, string ConversionCode, params TParam[] Variants) : Param(BaseParam.Name, BaseParam.Comment)
+	where TParam : Param;
+
+private readonly record struct RawParam(string Signature, string CallArg, string? PrepareLine, string? PinLine);
 
 #endregion
 
@@ -91,12 +490,5 @@ public enum IfPreprocessors : ulong
 
 	ManagedObjects = 1U << 0,
 	ManagedStrings = 1U << 1
-}
-
-public enum StringMarshalling
-{
-	None,
-    Utf8,
-    Utf16
 }
 #>

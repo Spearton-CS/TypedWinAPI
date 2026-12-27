@@ -79,9 +79,6 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="Imports\ImportsComplex.tt">
       <Generator></Generator>
     </None>
-    <None Update="Imports\Imports.tt">
-      <Generator></Generator>
-    </None>
     <None Update="Imports\Test.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>Test.g.cs</LastGenOutput>

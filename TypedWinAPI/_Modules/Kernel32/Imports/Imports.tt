@@ -3,7 +3,7 @@
 <#@ import namespace="System.Linq" #>
 <#@ import namespace="System.Text" #>
 <#@ import namespace="System.Collections.Generic" #>
-<#@ include file="$(ProjectDir)/Imports/Imports.tt" #>
+<#@ include file="$(ProjectDir)/Imports/ImportsComplex.tt" #>
 <#@ output extension=".g.cs" #>
 <#
 	BeforeGenerate("TypedWinAPI.Kernel32.Imports");
@@ -11,35 +11,51 @@
 		new Region("DeviceIoControl", null,
 			new Import("DeviceIoControl", "BOOL",
 			[
-				new Param("hDevice", "DeviceHandle"), new Param("dwIoControlCode", "DeviceIoControlCode"),
-				new Param("lpInBuffer", "void*"), new Param("nInBufferSize", "uint"),
-				new Param("lpOutBuffer", "void*"), new Param("nOutBufferSize", "uint"),
-				new Param("lpBytesReturned", "out uint"), new Param("lpOverlapped", "OVERLAPPED*")
+				new ValueParam("hDevice", "DeviceHandle"),
+				new VariableParam<ValueParam>(
+					new ValueParam("dwIoControlCode", "DeviceIoControlCode"),
+					"(DeviceIoControlCode)(uint){variant}",
+					new ValueParam("dwIoControlCode", "DiskControlCode"),
+					new ValueParam("dwIoControlCode", "FsControlCode"),
+					new ValueParam("dwIoControlCode", "MountMgrControlCode"),
+					new ValueParam("dwIoControlCode", "StorageControlCode"),
+					new ValueParam("dwIoControlCode", "VideoControlCode")
+				),
+				new ValueParam("lpInBuffer", "void*"),
+				new ValueParam("nInBufferSize", "uint"),
+				new ValueParam("lpOutBuffer", "void*"),
+				new ValueParam("nOutBufferSize", "uint"),
+				new PtrParam("lpBytesReturned", "uint", Access.OptOut),
+				new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes)
 			],
 			true)
 		),
 
 		new Region("Module Loader", null,
-			new Import("GetModuleHandleW", "HMODULE", [new Param("lpModuleName", "char*")], true),
-			new Import("GetModuleHandleW", "HMODULE", [new Param("lpModuleName", "string")], true, StringMarshalling.Utf16, ["ManagedStrings"]),
-			
-			new Import("LoadLibraryW", "HMODULE", [new Param("lpLibFileName", "char*")], true),
-			new Import("LoadLibraryW", "HMODULE", [new Param("lpLibFileName", "string")], true, StringMarshalling.Utf16, ["ManagedStrings"]),
-			
-			new Import("GetProcAddress", "void*",
+			new Import("GetModuleHandleW", "HMODULE",
 			[
-				new Param("hModule", "HMODULE"),
-				new Param("lpProcName", "byte*")
+				new StringParam("lpModuleName", false, Access.OptIn)
 			],
-			true/*, StringMarshalling.Utf8*/),
-			new Import("GetProcAddress", "void*",
-			[
-				new Param("hModule", "HMODULE"),
-				new Param("lpProcName", "string")
-			],
-			true, StringMarshalling.Utf8, ["ManagedStrings"]),
+			true),
 
-			new Import("FreeLibrary", "BOOL", [new Param("hLibModule", "HMODULE")], true)
+			new Import("LoadLibraryW", "HMODULE",
+			[
+				new StringParam("lpLibFileName", false, Access.In)
+			],
+			true),
+
+			new Import("GetProcAddress", "void*",
+			[
+				new ValueParam("hModule", "HMODULE"),
+				new StringParam("lpProcName", true, Access.In)
+			],
+			true),
+
+			new Import("FreeLibrary", "BOOL",
+			[
+				new ValueParam("hLibModule", "HMODULE")
+			],
+			true)
 		),
 
 		new Region("FileSystem",
@@ -47,194 +63,122 @@
 			new Region("Create, Delete or Close", null,
 				new Import("CreateFileW", "FileHandle",
 				[
-					new Param("lpFileName", "char*"),
-					new Param("dwDesiredAccess", "FileAccess"),
-					new Param("dwShareMode", "FileShare"),
-					new Param("lpSecurityAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("dwCreationDisposition", "CreationDisposition"),
-					new Param("dwFlagsAndAttributes", "FileAttributes"),
-					new Param("hTemplateFile", "FileHandle")
+					new StringParam("lpFileName", false, Access.In),
+					new ValueParam("dwDesiredAccess", "FileAccess"),
+					new ValueParam("dwShareMode", "FileShare"),
+					new PtrParam("lpSecurityAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("dwCreationDisposition", "CreationDisposition"),
+					new ValueParam("dwFlagsAndAttributes", "FileAttributes"),
+					new ValueParam("hTemplateFile", "FileHandle")
 				],
 				true),
-				new Import("CreateFileW", "FileHandle",
-				[
-					new Param("lpFileName", "string"),
-					new Param("dwDesiredAccess", "FileAccess"),
-					new Param("dwShareMode", "FileShare"),
-					new Param("lpSecurityAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("dwCreationDisposition", "CreationDisposition"),
-					new Param("dwFlagsAndAttributes", "FileAttributes"),
-					new Param("hTemplateFile", "FileHandle")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
-				new Import("CreateFileW", "FileHandle",
-				[
-					new Param("lpFileName", "char*"),
-					new Param("dwDesiredAccess", "FileAccess"),
-					new Param("dwShareMode", "FileShare"),
-					new Param("lpSecurityAttributes", "scoped in SECURITY_ATTRIBUTES"),
-					new Param("dwCreationDisposition", "CreationDisposition"),
-					new Param("dwFlagsAndAttributes", "FileAttributes"),
-					new Param("hTemplateFile", "FileHandle")
-				],
-				true),
-				new Import("CreateFileW", "FileHandle",
-				[
-					new Param("lpFileName", "string"),
-					new Param("dwDesiredAccess", "FileAccess"),
-					new Param("dwShareMode", "FileShare"),
-					new Param("lpSecurityAttributes", "scoped in SECURITY_ATTRIBUTES"),
-					new Param("dwCreationDisposition", "CreationDisposition"),
-					new Param("dwFlagsAndAttributes", "FileAttributes"),
-					new Param("hTemplateFile", "FileHandle")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
-				new Import("DeleteFileW", "BOOL", [new Param("lpFileName", "char*")], true),
-				new Import("DeleteFileW", "BOOL", [new Param("lpFileName", "string")], true, StringMarshalling.Utf16, ["ManagedStrings"]),
+				new Import("DeleteFileW", "BOOL",
+				[
+					new StringParam("lpFileName", false, Access.In)
+				],
+				true),
 
 				new Import("CreateDirectoryW", "BOOL",
 				[
-					new Param("lpPathName", "char*"),
-					new Param("lpSecurityAttributes", "SECURITY_ATTRIBUTES*")
+					new StringParam("lpPathName", false, Access.In),
+					new PtrParam("lpSecurityAttributes", "SECURITY_ATTRIBUTES", Access.OptIn)
 				],
 				true),
-				new Import("CreateDirectoryW", "BOOL",
-				[
-					new Param("lpPathName", "string"),
-					new Param("lpSecurityAttributes", "SECURITY_ATTRIBUTES*")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
-				new Import("CreateDirectoryW", "BOOL",
-				[
-					new Param("lpPathName", "char*"),
-					new Param("lpSecurityAttributes", "scoped in SECURITY_ATTRIBUTES")
-				],
-				true),
-				new Import("CreateDirectoryW", "BOOL",
-				[
-					new Param("lpPathName", "string"),
-					new Param("lpSecurityAttributes", "scoped in SECURITY_ATTRIBUTES")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
-				new Import("RemoveDirectoryW", "BOOL", [new Param("lpPathName", "char*")], true),
-				new Import("RemoveDirectoryW", "BOOL", [new Param("lpPathName", "string")], true, StringMarshalling.Utf16, ["ManagedStrings"])
+				new Import("RemoveDirectoryW", "BOOL",
+				[
+					new StringParam("lpPathName", false, Access.In)
+				],
+				true)
 			),
 
 			new Region("Settings", null,
 				new Import("SetFilePointerEx", "BOOL",
 				[
-					new Param("hFile", "FileHandle"),
-					new Param("liDistanceToMove", "long"),
-					new Param("lpNewFilePointer", "long*"),
-					new Param("dwMoveMethod", "SeekOrigin")
-				],
-				true),
-				new Import("SetFilePointerEx", "BOOL",
-				[
-					new Param("hFile", "FileHandle"),
-					new Param("liDistanceToMove", "long"),
-					new Param("lpNewFilePointer", "out long"),
-					new Param("dwMoveMethod", "SeekOrigin")
+					new ValueParam("hFile", "FileHandle"),
+					new ValueParam("liDistanceToMove", "long"),
+					new PtrParam("lpNewFilePointer", "long", Access.OptOut),
+					new ValueParam("dwMoveMethod", "SeekOrigin")
 				],
 				true),
 
 				new Import("GetFileSizeEx", "BOOL",
 				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpFileSize", "out long")
+					new ValueParam("hFile", "FileHandle"),
+					new PtrParam("lpFileSize", "long", Access.Out)
 				],
 				true),
 
 				new Import("GetFileInformationByHandle", "BOOL",
 				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpFileInformation", "out BY_HANDLE_FILE_INFORMATION")
+					new ValueParam("hFile", "FileHandle"),
+					new PtrParam("lpFileInformation", "BY_HANDLE_FILE_INFORMATION", Access.Out)
 				],
 				true),
 
-				new Import("GetFileAttributesW", "FileAttributes", [new Param("lpFileName", "char*")], true),
-				new Import("GetFileAttributesW", "FileAttributes", [new Param("lpFileName", "string")], true, StringMarshalling.Utf16, ["ManagedStrings"]),
+				new Import("GetFileAttributesW", "FileAttributes",
+				[
+					new StringParam("lpFileName", false, Access.In)
+				],
+				true),
 
 				new Import("SetFileAttributesW", "BOOL",
 				[
-					new Param("lpFileName", "char*"),
-					new Param("dwFileAttributes", "FileAttributes")
+					new StringParam("lpFileName", false, Access.In),
+					new ValueParam("dwFileAttributes", "FileAttributes")
 				],
-				true),
-				new Import("SetFileAttributesW", "BOOL",
-				[
-					new Param("lpFileName", "string"),
-					new Param("dwFileAttributes", "FileAttributes")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"])
+				true)
 			),
 
 			new Region("Enumeration", null,
 				new Import("FindFirstFileW", "FileFindHandle",
 				[
-					new Param("lpFileName", "char*"),
-					new Param("lpFindFileData", "out WIN32_FIND_DATAW")
+					new StringParam("lpFileName", false, Access.In),
+					new PtrParam("lpFindFileData", "WIN32_FIND_DATAW", Access.Out)
 				],
 				true),
-				new Import("FindFirstFileW", "FileFindHandle",
-				[
-					new Param("lpFileName", "string"),
-					new Param("lpFindFileData", "out WIN32_FIND_DATAW")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("FindNextFileW", "BOOL",
 				[
-					new Param("hFindFile", "FileFindHandle"),
-					new Param("lpFindFileData", "out WIN32_FIND_DATAW")
+					new ValueParam("hFindFile", "FileFindHandle"),
+					new PtrParam("lpFindFileData", "WIN32_FIND_DATAW", Access.Out)
 				],
 				true),
 
-				new Import("FindClose", "BOOL", [new Param("hFindFile", "FileFindHandle")], true)
+				new Import("FindClose", "BOOL",
+				[
+					new ValueParam("hFindFile", "FileFindHandle")
+				],
+				true)
 			),
 
 			new Region("IO", null,
 				new Import("ReadFile", "BOOL",
 				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpBuffer", "void*"),
-					new Param("nNumberOfBytesToRead", "uint"),
-					new Param("lpNumberOfBytesRead", "uint*"),
-					new Param("lpOverlapped", "OVERLAPPED*")
-				],
-				true),
-				new Import("ReadFile", "BOOL",
-				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpBuffer", "void*"),
-					new Param("nNumberOfBytesToRead", "uint"),
-					new Param("lpNumberOfBytesRead", "out uint"),
-					new Param("lpOverlapped", "OVERLAPPED*")
+					new ValueParam("hFile", "FileHandle"),
+					new ValueParam("lpBuffer", "void*"),
+					new ValueParam("nNumberOfBytesToRead", "uint"),
+					new PtrParam("lpNumberOfBytesRead", "uint", Access.OptOut),
+					new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes)
 				],
 				true),
 
 				new Import("WriteFile", "BOOL",
 				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpBuffer", "void*"),
-					new Param("nNumberOfBytesToWrite", "uint"),
-					new Param("lpNumberOfBytesWritten", "uint*"),
-					new Param("lpOverlapped", "OVERLAPPED*")
-				],
-				true),
-				new Import("WriteFile", "BOOL",
-				[
-					new Param("hFile", "FileHandle"),
-					new Param("lpBuffer", "void*"),
-					new Param("nNumberOfBytesToWrite", "uint"),
-					new Param("lpNumberOfBytesWritten", "out uint"),
-					new Param("lpOverlapped", "OVERLAPPED*")
+					new ValueParam("hFile", "FileHandle"),
+					new ValueParam("lpBuffer", "void*"),
+					new ValueParam("nNumberOfBytesToWrite", "uint"),
+					new PtrParam("lpNumberOfBytesWritten", "uint", Access.OptOut),
+					new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes)
 				],
 				true),
 
-				new Import("FlushFileBuffers", "BOOL", [new Param("hFile", "FileHandle")], true)
+				new Import("FlushFileBuffers", "BOOL",
+				[
+					new ValueParam("hFile", "FileHandle")
+				],
+				true)
 			)
 		]
 		),
@@ -244,35 +188,35 @@
 			new Region("Virtual*", null,
 				new Import("VirtualAlloc", "void*",
 				[
-					new Param("lpAddress", "void*"),
-					new Param("dwSize", "ulong"),
-					new Param("flAllocationType", "AllocationType"),
-					new Param("flProtect", "MemoryProtection")
+					new ValueParam("lpAddress", "void*"),
+					new ValueParam("dwSize", "ulong"),
+					new ValueParam("flAllocationType", "AllocationType"),
+					new ValueParam("flProtect", "MemoryProtection")
 				],
 				true),
 
 				new Import("VirtualFree", "BOOL",
 				[
-					new Param("lpAddress", "void*"),
-					new Param("dwSize", "ulong"),
-					new Param("dwFreeType", "FreeType")
+					new ValueParam("lpAddress", "void*"),
+					new ValueParam("dwSize", "ulong"),
+					new ValueParam("dwFreeType", "FreeType")
 				],
 				true),
 
 				new Import("VirtualProtect", "BOOL",
 				[
-					new Param("lpAddress", "void*"),
-					new Param("dwSize", "ulong"),
-					new Param("flNewProtect", "MemoryProtection"),
-					new Param("lpflOldProtect", "out MemoryProtection")
+					new ValueParam("lpAddress", "void*"),
+					new ValueParam("dwSize", "ulong"),
+					new ValueParam("flNewProtect", "MemoryProtection"),
+					new PtrParam("lpflOldProtect", "MemoryProtection", Access.Out)
 				],
 				true),
 
 				new Import("VirtualQuery", "ulong",
 				[
-					new Param("lpAddress", "void*"),
-					new Param("lpBuffer", "out MEMORY_BASIC_INFORMATION"),
-					new Param("dwLength", "ulong")
+					new ValueParam("lpAddress", "void*"),
+					new PtrParam("lpBuffer", "MEMORY_BASIC_INFORMATION", Access.Out),
+					new ValueParam("dwLength", "ulong")
 				],
 				true)
 			),
@@ -282,17 +226,17 @@
 
 				new Import("HeapAlloc", "void*",
 				[
-					new Param("hHeap", "HeapHandle"),
-					new Param("dwFlags", "HeapAllocFlags"),
-					new Param("dwBytes", "ulong")
+					new ValueParam("hHeap", "HeapHandle"),
+					new ValueParam("dwFlags", "HeapAllocFlags"),
+					new ValueParam("dwBytes", "ulong")
 				],
 				false),
 
 				new Import("HeapFree", "BOOL",
 				[
-					new Param("hHeap", "HeapHandle"),
-					new Param("dwFlags", "HeapFreeFlags"),
-					new Param("lpMem", "void*")
+					new ValueParam("hHeap", "HeapHandle"),
+					new ValueParam("dwFlags", "HeapFreeFlags"),
+					new ValueParam("lpMem", "void*")
 				],
 				true)
 			)
@@ -304,47 +248,33 @@
 			new Region("Processes", null,
 				new Import("CreateProcessW", "BOOL",
 				[
-					new Param("lpApplicationName", "char*"),
-					new Param("lpCommandLine", "char*"),
-					new Param("lpProcessAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("lpThreadAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bInheritHandles", "BOOL"),
-					new Param("dwCreationFlags", "ProcessCreationFlags"),
-					new Param("lpEnvironment", "void*"),
-					new Param("lpCurrentDirectory", "char*"),
-					new Param("lpStartupInfo", "scoped in STARTUPINFOW"),
-					new Param("lpProcessInformation", "out PROCESS_INFORMATION")
+					new StringParam("lpApplicationName", false, Access.OptIn),
+					new StringParam("lpCommandLine", false, Access.OptInOut),
+					new PtrParam("lpProcessAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpThreadAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("bInheritHandles", "BOOL"),
+					new ValueParam("dwCreationFlags", "ProcessCreationFlags"),
+					new ValueParam("lpEnvironment", "void*"),
+					new StringParam("lpCurrentDirectory", false, Access.OptIn),
+					new PtrParam("lpStartupInfo", "STARTUPINFOW", Access.In),
+					new PtrParam("lpProcessInformation", "PROCESS_INFORMATION", Access.Out)
 				],
 				true),
-				new Import("CreateProcessW", "BOOL",
-				[
-					new Param("lpApplicationName", "string"),
-					new Param("lpCommandLine", "Span<char>"),
-					new Param("lpProcessAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("lpThreadAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bInheritHandles", "BOOL"),
-					new Param("dwCreationFlags", "ProcessCreationFlags"),
-					new Param("lpEnvironment", "void*"),
-					new Param("lpCurrentDirectory", "string"),
-					new Param("lpStartupInfo", "scoped in STARTUPINFOW"),
-					new Param("lpProcessInformation", "out PROCESS_INFORMATION")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("GetCurrentProcess", "ProcessHandle", null, false),
 				new Import("GetCurrentProcessId", "uint", null, false),
 
 				new Import("TerminateProcess", "BOOL",
 				[
-					new Param("hProcess", "ProcessHandle"),
-					new Param("uExitCode", "uint")
+					new ValueParam("hProcess", "ProcessHandle"),
+					new ValueParam("uExitCode", "uint")
 				],
 				true),
 
 				new Import("GetExitCodeProcess", "BOOL",
 				[
-					new Param("hProcess", "ProcessHandle"),
-					new Param("lpExitCode", "out uint")
+					new ValueParam("hProcess", "ProcessHandle"),
+					new PtrParam("lpExitCode", "uint", Access.Out)
 				],
 				true)
 			),
@@ -352,22 +282,12 @@
 			new Region("Threads", null,
 				new Import("CreateThread", "ThreadHandle",
 				[
-					new Param("lpThreadAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("dwStackSize", "ulong"),
-					new Param("lpStartAddress", "delegate* unmanaged<void*, uint>"),
-					new Param("lpParameter", "void*"),
-					new Param("dwCreationFlags", "ThreadCreationFlags"),
-					new Param("lpThreadId", "uint*")
-				],
-				true),
-				new Import("CreateThread", "ThreadHandle",
-				[
-					new Param("lpThreadAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("dwStackSize", "ulong"),
-					new Param("lpStartAddress", "delegate* unmanaged<void*, uint>"),
-					new Param("lpParameter", "void*"),
-					new Param("dwCreationFlags", "ThreadCreationFlags"),
-					new Param("lpThreadId", "out uint")
+					new PtrParam("lpThreadAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("dwStackSize", "ulong"),
+					new ValueParam("lpStartAddress", "delegate* unmanaged<void*, uint>"),
+					new ValueParam("lpParameter", "void*"),
+					new ValueParam("dwCreationFlags", "ThreadCreationFlags"),
+					new PtrParam("lpThreadId", "uint", Access.OptOut)
 				],
 				true),
 
@@ -376,13 +296,22 @@
 
 				new Import("GetExitCodeThread", "BOOL",
 				[
-					new Param("hThread", "ThreadHandle"),
-					new Param("lpExitCode", "out uint")
+					new ValueParam("hThread", "ThreadHandle"),
+					new PtrParam("lpExitCode", "uint", Access.Out)
 				],
 				true),
 
-				new Import("SuspendThread", "BOOL", [new Param("hThread", "ThreadHandle")], true),
-				new Import("ResumeThread", "BOOL", [new Param("hThread", "ThreadHandle")], true)
+				new Import("SuspendThread", "BOOL",
+				[
+					new ValueParam("hThread", "ThreadHandle")
+				],
+				true),
+
+				new Import("ResumeThread", "BOOL",
+				[
+					new ValueParam("hThread", "ThreadHandle")
+				],
+				true)
 			)
 		]
 		),
@@ -392,61 +321,44 @@
 			new Region("Wait Functions", null,
 				new Import("WaitForSingleObject", "WaitResult",
 				[
-					new Param("hHandle", "HANDLE"),
-					new Param("dwMilliseconds", "uint")
+					new ValueParam("hHandle", "HANDLE"),
+					new ValueParam("dwMilliseconds", "uint")
 				],
 				true),
 
 				new Import("WaitForSingleObjectEx", "WaitResult",
 				[
-					new Param("hHandle", "HANDLE"),
-					new Param("dwMilliseconds", "uint"),
-					new Param("bAlertable", "BOOL")
+					new ValueParam("hHandle", "HANDLE"),
+					new ValueParam("dwMilliseconds", "uint"),
+					new ValueParam("bAlertable", "BOOL")
 				],
 				true),
 
 				new Import("WaitForMultipleObjects", "WaitResult",
 				[
-					new Param("nCount", "uint"),
-					new Param("lpHandles", "HANDLE*"),
-					new Param("bWaitAll", "BOOL"),
-					new Param("dwMilliseconds", "uint")
+					new ValueParam("nCount", "uint"),
+					new ArrayParam("lpHandles", "HANDLE", Access.In),
+					new ValueParam("bWaitAll", "BOOL"),
+					new ValueParam("dwMilliseconds", "uint")
 				],
 				true),
-				new Import("WaitForMultipleObjects", "WaitResult",
-				[
-					new Param("nCount", "uint"),
-					new Param("lpHandles", "[In] HANDLE[]"),
-					new Param("bWaitAll", "BOOL"),
-					new Param("dwMilliseconds", "uint")
-				],
-				true, null, ["ManagedObjects"]),
 
 				new Import("WaitForMultipleObjectsEx", "WaitResult",
 				[
-					new Param("nCount", "uint"),
-					new Param("lpHandles", "HANDLE*"),
-					new Param("bWaitAll", "BOOL"),
-					new Param("dwMilliseconds", "uint"),
-					new Param("bAlertable", "BOOL")
+					new ValueParam("nCount", "uint"),
+					new ArrayParam("lpHandles", "HANDLE", Access.In),
+					new ValueParam("bWaitAll", "BOOL"),
+					new ValueParam("dwMilliseconds", "uint"),
+					new ValueParam("bAlertable", "BOOL")
 				],
 				true),
-				new Import("WaitForMultipleObjectsEx", "WaitResult",
-				[
-					new Param("nCount", "uint"),
-					new Param("lpHandles", "[In] HANDLE[]"),
-					new Param("bWaitAll", "BOOL"),
-					new Param("dwMilliseconds", "uint"),
-					new Param("bAlertable", "BOOL")
-				],
-				true, null, ["ManagedObjects"]),
 
 				new Import("SignalObjectAndWait", "WaitResult",
 				[
-					new Param("hObjectToSignal", "HANDLE"),
-					new Param("hObjectToWaitOn", "HANDLE"),
-					new Param("dwMilliseconds", "uint"),
-					new Param("bAlertable", "BOOL")
+					new ValueParam("hObjectToSignal", "HANDLE"),
+					new ValueParam("hObjectToWaitOn", "HANDLE"),
+					new ValueParam("dwMilliseconds", "uint"),
+					new ValueParam("bAlertable", "BOOL")
 				],
 				true)
 			),
@@ -454,149 +366,132 @@
 			new Region("Events", null,
 				new Import("CreateEventW", "EventHandle",
 				[
-					new Param("lpEventAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bManualReset", "BOOL"),
-					new Param("bInitialState", "BOOL"),
-					new Param("lpName", "char*")
+					new PtrParam("lpEventAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("bManualReset", "BOOL"),
+					new ValueParam("bInitialState", "BOOL"),
+					new StringParam("lpName", false, Access.OptIn)
 				],
 				true),
-				new Import("CreateEventW", "EventHandle",
-				[
-					new Param("lpEventAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bManualReset", "BOOL"),
-					new Param("bInitialState", "BOOL"),
-					new Param("lpName", "string")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("OpenEventW", "EventHandle",
 				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "char*")
+					new ValueParam("dwDesiredAccess", "uint"),
+					new ValueParam("bInheritHandle", "BOOL"),
+					new StringParam("lpName", false, Access.In)
 				],
 				true),
-				new Import("OpenEventW", "EventHandle",
+
+				new Import("SetEvent", "BOOL",
 				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "string")
+					new ValueParam("hEvent", "EventHandle")
 				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
+				true),
 
-				new Import("SetEvent", "BOOL", [new Param("hEvent", "EventHandle")], true),
+				new Import("ResetEvent", "BOOL",
+				[
+					new ValueParam("hEvent", "EventHandle")
+				],
+				true),
 
-				new Import("ResetEvent", "BOOL", [new Param("hEvent", "EventHandle")], true),
-
-				new Import("PulseEvent", "BOOL", [new Param("hEvent", "EventHandle")], true)
+				new Import("PulseEvent", "BOOL",
+				[
+					new ValueParam("hEvent", "EventHandle")
+				],
+				true)
 			),
 
 			new Region("Mutexes", null,
 				new Import("CreateMutexW", "MutexHandle",
 				[
-					new Param("lpMutexAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bInitialOwner", "BOOL"),
-					new Param("lpName", "char*")
+					new PtrParam("lpMutexAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("bInitialOwner", "BOOL"),
+					new StringParam("lpName", false, Access.OptIn)
 				],
 				true),
-				new Import("CreateMutexW", "MutexHandle",
-				[
-					new Param("lpMutexAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("bInitialOwner", "BOOL"),
-					new Param("lpName", "string")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("OpenMutexW", "MutexHandle",
 				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "char*")
+					new ValueParam("dwDesiredAccess", "uint"),
+					new ValueParam("bInheritHandle", "BOOL"),
+					new StringParam("lpName", false, Access.In)
 				],
 				true),
-				new Import("OpenMutexW", "MutexHandle",
-				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "string")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
-				new Import("ReleaseMutex", "BOOL", [new Param("hMutex", "MutexHandle")], true)
+				new Import("ReleaseMutex", "BOOL",
+				[
+					new ValueParam("hMutex", "MutexHandle")
+				],
+				true)
 			),
 
 			new Region("Semaphores", null,
 				new Import("CreateSemaphoreW", "SemaphoreHandle",
 				[
-					new Param("lpSemaphoreAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("lInitialCount", "int"),
-					new Param("lMaximumCount", "int"),
-					new Param("lpName", "char*")
+					new PtrParam("lpSemaphoreAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new ValueParam("lInitialCount", "int"),
+					new ValueParam("lMaximumCount", "int"),
+					new StringParam("lpName", false, Access.OptIn)
 				],
 				true),
-				new Import("CreateSemaphoreW", "SemaphoreHandle",
-				[
-					new Param("lpSemaphoreAttributes", "SECURITY_ATTRIBUTES*"),
-					new Param("lInitialCount", "int"),
-					new Param("lMaximumCount", "int"),
-					new Param("lpName", "string")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("OpenSemaphoreW", "SemaphoreHandle",
 				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "char*")
+					new ValueParam("dwDesiredAccess", "uint"),
+					new ValueParam("bInheritHandle", "BOOL"),
+					new StringParam("lpName", false, Access.In)
 				],
 				true),
-				new Import("OpenSemaphoreW", "SemaphoreHandle",
-				[
-					new Param("dwDesiredAccess", "uint"),
-					new Param("bInheritHandle", "BOOL"),
-					new Param("lpName", "string")
-				],
-				true, StringMarshalling.Utf16, ["ManagedStrings"]),
 
 				new Import("ReleaseSemaphore", "BOOL",
 				[
-					new Param("hSemaphore", "SemaphoreHandle"),
-					new Param("lReleaseCount", "int"),
-					new Param("lpPreviousCount", "int*")
-				],
-				true),
-				new Import("ReleaseSemaphore", "BOOL",
-				[
-					new Param("hSemaphore", "SemaphoreHandle"),
-					new Param("lReleaseCount", "int"),
-					new Param("lpPreviousCount", "out int")
+					new ValueParam("hSemaphore", "SemaphoreHandle"),
+					new ValueParam("lReleaseCount", "int"),
+					new PtrParam("lpPreviousCount", "int", Access.OptOut)
 				],
 				true)
 			),
 
 			new Region("Critical Sections", null,
-				new Import("InitializeCriticalSection", "void", [new Param("lpCriticalSection", "CRITICAL_SECTION*")], false),
-				new Import("InitializeCriticalSection", "void", [new Param("lpCriticalSection", "out CRITICAL_SECTION")], false),
+				new Import("InitializeCriticalSection", "void",
+				[
+					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.OutEscapes)
+				],
+				false),
 
-				new Import("EnterCriticalSection", "void", [new Param("lpCriticalSection", "CRITICAL_SECTION*")], false),
-				new Import("EnterCriticalSection", "void", [new Param("lpCriticalSection", "scoped ref CRITICAL_SECTION")], false),
+				new Import("EnterCriticalSection", "void",
+				[
+					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes)
+				],
+				false),
 
-				new Import("TryEnterCriticalSection", "BOOL", [new Param("lpCriticalSection", "CRITICAL_SECTION*")], false),
-				new Import("TryEnterCriticalSection", "BOOL", [new Param("lpCriticalSection", "scoped ref CRITICAL_SECTION")], false),
+				new Import("TryEnterCriticalSection", "BOOL",
+				[
+					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes)
+				],
+				false),
 
-				new Import("LeaveCriticalSection", "void", [new Param("lpCriticalSection", "CRITICAL_SECTION*")], false),
-				new Import("LeaveCriticalSection", "void", [new Param("lpCriticalSection", "scoped ref CRITICAL_SECTION")], false),
+				new Import("LeaveCriticalSection", "void",
+				[
+					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes)
+				],
+				false),
 
-				new Import("DeleteCriticalSection", "void", [new Param("lpCriticalSection", "CRITICAL_SECTION*")], false),
-				new Import("DeleteCriticalSection", "void", [new Param("lpCriticalSection", "scoped ref CRITICAL_SECTION")], false)
+				new Import("DeleteCriticalSection", "void",
+				[
+					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes)
+				],
+				false)
 			)
 		]
 		),
 
 		new Region("Other", null,
-			new Import("CloseHandle", "BOOL", [new Param("hObject", "HANDLE")], true)
+			new Import("CloseHandle", "BOOL",
+			[
+				new ValueParam("hObject", "HANDLE")
+			],
+			true)
 		)
-		
-		);
+	);
 	AfterGenerate();
 #>
