@@ -4,9 +4,7 @@
 	BeforeGenerate("TypedWinAPI.User32");
 
 	Generate(
-	new Handle(
-		"Atom", null,
-		["Handle16"]));
+	new Handle("Atom", null, ["Handle16"]));
 
 	AfterGenerate();
 #>

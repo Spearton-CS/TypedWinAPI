@@ -239,10 +239,6 @@ Compatible with NativeAOT and trimming.</Description>
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Enums\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Include="Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

@@ -36,7 +36,7 @@
 
 				new Import("CreatePen", "PenHandle",
 				[
-					new ValueParam("fnPenStyle", "PenStyle"),
+					new ValueParam("fnPenStyle", "PenStyles"),
 					new ValueParam("nWidth", "int", "0 creates a 1-pixel cosmetic pen regardless of transformations."),
 					new ValueParam("crColor", "ColorRGBX")
 				],
@@ -52,7 +52,7 @@
 					new ValueParam("fdwItalic", "byte"),
 					new ValueParam("fdwUnderline", "byte"),
 					new ValueParam("fdwStrikeOut", "byte"),
-					new ValueParam("fdwCharSet", "FontCharSet"),
+					new ValueParam("fdwCharSet", "FontCharacterSet"),
 					new ValueParam("fdwOutputPrecision", "FontOutputPrecision"),
 					new ValueParam("fdwClipPrecision", "FontClipPrecision"),
 					new ValueParam("fdwQuality", "FontQuality"),
@@ -89,7 +89,7 @@
 
 				new Import("GetStockObject", "GDIObjectHandle",
 				[
-					new ValueParam("i", "StockObjects")
+					new ValueParam("i", "StockObject")
 				],
 				false,
 				"Stock objects do not need to be deleted with DeleteObject.")
@@ -135,7 +135,7 @@
 				new ValueParam("hrgnDest", "RegionHandle"),
 				new ValueParam("hrgnSrc1", "RegionHandle"),
 				new ValueParam("hrgnSrc2", "RegionHandle", "Ignored when iMode is RGN_COPY."),
-				new ValueParam("iMode", "CombineRgnStyles")
+				new ValueParam("iMode", "RegionCombineMode")
 			],
 			false)
 		),
@@ -275,7 +275,7 @@
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
 					new ValueParam("y", "int"),
-					new ValueParam("options", "ExtTextOutOptions"),
+					new ValueParam("options", "ExtendedTextOutOptions"),
 					new PtrParam("lprect", "Rectangle32", Access.OptIn),
 					new StringParam("lpString", false, Access.OptIn, "Does not need to be null-terminated; length is specified by c."),
 					new ValueParam("c", "uint"),
@@ -286,7 +286,7 @@
 				new Import("SetTextAlign", "uint",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("align", "TextAlignFlags")
+					new ValueParam("align", "TextAlignmentFlags")
 				],
 				false,
 				"Returns previous alignment flags, or GDI_ERROR (0xFFFFFFFF) on failure.")
@@ -321,8 +321,8 @@
 				new Import("CreateDIBSection", "BitmapHandle",
 				[
 					new ValueParam("hdc", "DeviceContextHandle", "Used only when iUsage is DIB_PAL_COLORS."),
-					new PtrParam("pbmi", "BITMAPINFOHEADER", Access.In),
-					new ValueParam("iUsage", "DibIUsage"),
+					new PtrParam("pbmi", "BitmapInfoHeader", Access.In),
+					new ValueParam("iUsage", "DibColorUsage"),
 					new PtrParam("ppvBits", "byte*", Access.OptOut, "Receives pointer to the DIB bit values."),
 					new ValueParam("hSection", "Handle", "Optional file-mapping object handle."),
 					new ValueParam("dwOffset", "uint", "Ignored if hSection is null. Must be a multiple of sizeof(uint).")
@@ -348,7 +348,7 @@
 				new Import("SetStretchBltMode", "int",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("mode", "StretchBltMode")
+					new ValueParam("mode", "BitmapStretchMode")
 				],
 				false,
 				"Returns previous mode, or 0 / ERROR_INVALID_PARAMETER on failure.")

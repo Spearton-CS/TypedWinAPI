@@ -4,24 +4,12 @@
 	BeforeGenerate("TypedWinAPI.GDI32");
 
 	Generate(
-	new Handle(
-		"RegionHandle", null,
-		["GDIObjectHandle", "Handle"]),
-	new Handle(
-		"PenHandle", null,
-		["GDIObjectHandle", "Handle"]),
-	new Handle(
-		"PaletteHandle", null,
-		["GDIObjectHandle", "Handle"]),
-	new Handle(
-		"FontHandle", null,
-		["GDIObjectHandle", "Handle"]),
-	new Handle(
-		"BrushHandle", null,
-		["GDIObjectHandle", "Handle"]),
-	new Handle(
-		"BitmapHandle", null,
-		["GDIObjectHandle", "Handle"]));
+	new Handle("RegionHandle", null, ["GDIObjectHandle", "Handle"]),
+	new Handle("PenHandle", null, ["GDIObjectHandle", "Handle"]),
+	new Handle("PaletteHandle", null, ["GDIObjectHandle", "Handle"]),
+	new Handle("FontHandle", null, ["GDIObjectHandle", "Handle"]),
+	new Handle("BrushHandle", null, ["GDIObjectHandle", "Handle"]),
+	new Handle("BitmapHandle", null, ["GDIObjectHandle", "Handle"]));
 
 	AfterGenerate();
 #>

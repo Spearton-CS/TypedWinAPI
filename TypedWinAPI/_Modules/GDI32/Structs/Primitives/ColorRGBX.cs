@@ -5,31 +5,31 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI.GDI32;
 
-partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<RGBQUAD, ColorRGBX, bool>
+partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<ColorBGRX, ColorRGBX, bool>
 {
-    public RGBQUAD(byte r, byte g, byte b, byte x = 0)
+    public ColorBGRX(byte r, byte g, byte b, byte x = 0)
     {
-        rgbRed = r;
-        rgbGreen = g;
-        rgbBlue = b;
-        rgbReserved = x;
+        R = r;
+        G = g;
+        B = b;
+        X = x;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void Deconstruct(out byte b, out byte g, out byte r)
     {
-        b = rgbBlue; g = rgbGreen; r = rgbRed;
+        b = B; g = G; r = R;
     }
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly void Deconstruct(out byte b, out byte g, out byte r, out byte x)
     {
-        b = rgbBlue; g = rgbGreen; r = rgbRed; x = rgbReserved;
+        b = B; g = G; r = R; x = X;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly RGBQUAD WithoutX() => new(Raw & 0x00FFFFFF);
+    public readonly ColorBGRX WithoutX() => new(Raw & 0x00FFFFFF);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly RGBQUAD WithX(byte x) => new(Raw | ((uint)x << 24));
+    public readonly ColorBGRX WithX(byte x) => new(Raw | ((uint)x << 24));
 
     #region From
 
@@ -40,7 +40,7 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static RGBQUAD FromRGBX(uint value, [ConstantExpected] bool keepX = false)
+    public static ColorBGRX FromRGBX(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX
             ? BinaryPrimitives.ReverseEndianness(value << 8) | (value & 0xFF000000)
             : BinaryPrimitives.ReverseEndianness(value << 8));
@@ -52,7 +52,7 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static RGBQUAD FromXRGB(uint value, [ConstantExpected] bool keepX = false)
+    public static ColorBGRX FromXRGB(uint value, [ConstantExpected] bool keepX = false)
         => new(BinaryPrimitives.ReverseEndianness(keepX
             ? value
             : (value & 0xFFFFFF00)));
@@ -64,7 +64,7 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     /// <param name="keepX"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static RGBQUAD FromXBGR(uint value, [ConstantExpected] bool keepX = false)
+    public static ColorBGRX FromXBGR(uint value, [ConstantExpected] bool keepX = false)
         => new(keepX
             ? (value >> 8) | (value << 24)
             : (value >> 8));
@@ -113,30 +113,30 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(uint raw) => this == raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(RGBQUAD a, uint b) => a.Raw == b;
+    public static bool operator ==(ColorBGRX a, uint b) => a.Raw == b;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(RGBQUAD a, uint b) => a.Raw != b;
+    public static bool operator !=(ColorBGRX a, uint b) => a.Raw != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(ColorRGBX cref) => this == cref;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(RGBQUAD a, ColorRGBX b) => a.Raw == b.ToBGRX(true);
+    public static bool operator ==(ColorBGRX a, ColorRGBX b) => a.Raw == b.ToBGRX(true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(RGBQUAD a, ColorRGBX b) => a.Raw != b.ToBGRX(true);
+    public static bool operator !=(ColorBGRX a, ColorRGBX b) => a.Raw != b.ToBGRX(true);
 
     #endregion
 
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(RGBQUAD quad) => quad.Raw;
+    public static explicit operator uint(ColorBGRX quad) => quad.Raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator RGBQUAD(uint raw) => new(raw);
+    public static explicit operator ColorBGRX(uint raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ColorRGBX(RGBQUAD quad) => ColorRGBX.FromBGRX(quad.Raw, true);
+    public static explicit operator ColorRGBX(ColorBGRX quad) => ColorRGBX.FromBGRX(quad.Raw, true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator RGBQUAD(ColorRGBX cref) => FromRGBX(cref.Raw, true);
+    public static explicit operator ColorBGRX(ColorRGBX cref) => FromRGBX(cref.Raw, true);
 
     #endregion
 }

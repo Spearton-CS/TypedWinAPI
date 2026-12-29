@@ -1,19 +1,33 @@
 ﻿namespace TypedWinAPI.GDI32;
 
-/// <summary> Specifies how two regions are combined (RGN_*). </summary>
-public enum CombineRgnStyles : int
+/// <summary>
+/// Groups magic consts (WinAPI: RGN_*).
+/// </summary>
+public enum RegionCombineMode : int
 {
+    /// <summary> WinAPI: RGN_AND </summary>
     And = 1,
+    /// <summary> WinAPI: RGN_OR </summary>
     Or = 2,
+    /// <summary> WinAPI: RGN_XOR </summary>
     Xor = 3,
-    Diff = 4,
+    /// <summary> WinAPI: RGN_DIFF </summary>
+    Difference = 4,
+    /// <summary> WinAPI: RGN_COPY </summary>
     Copy = 5
 }
 
+/// <summary>
+/// Groups magic consts (WinAPI: region complexity return values).
+/// </summary>
 public enum RegionType : int
 {
-    ERROR = 0,         // Operation failed
-    NULLREGION = 1,    // Region is empty
-    SIMPLEREGION = 2,  // Region is a single rectangle
-    COMPLEXREGION = 3  // Region is more than one rectangle
+    /// <summary> Operation failed. WinAPI: ERROR </summary>
+    Error = 0,
+    /// <summary> Region is empty. WinAPI: NULLREGION </summary>
+    Null = 1,
+    /// <summary> Region is a single rectangle. WinAPI: SIMPLEREGION </summary>
+    Simple = 2,
+    /// <summary> Region is more than one rectangle. WinAPI: COMPLEXREGION </summary>
+    Complex = 3
 }

@@ -94,7 +94,7 @@ public static unsafe partial class GDI32
 
 		[DllImport(LibName, EntryPoint = "CreatePen", ExactSpelling = true)]
 		public static extern PenHandle CreatePen(
-			PenStyle fnPenStyle,
+			PenStyles fnPenStyle,
 			int nWidth,
 			ColorRGBX crColor
 		);
@@ -131,7 +131,7 @@ public static unsafe partial class GDI32
 			byte fdwItalic,
 			byte fdwUnderline,
 			byte fdwStrikeOut,
-			FontCharSet fdwCharSet,
+			FontCharacterSet fdwCharSet,
 			FontOutputPrecision fdwOutputPrecision,
 			FontClipPrecision fdwClipPrecision,
 			FontQuality fdwQuality,
@@ -168,7 +168,7 @@ public static unsafe partial class GDI32
 			byte fdwItalic,
 			byte fdwUnderline,
 			byte fdwStrikeOut,
-			FontCharSet fdwCharSet,
+			FontCharacterSet fdwCharSet,
 			FontOutputPrecision fdwOutputPrecision,
 			FontClipPrecision fdwClipPrecision,
 			FontQuality fdwQuality,
@@ -260,7 +260,7 @@ public static unsafe partial class GDI32
 
 		[DllImport(LibName, EntryPoint = "GetStockObject", ExactSpelling = true)]
 		public static extern GDIObjectHandle GetStockObject(
-			StockObjects i
+			StockObject i
 		);
 
 		#endregion
@@ -356,7 +356,7 @@ public static unsafe partial class GDI32
 			RegionHandle hrgnDest,
 			RegionHandle hrgnSrc1,
 			RegionHandle hrgnSrc2,
-			CombineRgnStyles iMode
+			RegionCombineMode iMode
 		);
 
 		#endregion
@@ -852,7 +852,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			Rectangle32* lprect,
 			char* lpString,
 			uint c,
@@ -877,7 +877,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			Rectangle32* lprect,
 			char* lpString,
 			uint c,
@@ -913,7 +913,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			Rectangle32* lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
@@ -949,7 +949,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			Rectangle32* lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
@@ -986,7 +986,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			scoped in Rectangle32 lprect,
 			char* lpString,
 			uint c,
@@ -1022,7 +1022,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			scoped in Rectangle32 lprect,
 			char* lpString,
 			uint c,
@@ -1059,7 +1059,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			scoped in Rectangle32 lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
@@ -1096,7 +1096,7 @@ public static unsafe partial class GDI32
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			ExtTextOutOptions options,
+			ExtendedTextOutOptions options,
 			scoped in Rectangle32 lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
@@ -1133,7 +1133,7 @@ public static unsafe partial class GDI32
 		[DllImport(LibName, EntryPoint = "SetTextAlign", ExactSpelling = true)]
 		public static extern uint SetTextAlign(
 			DeviceContextHandle hdc,
-			TextAlignFlags align
+			TextAlignmentFlags align
 		);
 
 		#endregion
@@ -1249,8 +1249,8 @@ public static unsafe partial class GDI32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BitmapHandle CreateDIBSection(
 			DeviceContextHandle hdc,
-			BITMAPINFOHEADER* pbmi,
-			DibIUsage iUsage,
+			BitmapInfoHeader* pbmi,
+			DibColorUsage iUsage,
 			byte** ppvBits,
 			Handle hSection,
 			uint dwOffset
@@ -1278,8 +1278,8 @@ public static unsafe partial class GDI32
 			[DllImport(LibName, EntryPoint = "CreateDIBSection", ExactSpelling = true)]
 			static extern BitmapHandle __CreateDIBSection(
 				DeviceContextHandle hdc,
-				BITMAPINFOHEADER* pbmi,
-				DibIUsage iUsage,
+				BitmapInfoHeader* pbmi,
+				DibColorUsage iUsage,
 				byte** ppvBits,
 				Handle hSection,
 				uint dwOffset
@@ -1300,8 +1300,8 @@ public static unsafe partial class GDI32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BitmapHandle CreateDIBSection(
 			DeviceContextHandle hdc,
-			BITMAPINFOHEADER* pbmi,
-			DibIUsage iUsage,
+			BitmapInfoHeader* pbmi,
+			DibColorUsage iUsage,
 			scoped out byte* ppvBits,
 			Handle hSection,
 			uint dwOffset
@@ -1332,14 +1332,14 @@ public static unsafe partial class GDI32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BitmapHandle CreateDIBSection(
 			DeviceContextHandle hdc,
-			scoped in BITMAPINFOHEADER pbmi,
-			DibIUsage iUsage,
+			scoped in BitmapInfoHeader pbmi,
+			DibColorUsage iUsage,
 			byte** ppvBits,
 			Handle hSection,
 			uint dwOffset
 		)
 		{
-			fixed (BITMAPINFOHEADER* fixed_pbmi = &pbmi)
+			fixed (BitmapInfoHeader* fixed_pbmi = &pbmi)
 				return CreateDIBSection(
 					hdc,
 					fixed_pbmi,
@@ -1362,8 +1362,8 @@ public static unsafe partial class GDI32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BitmapHandle CreateDIBSection(
 			DeviceContextHandle hdc,
-			scoped in BITMAPINFOHEADER pbmi,
-			DibIUsage iUsage,
+			scoped in BitmapInfoHeader pbmi,
+			DibColorUsage iUsage,
 			scoped out byte* ppvBits,
 			Handle hSection,
 			uint dwOffset
@@ -1371,7 +1371,7 @@ public static unsafe partial class GDI32
 		{
 			ppvBits = null; //Instead of Unsafe.SkipInit(out ppvBits) cause generic can't be pointer type.
 
-			fixed (BITMAPINFOHEADER* fixed_pbmi = &pbmi)
+			fixed (BitmapInfoHeader* fixed_pbmi = &pbmi)
 			fixed (byte** fixed_ppvBits = &ppvBits)
 				return CreateDIBSection(
 					hdc,
@@ -1432,7 +1432,7 @@ public static unsafe partial class GDI32
 		[DllImport(LibName, EntryPoint = "SetStretchBltMode", ExactSpelling = true)]
 		public static extern int SetStretchBltMode(
 			DeviceContextHandle hdc,
-			StretchBltMode mode
+			BitmapStretchMode mode
 		);
 
 		#endregion

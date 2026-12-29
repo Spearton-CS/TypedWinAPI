@@ -5,33 +5,34 @@
 
 	Generate(
 	new Struct(
-		"BITMAP",
-		null,
+		"Bitmap",
+		"Blittable (unmanaged) struct with size 32. WinAPI: BITMAP",
 		32,
 		StructFlags.None,
-		new Field("bmType", "int", 0, 4, false),
-		new Field("bmWidth", "int", 4, 4, false),
-		new Field("bmHeight", "int", 8, 4, false),
-		new Field("bmWidthBytes", "int", 12, 4, false),
-		new Field("bmPlanes", "ushort", 16, 2, false),
-		new Field("bmBitsPixel", "BitDepth", 18, 2, false),
-		new Field("bmBits", "void*", 24, 8, false)),
+		new Field("Type", "int", 0, 4, false),           // WinAPI: bmType (must be 0)
+		new Field("Width", "int", 4, 4, false),          // WinAPI: bmWidth
+		new Field("Height", "int", 8, 4, false),         // WinAPI: bmHeight
+		new Field("WidthBytes", "int", 12, 4, false),    // WinAPI: bmWidthBytes (stride)
+		new Field("Planes", "ushort", 16, 2, false),     // WinAPI: bmPlanes
+		new Field("BitDepth", "BitDepth", 18, 2, false), // WinAPI: bmBitsPixel
+		new Field("Bits", "void*", 24, 8, false)),       // WinAPI: bmBits
+
 	new Struct(
-		"BITMAPINFOHEADER",
-		null,
+		"BitmapInfoHeader",
+		"Blittable (unmanaged) struct with size 40. WinAPI: BITMAPINFOHEADER",
 		40,
 		StructFlags.None,
-		new Field("biSize", "int", 0, 4, false),
-		new Field("biWidth", "int", 4, 4, false),
-		new Field("biHeight", "int", 8, 4, false),
-		new Field("biPlanes", "short", 12, 2, false),
-		new Field("biBitCount", "BitCount", 14, 2, false),
-		new Field("biCompression", "Compression", 16, 4, false),
-		new Field("biSizeImage", "int", 20, 4, false),
-		new Field("biXPelsPerMeter", "int", 24, 4, false),
-		new Field("biYPelsPerMeter", "int", 28, 4, false),
-		new Field("biClrUsed", "int", 32, 4, false),
-		new Field("biClrImportant", "int", 36, 4, false)));
+		new Field("Size", "uint", 0, 4, false),                    // WinAPI: biSize (sizeof(BitmapInfoHeader))
+		new Field("Width", "int", 4, 4, false),                    // WinAPI: biWidth
+		new Field("Height", "int", 8, 4, false),                   // WinAPI: biHeight (negative = top-down)
+		new Field("Planes", "ushort", 12, 2, false),               // WinAPI: biPlanes (must be 1)
+		new Field("BitDepth", "BitDepth", 14, 2, false),           // WinAPI: biBitCount
+		new Field("Compression", "BitmapCompression", 16, 4, false), // WinAPI: biCompression
+		new Field("ImageSize", "uint", 20, 4, false),              // WinAPI: biSizeImage (0 allowed for BI_RGB)
+		new Field("PixelsPerMeterX", "int", 24, 4, false),         // WinAPI: biXPelsPerMeter
+		new Field("PixelsPerMeterY", "int", 28, 4, false),         // WinAPI: biYPelsPerMeter
+		new Field("ColorsUsed", "uint", 32, 4, false),             // WinAPI: biClrUsed
+		new Field("ColorsImportant", "uint", 36, 4, false)));      // WinAPI: biClrImportant
 
 	AfterGenerate();
 #>
