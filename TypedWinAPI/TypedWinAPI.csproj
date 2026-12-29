@@ -8,7 +8,7 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
 	<IsAotCompatible>True</IsAotCompatible>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-	<NoWarn>$(NoWarn);CS1591;CS8767;CS0661;CS0659;CS8909;CS0660;CA1067</NoWarn>
+	<NoWarn>$(NoWarn);CS1591;CS8767;CS0661;CS0659;CS8909;CS0660;CA1067;CS8500</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -39,13 +39,25 @@ Compatible with NativeAOT and trimming.</Description>
 
   <ItemGroup>
     <Compile Remove="_Modules\DWMAPI\**" />
+    <Compile Remove="_Modules\GDIPlus\Structs\Large\**" />
     <Compile Remove="_Modules\IMM32\**" />
+    <Compile Remove="_Modules\MSimg32\Handles\**" />
+    <Compile Remove="_Modules\MSimg32\Structs\Large\**" />
+    <Compile Remove="_Modules\SHCore\Structs\**" />
     <Compile Remove="_Modules\UXTheme\**" />
     <EmbeddedResource Remove="_Modules\DWMAPI\**" />
+    <EmbeddedResource Remove="_Modules\GDIPlus\Structs\Large\**" />
     <EmbeddedResource Remove="_Modules\IMM32\**" />
+    <EmbeddedResource Remove="_Modules\MSimg32\Handles\**" />
+    <EmbeddedResource Remove="_Modules\MSimg32\Structs\Large\**" />
+    <EmbeddedResource Remove="_Modules\SHCore\Structs\**" />
     <EmbeddedResource Remove="_Modules\UXTheme\**" />
     <None Remove="_Modules\DWMAPI\**" />
+    <None Remove="_Modules\GDIPlus\Structs\Large\**" />
     <None Remove="_Modules\IMM32\**" />
+    <None Remove="_Modules\MSimg32\Handles\**" />
+    <None Remove="_Modules\MSimg32\Structs\Large\**" />
+    <None Remove="_Modules\SHCore\Structs\**" />
     <None Remove="_Modules\UXTheme\**" />
   </ItemGroup>
 
@@ -110,6 +122,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="_Modules\GDI32\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\GDI32\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\GDI32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -207,16 +223,6 @@ Compatible with NativeAOT and trimming.</Description>
 
   <ItemGroup>
     <Folder Include="Enums\" />
-    <Folder Include="_Modules\ADVAPI32\Enums\" />
-    <Folder Include="_Modules\ADVAPI32\Structs\" />
-    <Folder Include="_Modules\GDI32\Structs\Large\" />
-    <Folder Include="_Modules\GDIPlus\Structs\Large\" />
-    <Folder Include="_Modules\MSimg32\Handles\" />
-    <Folder Include="_Modules\MSimg32\Structs\Large\" />
-    <Folder Include="_Modules\SHCore\Handles\" />
-    <Folder Include="_Modules\SHCore\Structs\Large\" />
-    <Folder Include="_Modules\SHCore\Structs\Primitives\" />
-    <Folder Include="_Modules\SHCore\Structs\Small\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -276,6 +282,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDI32\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDI32\Structs\Primitives\_Generated.g.cs">
       <DesignTime>True</DesignTime>

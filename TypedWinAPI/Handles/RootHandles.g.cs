@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI;
 
 /// <summary>
@@ -1040,3 +1041,4 @@ public unsafe readonly partial struct FileFindHandle :
 	#endregion
 }
 #nullable disable
+

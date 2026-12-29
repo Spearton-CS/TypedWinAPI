@@ -1,0 +1,360 @@
+<#@ template debug="false" hostspecific="false" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ include file="$(ProjectDir)/Imports/ImportsComplex.tt" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI.GDI32");
+	Generate("GDI32", "gdi32.dll",
+		new Region("Live-Cycle",
+		[
+			new Region("Create", null,
+				new Import("CreateCompatibleDC", "HDC",
+				[
+					new ValueParam("hdc", "HDC", "If null, creates a memory DC compatible with the current screen.")
+				],
+				false),
+
+				new Import("CreateCompatibleBitmap", "HBITMAP",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("cx", "int"),
+					new ValueParam("cy", "int")
+				],
+				false),
+
+				new Import("CreateSolidBrush", "HBRUSH",
+				[
+					new ValueParam("crColor", "COLORREF")
+				],
+				false),
+
+				new Import("CreateHatchBrush", "HBRUSH",
+				[
+					new ValueParam("iHatch", "HatchStyle"),
+					new ValueParam("color", "COLORREF")
+				],
+				false),
+
+				new Import("CreatePen", "HPEN",
+				[
+					new ValueParam("fnPenStyle", "PenStyle"),
+					new ValueParam("nWidth", "int", "0 creates a 1-pixel cosmetic pen regardless of transformations."),
+					new ValueParam("crColor", "COLORREF")
+				],
+				false),
+
+				new Import("CreateFontW", "HFONT",
+				[
+					new ValueParam("nHeight", "int"),
+					new ValueParam("nWidth", "int"),
+					new ValueParam("nEscapement", "int"),
+					new ValueParam("nOrientation", "int"),
+					new ValueParam("fnWeight", "FontWeight"),
+					new ValueParam("fdwItalic", "byte"),
+					new ValueParam("fdwUnderline", "byte"),
+					new ValueParam("fdwStrikeOut", "byte"),
+					new ValueParam("fdwCharSet", "FontCharSet"),
+					new ValueParam("fdwOutputPrecision", "FontOutputPrecision"),
+					new ValueParam("fdwClipPrecision", "FontClipPrecision"),
+					new ValueParam("fdwQuality", "FontQuality"),
+					new ValueParam("fdwPitchAndFamily", "FontPitchAndFamily"),
+					new StringParam("lpszFace", false, Access.OptIn, "Null-terminated. Max 32 chars including null terminator.")
+				],
+				false)
+			),
+
+			new Region("Delete", null,
+				new Import("DeleteObject", "BOOL",
+				[
+					new ValueParam("ho", "HGDIOBJ")
+				],
+				false,
+				"Fails if the object is currently selected into a DC."),
+
+				new Import("DeleteDC", "BOOL",
+				[
+					new ValueParam("hdc", "HDC")
+				],
+				false,
+				"Do not use for DCs obtained via GetDC; use ReleaseDC instead.")
+			),
+
+			new Region("Object select & get stock", null,
+				new Import("SelectObject", "HGDIOBJ",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("h", "HGDIOBJ")
+				],
+				false,
+				"Returns the previously selected object, or HGDI_ERROR (-1) on failure."),
+
+				new Import("GetStockObject", "HGDIOBJ",
+				[
+					new ValueParam("i", "StockObjects")
+				],
+				false,
+				"Stock objects do not need to be deleted with DeleteObject.")
+			),
+
+			new Region("Save and restore DC", null,
+				new Import("SaveDC", "int",
+				[
+					new ValueParam("hdc", "HDC")
+				],
+				false,
+				"Returns saved state ID (positive), or 0 on failure."),
+
+				new Import("RestoreDC", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("nSavedDC", "int", "Positive ID from SaveDC, or negative relative offset (-1 restores the most recent state).")
+				],
+				false)
+			)
+		]
+		),
+
+		new Region("Clipping and Regions", null,
+			new Import("CreateRectRgn", "HRGN",
+			[
+				new ValueParam("x1", "int"),
+				new ValueParam("y1", "int"),
+				new ValueParam("x2", "int"),
+				new ValueParam("y2", "int")
+			],
+			false),
+
+			new Import("SelectClipRgn", "RegionType",
+			[
+				new ValueParam("hdc", "HDC"),
+				new ValueParam("hrgn", "HRGN", "If null, removes the current clipping region.")
+			],
+			false),
+
+			new Import("CombineRgn", "RegionType",
+			[
+				new ValueParam("hrgnDest", "HRGN"),
+				new ValueParam("hrgnSrc1", "HRGN"),
+				new ValueParam("hrgnSrc2", "HRGN", "Ignored when iMode is RGN_COPY."),
+				new ValueParam("iMode", "CombineRgnStyles")
+			],
+			false)
+		),
+
+		new Region("Draw",
+		[
+			new Region("Settings", null,
+				new Import("SetBkMode", "BackgroundMode",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("mode", "BackgroundMode")
+				],
+				false),
+
+				new Import("SetBkColor", "COLORREF",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("color", "COLORREF")
+				],
+				false,
+				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),
+
+				new Import("SetDCBrushColor", "COLORREF",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("color", "COLORREF")
+				],
+				false,
+				"Requires DC_BRUSH to be selected. Returns CLR_INVALID on failure."),
+
+				new Import("SetDCPenColor", "COLORREF",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("color", "COLORREF")
+				],
+				false,
+				"Requires DC_PEN to be selected. Returns CLR_INVALID on failure."),
+
+				new Import("MoveToEx", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new PtrParam("lpPoint", "POINT", Access.OptOut, "Receives the previous current position.")
+				],
+				false)
+			),
+
+			new Region("Primitives", null,
+				new Import("LineTo", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int")
+				],
+				false),
+
+				new Import("Rectangle", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("left", "int"),
+					new ValueParam("top", "int"),
+					new ValueParam("right", "int"),
+					new ValueParam("bottom", "int")
+				],
+				false),
+
+				new Import("Ellipse", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("left", "int"),
+					new ValueParam("top", "int"),
+					new ValueParam("right", "int"),
+					new ValueParam("bottom", "int")
+				],
+				false),
+
+				new Import("RoundRect", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("left", "int"),
+					new ValueParam("top", "int"),
+					new ValueParam("right", "int"),
+					new ValueParam("bottom", "int"),
+					new ValueParam("width", "int"),
+					new ValueParam("height", "int")
+				],
+				false),
+
+				new Import("Polygon", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ArrayParam("apt", "POINT", Access.In),
+					new ValueParam("cpt", "int", "Must be >= 2.")
+				],
+				false),
+
+				new Import("Polyline", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ArrayParam("apt", "POINT", Access.In),
+					new ValueParam("cpt", "int", "Must be >= 2.")
+				],
+				false)
+			),
+
+			new Region("Text", null,
+				new Import("SetTextColor", "COLORREF",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("crColor", "COLORREF")
+				],
+				false,
+				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),
+
+				new Import("TextOutW", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new StringParam("lpString", false, Access.In, "Does not need to be null-terminated; length is specified by len."),
+					new ValueParam("len", "int")
+				],
+				false),
+
+				new Import("GetTextExtentPoint32W", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new StringParam("lpString", false, Access.In, "Does not need to be null-terminated; length is specified by len."),
+					new ValueParam("len", "int"),
+					new PtrParam("lpSize", "SIZE", Access.Out)
+				],
+				false),
+
+				new Import("ExtTextOutW", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new ValueParam("options", "ExtTextOutOptions"),
+					new PtrParam("lprect", "RECT", Access.OptIn),
+					new StringParam("lpString", false, Access.OptIn, "Does not need to be null-terminated; length is specified by c."),
+					new ValueParam("c", "uint"),
+					new ArrayParam("lpDx", "int", Access.OptIn, "Optional intercharacter spacing array.")
+				],
+				false),
+
+				new Import("SetTextAlign", "uint",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("align", "TextAlignFlags")
+				],
+				false,
+				"Returns previous alignment flags, or GDI_ERROR (0xFFFFFFFF) on failure.")
+			),
+
+			new Region("Images", null,
+				new Import("BitBlt", "BOOL",
+				[
+					new ValueParam("hdcDest", "HDC"),
+					new ValueParam("xDest", "int"),
+					new ValueParam("yDest", "int"),
+					new ValueParam("w", "int"),
+					new ValueParam("h", "int"),
+					new ValueParam("hdcSource", "HDC"),
+					new ValueParam("xSrc", "int"),
+					new ValueParam("ySrc", "int"),
+					new ValueParam("rop", "TernaryRasterOperations")
+				],
+				true),
+
+				new Import("PatBlt", "BOOL",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new ValueParam("w", "int"),
+					new ValueParam("h", "int"),
+					new ValueParam("rop", "TernaryRasterOperations")
+				],
+				false),
+
+				new Import("CreateDIBSection", "HBITMAP",
+				[
+					new ValueParam("hdc", "HDC", "Used only when iUsage is DIB_PAL_COLORS."),
+					new PtrParam("pbmi", "BITMAPINFOHEADER", Access.In),
+					new ValueParam("iUsage", "DibIUsage"),
+					new PtrParam("ppvBits", "byte*", Access.OptOut, "Receives pointer to the DIB bit values."),
+					new ValueParam("hSection", "HANDLE", "Optional file-mapping object handle."),
+					new ValueParam("dwOffset", "uint", "Ignored if hSection is null. Must be a multiple of sizeof(uint).")
+				],
+				true),
+
+				new Import("StretchBlt", "BOOL",
+				[
+					new ValueParam("hdcDest", "HDC"),
+					new ValueParam("xDest", "int"),
+					new ValueParam("yDest", "int"),
+					new ValueParam("wDest", "int"),
+					new ValueParam("hDest", "int"),
+					new ValueParam("hdcSrc", "HDC"),
+					new ValueParam("xSrc", "int"),
+					new ValueParam("ySrc", "int"),
+					new ValueParam("wSrc", "int"),
+					new ValueParam("hSrc", "int"),
+					new ValueParam("rop", "TernaryRasterOperations")
+				],
+				false),
+
+				new Import("SetStretchBltMode", "int",
+				[
+					new ValueParam("hdc", "HDC"),
+					new ValueParam("mode", "StretchBltMode")
+				],
+				false,
+				"Returns previous mode, or 0 / ERROR_INVALID_PARAMETER on failure.")
+			)
+		]
+		)
+	);
+	AfterGenerate();
+#>

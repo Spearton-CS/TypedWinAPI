@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Numerics;
 
+
 namespace TypedWinAPI.User32;
 
 /// <summary>
@@ -1298,3 +1299,4 @@ public unsafe readonly partial struct HMONITOR :
 	#endregion
 }
 #nullable disable
+

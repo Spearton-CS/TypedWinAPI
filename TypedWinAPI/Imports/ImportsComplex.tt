@@ -1,9 +1,4 @@
-﻿<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
-<#@ assembly name="System.Core" #>
-<#@ import namespace="System.Linq" #>
-<#@ import namespace="System.Text" #>
-<#@ import namespace="System.Collections.Generic" #>
-<#@ include file="$(ProjectDir)/Common.tt" #>
+﻿<#@ include file="$(ProjectDir)/Common.tt" #>
 <#+
 public void Generate(string className, string libName, params Region[] regions)
 {
@@ -280,7 +275,7 @@ private string BuildSummary(Import import, ValueParam[]? rawParams)
 	sb.AppendLine("\t\t/// </summary>");
 	if (rawParams is not null) for (int i = 0; i < rawParams.Length; i++)
 	{
-		sb.Append("\t\t/// <param name=\""); sb.Append(rawParams[i].Name); sb.Append("\">"); import.Params[i].BuildComment(sb); sb.AppendLine("</param>");
+		sb.Append("\t\t/// <param name=\""); sb.Append(rawParams[i].Name); sb.Append("\">"); import.Params![i].BuildComment(sb); sb.AppendLine("</param>");
 	}
 
 	return sb.ToString();
@@ -401,7 +396,9 @@ private void ToRaw(List<RawParam> output, PtrParam pParam, string? convCode)
 
 		string?
 			prepareLine = (pParam.Access.HasFlag(Access.Out) && !pParam.Access.HasFlag(Access.In))
-				? $"Unsafe.SkipInit(out {pParam.Name});"
+				? (pParam.Type.EndsWith("*") || pParam.Type.StartsWith("delegate*"))
+					? $"{pParam.Name} = null; //Instead of Unsafe.SkipInit(out {pParam.Name}) cause generic can't be pointer type."
+					: $"Unsafe.SkipInit(out {pParam.Name});"
 				: null;
 
 		if (pParam.Access.HasFlag(Access.In))
@@ -434,7 +431,7 @@ private void ToRaw(List<RawParam> output, ArrayParam aParam, string? convCode, s
 		null,
 		comment));
 
-	if (aParam.Type != "void")
+	if (CanBeGenericArg(aParam.Type))
 	{
 		string
 			escapesMod = aParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
@@ -478,6 +475,9 @@ private void ToRaw(List<RawParam> output, StringParam sParam, string? convCode, 
 		$"fixed ({charType}* {fixedName} = {fixedArg})",
 		comment));
 }
+
+private bool CanBeGenericArg(string type)
+	=> type != "void" && !type.EndsWith("*") && !type.StartsWith("delegate*");
 
 #endregion
 

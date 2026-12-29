@@ -53,7 +53,7 @@ unsafe partial struct GraphicsHandle : IDisposable
         => GDI32.MoveToEx(this, x, y, out lpPoint);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL MoveToEx(int x, int y) => GDI32.MoveToEx(this, x, y);
+    public readonly BOOL MoveToEx(int x, int y) => GDI32.MoveToEx(this, x, y, null);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly COLORREF SetTextColor(COLORREF crColor)
