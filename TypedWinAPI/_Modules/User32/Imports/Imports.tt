@@ -1,0 +1,500 @@
+<#@ template debug="false" hostspecific="true" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="$(ProjectDir)/Imports/ImportsComplex.tt" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI.User32",
+	"TypedWinAPI.GDI32",
+	"TypedWinAPI.Kernel32");
+
+	Generate("User32", "user32.dll",
+		new Region("System & environment",
+		[
+			new Region("System metrics", null,
+				new Import("GetSystemMetrics", "int",
+				[
+					new ValueParam("index", "SystemMetricIndex")
+				],
+				true),
+
+				new Import("GetSystemMetricsForDpi", "int",
+				[
+					new ValueParam("index", "SystemMetricIndex"),
+					new ValueParam("dpi", "uint")
+				],
+				true)
+			),
+
+			new Region("DPI (Windows 10 and 11 only)", null,
+				new Import("GetDpiForWindow", "uint",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				true),
+
+				new Import("SetProcessDpiAwarenessContext", "BOOL",
+				[
+					new ValueParam("value", "DPI_AWARENESS_CONTEXT")
+				],
+				true)
+			)
+		]
+		),
+
+		new Region("Windowing",
+		[
+			new Region("Device Context (DC)", null,
+				new Import("GetDC", "HDC",
+				[
+					new ValueParam("hwnd", "HWND", "If null, retrieves the DC for the entire screen.")
+				],
+				false),
+
+				new Import("GetWindowDC", "HDC",
+				[
+					new ValueParam("hwnd", "HWND", "If null, retrieves the DC for the entire screen.")
+				],
+				false),
+
+				new Import("ReleaseDC", "int",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("dcHandle", "HDC")
+				],
+				false,
+				"Returns 1 if released, 0 otherwise.")
+			),
+
+			new Region("Registration and unregistration", null,
+				new Import("RegisterClassExW", "ATOM",
+				[
+					new PtrParam("classEx", "WNDCLASSEXW", Access.In, "cbSize must be set to sizeof(WNDCLASSEXW).")
+				],
+				true)
+			),
+
+			new Region("Creation", null,
+				new Import("CreateWindowExW", "HWND",
+				[
+					new ValueParam("exStyle", "WindowExStyles"),
+					new StringParam("className", false, Access.OptIn, "Null-terminated, or an ATOM in the low-order word."),
+					new StringParam("windowName", false, Access.OptIn, "Null-terminated."),
+					new ValueParam("style", "WindowStyles"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new ValueParam("width", "int"),
+					new ValueParam("height", "int"),
+					new ValueParam("parentHWND", "HWND"),
+					new ValueParam("menuHandle", "HMENU"),
+					new ValueParam("instanceHandle", "HINSTANCE"),
+					new PtrParam("param", "void", Access.OptInEscapes, "Passed to WM_CREATE via CREATESTRUCT.lpCreateParams.")
+				],
+				true)
+			),
+
+			new Region("Destroying", null,
+				new Import("DestroyWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				true)
+			),
+
+			new Region("WndProc", null,
+				new Import("DefWindowProcW", "LRESULT",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("wParam", "WPARAM"),
+					new ValueParam("lParam", "LPARAM")
+				],
+				true),
+
+				new Import("PostQuitMessage", "void",
+				[
+					new ValueParam("exitCode", "int")
+				],
+				false),
+
+				new Import("GetMessageW", "BOOL",
+				[
+					new PtrParam("msg", "MSG", Access.Out),
+					new ValueParam("hwnd", "HWND", "If null, retrieves messages for any window on the current thread."),
+					new ValueParam("msgFilterMin", "uint", "0 with msgFilterMax = 0 disables filtering."),
+					new ValueParam("msgFilterMax", "uint")
+				],
+				true,
+				"Returns 0 on WM_QUIT, -1 on error, positive otherwise."),
+
+				new Import("TranslateMessage", "BOOL",
+				[
+					new PtrParam("msg", "MSG", Access.In)
+				],
+				false),
+
+				new Import("DispatchMessageW", "LRESULT",
+				[
+					new PtrParam("msg", "MSG", Access.In)
+				],
+				true),
+
+				new Import("PostMessageW", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("wParam", "WPARAM"),
+					new ValueParam("lParam", "LPARAM")
+				],
+				true),
+
+				new Import("PeekMessageW", "BOOL",
+				[
+					new PtrParam("msg", "MSG", Access.Out),
+					new ValueParam("hwnd", "HWND", "If null, retrieves messages for any window on the current thread."),
+					new ValueParam("msgFilterMin", "uint", "0 with msgFilterMax = 0 disables filtering."),
+					new ValueParam("msgFilterMax", "uint"),
+					new ValueParam("removeMsg", "PeekMessageRemoveFlags")
+				],
+				false),
+
+				new Import("SendMessageW", "LRESULT",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("wParam", "WPARAM"),
+					new ValueParam("lParam", "LPARAM")
+				],
+				true),
+
+				new Import("GetWindowLongPtrW", "void*",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("index", "WindowLongIndex")
+				],
+				true,
+				"Return value of 0 is ambiguous; check GetLastError() to distinguish failure."),
+
+				new Import("SetWindowLongPtrW", "void*",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("index", "WindowLongIndex"),
+					new VariableParam<ValueParam>(
+						new ValueParam("newLong", "long"),
+						"(long){variant}",
+						new ValueParam("newLong", "void*")
+					)
+				],
+				true,
+				"Return value of 0 is ambiguous; check GetLastError() to distinguish failure.")
+			),
+
+			new Region("Window size & position", null,
+				new Import("ShowWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("cmdShow", "ShowWindowCommand")
+				],
+				false),
+
+				new Import("IsWindowVisible", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				false),
+
+				new Import("MoveWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new ValueParam("width", "int"),
+					new ValueParam("height", "int"),
+					new ValueParam("repaintFlag", "BOOL")
+				],
+				true),
+
+				new Import("SetWindowPos", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("insertAfterHWND", "HWND"),
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int"),
+					new ValueParam("xCount", "int"),
+					new ValueParam("yCount", "int"),
+					new ValueParam("flags", "SetWindowPosFlags")
+				],
+				true),
+
+				new Import("GetWindowRect", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("rect", "RECT", Access.Out)
+				],
+				true),
+
+				new Import("GetClientRect", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("rect", "RECT", Access.Out)
+				],
+				true),
+
+				new Import("AdjustWindowRectEx", "BOOL",
+				[
+					new PtrParam("rect", "RECT", Access.InOut),
+					new ValueParam("style", "WindowStyles"),
+					new ValueParam("menuFlag", "BOOL"),
+					new ValueParam("exStyle", "WindowExStyles")
+				],
+				true)
+			),
+
+			new Region("Coordinates & Mapping", null,
+				new Import("ClientToScreen", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("point", "POINT", Access.InOut)
+				],
+				false),
+
+				new Import("ScreenToClient", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("point", "POINT", Access.InOut)
+				],
+				false)
+			),
+
+			new Region("Non-Client area", null,
+				new Import("SetWindowTextW", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new StringParam("text", false, Access.OptIn, "Null-terminated.")
+				],
+				true),
+
+				new Import("GetWindowTextW", "int",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new StringParam("text", false, Access.Out, "Receives null-terminated text."),
+					new ValueParam("maxCount", "int", "Max characters to copy, including null terminator.")
+				],
+				true),
+
+				new Import("GetWindowTextLengthW", "int",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				true)
+			),
+
+			new Region("Z-Order", null,
+				new Import("SetFocus", "HWND",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				true),
+
+				new Import("GetFocus", "HWND", null, false),
+
+				new Import("SetForegroundWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				false),
+
+				new Import("GetForegroundWindow", "HWND", null, false),
+
+				new Import("EnumChildWindows", "BOOL",
+				[
+					new ValueParam("parentHWND", "HWND", "If null, enumerates all top-level windows."),
+					new ValueParam("enumFuncPointer", "delegate* unmanaged[Fastcall]<HWND, LPARAM, BOOL>"),
+					new ValueParam("lParam", "LPARAM")
+				],
+				false),
+
+				new Import("FindWindowExW", "HWND",
+				[
+					new ValueParam("parentHWND", "HWND"),
+					new ValueParam("childAfterHWND", "HWND"),
+					new StringParam("className", false, Access.OptIn, "Null-terminated, or an ATOM in the low-order word."),
+					new StringParam("windowText", false, Access.OptIn, "Null-terminated.")
+				],
+				true),
+
+				new Import("GetWindow", "HWND",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("cmd", "GetWindowCommand")
+				],
+				true)
+			),
+
+			new Region("Parenting", null,
+				new Import("GetParent", "HWND",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				true),
+
+				new Import("SetParent", "HWND",
+				[
+					new ValueParam("childHWND", "HWND"),
+					new ValueParam("newParentHWND", "HWND")
+				],
+				true)
+			),
+
+			new Region("Painting", null,
+				new Import("InvalidateRect", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND", "If null, invalidates and redraws all windows."),
+					new PtrParam("rect", "RECT", Access.OptIn, "If null, invalidates the entire client area."),
+					new ValueParam("eraseFlag", "BOOL")
+				],
+				false),
+
+				new Import("UpdateWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				false),
+
+				new Import("BeginPaint", "HDC",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("paint", "PAINTSTRUCT", Access.Out)
+				],
+				false),
+
+				new Import("EndPaint", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new PtrParam("paint", "PAINTSTRUCT", Access.In)
+				],
+				false),
+
+				new Import("FillRect", "int",
+				[
+					new ValueParam("dcHandle", "HDC"),
+					new PtrParam("rect", "RECT", Access.In),
+					new ValueParam("brushHandle", "HBRUSH")
+				],
+				false)
+			),
+
+			new Region("Input", null,
+				new Import("TrackMouseEvent", "BOOL",
+				[
+					new PtrParam("eventTrack", "TRACKMOUSEEVENT", Access.InOut, "cbSize must be set to sizeof(TRACKMOUSEEVENT).")
+				],
+				true),
+
+				new Import("SetCapture", "HWND",
+				[
+					new ValueParam("hwnd", "HWND")
+				],
+				false),
+
+				new Import("ReleaseCapture", "BOOL", null, true),
+
+				new Import("GetAsyncKeyState", "KeyState",
+				[
+					new ValueParam("vKey", "VirtualKey")
+				],
+				false),
+
+				new Import("GetKeyState", "KeyState",
+				[
+					new ValueParam("vKey", "VirtualKey")
+				],
+				false),
+
+				new Import("GetCursorPos", "BOOL",
+				[
+					new PtrParam("point", "POINT", Access.Out)
+				],
+				true),
+
+				new Import("SetCursorPos", "BOOL",
+				[
+					new ValueParam("x", "int"),
+					new ValueParam("y", "int")
+				],
+				true),
+
+				new Import("SetCursor", "HCURSOR",
+				[
+					new ValueParam("cursorHandle", "HCURSOR", "If null, removes the cursor from the screen.")
+				],
+				false)
+			),
+
+			new Region("Layered windows", null,
+				new Import("SetLayeredWindowAttributes", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("keyColor", "COLORREF"),
+					new ValueParam("alphaFlag", "BOOLEAN"),
+					new ValueParam("flags", "LayeredWindowFlags")
+				],
+				true),
+
+				new Import("UpdateLayeredWindow", "BOOL",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new ValueParam("dstDCHandle", "HDC"),
+					new PtrParam("destPoint", "POINT", Access.OptIn),
+					new PtrParam("size", "SIZE", Access.OptIn),
+					new ValueParam("srcDCHandle", "HDC"),
+					new PtrParam("srcPoint", "POINT", Access.OptIn),
+					new ValueParam("keyColor", "COLORREF"),
+					new PtrParam("blend", "MSimg32.BLENDFUNCTION", Access.OptIn),
+					new ValueParam("flags", "UpdateLayeredWindowFlags")
+				],
+				true)
+			),
+
+			new Region("MessageBox", null,
+				new Import("MessageBoxW", "MessageBoxResult",
+				[
+					new ValueParam("hwnd", "HWND"),
+					new StringParam("text", false, Access.OptIn, "Null-terminated."),
+					new StringParam("caption", false, Access.OptIn, "Null-terminated. If null, defaults to 'Error'."),
+					new ValueParam("type", "MessageBoxStyle")
+				],
+				true),
+
+				new Import("MessageBoxIndirectW", "MessageBoxResult",
+				[
+					new PtrParam("mbp", "MSGBOXPARAMSW", Access.In, "cbSize must be set to sizeof(MSGBOXPARAMSW).")
+				],
+				true)
+			),
+
+			new Region("Cursor", null,
+				new Import("LoadCursorW", "HCURSOR",
+				[
+					new ValueParam("instanceHandle", "HINSTANCE", "If null, loads a predefined system cursor."),
+					new StringParam("cursorName", false, Access.In, "Null-terminated, or resource ID in low-order word.")
+				],
+				true)
+			),
+
+			new Region("Icons", null,
+				new Import("LoadIconW", "HICON",
+				[
+					new ValueParam("instanceHandle", "HINSTANCE", "If null, loads a predefined system icon."),
+					new StringParam("iconName", false, Access.In, "Null-terminated, or resource ID in low-order word.")
+				],
+				true)
+			)
+		]
+		)
+	);
+
+	AfterGenerate();
+#>

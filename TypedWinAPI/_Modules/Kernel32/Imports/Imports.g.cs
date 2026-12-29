@@ -79,6 +79,7 @@ public static unsafe partial class Kernel32
 				OVERLAPPED* lpOverlapped
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
@@ -974,6 +975,7 @@ public static unsafe partial class Kernel32
 				char* lpModuleName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// Does not increment the module reference count.
@@ -1027,6 +1029,7 @@ public static unsafe partial class Kernel32
 				char* lpLibFileName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[LoadLibraryW]]> from <![CDATA[kernel32.dll]]>
@@ -1084,6 +1087,7 @@ public static unsafe partial class Kernel32
 				byte* lpProcName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetProcAddress]]> from <![CDATA[kernel32.dll]]>
@@ -1205,6 +1209,7 @@ public static unsafe partial class Kernel32
 				FileHandle hTemplateFile
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
@@ -1343,6 +1348,7 @@ public static unsafe partial class Kernel32
 				char* lpFileName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[DeleteFileW]]> from <![CDATA[kernel32.dll]]>
@@ -1400,6 +1406,7 @@ public static unsafe partial class Kernel32
 				SECURITY_ATTRIBUTES* lpSecurityAttributes
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
@@ -1493,6 +1500,7 @@ public static unsafe partial class Kernel32
 				char* lpPathName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[RemoveDirectoryW]]> from <![CDATA[kernel32.dll]]>
@@ -1562,6 +1570,7 @@ public static unsafe partial class Kernel32
 				SeekOrigin dwMoveMethod
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[SetFilePointerEx]]> from <![CDATA[kernel32.dll]]>
@@ -1630,6 +1639,7 @@ public static unsafe partial class Kernel32
 				long* lpFileSize
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetFileSizeEx]]> from <![CDATA[kernel32.dll]]>
@@ -1692,6 +1702,7 @@ public static unsafe partial class Kernel32
 				BY_HANDLE_FILE_INFORMATION* lpFileInformation
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetFileInformationByHandle]]> from <![CDATA[kernel32.dll]]>
@@ -1750,6 +1761,7 @@ public static unsafe partial class Kernel32
 				char* lpFileName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
@@ -1807,6 +1819,7 @@ public static unsafe partial class Kernel32
 				FileAttributes dwFileAttributes
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[SetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
@@ -1871,6 +1884,7 @@ public static unsafe partial class Kernel32
 				WIN32_FIND_DATAW* lpFindFileData
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
@@ -1972,6 +1986,7 @@ public static unsafe partial class Kernel32
 				WIN32_FIND_DATAW* lpFindFileData
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[FindNextFileW]]> from <![CDATA[kernel32.dll]]>
@@ -2085,6 +2100,7 @@ public static unsafe partial class Kernel32
 				OVERLAPPED* lpOverlapped
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
@@ -2225,6 +2241,7 @@ public static unsafe partial class Kernel32
 				OVERLAPPED* lpOverlapped
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
@@ -2494,6 +2511,7 @@ public static unsafe partial class Kernel32
 				MemoryProtection* lpflOldProtect
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[VirtualProtect]]> from <![CDATA[kernel32.dll]]>
@@ -2566,6 +2584,7 @@ public static unsafe partial class Kernel32
 				ulong dwLength
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[VirtualQuery]]> from <![CDATA[kernel32.dll]]>
@@ -2770,6 +2789,7 @@ public static unsafe partial class Kernel32
 				PROCESS_INFORMATION* lpProcessInformation
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
@@ -8660,6 +8680,7 @@ public static unsafe partial class Kernel32
 				uint* lpExitCode
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetExitCodeProcess]]> from <![CDATA[kernel32.dll]]>
@@ -8742,6 +8763,7 @@ public static unsafe partial class Kernel32
 				uint* lpThreadId
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
@@ -8905,6 +8927,7 @@ public static unsafe partial class Kernel32
 				uint* lpExitCode
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[GetExitCodeThread]]> from <![CDATA[kernel32.dll]]>
@@ -9135,6 +9158,7 @@ public static unsafe partial class Kernel32
 				uint dwMilliseconds
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjects]]> from <![CDATA[kernel32.dll]]>
@@ -9213,6 +9237,7 @@ public static unsafe partial class Kernel32
 				BOOL bAlertable
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjectsEx]]> from <![CDATA[kernel32.dll]]>
@@ -9341,6 +9366,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateEventW]]> from <![CDATA[kernel32.dll]]>
@@ -9460,6 +9486,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[OpenEventW]]> from <![CDATA[kernel32.dll]]>
@@ -9636,6 +9663,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateMutexW]]> from <![CDATA[kernel32.dll]]>
@@ -9746,6 +9774,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[OpenMutexW]]> from <![CDATA[kernel32.dll]]>
@@ -9856,6 +9885,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
@@ -9975,6 +10005,7 @@ public static unsafe partial class Kernel32
 				char* lpName
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[OpenSemaphoreW]]> from <![CDATA[kernel32.dll]]>
@@ -10042,6 +10073,7 @@ public static unsafe partial class Kernel32
 				int* lpPreviousCount
 			);
 		}
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[ReleaseSemaphore]]> from <![CDATA[kernel32.dll]]>
@@ -10086,6 +10118,7 @@ public static unsafe partial class Kernel32
 		public static extern void InitializeCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[InitializeCriticalSection]]> from <![CDATA[kernel32.dll]]>
@@ -10120,6 +10153,7 @@ public static unsafe partial class Kernel32
 		public static extern void EnterCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[EnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
@@ -10152,6 +10186,7 @@ public static unsafe partial class Kernel32
 		public static extern BOOL TryEnterCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[TryEnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
@@ -10184,6 +10219,7 @@ public static unsafe partial class Kernel32
 		public static extern void LeaveCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[LeaveCriticalSection]]> from <![CDATA[kernel32.dll]]>
@@ -10216,6 +10252,7 @@ public static unsafe partial class Kernel32
 		public static extern void DeleteCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
+
 		#region [Variants]
 		/// <summary>
 		/// <![CDATA[DeleteCriticalSection]]> from <![CDATA[kernel32.dll]]>

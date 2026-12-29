@@ -163,6 +163,7 @@ private void GenerateVariants(Import import)
 	int[] idx = new int[count];
 	RawParam[] selectedVariants = new RawParam[count];
 #>
+
 		#region [Variants]
 <#+
 	while (true)

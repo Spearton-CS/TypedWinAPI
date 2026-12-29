@@ -1,14 +1,14 @@
-# Strong typed WinAPI imports without hidden allocations
+# Strongly Typed WinAPI Imports Without Hidden Allocations
 
 ## Why TypedWinAPI? (vs CsWin32 or custom P/Invoke)
 
 Microsoft's `CsWin32` is a powerful tool, but it tries to be everything for everyone, generating bloated, platform-agnostic code with hidden overhead. `TypedWinAPI` takes a radically different approach:
 
-* **Zero-Cost & Blittable:** No hidden allocations, no COM-wrappers overhead, and no boxing. Everything is built on `ref`, `in`, `out`, `fixed` blocks and explicit-layouted structs.
-* **Strict Type Safety:** No blind `IntPtr`, `void*` or unified `HANDLE` dumps. Handles are strongly typed (e.g., `ProcessHandle`, `HWND`, `HDC` or just `HANDLE`) and strictly localized to the namespace where they are created.
-* **x64 / ARM64 Only:** Legacy 32-bit bloat is stripped out. It enforces strict 64-bit ABI layouts (using `ulong`/`long` instead of platform-dependent `nuint`/`nint` where appropriate) to ensure memory alignment is flawless.
-* **1-to-1 Native Naming:** No guessing or translating C# abstractions back to C headers. Structs, enums, and functions match the original WinAPI documentation verbatim.
-* **Non-Nullable Guarantees:** If a WinAPI parameter cannot be `null`, it is exposed as a strict `in`/`ref`/`out` argument, saving you from accidental `AccessViolationException` crashes at compile time.
+- **Zero-Cost & Blittable:** No hidden allocations, no runtime marshalling (`DisableRuntimeMarshalling`), no COM-wrapper overhead, and no boxing. Everything is built on `scoped` `in`/`ref`/`out`, `Span<T>`/`ReadOnlySpan<T>`, `fixed` blocks, explicit-layout structs, and NativeAOT-friendly P/Invoke.
+- **Strict Type Safety:** No blind `IntPtr`, `void*`, or unified `HANDLE` dumps. Handles are strongly typed (e.g., `ProcessHandle`, `WindowHandle`, `DeviceContextHandle`) and strictly localized to the namespace where they are created.
+- **x64 / ARM64 Only (.NET 10+):** Legacy 32-bit bloat is stripped out. It enforces strict 64-bit ABI layouts (using `ulong`/`long` instead of platform-dependent `nuint`/`nint` where appropriate) to ensure flawless memory alignment.
+- **Native Exports, Idiomatic .NET Types:** Imported function names match the real Windows C exports 1-to-1 (e.g., `CreateWindowExW`, `DeviceIoControl`), so you always know the exact WinAPI entry point. Everything else — **handles, structs, enums, namespaces, fields, and parameters** — uses clean, unabbreviated, logical .NET-style naming (`PascalCase` for types, namespaces, enums, and fields; `camelCase` for parameters) with no Hungarian notation. Original WinAPI names are preserved in XML documentation for effortless MSDN cross-referencing.
+- **Ergonomic Overloads & Compile-Time Safety:** T4-generated Cartesian overloads let you pass raw pointers when needed or safe `scoped in`/`ref`/`out` and `Span<T>`/`ReadOnlySpan<T>` arguments with zero overhead. Lifetime-escaping parameters (such as `OVERLAPPED` or `CRITICAL_SECTION`) are explicitly marked without `scoped` and documented accordingly.
 
 ## Architecture & Module Map (Active)
 
