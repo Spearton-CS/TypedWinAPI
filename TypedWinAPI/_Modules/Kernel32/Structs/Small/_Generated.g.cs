@@ -721,9 +721,9 @@ long PartitionLength,
 uint HiddenSectors,
 uint PartitionNumber,
 PartitionType PartitionType,
-BOOLEAN BootIndicator,
-BOOLEAN RecognizedPartition,
-BOOLEAN RewritePartition
+Bool8 BootIndicator,
+Bool8 RecognizedPartition,
+Bool8 RewritePartition
 	)
 	{
 		this.StartingOffset = StartingOffset;
@@ -758,11 +758,11 @@ BOOLEAN RewritePartition
 
 	[FieldOffset(24)] public PartitionType PartitionType;
 
-	[FieldOffset(25)] public BOOLEAN BootIndicator;
+	[FieldOffset(25)] public Bool8 BootIndicator;
 
-	[FieldOffset(26)] public BOOLEAN RecognizedPartition;
+	[FieldOffset(26)] public Bool8 RecognizedPartition;
 
-	[FieldOffset(27)] public BOOLEAN RewritePartition;
+	[FieldOffset(27)] public Bool8 RewritePartition;
 
 	#endregion
 
@@ -1140,7 +1140,7 @@ public unsafe partial struct SECURITY_ATTRIBUTES :
 	public SECURITY_ATTRIBUTES(
 uint nLength,
 void* lpSecurityDescriptor,
-BOOL bInheritHandle
+Bool32 bInheritHandle
 	)
 	{
 		this.nLength = nLength;
@@ -1159,7 +1159,7 @@ BOOL bInheritHandle
 
 	[FieldOffset(8)] public void* lpSecurityDescriptor;
 
-	[FieldOffset(16)] public BOOL bInheritHandle;
+	[FieldOffset(16)] public Bool32 bInheritHandle;
 
 	#endregion
 
@@ -1226,9 +1226,9 @@ public unsafe partial struct BY_HANDLE_FILE_INFORMATION :
 
 	public BY_HANDLE_FILE_INFORMATION(
 FileAttributes dwFileAttributes,
-FILETIME ftCreationTime,
-FILETIME ftLastAccessTime,
-FILETIME ftLastWriteTime,
+FileTime ftCreationTime,
+FileTime ftLastAccessTime,
+FileTime ftLastWriteTime,
 uint dwVolumeSerialNumber,
 uint nFileSizeHigh,
 uint nFileSizeLow,
@@ -1265,11 +1265,11 @@ uint nFileIndexLow
 
 	[FieldOffset(0)] public FileAttributes dwFileAttributes;
 
-	[FieldOffset(8)] public FILETIME ftCreationTime;
+	[FieldOffset(8)] public FileTime ftCreationTime;
 
-	[FieldOffset(16)] public FILETIME ftLastAccessTime;
+	[FieldOffset(16)] public FileTime ftLastAccessTime;
 
-	[FieldOffset(24)] public FILETIME ftLastWriteTime;
+	[FieldOffset(24)] public FileTime ftLastWriteTime;
 
 	[FieldOffset(32)] public uint dwVolumeSerialNumber;
 

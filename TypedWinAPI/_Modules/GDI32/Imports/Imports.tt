@@ -23,14 +23,14 @@
 
 				new Import("CreateSolidBrush", "BrushHandle",
 				[
-					new ValueParam("crColor", "COLORREF")
+					new ValueParam("crColor", "ColorRGBX")
 				],
 				false),
 
 				new Import("CreateHatchBrush", "BrushHandle",
 				[
 					new ValueParam("iHatch", "HatchStyle"),
-					new ValueParam("color", "COLORREF")
+					new ValueParam("color", "ColorRGBX")
 				],
 				false),
 
@@ -38,7 +38,7 @@
 				[
 					new ValueParam("fnPenStyle", "PenStyle"),
 					new ValueParam("nWidth", "int", "0 creates a 1-pixel cosmetic pen regardless of transformations."),
-					new ValueParam("crColor", "COLORREF")
+					new ValueParam("crColor", "ColorRGBX")
 				],
 				false),
 
@@ -63,14 +63,14 @@
 			),
 
 			new Region("Delete", null,
-				new Import("DeleteObject", "BOOL",
+				new Import("DeleteObject", "Bool32",
 				[
 					new ValueParam("ho", "GDIObjectHandle")
 				],
 				false,
 				"Fails if the object is currently selected into a DC."),
 
-				new Import("DeleteDC", "BOOL",
+				new Import("DeleteDC", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle")
 				],
@@ -103,7 +103,7 @@
 				false,
 				"Returns saved state ID (positive), or 0 on failure."),
 
-				new Import("RestoreDC", "BOOL",
+				new Import("RestoreDC", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("nSavedDC", "int", "Positive ID from SaveDC, or negative relative offset (-1 restores the most recent state).")
@@ -150,42 +150,42 @@
 				],
 				false),
 
-				new Import("SetBkColor", "COLORREF",
+				new Import("SetBkColor", "ColorRGBX",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "COLORREF")
+					new ValueParam("color", "ColorRGBX")
 				],
 				false,
 				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),
 
-				new Import("SetDCBrushColor", "COLORREF",
+				new Import("SetDCBrushColor", "ColorRGBX",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "COLORREF")
+					new ValueParam("color", "ColorRGBX")
 				],
 				false,
 				"Requires DC_BRUSH to be selected. Returns CLR_INVALID on failure."),
 
-				new Import("SetDCPenColor", "COLORREF",
+				new Import("SetDCPenColor", "ColorRGBX",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "COLORREF")
+					new ValueParam("color", "ColorRGBX")
 				],
 				false,
 				"Requires DC_PEN to be selected. Returns CLR_INVALID on failure."),
 
-				new Import("MoveToEx", "BOOL",
+				new Import("MoveToEx", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
 					new ValueParam("y", "int"),
-					new PtrParam("lpPoint", "POINT", Access.OptOut, "Receives the previous current position.")
+					new PtrParam("lpPoint", "Point32", Access.OptOut, "Receives the previous current position.")
 				],
 				false)
 			),
 
 			new Region("Primitives", null,
-				new Import("LineTo", "BOOL",
+				new Import("LineTo", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
@@ -193,7 +193,7 @@
 				],
 				false),
 
-				new Import("Rectangle", "BOOL",
+				new Import("Rectangle", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("left", "int"),
@@ -203,7 +203,7 @@
 				],
 				false),
 
-				new Import("Ellipse", "BOOL",
+				new Import("Ellipse", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("left", "int"),
@@ -213,7 +213,7 @@
 				],
 				false),
 
-				new Import("RoundRect", "BOOL",
+				new Import("RoundRect", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("left", "int"),
@@ -225,33 +225,33 @@
 				],
 				false),
 
-				new Import("Polygon", "BOOL",
+				new Import("Polygon", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ArrayParam("apt", "POINT", Access.In),
+					new ArrayParam("apt", "Point32", Access.In),
 					new ValueParam("cpt", "int", "Must be >= 2.")
 				],
 				false),
 
-				new Import("Polyline", "BOOL",
+				new Import("Polyline", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ArrayParam("apt", "POINT", Access.In),
+					new ArrayParam("apt", "Point32", Access.In),
 					new ValueParam("cpt", "int", "Must be >= 2.")
 				],
 				false)
 			),
 
 			new Region("Text", null,
-				new Import("SetTextColor", "COLORREF",
+				new Import("SetTextColor", "ColorRGBX",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("crColor", "COLORREF")
+					new ValueParam("crColor", "ColorRGBX")
 				],
 				false,
 				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),
 
-				new Import("TextOutW", "BOOL",
+				new Import("TextOutW", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
@@ -261,22 +261,22 @@
 				],
 				false),
 
-				new Import("GetTextExtentPoint32W", "BOOL",
+				new Import("GetTextExtentPoint32W", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new StringParam("lpString", false, Access.In, "Does not need to be null-terminated; length is specified by len."),
 					new ValueParam("len", "int"),
-					new PtrParam("lpSize", "SIZE", Access.Out)
+					new PtrParam("lpSize", "Size32", Access.Out)
 				],
 				false),
 
-				new Import("ExtTextOutW", "BOOL",
+				new Import("ExtTextOutW", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
 					new ValueParam("y", "int"),
 					new ValueParam("options", "ExtTextOutOptions"),
-					new PtrParam("lprect", "RECT", Access.OptIn),
+					new PtrParam("lprect", "Rectangle32", Access.OptIn),
 					new StringParam("lpString", false, Access.OptIn, "Does not need to be null-terminated; length is specified by c."),
 					new ValueParam("c", "uint"),
 					new ArrayParam("lpDx", "int", Access.OptIn, "Optional intercharacter spacing array.")
@@ -293,7 +293,7 @@
 			),
 
 			new Region("Images", null,
-				new Import("BitBlt", "BOOL",
+				new Import("BitBlt", "Bool32",
 				[
 					new ValueParam("hdcDest", "DeviceContextHandle"),
 					new ValueParam("xDest", "int"),
@@ -307,7 +307,7 @@
 				],
 				true),
 
-				new Import("PatBlt", "BOOL",
+				new Import("PatBlt", "Bool32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new ValueParam("x", "int"),
@@ -329,7 +329,7 @@
 				],
 				true),
 
-				new Import("StretchBlt", "BOOL",
+				new Import("StretchBlt", "Bool32",
 				[
 					new ValueParam("hdcDest", "DeviceContextHandle"),
 					new ValueParam("xDest", "int"),

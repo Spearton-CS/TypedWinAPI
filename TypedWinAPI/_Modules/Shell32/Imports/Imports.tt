@@ -5,7 +5,7 @@
 	BeforeGenerate("TypedWinAPI.Shell32", "TypedWinAPI.ADVAPI32", "TypedWinAPI.User32", "TypedWinAPI.Kernel32");
 	Generate("Shell32", "shell32.dll",
 		new Region("Execution and operations", null,
-			new Import("ShellExecuteExW", "BOOL",
+			new Import("ShellExecuteExW", "Bool32",
 			[
 				new PtrParam("pExecInfo", "SHELLEXECUTEINFOW", Access.InOut, "cbSize must be set to sizeof(SHELLEXECUTEINFOW).")
 			],
@@ -32,7 +32,7 @@
 		),
 
 		new Region("Special folders and Known folders", null,
-			new Import("SHGetKnownFolderPath", "HRESULT",
+			new Import("SHGetKnownFolderPath", "HResult",
 			[
 				new PtrParam("rfid", "Guid", Access.In),
 				new ValueParam("dwFlags", "KnownFolderFlags"),
@@ -41,7 +41,7 @@
 			],
 			false),
 
-			new Import("SHGetFolderPathW", "HRESULT",
+			new Import("SHGetFolderPathW", "HResult",
 			[
 				new ValueParam("hwnd", "WindowHandle", "Reserved; pass null."),
 				new ValueParam("csidl", "CSIDL"),
@@ -52,12 +52,12 @@
 			false,
 			"Deprecated; prefer SHGetKnownFolderPath."),
 
-			new Import("SHGetSpecialFolderPathW", "BOOL",
+			new Import("SHGetSpecialFolderPathW", "Bool32",
 			[
 				new ValueParam("hwnd", "WindowHandle", "Reserved; pass null."),
 				new StringParam("pszPath", false, Access.Out, "Buffer of at least MAX_PATH (260) chars."),
 				new ValueParam("csidl", "CSIDL"),
-				new ValueParam("fCreate", "BOOL")
+				new ValueParam("fCreate", "Bool32")
 			],
 			false,
 			"Deprecated; prefer SHGetKnownFolderPath.")

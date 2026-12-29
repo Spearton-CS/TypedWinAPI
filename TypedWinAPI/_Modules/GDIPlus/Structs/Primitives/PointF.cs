@@ -7,7 +7,7 @@ using TupleI = (int X, int Y);
 namespace TypedWinAPI.GDIPlus;
 
 partial struct PointF :
-    IEquatable<POINT>, IEqualityOperators<PointF, POINT, bool>,
+    IEquatable<Point32>, IEqualityOperators<PointF, Point32, bool>,
     IEquatable<TupleF>, IEqualityOperators<PointF, TupleF, bool>,
     IEquatable<TupleI>, IEqualityOperators<PointF, TupleI, bool>
 {
@@ -18,11 +18,11 @@ partial struct PointF :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(POINT other) => this == other;
+    public readonly bool Equals(Point32 other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(PointF a, POINT b) => a.X == b.x && a.Y == b.y;
+    public static bool operator ==(PointF a, Point32 b) => a.X == b.X && a.Y == b.Y;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(PointF a, POINT b) => a.X != b.x || a.Y != b.y;
+    public static bool operator !=(PointF a, Point32 b) => a.X != b.X || a.Y != b.Y;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(TupleF other) => this == other;
@@ -39,9 +39,9 @@ partial struct PointF :
     public static bool operator !=(PointF a, TupleI b) => a.X != b.X || a.Y != b.Y;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator PointF(POINT pt) => new(pt.x, pt.y);
+    public static implicit operator PointF(Point32 pt) => new(pt.X, pt.Y);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator POINT(PointF pt) => new((int)pt.X, (int)pt.Y);
+    public static explicit operator Point32(PointF pt) => new((int)pt.X, (int)pt.Y);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator PointF(TupleF tuple) => new(tuple.X, tuple.Y);

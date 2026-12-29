@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI.GDI32;
 
-partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, bool>, IEquatable<COLORREF>, IEqualityOperators<RGBQUAD, COLORREF, bool>
+partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<RGBQUAD, ColorRGBX, bool>
 {
     public RGBQUAD(byte r, byte g, byte b, byte x = 0)
     {
@@ -118,11 +118,11 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     public static bool operator !=(RGBQUAD a, uint b) => a.Raw != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(COLORREF cref) => this == cref;
+    public readonly bool Equals(ColorRGBX cref) => this == cref;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(RGBQUAD a, COLORREF b) => a.Raw == b.ToBGRX(true);
+    public static bool operator ==(RGBQUAD a, ColorRGBX b) => a.Raw == b.ToBGRX(true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(RGBQUAD a, COLORREF b) => a.Raw != b.ToBGRX(true);
+    public static bool operator !=(RGBQUAD a, ColorRGBX b) => a.Raw != b.ToBGRX(true);
 
     #endregion
 
@@ -134,9 +134,9 @@ partial struct RGBQUAD : IEquatable<uint>, IEqualityOperators<RGBQUAD, uint, boo
     public static explicit operator RGBQUAD(uint raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator COLORREF(RGBQUAD quad) => COLORREF.FromBGRX(quad.Raw, true);
+    public static explicit operator ColorRGBX(RGBQUAD quad) => ColorRGBX.FromBGRX(quad.Raw, true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator RGBQUAD(COLORREF cref) => FromRGBX(cref.Raw, true);
+    public static explicit operator RGBQUAD(ColorRGBX cref) => FromRGBX(cref.Raw, true);
 
     #endregion
 }

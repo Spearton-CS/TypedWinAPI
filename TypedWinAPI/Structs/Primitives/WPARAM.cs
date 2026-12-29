@@ -3,33 +3,33 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI;
 
-unsafe partial struct WPARAM :
-    IEqualityOperators<WPARAM, Handle, bool>, IEquatable<Handle>,
-    IEqualityOperators<WPARAM, Handle16, bool>, IEquatable<Handle16>,
-    IEqualityOperators<WPARAM, long, bool>, IEquatable<long>,
-    IEqualityOperators<WPARAM, ulong, bool>, IEquatable<ulong>
+unsafe partial struct WParam :
+    IEqualityOperators<WParam, Handle, bool>, IEquatable<Handle>,
+    IEqualityOperators<WParam, Handle16, bool>, IEquatable<Handle16>,
+    IEqualityOperators<WParam, long, bool>, IEquatable<long>,
+    IEqualityOperators<WParam, ulong, bool>, IEquatable<ulong>
 {
-    public static WPARAM Zero
+    public static WParam Zero
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(ulong.MinValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(Handle h) => HandleValue = h;
+    public WParam(Handle h) => HandleValue = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(Handle16 h) => Handle16Value = h;
+    public WParam(Handle16 h) => Handle16Value = h;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(void* ptr) => PointerValue = ptr;
+    public WParam(void* ptr) => PointerValue = ptr;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(long signed) => SignedValue = signed;
+    public WParam(long signed) => SignedValue = signed;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WPARAM(ulong unsigned) => UnsignedValue = unsigned;
+    public WParam(ulong unsigned) => UnsignedValue = unsigned;
 
     #region Decomposition
 
     /// <summary>
-    /// Extracts the mouse wheel delta or other high-word values from a window message's WPARAM.
+    /// Extracts the mouse wheel delta or other high-word values from a window message's WParam.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly short GetDelta() => (short)((SignedValue >> 16) & 0xFFFF);
@@ -44,37 +44,37 @@ unsafe partial struct WPARAM :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, Handle right) => left.HandleValue == right;
+    public static bool operator ==(WParam left, Handle right) => left.HandleValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, Handle right) => left.HandleValue != right;
+    public static bool operator !=(WParam left, Handle right) => left.HandleValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(Handle16 other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, Handle16 right) => left.Handle16Value == right;
+    public static bool operator ==(WParam left, Handle16 right) => left.Handle16Value == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, Handle16 right) => left.Handle16Value != right;
+    public static bool operator !=(WParam left, Handle16 right) => left.Handle16Value != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(void* other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, void* right) => left.PointerValue == right;
+    public static bool operator ==(WParam left, void* right) => left.PointerValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, void* right) => left.PointerValue != right;
+    public static bool operator !=(WParam left, void* right) => left.PointerValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(long other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, long right) => left.SignedValue == right;
+    public static bool operator ==(WParam left, long right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, long right) => left.SignedValue != right;
+    public static bool operator !=(WParam left, long right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(ulong other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(WPARAM left, ulong right) => left.UnsignedValue == right;
+    public static bool operator ==(WParam left, ulong right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(WPARAM left, ulong right) => left.UnsignedValue != right;
+    public static bool operator !=(WParam left, ulong right) => left.UnsignedValue != right;
 
     #endregion
 
@@ -90,54 +90,54 @@ unsafe partial struct WPARAM :
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle (WPARAM WParam) => WParam.HandleValue;
+    public static explicit operator Handle (WParam WParam) => WParam.HandleValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(Handle ptr) => new(ptr);
+    public static explicit operator WParam(Handle ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator Handle16(WPARAM WParam) => WParam.Handle16Value;
+    public static explicit operator Handle16(WParam WParam) => WParam.Handle16Value;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(Handle16 ptr) => new(ptr);
+    public static explicit operator WParam(Handle16 ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator void*(WPARAM WParam) => WParam.PointerValue;
+    public static explicit operator void*(WParam WParam) => WParam.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(void* ptr) => new(ptr);
+    public static explicit operator WParam(void* ptr) => new(ptr);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(WPARAM WParam) => WParam.UnsignedValue;
+    public static explicit operator ulong(WParam WParam) => WParam.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(ulong unsigned) => new(unsigned);
+    public static explicit operator WParam(ulong unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(WPARAM WParam) => WParam.SignedValue;
+    public static explicit operator long(WParam WParam) => WParam.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(long signed) => new(signed);
+    public static explicit operator WParam(long signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(WPARAM WParam) => (uint)WParam.UnsignedValue;
+    public static explicit operator uint(WParam WParam) => (uint)WParam.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(uint unsigned) => new(unsigned);
+    public static explicit operator WParam(uint unsigned) => new(unsigned);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator int(WPARAM WParam) => (int)WParam.SignedValue;
+    public static explicit operator int(WParam WParam) => (int)WParam.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(int signed) => new(signed);
+    public static explicit operator WParam(int signed) => new(signed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BOOL(WPARAM WParam) => WParam.SignedValue != 0;
+    public static explicit operator Bool32(WParam WParam) => WParam.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(BOOL b) => (WPARAM)(b ? 1 : 0);
+    public static explicit operator WParam(Bool32 b) => (WParam)(b ? 1 : 0);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BOOLEAN(WPARAM WParam) => WParam.SignedValue != 0;
+    public static explicit operator Bool8(WParam WParam) => WParam.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(BOOLEAN b) => (WPARAM)(b ? 1 : 0);
+    public static explicit operator WParam(Bool8 b) => (WParam)(b ? 1 : 0);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator bool(WPARAM WParam) => WParam.SignedValue != 0;
+    public static explicit operator bool(WParam WParam) => WParam.SignedValue != 0;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator WPARAM(bool b) => (WPARAM)(b ? 1 : 0);
+    public static explicit operator WParam(bool b) => (WParam)(b ? 1 : 0);
 
     #endregion
 }

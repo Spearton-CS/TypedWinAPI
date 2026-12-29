@@ -1509,8 +1509,8 @@ public static unsafe partial class GDIPlus
 		[DllImport(LibName, EntryPoint = "GdipBeginContainerI", ExactSpelling = true)]
 		public static extern Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			RECT* dstRect,
-			RECT* srcRect,
+			Rectangle32* dstRect,
+			Rectangle32* srcRect,
 			Unit unit,
 			GraphicsContainer* state
 		);
@@ -1528,8 +1528,8 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			RECT* dstRect,
-			RECT* srcRect,
+			Rectangle32* dstRect,
+			Rectangle32* srcRect,
 			Unit unit,
 			scoped out GraphicsContainer state
 		)
@@ -1557,13 +1557,13 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			RECT* dstRect,
-			scoped in RECT srcRect,
+			Rectangle32* dstRect,
+			scoped in Rectangle32 srcRect,
 			Unit unit,
 			GraphicsContainer* state
 		)
 		{
-			fixed (RECT* fixed_srcRect = &srcRect)
+			fixed (Rectangle32* fixed_srcRect = &srcRect)
 				return GdipBeginContainerI(
 					graphics,
 					dstRect,
@@ -1584,15 +1584,15 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			RECT* dstRect,
-			scoped in RECT srcRect,
+			Rectangle32* dstRect,
+			scoped in Rectangle32 srcRect,
 			Unit unit,
 			scoped out GraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RECT* fixed_srcRect = &srcRect)
+			fixed (Rectangle32* fixed_srcRect = &srcRect)
 			fixed (GraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
@@ -1614,13 +1614,13 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in RECT dstRect,
-			RECT* srcRect,
+			scoped in Rectangle32 dstRect,
+			Rectangle32* srcRect,
 			Unit unit,
 			GraphicsContainer* state
 		)
 		{
-			fixed (RECT* fixed_dstRect = &dstRect)
+			fixed (Rectangle32* fixed_dstRect = &dstRect)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1641,15 +1641,15 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in RECT dstRect,
-			RECT* srcRect,
+			scoped in Rectangle32 dstRect,
+			Rectangle32* srcRect,
 			Unit unit,
 			scoped out GraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RECT* fixed_dstRect = &dstRect)
+			fixed (Rectangle32* fixed_dstRect = &dstRect)
 			fixed (GraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
@@ -1671,14 +1671,14 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in RECT dstRect,
-			scoped in RECT srcRect,
+			scoped in Rectangle32 dstRect,
+			scoped in Rectangle32 srcRect,
 			Unit unit,
 			GraphicsContainer* state
 		)
 		{
-			fixed (RECT* fixed_dstRect = &dstRect)
-			fixed (RECT* fixed_srcRect = &srcRect)
+			fixed (Rectangle32* fixed_dstRect = &dstRect)
+			fixed (Rectangle32* fixed_srcRect = &srcRect)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1699,16 +1699,16 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Status GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in RECT dstRect,
-			scoped in RECT srcRect,
+			scoped in Rectangle32 dstRect,
+			scoped in Rectangle32 srcRect,
 			Unit unit,
 			scoped out GraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RECT* fixed_dstRect = &dstRect)
-			fixed (RECT* fixed_srcRect = &srcRect)
+			fixed (Rectangle32* fixed_dstRect = &dstRect)
+			fixed (Rectangle32* fixed_srcRect = &srcRect)
 			fixed (GraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
@@ -4447,7 +4447,7 @@ public static unsafe partial class GDIPlus
 			float srcHeight,
 			Unit srcUnit,
 			Handle imageAttributes,
-			delegate* unmanaged<void*, BOOL> callback,
+			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
 		);
 
@@ -4483,7 +4483,7 @@ public static unsafe partial class GDIPlus
 			float srcHeight,
 			Unit srcUnit,
 			Handle imageAttributes,
-			delegate* unmanaged<void*, BOOL> callback,
+			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
 		);
 
@@ -4516,7 +4516,7 @@ public static unsafe partial class GDIPlus
 			float srcHeight,
 			Unit srcUnit,
 			Handle imageAttributes,
-			delegate* unmanaged<void*, BOOL> callback,
+			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
 		)
 		{

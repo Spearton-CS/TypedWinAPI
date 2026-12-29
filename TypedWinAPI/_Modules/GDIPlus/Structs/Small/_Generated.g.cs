@@ -98,8 +98,8 @@ public unsafe partial struct GdiplusStartupInput :
 	public GdiplusStartupInput(
 uint GdiplusVersion,
 delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback,
-BOOL SuppressBackgroundThread,
-BOOL SuppressExternalCodecs
+Bool32 SuppressBackgroundThread,
+Bool32 SuppressExternalCodecs
 	)
 	{
 		this.GdiplusVersion = GdiplusVersion;
@@ -120,9 +120,9 @@ BOOL SuppressExternalCodecs
 
 	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback;
 
-	[FieldOffset(16)] public BOOL SuppressBackgroundThread;
+	[FieldOffset(16)] public Bool32 SuppressBackgroundThread;
 
-	[FieldOffset(20)] public BOOL SuppressExternalCodecs;
+	[FieldOffset(20)] public Bool32 SuppressExternalCodecs;
 
 	#endregion
 

@@ -100,7 +100,7 @@ public enum TrackMouseEventFlags : uint
 /// Defines flags indicating the state of mouse buttons and modifier keys during mouse events.
 /// </summary>
 /// <remarks>
-/// Primarily used to decode the <c>WPARAM</c> of mouse messages such as <c>WM_LBUTTONDOWN</c> 
+/// Primarily used to decode the <c>WParam</c> of mouse messages such as <c>WM_LBUTTONDOWN</c> 
 /// or <c>WM_MOUSEMOVE</c>, mapping directly to <c>MK_*</c> native constants.
 /// </remarks>
 [Flags]

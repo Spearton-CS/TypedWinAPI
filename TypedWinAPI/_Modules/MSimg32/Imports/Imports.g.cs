@@ -38,7 +38,7 @@ public static unsafe partial class MSimg32
 		/// <param name="blendFunction">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "AlphaBlend", ExactSpelling = true)]
-		public static extern BOOL AlphaBlend(
+		public static extern Bool32 AlphaBlend(
 			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,
@@ -72,7 +72,7 @@ public static unsafe partial class MSimg32
 		/// <param name="crTransparent">[Value] RGB color in the source bitmap treated as transparent.</param>
 
 		[DllImport(LibName, EntryPoint = "TransparentBlt", ExactSpelling = true)]
-		public static extern BOOL TransparentBlt(
+		public static extern Bool32 TransparentBlt(
 			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,
@@ -83,7 +83,7 @@ public static unsafe partial class MSimg32
 			int ySrc,
 			int wSrc,
 			int hSrc,
-			COLORREF crTransparent
+			ColorRGBX crTransparent
 		);
 
 		#endregion
@@ -101,7 +101,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GradientFill", ExactSpelling = true)]
-		public static extern BOOL GradientFill(
+		public static extern Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
@@ -122,7 +122,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
@@ -151,7 +151,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
@@ -181,7 +181,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
@@ -210,7 +210,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
@@ -240,7 +240,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
@@ -270,7 +270,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
@@ -300,7 +300,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
@@ -331,7 +331,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
@@ -361,7 +361,7 @@ public static unsafe partial class MSimg32
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GradientFill(
+		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,

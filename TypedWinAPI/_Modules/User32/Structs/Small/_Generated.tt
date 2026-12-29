@@ -9,7 +9,7 @@
 		"Helper structure to decode keyboard message flags contained in lParam.",
 		8,
 		StructFlags.ReadOnly,
-		new Field("lParam", "LPARAM", 0, 8, true)),
+		new Field("lParam", "LParam", 0, 8, true)),
 	new Struct(
 		"TRACKMOUSEEVENT",
 		null,
@@ -24,11 +24,11 @@
 		null,
 		40,
 		StructFlags.None,
-		new Field("ptReserved", "POINT", 0, 8, false),
-		new Field("ptMaxSize", "POINT", 8, 8, false),
-		new Field("ptMaxPosition", "POINT", 16, 8, false),
-		new Field("ptMinTrackSize", "POINT", 24, 8, false),
-		new Field("ptMaxTrackSize", "POINT", 32, 8, false)),
+		new Field("ptReserved", "Point32", 0, 8, false),
+		new Field("ptMaxSize", "Point32", 8, 8, false),
+		new Field("ptMaxPosition", "Point32", 16, 8, false),
+		new Field("ptMinTrackSize", "Point32", 24, 8, false),
+		new Field("ptMaxTrackSize", "Point32", 32, 8, false)),
 	new Struct(
 		"MSG",
 		null,
@@ -36,10 +36,10 @@
 		StructFlags.None,
 		new Field("hwnd", "WindowHandle", 0, 8, false),
 		new Field("message", "uint", 8, 4, false),
-		new Field("wParam", "LPARAM", 16, 8, false),
-		new Field("lParam", "WPARAM", 24, 8, false),
+		new Field("wParam", "LParam", 16, 8, false),
+		new Field("lParam", "WParam", 24, 8, false),
 		new Field("time", "uint", 32, 4, false),
-		new Field("pt", "POINT", 36, 8, false)),
+		new Field("pt", "Point32", 36, 8, false)),
 	new Struct(
 		"HELPINFO",
 		null,
@@ -52,7 +52,7 @@
 		new Field("hItemHWND", "WindowHandle", 16, 8, false),
 		new Field("hItemHMenu", "MenuHandle", 16, 8, false),
 		new Field("dwContextId", "ulong", 24, 8, false),
-		new Field("MousePos", "POINT", 32, 8, false)));
+		new Field("MousePos", "Point32", 32, 8, false)));
 
 	AfterGenerate();
 #>

@@ -35,7 +35,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DeviceIoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -47,7 +47,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -68,7 +68,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "DeviceIoControl", ExactSpelling = true)]
-			static extern BOOL __DeviceIoControl(
+			static extern Bool32 __DeviceIoControl(
 				DeviceHandle hDevice,
 				DeviceIoControlCode dwIoControlCode,
 				void* lpInBuffer,
@@ -94,7 +94,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DeviceIoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -130,7 +130,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DeviceIoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -168,7 +168,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DeviceIoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -207,7 +207,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DiskControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -242,7 +242,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DiskControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -278,7 +278,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DiskControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -316,7 +316,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			DiskControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -355,7 +355,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			FsControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -390,7 +390,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			FsControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -426,7 +426,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			FsControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -464,7 +464,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			FsControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -503,7 +503,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			MountMgrControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -538,7 +538,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			MountMgrControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -574,7 +574,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			MountMgrControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -612,157 +612,9 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			MountMgrControlCode dwIoControlCode,
-			void* lpInBuffer,
-			uint nInBufferSize,
-			void* lpOutBuffer,
-			uint nOutBufferSize,
-			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
-		)
-		{
-			Unsafe.SkipInit(out lpBytesReturned);
-
-			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
-				return DeviceIoControl(
-					hDevice,
-					(DeviceIoControlCode)(uint)dwIoControlCode,
-					lpInBuffer,
-					nInBufferSize,
-					lpOutBuffer,
-					nOutBufferSize,
-					fixed_lpBytesReturned,
-					fixed_lpOverlapped
-				);
-		}
-		/// <summary>
-		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
-		/// </summary>
-		/// <param name="hDevice">[Value] </param>
-		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
-		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
-		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
-			DeviceHandle hDevice,
-			StorageControlCode dwIoControlCode,
-			void* lpInBuffer,
-			uint nInBufferSize,
-			void* lpOutBuffer,
-			uint nOutBufferSize,
-			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
-		)
-		{
-				return DeviceIoControl(
-					hDevice,
-					(DeviceIoControlCode)(uint)dwIoControlCode,
-					lpInBuffer,
-					nInBufferSize,
-					lpOutBuffer,
-					nOutBufferSize,
-					lpBytesReturned,
-					lpOverlapped
-				);
-		}
-		/// <summary>
-		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
-		/// </summary>
-		/// <param name="hDevice">[Value] </param>
-		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
-		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
-		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
-			DeviceHandle hDevice,
-			StorageControlCode dwIoControlCode,
-			void* lpInBuffer,
-			uint nInBufferSize,
-			void* lpOutBuffer,
-			uint nOutBufferSize,
-			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
-		)
-		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
-				return DeviceIoControl(
-					hDevice,
-					(DeviceIoControlCode)(uint)dwIoControlCode,
-					lpInBuffer,
-					nInBufferSize,
-					lpOutBuffer,
-					nOutBufferSize,
-					lpBytesReturned,
-					fixed_lpOverlapped
-				);
-		}
-		/// <summary>
-		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
-		/// </summary>
-		/// <param name="hDevice">[Value] </param>
-		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
-		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
-		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
-			DeviceHandle hDevice,
-			StorageControlCode dwIoControlCode,
-			void* lpInBuffer,
-			uint nInBufferSize,
-			void* lpOutBuffer,
-			uint nOutBufferSize,
-			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
-		)
-		{
-			Unsafe.SkipInit(out lpBytesReturned);
-
-			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-				return DeviceIoControl(
-					hDevice,
-					(DeviceIoControlCode)(uint)dwIoControlCode,
-					lpInBuffer,
-					nInBufferSize,
-					lpOutBuffer,
-					nOutBufferSize,
-					fixed_lpBytesReturned,
-					lpOverlapped
-				);
-		}
-		/// <summary>
-		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
-		/// </summary>
-		/// <param name="hDevice">[Value] </param>
-		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
-		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
-		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
-			DeviceHandle hDevice,
-			StorageControlCode dwIoControlCode,
 			void* lpInBuffer,
 			uint nInBufferSize,
 			void* lpOutBuffer,
@@ -799,7 +651,155 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
+			DeviceHandle hDevice,
+			StorageControlCode dwIoControlCode,
+			void* lpInBuffer,
+			uint nInBufferSize,
+			void* lpOutBuffer,
+			uint nOutBufferSize,
+			uint* lpBytesReturned,
+			OVERLAPPED* lpOverlapped
+		)
+		{
+				return DeviceIoControl(
+					hDevice,
+					(DeviceIoControlCode)(uint)dwIoControlCode,
+					lpInBuffer,
+					nInBufferSize,
+					lpOutBuffer,
+					nOutBufferSize,
+					lpBytesReturned,
+					lpOverlapped
+				);
+		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Bool32 DeviceIoControl(
+			DeviceHandle hDevice,
+			StorageControlCode dwIoControlCode,
+			void* lpInBuffer,
+			uint nInBufferSize,
+			void* lpOutBuffer,
+			uint nOutBufferSize,
+			uint* lpBytesReturned,
+			ref OVERLAPPED lpOverlapped
+		)
+		{
+			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+				return DeviceIoControl(
+					hDevice,
+					(DeviceIoControlCode)(uint)dwIoControlCode,
+					lpInBuffer,
+					nInBufferSize,
+					lpOutBuffer,
+					nOutBufferSize,
+					lpBytesReturned,
+					fixed_lpOverlapped
+				);
+		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Bool32 DeviceIoControl(
+			DeviceHandle hDevice,
+			StorageControlCode dwIoControlCode,
+			void* lpInBuffer,
+			uint nInBufferSize,
+			void* lpOutBuffer,
+			uint nOutBufferSize,
+			scoped out uint lpBytesReturned,
+			OVERLAPPED* lpOverlapped
+		)
+		{
+			Unsafe.SkipInit(out lpBytesReturned);
+
+			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
+				return DeviceIoControl(
+					hDevice,
+					(DeviceIoControlCode)(uint)dwIoControlCode,
+					lpInBuffer,
+					nInBufferSize,
+					lpOutBuffer,
+					nOutBufferSize,
+					fixed_lpBytesReturned,
+					lpOverlapped
+				);
+		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Bool32 DeviceIoControl(
+			DeviceHandle hDevice,
+			StorageControlCode dwIoControlCode,
+			void* lpInBuffer,
+			uint nInBufferSize,
+			void* lpOutBuffer,
+			uint nOutBufferSize,
+			scoped out uint lpBytesReturned,
+			ref OVERLAPPED lpOverlapped
+		)
+		{
+			Unsafe.SkipInit(out lpBytesReturned);
+
+			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
+			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+				return DeviceIoControl(
+					hDevice,
+					(DeviceIoControlCode)(uint)dwIoControlCode,
+					lpInBuffer,
+					nInBufferSize,
+					lpOutBuffer,
+					nOutBufferSize,
+					fixed_lpBytesReturned,
+					fixed_lpOverlapped
+				);
+		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			VideoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -834,7 +834,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			VideoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -870,7 +870,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			VideoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -908,7 +908,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeviceIoControl(
+		public static Bool32 DeviceIoControl(
 			DeviceHandle hDevice,
 			VideoControlCode dwIoControlCode,
 			void* lpInBuffer,
@@ -1121,12 +1121,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hLibModule">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL FreeLibrary(
+		public static Bool32 FreeLibrary(
 			ModuleHandle hLibModule
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1140,7 +1140,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "FreeLibrary", ExactSpelling = true)]
-			static extern BOOL __FreeLibrary(
+			static extern Bool32 __FreeLibrary(
 				ModuleHandle hLibModule
 			);
 		}
@@ -1325,12 +1325,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeleteFileW(
+		public static Bool32 DeleteFileW(
 			char* lpFileName
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1344,7 +1344,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "DeleteFileW", ExactSpelling = true)]
-			static extern BOOL __DeleteFileW(
+			static extern Bool32 __DeleteFileW(
 				char* lpFileName
 			);
 		}
@@ -1356,7 +1356,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL DeleteFileW(
+		public static Bool32 DeleteFileW(
 			scoped ReadOnlySpan<char> lpFileName
 		)
 		{
@@ -1380,13 +1380,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateDirectoryW(
+		public static Bool32 CreateDirectoryW(
 			char* lpPathName,
 			SECURITY_ATTRIBUTES* lpSecurityAttributes
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1401,7 +1401,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "CreateDirectoryW", ExactSpelling = true)]
-			static extern BOOL __CreateDirectoryW(
+			static extern Bool32 __CreateDirectoryW(
 				char* lpPathName,
 				SECURITY_ATTRIBUTES* lpSecurityAttributes
 			);
@@ -1415,7 +1415,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateDirectoryW(
+		public static Bool32 CreateDirectoryW(
 			char* lpPathName,
 			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes
 		)
@@ -1433,7 +1433,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateDirectoryW(
+		public static Bool32 CreateDirectoryW(
 			scoped ReadOnlySpan<char> lpPathName,
 			SECURITY_ATTRIBUTES* lpSecurityAttributes
 		)
@@ -1451,7 +1451,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateDirectoryW(
+		public static Bool32 CreateDirectoryW(
 			scoped ReadOnlySpan<char> lpPathName,
 			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes
 		)
@@ -1477,12 +1477,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated. Directory must be empty.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL RemoveDirectoryW(
+		public static Bool32 RemoveDirectoryW(
 			char* lpPathName
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1496,7 +1496,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "RemoveDirectoryW", ExactSpelling = true)]
-			static extern BOOL __RemoveDirectoryW(
+			static extern Bool32 __RemoveDirectoryW(
 				char* lpPathName
 			);
 		}
@@ -1508,7 +1508,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated. Directory must be empty.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL RemoveDirectoryW(
+		public static Bool32 RemoveDirectoryW(
 			scoped ReadOnlySpan<char> lpPathName
 		)
 		{
@@ -1538,7 +1538,7 @@ public static unsafe partial class Kernel32
 		/// <param name="dwMoveMethod">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SetFilePointerEx(
+		public static Bool32 SetFilePointerEx(
 			FileHandle hFile,
 			long liDistanceToMove,
 			long* lpNewFilePointer,
@@ -1546,7 +1546,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1563,7 +1563,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SetFilePointerEx", ExactSpelling = true)]
-			static extern BOOL __SetFilePointerEx(
+			static extern Bool32 __SetFilePointerEx(
 				FileHandle hFile,
 				long liDistanceToMove,
 				long* lpNewFilePointer,
@@ -1581,7 +1581,7 @@ public static unsafe partial class Kernel32
 		/// <param name="dwMoveMethod">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SetFilePointerEx(
+		public static Bool32 SetFilePointerEx(
 			FileHandle hFile,
 			long liDistanceToMove,
 			scoped out long lpNewFilePointer,
@@ -1613,13 +1613,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetFileSizeEx(
+		public static Bool32 GetFileSizeEx(
 			FileHandle hFile,
 			long* lpFileSize
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1634,7 +1634,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetFileSizeEx", ExactSpelling = true)]
-			static extern BOOL __GetFileSizeEx(
+			static extern Bool32 __GetFileSizeEx(
 				FileHandle hFile,
 				long* lpFileSize
 			);
@@ -1648,7 +1648,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetFileSizeEx(
+		public static Bool32 GetFileSizeEx(
 			FileHandle hFile,
 			scoped out long lpFileSize
 		)
@@ -1676,13 +1676,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetFileInformationByHandle(
+		public static Bool32 GetFileInformationByHandle(
 			FileHandle hFile,
 			BY_HANDLE_FILE_INFORMATION* lpFileInformation
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1697,7 +1697,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetFileInformationByHandle", ExactSpelling = true)]
-			static extern BOOL __GetFileInformationByHandle(
+			static extern Bool32 __GetFileInformationByHandle(
 				FileHandle hFile,
 				BY_HANDLE_FILE_INFORMATION* lpFileInformation
 			);
@@ -1711,7 +1711,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFileInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetFileInformationByHandle(
+		public static Bool32 GetFileInformationByHandle(
 			FileHandle hFile,
 			scoped out BY_HANDLE_FILE_INFORMATION lpFileInformation
 		)
@@ -1793,13 +1793,13 @@ public static unsafe partial class Kernel32
 		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SetFileAttributesW(
+		public static Bool32 SetFileAttributesW(
 			char* lpFileName,
 			FileAttributes dwFileAttributes
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1814,7 +1814,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SetFileAttributesW", ExactSpelling = true)]
-			static extern BOOL __SetFileAttributesW(
+			static extern Bool32 __SetFileAttributesW(
 				char* lpFileName,
 				FileAttributes dwFileAttributes
 			);
@@ -1828,7 +1828,7 @@ public static unsafe partial class Kernel32
 		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SetFileAttributesW(
+		public static Bool32 SetFileAttributesW(
 			scoped ReadOnlySpan<char> lpFileName,
 			FileAttributes dwFileAttributes
 		)
@@ -1960,13 +1960,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL FindNextFileW(
+		public static Bool32 FindNextFileW(
 			FileFindHandle hFindFile,
 			WIN32_FIND_DATAW* lpFindFileData
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1981,7 +1981,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "FindNextFileW", ExactSpelling = true)]
-			static extern BOOL __FindNextFileW(
+			static extern Bool32 __FindNextFileW(
 				FileFindHandle hFindFile,
 				WIN32_FIND_DATAW* lpFindFileData
 			);
@@ -1995,7 +1995,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL FindNextFileW(
+		public static Bool32 FindNextFileW(
 			FileFindHandle hFindFile,
 			scoped out WIN32_FIND_DATAW lpFindFileData
 		)
@@ -2022,12 +2022,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hFindFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL FindClose(
+		public static Bool32 FindClose(
 			FileFindHandle hFindFile
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2041,7 +2041,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "FindClose", ExactSpelling = true)]
-			static extern BOOL __FindClose(
+			static extern Bool32 __FindClose(
 				FileFindHandle hFindFile
 			);
 		}
@@ -2065,7 +2065,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReadFile(
+		public static Bool32 ReadFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
@@ -2074,7 +2074,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2092,7 +2092,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ReadFile", ExactSpelling = true)]
-			static extern BOOL __ReadFile(
+			static extern Bool32 __ReadFile(
 				FileHandle hFile,
 				void* lpBuffer,
 				uint nNumberOfBytesToRead,
@@ -2112,7 +2112,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReadFile(
+		public static Bool32 ReadFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
@@ -2139,7 +2139,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReadFile(
+		public static Bool32 ReadFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
@@ -2168,7 +2168,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReadFile(
+		public static Bool32 ReadFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
@@ -2206,7 +2206,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL WriteFile(
+		public static Bool32 WriteFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
@@ -2215,7 +2215,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2233,7 +2233,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "WriteFile", ExactSpelling = true)]
-			static extern BOOL __WriteFile(
+			static extern Bool32 __WriteFile(
 				FileHandle hFile,
 				void* lpBuffer,
 				uint nNumberOfBytesToWrite,
@@ -2253,7 +2253,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL WriteFile(
+		public static Bool32 WriteFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
@@ -2280,7 +2280,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL WriteFile(
+		public static Bool32 WriteFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
@@ -2309,7 +2309,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL WriteFile(
+		public static Bool32 WriteFile(
 			FileHandle hFile,
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
@@ -2343,12 +2343,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL FlushFileBuffers(
+		public static Bool32 FlushFileBuffers(
 			FileHandle hFile
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2362,7 +2362,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "FlushFileBuffers", ExactSpelling = true)]
-			static extern BOOL __FlushFileBuffers(
+			static extern Bool32 __FlushFileBuffers(
 				FileHandle hFile
 			);
 		}
@@ -2435,14 +2435,14 @@ public static unsafe partial class Kernel32
 		/// <param name="dwFreeType">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL VirtualFree(
+		public static Bool32 VirtualFree(
 			void* lpAddress,
 			ulong dwSize,
 			FreeType dwFreeType
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2458,7 +2458,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "VirtualFree", ExactSpelling = true)]
-			static extern BOOL __VirtualFree(
+			static extern Bool32 __VirtualFree(
 				void* lpAddress,
 				ulong dwSize,
 				FreeType dwFreeType
@@ -2479,7 +2479,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL VirtualProtect(
+		public static Bool32 VirtualProtect(
 			void* lpAddress,
 			ulong dwSize,
 			MemoryProtection flNewProtect,
@@ -2487,7 +2487,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2504,7 +2504,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "VirtualProtect", ExactSpelling = true)]
-			static extern BOOL __VirtualProtect(
+			static extern Bool32 __VirtualProtect(
 				void* lpAddress,
 				ulong dwSize,
 				MemoryProtection flNewProtect,
@@ -2522,7 +2522,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL VirtualProtect(
+		public static Bool32 VirtualProtect(
 			void* lpAddress,
 			ulong dwSize,
 			MemoryProtection flNewProtect,
@@ -2681,14 +2681,14 @@ public static unsafe partial class Kernel32
 		/// <param name="lpMem">[Pointer] [Optional] [In] Null is safely ignored.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL HeapFree(
+		public static Bool32 HeapFree(
 			HeapHandle hHeap,
 			HeapFreeFlags dwFlags,
 			void* lpMem
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2704,7 +2704,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "HeapFree", ExactSpelling = true)]
-			static extern BOOL __HeapFree(
+			static extern Bool32 __HeapFree(
 				HeapHandle hHeap,
 				HeapFreeFlags dwFlags,
 				void* lpMem
@@ -2739,12 +2739,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -2753,7 +2753,7 @@ public static unsafe partial class Kernel32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -2776,12 +2776,12 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "CreateProcessW", ExactSpelling = true)]
-			static extern BOOL __CreateProcessW(
+			static extern Bool32 __CreateProcessW(
 				char* lpApplicationName,
 				char* lpCommandLine,
 				SECURITY_ATTRIBUTES* lpProcessAttributes,
 				SECURITY_ATTRIBUTES* lpThreadAttributes,
-				BOOL bInheritHandles,
+				Bool32 bInheritHandles,
 				ProcessCreationFlags dwCreationFlags,
 				void* lpEnvironment,
 				char* lpCurrentDirectory,
@@ -2806,12 +2806,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -2850,12 +2850,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -2892,12 +2892,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -2937,12 +2937,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -2979,12 +2979,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3024,12 +3024,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3067,12 +3067,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3113,12 +3113,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3155,12 +3155,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3200,12 +3200,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3243,12 +3243,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3289,12 +3289,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3332,12 +3332,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3378,12 +3378,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3422,12 +3422,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3469,12 +3469,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3511,12 +3511,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3556,12 +3556,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3599,12 +3599,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3645,12 +3645,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3688,12 +3688,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3734,12 +3734,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3778,12 +3778,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -3825,12 +3825,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3868,12 +3868,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3914,12 +3914,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -3958,12 +3958,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4005,12 +4005,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4049,12 +4049,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4096,12 +4096,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4141,12 +4141,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4189,12 +4189,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4231,12 +4231,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4276,12 +4276,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4319,12 +4319,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4365,12 +4365,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4408,12 +4408,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4454,12 +4454,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4498,12 +4498,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4545,12 +4545,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4588,12 +4588,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4634,12 +4634,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4678,12 +4678,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4725,12 +4725,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4769,12 +4769,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4816,12 +4816,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4861,12 +4861,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -4909,12 +4909,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4952,12 +4952,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -4998,12 +4998,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5042,12 +5042,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5089,12 +5089,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5133,12 +5133,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5180,12 +5180,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5225,12 +5225,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5273,12 +5273,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5317,12 +5317,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5364,12 +5364,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5409,12 +5409,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5457,12 +5457,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5502,12 +5502,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5550,12 +5550,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5596,12 +5596,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5645,12 +5645,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5687,12 +5687,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5732,12 +5732,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5775,12 +5775,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -5821,12 +5821,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5864,12 +5864,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5910,12 +5910,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -5954,12 +5954,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6001,12 +6001,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6044,12 +6044,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6090,12 +6090,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6134,12 +6134,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6181,12 +6181,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6225,12 +6225,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6272,12 +6272,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6317,12 +6317,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6365,12 +6365,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6408,12 +6408,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6454,12 +6454,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6498,12 +6498,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6545,12 +6545,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6589,12 +6589,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6636,12 +6636,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6681,12 +6681,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6729,12 +6729,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6773,12 +6773,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6820,12 +6820,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6865,12 +6865,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -6913,12 +6913,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -6958,12 +6958,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7006,12 +7006,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7052,12 +7052,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7101,12 +7101,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7144,12 +7144,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7190,12 +7190,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7234,12 +7234,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7281,12 +7281,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7325,12 +7325,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7372,12 +7372,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7417,12 +7417,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7465,12 +7465,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7509,12 +7509,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7556,12 +7556,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7601,12 +7601,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7649,12 +7649,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7694,12 +7694,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7742,12 +7742,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7788,12 +7788,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -7837,12 +7837,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7881,12 +7881,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7928,12 +7928,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -7973,12 +7973,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -8021,12 +8021,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8066,12 +8066,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8114,12 +8114,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8160,12 +8160,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8209,12 +8209,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -8254,12 +8254,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -8302,12 +8302,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -8348,12 +8348,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
@@ -8397,12 +8397,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8443,12 +8443,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8492,12 +8492,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8539,12 +8539,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CreateProcessW(
+		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
-			BOOL bInheritHandles,
+			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
@@ -8615,13 +8615,13 @@ public static unsafe partial class Kernel32
 		/// <param name="uExitCode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL TerminateProcess(
+		public static Bool32 TerminateProcess(
 			ProcessHandle hProcess,
 			uint uExitCode
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -8636,7 +8636,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "TerminateProcess", ExactSpelling = true)]
-			static extern BOOL __TerminateProcess(
+			static extern Bool32 __TerminateProcess(
 				ProcessHandle hProcess,
 				uint uExitCode
 			);
@@ -8654,13 +8654,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetExitCodeProcess(
+		public static Bool32 GetExitCodeProcess(
 			ProcessHandle hProcess,
 			uint* lpExitCode
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -8675,7 +8675,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetExitCodeProcess", ExactSpelling = true)]
-			static extern BOOL __GetExitCodeProcess(
+			static extern Bool32 __GetExitCodeProcess(
 				ProcessHandle hProcess,
 				uint* lpExitCode
 			);
@@ -8689,7 +8689,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetExitCodeProcess(
+		public static Bool32 GetExitCodeProcess(
 			ProcessHandle hProcess,
 			scoped out uint lpExitCode
 		)
@@ -8901,13 +8901,13 @@ public static unsafe partial class Kernel32
 		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetExitCodeThread(
+		public static Bool32 GetExitCodeThread(
 			ThreadHandle hThread,
 			uint* lpExitCode
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -8922,7 +8922,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetExitCodeThread", ExactSpelling = true)]
-			static extern BOOL __GetExitCodeThread(
+			static extern Bool32 __GetExitCodeThread(
 				ThreadHandle hThread,
 				uint* lpExitCode
 			);
@@ -8936,7 +8936,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetExitCodeThread(
+		public static Bool32 GetExitCodeThread(
 			ThreadHandle hThread,
 			scoped out uint lpExitCode
 		)
@@ -8963,12 +8963,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hThread">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SuspendThread(
+		public static Bool32 SuspendThread(
 			ThreadHandle hThread
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -8982,7 +8982,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SuspendThread", ExactSpelling = true)]
-			static extern BOOL __SuspendThread(
+			static extern Bool32 __SuspendThread(
 				ThreadHandle hThread
 			);
 		}
@@ -8998,12 +8998,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hThread">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ResumeThread(
+		public static Bool32 ResumeThread(
 			ThreadHandle hThread
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -9017,7 +9017,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ResumeThread", ExactSpelling = true)]
-			static extern BOOL __ResumeThread(
+			static extern Bool32 __ResumeThread(
 				ThreadHandle hThread
 			);
 		}
@@ -9085,7 +9085,7 @@ public static unsafe partial class Kernel32
 		public static WaitResult WaitForSingleObjectEx(
 			Handle hHandle,
 			uint dwMilliseconds,
-			BOOL bAlertable
+			Bool32 bAlertable
 		)
 		{
 			int __lastError;
@@ -9108,7 +9108,7 @@ public static unsafe partial class Kernel32
 			static extern WaitResult __WaitForSingleObjectEx(
 				Handle hHandle,
 				uint dwMilliseconds,
-				BOOL bAlertable
+				Bool32 bAlertable
 			);
 		}
 
@@ -9129,7 +9129,7 @@ public static unsafe partial class Kernel32
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
 			Handle* lpHandles,
-			BOOL bWaitAll,
+			Bool32 bWaitAll,
 			uint dwMilliseconds
 		)
 		{
@@ -9154,7 +9154,7 @@ public static unsafe partial class Kernel32
 			static extern WaitResult __WaitForMultipleObjects(
 				uint nCount,
 				Handle* lpHandles,
-				BOOL bWaitAll,
+				Bool32 bWaitAll,
 				uint dwMilliseconds
 			);
 		}
@@ -9172,7 +9172,7 @@ public static unsafe partial class Kernel32
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
 			scoped ReadOnlySpan<Handle> lpHandles,
-			BOOL bWaitAll,
+			Bool32 bWaitAll,
 			uint dwMilliseconds
 		)
 		{
@@ -9205,9 +9205,9 @@ public static unsafe partial class Kernel32
 		public static WaitResult WaitForMultipleObjectsEx(
 			uint nCount,
 			Handle* lpHandles,
-			BOOL bWaitAll,
+			Bool32 bWaitAll,
 			uint dwMilliseconds,
-			BOOL bAlertable
+			Bool32 bAlertable
 		)
 		{
 			int __lastError;
@@ -9232,9 +9232,9 @@ public static unsafe partial class Kernel32
 			static extern WaitResult __WaitForMultipleObjectsEx(
 				uint nCount,
 				Handle* lpHandles,
-				BOOL bWaitAll,
+				Bool32 bWaitAll,
 				uint dwMilliseconds,
-				BOOL bAlertable
+				Bool32 bAlertable
 			);
 		}
 
@@ -9252,9 +9252,9 @@ public static unsafe partial class Kernel32
 		public static WaitResult WaitForMultipleObjectsEx(
 			uint nCount,
 			scoped ReadOnlySpan<Handle> lpHandles,
-			BOOL bWaitAll,
+			Bool32 bWaitAll,
 			uint dwMilliseconds,
-			BOOL bAlertable
+			Bool32 bAlertable
 		)
 		{
 			fixed (Handle* fixed_lpHandles = lpHandles)
@@ -9287,7 +9287,7 @@ public static unsafe partial class Kernel32
 			Handle hObjectToSignal,
 			Handle hObjectToWaitOn,
 			uint dwMilliseconds,
-			BOOL bAlertable
+			Bool32 bAlertable
 		)
 		{
 			int __lastError;
@@ -9312,7 +9312,7 @@ public static unsafe partial class Kernel32
 				Handle hObjectToSignal,
 				Handle hObjectToWaitOn,
 				uint dwMilliseconds,
-				BOOL bAlertable
+				Bool32 bAlertable
 			);
 		}
 
@@ -9336,8 +9336,8 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			SECURITY_ATTRIBUTES* lpEventAttributes,
-			BOOL bManualReset,
-			BOOL bInitialState,
+			Bool32 bManualReset,
+			Bool32 bInitialState,
 			char* lpName
 		)
 		{
@@ -9361,8 +9361,8 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "CreateEventW", ExactSpelling = true)]
 			static extern EventHandle __CreateEventW(
 				SECURITY_ATTRIBUTES* lpEventAttributes,
-				BOOL bManualReset,
-				BOOL bInitialState,
+				Bool32 bManualReset,
+				Bool32 bInitialState,
 				char* lpName
 			);
 		}
@@ -9379,8 +9379,8 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			SECURITY_ATTRIBUTES* lpEventAttributes,
-			BOOL bManualReset,
-			BOOL bInitialState,
+			Bool32 bManualReset,
+			Bool32 bInitialState,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9403,8 +9403,8 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			scoped in SECURITY_ATTRIBUTES lpEventAttributes,
-			BOOL bManualReset,
-			BOOL bInitialState,
+			Bool32 bManualReset,
+			Bool32 bInitialState,
 			char* lpName
 		)
 		{
@@ -9427,8 +9427,8 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			scoped in SECURITY_ATTRIBUTES lpEventAttributes,
-			BOOL bManualReset,
-			BOOL bInitialState,
+			Bool32 bManualReset,
+			Bool32 bInitialState,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9459,7 +9459,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			char* lpName
 		)
 		{
@@ -9482,7 +9482,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "OpenEventW", ExactSpelling = true)]
 			static extern EventHandle __OpenEventW(
 				uint dwDesiredAccess,
-				BOOL bInheritHandle,
+				Bool32 bInheritHandle,
 				char* lpName
 			);
 		}
@@ -9498,7 +9498,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9523,12 +9523,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hEvent">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SetEvent(
+		public static Bool32 SetEvent(
 			EventHandle hEvent
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -9542,7 +9542,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SetEvent", ExactSpelling = true)]
-			static extern BOOL __SetEvent(
+			static extern Bool32 __SetEvent(
 				EventHandle hEvent
 			);
 		}
@@ -9558,12 +9558,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hEvent">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ResetEvent(
+		public static Bool32 ResetEvent(
 			EventHandle hEvent
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -9577,7 +9577,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ResetEvent", ExactSpelling = true)]
-			static extern BOOL __ResetEvent(
+			static extern Bool32 __ResetEvent(
 				EventHandle hEvent
 			);
 		}
@@ -9593,12 +9593,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hEvent">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL PulseEvent(
+		public static Bool32 PulseEvent(
 			EventHandle hEvent
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -9612,7 +9612,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "PulseEvent", ExactSpelling = true)]
-			static extern BOOL __PulseEvent(
+			static extern Bool32 __PulseEvent(
 				EventHandle hEvent
 			);
 		}
@@ -9636,7 +9636,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			SECURITY_ATTRIBUTES* lpMutexAttributes,
-			BOOL bInitialOwner,
+			Bool32 bInitialOwner,
 			char* lpName
 		)
 		{
@@ -9659,7 +9659,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "CreateMutexW", ExactSpelling = true)]
 			static extern MutexHandle __CreateMutexW(
 				SECURITY_ATTRIBUTES* lpMutexAttributes,
-				BOOL bInitialOwner,
+				Bool32 bInitialOwner,
 				char* lpName
 			);
 		}
@@ -9675,7 +9675,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			SECURITY_ATTRIBUTES* lpMutexAttributes,
-			BOOL bInitialOwner,
+			Bool32 bInitialOwner,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9696,7 +9696,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			scoped in SECURITY_ATTRIBUTES lpMutexAttributes,
-			BOOL bInitialOwner,
+			Bool32 bInitialOwner,
 			char* lpName
 		)
 		{
@@ -9717,7 +9717,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			scoped in SECURITY_ATTRIBUTES lpMutexAttributes,
-			BOOL bInitialOwner,
+			Bool32 bInitialOwner,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9747,7 +9747,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			char* lpName
 		)
 		{
@@ -9770,7 +9770,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "OpenMutexW", ExactSpelling = true)]
 			static extern MutexHandle __OpenMutexW(
 				uint dwDesiredAccess,
-				BOOL bInheritHandle,
+				Bool32 bInheritHandle,
 				char* lpName
 			);
 		}
@@ -9786,7 +9786,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -9811,12 +9811,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hMutex">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReleaseMutex(
+		public static Bool32 ReleaseMutex(
 			MutexHandle hMutex
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -9830,7 +9830,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ReleaseMutex", ExactSpelling = true)]
-			static extern BOOL __ReleaseMutex(
+			static extern Bool32 __ReleaseMutex(
 				MutexHandle hMutex
 			);
 		}
@@ -9978,7 +9978,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			char* lpName
 		)
 		{
@@ -10001,7 +10001,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "OpenSemaphoreW", ExactSpelling = true)]
 			static extern SemaphoreHandle __OpenSemaphoreW(
 				uint dwDesiredAccess,
-				BOOL bInheritHandle,
+				Bool32 bInheritHandle,
 				char* lpName
 			);
 		}
@@ -10017,7 +10017,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
 			uint dwDesiredAccess,
-			BOOL bInheritHandle,
+			Bool32 bInheritHandle,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
@@ -10044,14 +10044,14 @@ public static unsafe partial class Kernel32
 		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReleaseSemaphore(
+		public static Bool32 ReleaseSemaphore(
 			SemaphoreHandle hSemaphore,
 			int lReleaseCount,
 			int* lpPreviousCount
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -10067,7 +10067,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ReleaseSemaphore", ExactSpelling = true)]
-			static extern BOOL __ReleaseSemaphore(
+			static extern Bool32 __ReleaseSemaphore(
 				SemaphoreHandle hSemaphore,
 				int lReleaseCount,
 				int* lpPreviousCount
@@ -10083,7 +10083,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ReleaseSemaphore(
+		public static Bool32 ReleaseSemaphore(
 			SemaphoreHandle hSemaphore,
 			int lReleaseCount,
 			scoped out int lpPreviousCount
@@ -10183,7 +10183,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[DllImport(LibName, EntryPoint = "TryEnterCriticalSection", ExactSpelling = true)]
-		public static extern BOOL TryEnterCriticalSection(
+		public static extern Bool32 TryEnterCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 
@@ -10194,7 +10194,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL TryEnterCriticalSection(
+		public static Bool32 TryEnterCriticalSection(
 			ref CRITICAL_SECTION lpCriticalSection
 		)
 		{
@@ -10289,12 +10289,12 @@ public static unsafe partial class Kernel32
 		/// <param name="hObject">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL CloseHandle(
+		public static Bool32 CloseHandle(
 			Handle hObject
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -10308,7 +10308,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "CloseHandle", ExactSpelling = true)]
-			static extern BOOL __CloseHandle(
+			static extern Bool32 __CloseHandle(
 				Handle hObject
 			);
 		}

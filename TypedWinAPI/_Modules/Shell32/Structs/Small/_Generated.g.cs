@@ -23,7 +23,7 @@ FileOperationType wFunc,
 char* pFrom,
 char* pTo,
 FileOperationFlags fFlags,
-BOOL fAnyOperationsAborted,
+Bool32 fAnyOperationsAborted,
 NameMappingHandle hNameMappings,
 char* lpszProgressTitle
 	)
@@ -60,7 +60,7 @@ char* lpszProgressTitle
 
 	[FieldOffset(32)] public FileOperationFlags fFlags;
 
-	[FieldOffset(36)] public BOOL fAnyOperationsAborted;
+	[FieldOffset(36)] public Bool32 fAnyOperationsAborted;
 
 	[FieldOffset(40)] public NameMappingHandle hNameMappings;
 

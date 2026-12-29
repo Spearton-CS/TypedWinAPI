@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI.GDIPlus;
 
-partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IEquatable<COLORREF>, IEqualityOperators<ARGB, COLORREF, bool>, IEquatable<GDI32.RGBQUAD>, IEqualityOperators<ARGB, GDI32.RGBQUAD, bool>
+partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<ARGB, ColorRGBX, bool>, IEquatable<GDI32.RGBQUAD>, IEqualityOperators<ARGB, GDI32.RGBQUAD, bool>
 {
     public ARGB(byte b, byte g, byte r, byte a)
     {
@@ -110,11 +110,11 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     public static bool operator !=(ARGB a, uint b) => a.Raw != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(COLORREF cref) => this == cref;
+    public readonly bool Equals(ColorRGBX cref) => this == cref;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(ARGB a, COLORREF b) => a.Raw == b.ToXRGB(true);
+    public static bool operator ==(ARGB a, ColorRGBX b) => a.Raw == b.ToXRGB(true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(ARGB a, COLORREF b) => a.Raw != b.ToXRGB(true);
+    public static bool operator !=(ARGB a, ColorRGBX b) => a.Raw != b.ToXRGB(true);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(GDI32.RGBQUAD quad) => this == quad;
@@ -133,9 +133,9 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     public static explicit operator ARGB(uint argb) => new(argb);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator COLORREF(ARGB color) => new(color.ToRGBX(true));
+    public static explicit operator ColorRGBX(ARGB color) => new(color.ToRGBX(true));
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ARGB(COLORREF color) => new(color.ToXRGB(true));
+    public static explicit operator ARGB(ColorRGBX color) => new(color.ToXRGB(true));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator GDI32.RGBQUAD(ARGB color) => new(color.Raw);

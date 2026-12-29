@@ -15,17 +15,17 @@ unsafe partial struct GraphicsHandle : IDisposable
     #region Transfer
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL BitBlt(
+    public readonly Bool32 BitBlt(
         DeviceContextHandle hdcDest, int xDest, int yDest, int w, int h,
         int xSrc, int ySrc, TernaryRasterOperations rop)
         => GDI32.BitBlt(hdcDest, xDest, yDest, w, h, this, xSrc, ySrc, rop);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL PatBlt(int x, int y, int w, int h, TernaryRasterOperations rop)
+    public readonly Bool32 PatBlt(int x, int y, int w, int h, TernaryRasterOperations rop)
         => GDI32.PatBlt(this, x, y, w, h, rop);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL StretchBlt(
+    public readonly Bool32 StretchBlt(
         int xDest, int yDest, int wDest, int hDest,
         DeviceContextHandle hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, TernaryRasterOperations rop)
         => GDI32.StretchBlt(this, xDest, yDest, wDest, hDest, hdcSrc, xSrc, ySrc, wSrc, hSrc, rop);
@@ -38,7 +38,7 @@ unsafe partial struct GraphicsHandle : IDisposable
     public readonly int Save() => GDI32.SaveDC(this);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Restore(int nSavedDC) => GDI32.RestoreDC(this, nSavedDC);
+    public readonly Bool32 Restore(int nSavedDC) => GDI32.RestoreDC(this, nSavedDC);
 
     #endregion
 
@@ -49,14 +49,14 @@ unsafe partial struct GraphicsHandle : IDisposable
         => GDI32.SetBkMode(this, mode);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL MoveToEx(int x, int y, out POINT lpPoint)
+    public readonly Bool32 MoveToEx(int x, int y, out Point32 lpPoint)
         => GDI32.MoveToEx(this, x, y, out lpPoint);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL MoveToEx(int x, int y) => GDI32.MoveToEx(this, x, y, null);
+    public readonly Bool32 MoveToEx(int x, int y) => GDI32.MoveToEx(this, x, y, null);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly COLORREF SetTextColor(COLORREF crColor)
+    public readonly ColorRGBX SetTextColor(ColorRGBX crColor)
         => GDI32.SetTextColor(this, crColor);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -64,15 +64,15 @@ unsafe partial struct GraphicsHandle : IDisposable
         => GDI32.SelectObject(this, obj);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly COLORREF SetBkColor(COLORREF color)
+    public readonly ColorRGBX SetBkColor(ColorRGBX color)
         => GDI32.SetBkColor(this, color);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly COLORREF SetDCBrushColor(COLORREF color)
+    public readonly ColorRGBX SetDCBrushColor(ColorRGBX color)
         => GDI32.SetDCBrushColor(this, color);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly COLORREF SetDCPenColor(COLORREF color)
+    public readonly ColorRGBX SetDCPenColor(ColorRGBX color)
         => GDI32.SetDCPenColor(this, color);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -88,53 +88,53 @@ unsafe partial struct GraphicsHandle : IDisposable
     #region Draw
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Rectangle(int left, int top, int right, int bottom)
+    public readonly Bool32 Rectangle(int left, int top, int right, int bottom)
         => GDI32.Rectangle(this, left, top, right, bottom);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL LineTo(int x, int y) => GDI32.LineTo(this, x, y);
+    public readonly Bool32 LineTo(int x, int y) => GDI32.LineTo(this, x, y);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Ellipse(int left, int top, int right, int bottom)
+    public readonly Bool32 Ellipse(int left, int top, int right, int bottom)
         => GDI32.Ellipse(this, left, top, right, bottom);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL RoundRect(int left, int top, int right, int bottom, int width, int height)
+    public readonly Bool32 RoundRect(int left, int top, int right, int bottom, int width, int height)
         => GDI32.RoundRect(this, left, top, right, bottom, width, height);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Polygon(POINT* apt, int cpt) => GDI32.Polygon(this, apt, cpt);
+    public readonly Bool32 Polygon(Point32* apt, int cpt) => GDI32.Polygon(this, apt, cpt);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Polyline(POINT* apt, int cpt) => GDI32.Polyline(this, apt, cpt);
+    public readonly Bool32 Polyline(Point32* apt, int cpt) => GDI32.Polyline(this, apt, cpt);
 
 #if ManagedObjects
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Polygon([In] POINT[] apt, int cpt) => GDI32.Polygon(this, apt, cpt);
+    public readonly Bool32 Polygon([In] Point32[] apt, int cpt) => GDI32.Polygon(this, apt, cpt);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL Polyline([In] POINT[] apt, int cpt) => GDI32.Polyline(this, apt, cpt);
+    public readonly Bool32 Polyline([In] Point32[] apt, int cpt) => GDI32.Polyline(this, apt, cpt);
 #endif
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL TextOutW(int x, int y, char* lpString, int len)
+    public readonly Bool32 TextOutW(int x, int y, char* lpString, int len)
         => GDI32.TextOutW(this, x, y, lpString, len);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL GetTextExtentPoint32W(char* lpString, int len, out SIZE lpSize)
+    public readonly Bool32 GetTextExtentPoint32W(char* lpString, int len, out Size32 lpSize)
         => GDI32.GetTextExtentPoint32W(this, lpString, len, out lpSize);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL ExtTextOutW(int x, int y, ExtTextOutOptions options, RECT* lprect, char* lpString, uint c, int* lpDx)
+    public readonly Bool32 ExtTextOutW(int x, int y, ExtTextOutOptions options, Rectangle32* lprect, char* lpString, uint c, int* lpDx)
         => GDI32.ExtTextOutW(this, x, y, options, lprect, lpString, c, lpDx);
 
 #if ManagedStrings
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL TextOutW(int x, int y, string lpString, int len)
+    public readonly Bool32 TextOutW(int x, int y, string lpString, int len)
         => GDI32.TextOutW(this, x, y, lpString, len);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly BOOL GetTextExtentPoint32W(string lpString, int len, out SIZE lpSize)
+    public readonly Bool32 GetTextExtentPoint32W(string lpString, int len, out Size32 lpSize)
         => GDI32.GetTextExtentPoint32W(this, lpString, len, out lpSize);
 #endif
 

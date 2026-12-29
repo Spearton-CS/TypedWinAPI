@@ -553,8 +553,8 @@ public unsafe partial struct PARTITION_INFORMATION_MBR
 
 	public PARTITION_INFORMATION_MBR(
 PartitionType PartitionType,
-BOOLEAN BootIndicator,
-BOOLEAN RecognizedPartition,
+Bool8 BootIndicator,
+Bool8 RecognizedPartition,
 uint HiddenSectors,
 Guid PartitionId
 	)
@@ -577,9 +577,9 @@ Guid PartitionId
 
 	[FieldOffset(0)] public PartitionType PartitionType;
 
-	[FieldOffset(1)] public BOOLEAN BootIndicator;
+	[FieldOffset(1)] public Bool8 BootIndicator;
 
-	[FieldOffset(2)] public BOOLEAN RecognizedPartition;
+	[FieldOffset(2)] public Bool8 RecognizedPartition;
 
 	[FieldOffset(4)] public uint HiddenSectors;
 
@@ -668,7 +668,7 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 	[FieldOffset(24)] public uint PartitionNumber;
 
-	[FieldOffset(28)] public BOOLEAN RewritePartition;
+	[FieldOffset(28)] public Bool8 RewritePartition;
 
 	[FieldOffset(32)] public PARTITION_INFORMATION_MBR Mbr;
 
@@ -759,11 +759,11 @@ public unsafe partial struct WIN32_FIND_DATAW
 
 	[FieldOffset(0)] public FileAttributes dwFileAttributes;
 
-	[FieldOffset(4)] public FILETIME ftCreationTime;
+	[FieldOffset(4)] public FileTime ftCreationTime;
 
-	[FieldOffset(12)] public FILETIME ftLastAccessTime;
+	[FieldOffset(12)] public FileTime ftLastAccessTime;
 
-	[FieldOffset(20)] public FILETIME ftLastWriteTime;
+	[FieldOffset(20)] public FileTime ftLastWriteTime;
 
 	[FieldOffset(28)] public uint nFileSizeHigh;
 

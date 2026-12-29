@@ -28,10 +28,10 @@
 		72,
 		StructFlags.ConstructorOverride,
 		new Field("hdc", "GDI32.DeviceContextHandle", 0, 8, false),
-		new Field("fErase", "BOOL", 8, 4, false),
-		new Field("rcPaint", "RECT", 12, 16, false),
-		new Field("fRestore", "BOOL", 28, 4, false),
-		new Field("fIncUpdate", "BOOL", 32, 4, false),
+		new Field("fErase", "Bool32", 8, 4, false),
+		new Field("rcPaint", "Rectangle32", 12, 16, false),
+		new Field("fRestore", "Bool32", 28, 4, false),
+		new Field("fIncUpdate", "Bool32", 32, 4, false),
 		new Field("rgbReserved", "fixed byte", 36, 32, false)),
 	
 	new Struct(
@@ -41,7 +41,7 @@
 		StructFlags.ConstructorOverride,
 		new Field("cbSize", "uint", 0, 4, false),
 		new Field("style", "ClassStyles", 4, 4, false),
-		new Field("lpfnWndProc", "delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, LPARAM, WPARAM, LRESULT>", 8, 8, false),
+		new Field("lpfnWndProc", "delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, LParam, WParam, LResult>", 8, 8, false),
 		new Field("cbClsExtra", "int", 16, 4, false),
 		new Field("cbWndExtra", "int", 20, 4, false),
 		new Field("hInstance", "Kernel32.InstanceHandle", 24, 8, false),

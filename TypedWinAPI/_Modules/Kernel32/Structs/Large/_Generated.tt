@@ -85,8 +85,8 @@
 		112,
 		StructFlags.None,
 		new Field("PartitionType", "PartitionType", 0, 1, false),
-		new Field("BootIndicator", "BOOLEAN", 1, 1, false),
-		new Field("RecognizedPartition", "BOOLEAN", 2, 1, false),
+		new Field("BootIndicator", "Bool8", 1, 1, false),
+		new Field("RecognizedPartition", "Bool8", 2, 1, false),
 		new Field("HiddenSectors", "uint", 4, 4, false),
 		new Field("PartitionId", "Guid", 8, 16, false)),
 	
@@ -102,7 +102,7 @@
 		new Field("PartitionLength", "long", 16, 8, false),
 		new Field("PartitionNumber", "uint", 24, 4, false),
 		
-		new Field("RewritePartition", "BOOLEAN", 28, 1, false),
+		new Field("RewritePartition", "Bool8", 28, 1, false),
 		
 		new Field("Mbr", "PARTITION_INFORMATION_MBR", 32, 112, false),
 		new Field("Gpt", "PARTITION_INFORMATION_GPT", 32, 112, false)),
@@ -113,9 +113,9 @@
 		592,
 		StructFlags.ConstructorOverride,
 		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
-		new Field("ftCreationTime", "FILETIME", 4, 8, false), // FILETIME is 8 bytes
-		new Field("ftLastAccessTime", "FILETIME", 12, 8, false),
-		new Field("ftLastWriteTime", "FILETIME", 20, 8, false),
+		new Field("ftCreationTime", "FileTime", 4, 8, false), // FileTime is 8 bytes
+		new Field("ftLastAccessTime", "FileTime", 12, 8, false),
+		new Field("ftLastWriteTime", "FileTime", 20, 8, false),
 		new Field("nFileSizeHigh", "uint", 28, 4, false),
 		new Field("nFileSizeLow", "uint", 32, 4, false),
 		new Field("dwReserved0", "uint", 36, 4, false),

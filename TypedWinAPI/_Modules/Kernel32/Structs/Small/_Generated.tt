@@ -93,9 +93,9 @@
 		new Field("HiddenSectors", "uint", 16, 4, false),
 		new Field("PartitionNumber", "uint", 20, 4, false),
 		new Field("PartitionType", "PartitionType", 24, 1, false),
-		new Field("BootIndicator", "BOOLEAN", 25, 1, false),
-		new Field("RecognizedPartition", "BOOLEAN", 26, 1, false),
-		new Field("RewritePartition", "BOOLEAN", 27, 1, false)),
+		new Field("BootIndicator", "Bool8", 25, 1, false),
+		new Field("RecognizedPartition", "Bool8", 26, 1, false),
+		new Field("RewritePartition", "Bool8", 27, 1, false)),
 	
 	new Struct(
 		"STORAGE_DEVICE_NUMBER",
@@ -136,7 +136,7 @@
 		StructFlags.None,
 		new Field("nLength", "uint", 0, 4, false),
 		new Field("lpSecurityDescriptor", "void*", 8, 8, false),
-		new Field("bInheritHandle", "BOOL", 16, 4, false)),
+		new Field("bInheritHandle", "Bool32", 16, 4, false)),
 	
 	new Struct(
 		"BY_HANDLE_FILE_INFORMATION",
@@ -145,9 +145,9 @@
 		StructFlags.None,
 		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
 		
-		new Field("ftCreationTime", "FILETIME", 8, 8, false),
-		new Field("ftLastAccessTime", "FILETIME", 16, 8, false),
-		new Field("ftLastWriteTime", "FILETIME", 24, 8, false),
+		new Field("ftCreationTime", "FileTime", 8, 8, false),
+		new Field("ftLastAccessTime", "FileTime", 16, 8, false),
+		new Field("ftLastWriteTime", "FileTime", 24, 8, false),
 		
 		new Field("dwVolumeSerialNumber", "uint", 32, 4, false),
 

@@ -8,7 +8,7 @@ namespace TypedWinAPI.GDIPlus;
 
 [SkipLocalsInit]
 partial struct RectF :
-    IEquatable<RECT>, IEqualityOperators<RectF, RECT, bool>,
+    IEquatable<Rectangle32>, IEqualityOperators<RectF, Rectangle32, bool>,
     IEquatable<TupleF>, IEqualityOperators<RectF, TupleF, bool>,
     IEquatable<TupleI>, IEqualityOperators<RectF, TupleI, bool>
 {
@@ -43,11 +43,11 @@ partial struct RectF :
     #region Equality
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(RECT other) => this == other;
+    public readonly bool Equals(Rectangle32 other) => this == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(RectF a, RECT b) => a.X == b.X && a.Y == b.Y && a.Width == b.Width && a.Height == b.Height;
+    public static bool operator ==(RectF a, Rectangle32 b) => a.X == b.X && a.Y == b.Y && a.Width == b.Width && a.Height == b.Height;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(RectF a, RECT b) => a.X != b.X || a.Y != b.Y || a.Width != b.Width || a.Height != b.Height;
+    public static bool operator !=(RectF a, Rectangle32 b) => a.X != b.X || a.Y != b.Y || a.Width != b.Width || a.Height != b.Height;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(TupleF other) => this == other;
@@ -68,9 +68,9 @@ partial struct RectF :
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator RectF(RECT rect) => new(rect.Location, rect.Width, rect.Height);
+    public static explicit operator RectF(Rectangle32 rect) => new(rect.Location, rect.Width, rect.Height);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator RECT(RectF rect) => new((int)rect.X, (int)rect.Y, (int)(rect.X + rect.Width), (int)(rect.Y + rect.Height));
+    public static explicit operator Rectangle32(RectF rect) => new((int)rect.X, (int)rect.Y, (int)(rect.X + rect.Width), (int)(rect.Y + rect.Height));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator RectF(TupleF tuple) => new(tuple.X, tuple.Y, tuple.Width, tuple.Height);

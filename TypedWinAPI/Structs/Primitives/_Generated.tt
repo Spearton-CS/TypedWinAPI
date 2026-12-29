@@ -5,7 +5,7 @@
 
 	Generate(
 	new Struct(
-		"HRESULT",
+		"HResult",
 		null,
 		4,
 		StructFlags.ToStringOverride | StructFlags.ConstructorOverride | StructFlags.EqualsOverride,
@@ -21,29 +21,29 @@
 			true)),
 
 	new Struct(
-		"POINT",
+		"Point32",
 		null,
 		8,
 		StructFlags.ReadOnly,
-		new Field("x", "int", 0, 4, true),
-		new Field("y", "int", 4, 4, true)),
+		new Field("X", "int", 0, 4, true),
+		new Field("Y", "int", 4, 4, true)),
 	new Struct(
-		"SIZE",
+		"Size32",
 		null,
 		8,
 		StructFlags.ReadOnly,
-		new Field("cx", "int", 0, 4, true),
-		new Field("cy", "int", 4, 4, true)),
+		new Field("Width", "int", 0, 4, true),
+		new Field("Height", "int", 4, 4, true)),
 	new Struct(
-		"POINTS",
+		"Point16",
 		null,
 		4,
 		StructFlags.ReadOnly,
-		new Field("x", "short", 0, 2, true),
-		new Field("y", "short", 2, 2, true)),
+		new Field("X", "short", 0, 2, true),
+		new Field("Y", "short", 2, 2, true)),
 
 	new Struct(
-		"COLORREF",
+		"ColorRGBX",
 		"RGBX (0xXXBBGGRR) color format",
 		4,
 		StructFlags.ReadOnly,
@@ -54,7 +54,7 @@
 		new Field("X", "byte", 3, 1, true)),
 
 	new Struct(
-		"WPARAM",
+		"WParam",
 		null,
 		8,
 		StructFlags.ReadOnly |
@@ -66,7 +66,7 @@
 		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
-		"LRESULT",
+		"LResult",
 		null,
 		8,
 		StructFlags.ReadOnly |
@@ -78,7 +78,7 @@
 		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
-		"LPARAM",
+		"LParam",
 		null,
 		8,
 		StructFlags.ReadOnly |

@@ -14,7 +14,7 @@
 		new Field("pFrom", "char*", 16, 8, false),
 		new Field("pTo", "char*", 24, 8, false),
 		new Field("fFlags", "FileOperationFlags", 32, 2, false),
-		new Field("fAnyOperationsAborted", "BOOL", 36, 4, false),
+		new Field("fAnyOperationsAborted", "Bool32", 36, 4, false),
 		new Field("hNameMappings", "NameMappingHandle", 40, 8, false), 
 		new Field("lpszProgressTitle", "char*", 48, 8, false)));
 

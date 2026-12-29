@@ -9,28 +9,28 @@ using System.Numerics;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 RECT
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 Rectangle32
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe readonly partial struct RECT :
-	IEqualityOperators<RECT, RECT, bool>, IEquatable<RECT>
+public unsafe readonly partial struct Rectangle32 :
+	IEqualityOperators<Rectangle32, Rectangle32, bool>, IEquatable<Rectangle32>
 {
 	#region Construct
 
-	public RECT(
-int left,
-int top,
-int right,
-int bottom
+	public Rectangle32(
+int Left,
+int Top,
+int Right,
+int Bottom
 	)
 	{
-		this.left = left;
+		this.Left = Left;
 
-		this.top = top;
+		this.Top = Top;
 
-		this.right = right;
+		this.Right = Right;
 
-		this.bottom = bottom;
+		this.Bottom = Bottom;
 
 	}
 
@@ -38,13 +38,13 @@ int bottom
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly int left;
+	[FieldOffset(0)] public readonly int Left;
 
-	[FieldOffset(4)] public readonly int top;
+	[FieldOffset(4)] public readonly int Top;
 
-	[FieldOffset(8)] public readonly int right;
+	[FieldOffset(8)] public readonly int Right;
 
-	[FieldOffset(12)] public readonly int bottom;
+	[FieldOffset(12)] public readonly int Bottom;
 
 	#endregion
 
@@ -52,35 +52,35 @@ int bottom
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is RECT other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is Rectangle32 other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(RECT other) => this == other;
+	public readonly bool Equals(Rectangle32 other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(RECT a, RECT b)
+	public static bool operator ==(Rectangle32 a, Rectangle32 b)
 	{
 		return
-		a.left == b.left &&
+		a.Left == b.Left &&
 
-		a.top == b.top &&
+		a.Top == b.Top &&
 
-		a.right == b.right &&
+		a.Right == b.Right &&
 
-		a.bottom == b.bottom
+		a.Bottom == b.Bottom
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(RECT a, RECT b)
+	public static bool operator !=(Rectangle32 a, Rectangle32 b)
 	{
 		return
-		!(a.left == b.left) ||
+		!(a.Left == b.Left) ||
 
-		!(a.top == b.top) ||
+		!(a.Top == b.Top) ||
 
-		!(a.right == b.right) ||
+		!(a.Right == b.Right) ||
 
-		!(a.bottom == b.bottom)
+		!(a.Bottom == b.Bottom)
 ;
 	}
 
@@ -91,15 +91,15 @@ int bottom
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	RECT
+	Rectangle32
 	{
-		left: {{left}},
+		Left: {{Left}},
 
-		top: {{top}},
+		Top: {{Top}},
 
-		right: {{right}},
+		Right: {{Right}},
 
-		bottom: {{bottom}}
+		Bottom: {{Bottom}}
 	}
 	""";
 

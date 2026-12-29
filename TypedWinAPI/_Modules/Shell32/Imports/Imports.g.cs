@@ -31,12 +31,12 @@ public static unsafe partial class Shell32
 		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(SHELLEXECUTEINFOW).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ShellExecuteExW(
+		public static Bool32 ShellExecuteExW(
 			SHELLEXECUTEINFOW* pExecInfo
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -50,7 +50,7 @@ public static unsafe partial class Shell32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "ShellExecuteExW", ExactSpelling = true)]
-			static extern BOOL __ShellExecuteExW(
+			static extern Bool32 __ShellExecuteExW(
 				SHELLEXECUTEINFOW* pExecInfo
 			);
 		}
@@ -62,7 +62,7 @@ public static unsafe partial class Shell32
 		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(SHELLEXECUTEINFOW).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ShellExecuteExW(
+		public static Bool32 ShellExecuteExW(
 			scoped ref SHELLEXECUTEINFOW pExecInfo
 		)
 		{
@@ -619,7 +619,7 @@ public static unsafe partial class Shell32
 		/// <param name="ppszPath">[Pointer] [Out] Must be freed with CoTaskMemFree.</param>
 
 		[DllImport(LibName, EntryPoint = "SHGetKnownFolderPath", ExactSpelling = true)]
-		public static extern HRESULT SHGetKnownFolderPath(
+		public static extern HResult SHGetKnownFolderPath(
 			Guid* rfid,
 			KnownFolderFlags dwFlags,
 			TokenHandle hToken,
@@ -636,7 +636,7 @@ public static unsafe partial class Shell32
 		/// <param name="ppszPath">[Pointer] [Out] Must be freed with CoTaskMemFree.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT SHGetKnownFolderPath(
+		public static HResult SHGetKnownFolderPath(
 			Guid* rfid,
 			KnownFolderFlags dwFlags,
 			TokenHandle hToken,
@@ -662,7 +662,7 @@ public static unsafe partial class Shell32
 		/// <param name="ppszPath">[Pointer] [Out] Must be freed with CoTaskMemFree.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT SHGetKnownFolderPath(
+		public static HResult SHGetKnownFolderPath(
 			scoped in Guid rfid,
 			KnownFolderFlags dwFlags,
 			TokenHandle hToken,
@@ -686,7 +686,7 @@ public static unsafe partial class Shell32
 		/// <param name="ppszPath">[Pointer] [Out] Must be freed with CoTaskMemFree.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT SHGetKnownFolderPath(
+		public static HResult SHGetKnownFolderPath(
 			scoped in Guid rfid,
 			KnownFolderFlags dwFlags,
 			TokenHandle hToken,
@@ -721,7 +721,7 @@ public static unsafe partial class Shell32
 		/// <param name="pszPath">[String] [Utf16] [Out] Buffer of at least MAX_PATH (260) chars.</param>
 
 		[DllImport(LibName, EntryPoint = "SHGetFolderPathW", ExactSpelling = true)]
-		public static extern HRESULT SHGetFolderPathW(
+		public static extern HResult SHGetFolderPathW(
 			WindowHandle hwnd,
 			CSIDL csidl,
 			TokenHandle hToken,
@@ -740,7 +740,7 @@ public static unsafe partial class Shell32
 		/// <param name="pszPath">[String] [Utf16] [Out] Buffer of at least MAX_PATH (260) chars.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT SHGetFolderPathW(
+		public static HResult SHGetFolderPathW(
 			WindowHandle hwnd,
 			CSIDL csidl,
 			TokenHandle hToken,
@@ -773,11 +773,11 @@ public static unsafe partial class Shell32
 		/// <param name="fCreate">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SHGetSpecialFolderPathW", ExactSpelling = true)]
-		public static extern BOOL SHGetSpecialFolderPathW(
+		public static extern Bool32 SHGetSpecialFolderPathW(
 			WindowHandle hwnd,
 			char* pszPath,
 			CSIDL csidl,
-			BOOL fCreate
+			Bool32 fCreate
 		);
 
 		#region [Variants]
@@ -790,11 +790,11 @@ public static unsafe partial class Shell32
 		/// <param name="fCreate">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL SHGetSpecialFolderPathW(
+		public static Bool32 SHGetSpecialFolderPathW(
 			WindowHandle hwnd,
 			scoped Span<char> pszPath,
 			CSIDL csidl,
-			BOOL fCreate
+			Bool32 fCreate
 		)
 		{
 			fixed (char* fixed_pszPath = pszPath)

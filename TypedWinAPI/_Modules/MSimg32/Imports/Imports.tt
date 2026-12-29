@@ -5,7 +5,7 @@
 	BeforeGenerate("TypedWinAPI.MSimg32", "TypedWinAPI.GDI32");
 	Generate("MSimg32", "msimg32.dll",
 		new Region("Transparency & Gradients", null,
-			new Import("AlphaBlend", "BOOL",
+			new Import("AlphaBlend", "Bool32",
 			[
 				new ValueParam("hdcDest", "DeviceContextHandle"),
 				new ValueParam("xDest", "int"),
@@ -21,7 +21,7 @@
 			],
 			false),
 
-			new Import("TransparentBlt", "BOOL",
+			new Import("TransparentBlt", "Bool32",
 			[
 				new ValueParam("hdcDest", "DeviceContextHandle"),
 				new ValueParam("xDest", "int"),
@@ -33,11 +33,11 @@
 				new ValueParam("ySrc", "int"),
 				new ValueParam("wSrc", "int"),
 				new ValueParam("hSrc", "int"),
-				new ValueParam("crTransparent", "COLORREF", "RGB color in the source bitmap treated as transparent.")
+				new ValueParam("crTransparent", "ColorRGBX", "RGB color in the source bitmap treated as transparent.")
 			],
 			false),
 
-			new Import("GradientFill", "BOOL",
+			new Import("GradientFill", "Bool32",
 			[
 				new ValueParam("hdc", "DeviceContextHandle"),
 				new ArrayParam("pVertex", "TRIVERTEX", Access.In),

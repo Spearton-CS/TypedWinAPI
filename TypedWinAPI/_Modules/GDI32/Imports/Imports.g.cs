@@ -62,7 +62,7 @@ public static unsafe partial class GDI32
 
 		[DllImport(LibName, EntryPoint = "CreateSolidBrush", ExactSpelling = true)]
 		public static extern BrushHandle CreateSolidBrush(
-			COLORREF crColor
+			ColorRGBX crColor
 		);
 
 		#endregion
@@ -78,7 +78,7 @@ public static unsafe partial class GDI32
 		[DllImport(LibName, EntryPoint = "CreateHatchBrush", ExactSpelling = true)]
 		public static extern BrushHandle CreateHatchBrush(
 			HatchStyle iHatch,
-			COLORREF color
+			ColorRGBX color
 		);
 
 		#endregion
@@ -96,7 +96,7 @@ public static unsafe partial class GDI32
 		public static extern PenHandle CreatePen(
 			PenStyle fnPenStyle,
 			int nWidth,
-			COLORREF crColor
+			ColorRGBX crColor
 		);
 
 		#endregion
@@ -211,7 +211,7 @@ public static unsafe partial class GDI32
 		/// <param name="ho">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "DeleteObject", ExactSpelling = true)]
-		public static extern BOOL DeleteObject(
+		public static extern Bool32 DeleteObject(
 			GDIObjectHandle ho
 		);
 
@@ -225,7 +225,7 @@ public static unsafe partial class GDI32
 		/// <param name="hdc">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "DeleteDC", ExactSpelling = true)]
-		public static extern BOOL DeleteDC(
+		public static extern Bool32 DeleteDC(
 			DeviceContextHandle hdc
 		);
 
@@ -292,7 +292,7 @@ public static unsafe partial class GDI32
 		/// <param name="nSavedDC">[Value] Positive ID from SaveDC, or negative relative offset (-1 restores the most recent state).</param>
 
 		[DllImport(LibName, EntryPoint = "RestoreDC", ExactSpelling = true)]
-		public static extern BOOL RestoreDC(
+		public static extern Bool32 RestoreDC(
 			DeviceContextHandle hdc,
 			int nSavedDC
 		);
@@ -392,9 +392,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetBkColor", ExactSpelling = true)]
-		public static extern COLORREF SetBkColor(
+		public static extern ColorRGBX SetBkColor(
 			DeviceContextHandle hdc,
-			COLORREF color
+			ColorRGBX color
 		);
 
 		#endregion
@@ -408,9 +408,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetDCBrushColor", ExactSpelling = true)]
-		public static extern COLORREF SetDCBrushColor(
+		public static extern ColorRGBX SetDCBrushColor(
 			DeviceContextHandle hdc,
-			COLORREF color
+			ColorRGBX color
 		);
 
 		#endregion
@@ -424,9 +424,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetDCPenColor", ExactSpelling = true)]
-		public static extern COLORREF SetDCPenColor(
+		public static extern ColorRGBX SetDCPenColor(
 			DeviceContextHandle hdc,
-			COLORREF color
+			ColorRGBX color
 		);
 
 		#endregion
@@ -442,11 +442,11 @@ public static unsafe partial class GDI32
 		/// <param name="lpPoint">[Pointer] [Optional] [Out] Receives the previous current position.</param>
 
 		[DllImport(LibName, EntryPoint = "MoveToEx", ExactSpelling = true)]
-		public static extern BOOL MoveToEx(
+		public static extern Bool32 MoveToEx(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			POINT* lpPoint
+			Point32* lpPoint
 		);
 
 		#region [Variants]
@@ -459,16 +459,16 @@ public static unsafe partial class GDI32
 		/// <param name="lpPoint">[Pointer] [Optional] [Out] Receives the previous current position.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL MoveToEx(
+		public static Bool32 MoveToEx(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
-			scoped out POINT lpPoint
+			scoped out Point32 lpPoint
 		)
 		{
 			Unsafe.SkipInit(out lpPoint);
 
-			fixed (POINT* fixed_lpPoint = &lpPoint)
+			fixed (Point32* fixed_lpPoint = &lpPoint)
 				return MoveToEx(
 					hdc,
 					x,
@@ -495,7 +495,7 @@ public static unsafe partial class GDI32
 		/// <param name="y">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "LineTo", ExactSpelling = true)]
-		public static extern BOOL LineTo(
+		public static extern Bool32 LineTo(
 			DeviceContextHandle hdc,
 			int x,
 			int y
@@ -515,7 +515,7 @@ public static unsafe partial class GDI32
 		/// <param name="bottom">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "Rectangle", ExactSpelling = true)]
-		public static extern BOOL Rectangle(
+		public static extern Bool32 Rectangle(
 			DeviceContextHandle hdc,
 			int left,
 			int top,
@@ -537,7 +537,7 @@ public static unsafe partial class GDI32
 		/// <param name="bottom">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "Ellipse", ExactSpelling = true)]
-		public static extern BOOL Ellipse(
+		public static extern Bool32 Ellipse(
 			DeviceContextHandle hdc,
 			int left,
 			int top,
@@ -561,7 +561,7 @@ public static unsafe partial class GDI32
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "RoundRect", ExactSpelling = true)]
-		public static extern BOOL RoundRect(
+		public static extern Bool32 RoundRect(
 			DeviceContextHandle hdc,
 			int left,
 			int top,
@@ -583,9 +583,9 @@ public static unsafe partial class GDI32
 		/// <param name="cpt">[Value] Must be >= 2.</param>
 
 		[DllImport(LibName, EntryPoint = "Polygon", ExactSpelling = true)]
-		public static extern BOOL Polygon(
+		public static extern Bool32 Polygon(
 			DeviceContextHandle hdc,
-			POINT* apt,
+			Point32* apt,
 			int cpt
 		);
 
@@ -598,13 +598,13 @@ public static unsafe partial class GDI32
 		/// <param name="cpt">[Value] Must be >= 2.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL Polygon(
+		public static Bool32 Polygon(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<POINT> apt,
+			scoped ReadOnlySpan<Point32> apt,
 			int cpt
 		)
 		{
-			fixed (POINT* fixed_apt = apt)
+			fixed (Point32* fixed_apt = apt)
 				return Polygon(
 					hdc,
 					fixed_apt,
@@ -626,9 +626,9 @@ public static unsafe partial class GDI32
 		/// <param name="cpt">[Value] Must be >= 2.</param>
 
 		[DllImport(LibName, EntryPoint = "Polyline", ExactSpelling = true)]
-		public static extern BOOL Polyline(
+		public static extern Bool32 Polyline(
 			DeviceContextHandle hdc,
-			POINT* apt,
+			Point32* apt,
 			int cpt
 		);
 
@@ -641,13 +641,13 @@ public static unsafe partial class GDI32
 		/// <param name="cpt">[Value] Must be >= 2.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL Polyline(
+		public static Bool32 Polyline(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<POINT> apt,
+			scoped ReadOnlySpan<Point32> apt,
 			int cpt
 		)
 		{
-			fixed (POINT* fixed_apt = apt)
+			fixed (Point32* fixed_apt = apt)
 				return Polyline(
 					hdc,
 					fixed_apt,
@@ -672,9 +672,9 @@ public static unsafe partial class GDI32
 		/// <param name="crColor">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetTextColor", ExactSpelling = true)]
-		public static extern COLORREF SetTextColor(
+		public static extern ColorRGBX SetTextColor(
 			DeviceContextHandle hdc,
-			COLORREF crColor
+			ColorRGBX crColor
 		);
 
 		#endregion
@@ -691,7 +691,7 @@ public static unsafe partial class GDI32
 		/// <param name="len">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "TextOutW", ExactSpelling = true)]
-		public static extern BOOL TextOutW(
+		public static extern Bool32 TextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
@@ -710,7 +710,7 @@ public static unsafe partial class GDI32
 		/// <param name="len">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL TextOutW(
+		public static Bool32 TextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
@@ -743,11 +743,11 @@ public static unsafe partial class GDI32
 		/// <param name="lpSize">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GetTextExtentPoint32W", ExactSpelling = true)]
-		public static extern BOOL GetTextExtentPoint32W(
+		public static extern Bool32 GetTextExtentPoint32W(
 			DeviceContextHandle hdc,
 			char* lpString,
 			int len,
-			SIZE* lpSize
+			Size32* lpSize
 		);
 
 		#region [Variants]
@@ -760,16 +760,16 @@ public static unsafe partial class GDI32
 		/// <param name="lpSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetTextExtentPoint32W(
+		public static Bool32 GetTextExtentPoint32W(
 			DeviceContextHandle hdc,
 			char* lpString,
 			int len,
-			scoped out SIZE lpSize
+			scoped out Size32 lpSize
 		)
 		{
 			Unsafe.SkipInit(out lpSize);
 
-			fixed (SIZE* fixed_lpSize = &lpSize)
+			fixed (Size32* fixed_lpSize = &lpSize)
 				return GetTextExtentPoint32W(
 					hdc,
 					lpString,
@@ -786,11 +786,11 @@ public static unsafe partial class GDI32
 		/// <param name="lpSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetTextExtentPoint32W(
+		public static Bool32 GetTextExtentPoint32W(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<char> lpString,
 			int len,
-			SIZE* lpSize
+			Size32* lpSize
 		)
 		{
 			fixed (char* fixed_lpString = lpString)
@@ -810,17 +810,17 @@ public static unsafe partial class GDI32
 		/// <param name="lpSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL GetTextExtentPoint32W(
+		public static Bool32 GetTextExtentPoint32W(
 			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<char> lpString,
 			int len,
-			scoped out SIZE lpSize
+			scoped out Size32 lpSize
 		)
 		{
 			Unsafe.SkipInit(out lpSize);
 
 			fixed (char* fixed_lpString = lpString)
-			fixed (SIZE* fixed_lpSize = &lpSize)
+			fixed (Size32* fixed_lpSize = &lpSize)
 				return GetTextExtentPoint32W(
 					hdc,
 					fixed_lpString,
@@ -848,12 +848,12 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[DllImport(LibName, EntryPoint = "ExtTextOutW", ExactSpelling = true)]
-		public static extern BOOL ExtTextOutW(
+		public static extern Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			RECT* lprect,
+			Rectangle32* lprect,
 			char* lpString,
 			uint c,
 			int* lpDx
@@ -873,12 +873,12 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			RECT* lprect,
+			Rectangle32* lprect,
 			char* lpString,
 			uint c,
 			scoped ReadOnlySpan<int> lpDx
@@ -909,12 +909,12 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			RECT* lprect,
+			Rectangle32* lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
 			int* lpDx
@@ -945,12 +945,12 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			RECT* lprect,
+			Rectangle32* lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
 			scoped ReadOnlySpan<int> lpDx
@@ -982,18 +982,18 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			scoped in RECT lprect,
+			scoped in Rectangle32 lprect,
 			char* lpString,
 			uint c,
 			int* lpDx
 		)
 		{
-			fixed (RECT* fixed_lprect = &lprect)
+			fixed (Rectangle32* fixed_lprect = &lprect)
 				return ExtTextOutW(
 					hdc,
 					x,
@@ -1018,18 +1018,18 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			scoped in RECT lprect,
+			scoped in Rectangle32 lprect,
 			char* lpString,
 			uint c,
 			scoped ReadOnlySpan<int> lpDx
 		)
 		{
-			fixed (RECT* fixed_lprect = &lprect)
+			fixed (Rectangle32* fixed_lprect = &lprect)
 			fixed (int* fixed_lpDx = lpDx)
 				return ExtTextOutW(
 					hdc,
@@ -1055,18 +1055,18 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			scoped in RECT lprect,
+			scoped in Rectangle32 lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
 			int* lpDx
 		)
 		{
-			fixed (RECT* fixed_lprect = &lprect)
+			fixed (Rectangle32* fixed_lprect = &lprect)
 			fixed (char* fixed_lpString = lpString)
 				return ExtTextOutW(
 					hdc,
@@ -1092,18 +1092,18 @@ public static unsafe partial class GDI32
 		/// <param name="lpDx">[Array] [Optional] [In] Optional intercharacter spacing array.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL ExtTextOutW(
+		public static Bool32 ExtTextOutW(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
 			ExtTextOutOptions options,
-			scoped in RECT lprect,
+			scoped in Rectangle32 lprect,
 			scoped ReadOnlySpan<char> lpString,
 			uint c,
 			scoped ReadOnlySpan<int> lpDx
 		)
 		{
-			fixed (RECT* fixed_lprect = &lprect)
+			fixed (Rectangle32* fixed_lprect = &lprect)
 			fixed (char* fixed_lpString = lpString)
 			fixed (int* fixed_lpDx = lpDx)
 				return ExtTextOutW(
@@ -1159,7 +1159,7 @@ public static unsafe partial class GDI32
 		/// <param name="rop">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static BOOL BitBlt(
+		public static Bool32 BitBlt(
 			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,
@@ -1172,7 +1172,7 @@ public static unsafe partial class GDI32
 		)
 		{
 			int __lastError;
-            BOOL __retVal;
+            Bool32 __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1194,7 +1194,7 @@ public static unsafe partial class GDI32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "BitBlt", ExactSpelling = true)]
-			static extern BOOL __BitBlt(
+			static extern Bool32 __BitBlt(
 				DeviceContextHandle hdcDest,
 				int xDest,
 				int yDest,
@@ -1222,7 +1222,7 @@ public static unsafe partial class GDI32
 		/// <param name="rop">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "PatBlt", ExactSpelling = true)]
-		public static extern BOOL PatBlt(
+		public static extern Bool32 PatBlt(
 			DeviceContextHandle hdc,
 			int x,
 			int y,
@@ -1405,7 +1405,7 @@ public static unsafe partial class GDI32
 		/// <param name="rop">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "StretchBlt", ExactSpelling = true)]
-		public static extern BOOL StretchBlt(
+		public static extern Bool32 StretchBlt(
 			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,

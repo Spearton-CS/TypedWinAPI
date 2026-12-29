@@ -8,10 +8,10 @@ namespace TypedWinAPI;
 /// Contains a 64-bit value representing the number of 100-nanosecond intervals since January 1, 1601 (UTC).
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public readonly struct FILETIME :
-    IEqualityOperators<FILETIME, FILETIME, bool>, IEquatable<FILETIME>,
-    IEqualityOperators<FILETIME, long, bool>, IEquatable<long>,
-    IEqualityOperators<FILETIME, ulong, bool>, IEquatable<ulong>
+public readonly struct FileTime :
+    IEqualityOperators<FileTime, FileTime, bool>, IEquatable<FileTime>,
+    IEqualityOperators<FileTime, long, bool>, IEquatable<long>,
+    IEqualityOperators<FileTime, ulong, bool>, IEquatable<ulong>
 {
     #region Fields
 
@@ -32,21 +32,21 @@ public readonly struct FILETIME :
     #region Construction
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public FILETIME(long signed)
+    public FileTime(long signed)
     {
         this = default;
         SignedValue = signed;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public FILETIME(ulong unsigned)
+    public FileTime(ulong unsigned)
     {
         this = default;
         UnsignedValue = unsigned;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public FILETIME(uint lowDateTime, uint highDateTime)
+    public FileTime(uint lowDateTime, uint highDateTime)
     {
         this = default;
         LowDateTime = lowDateTime;
@@ -58,32 +58,32 @@ public readonly struct FILETIME :
     #region Equality
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(FILETIME other) => SignedValue == other.SignedValue;
+    public readonly bool Equals(FileTime other) => SignedValue == other.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(FILETIME left, FILETIME right) => left.SignedValue == right.SignedValue;
+    public static bool operator ==(FileTime left, FileTime right) => left.SignedValue == right.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(FILETIME left, FILETIME right) => left.SignedValue != right.SignedValue;
+    public static bool operator !=(FileTime left, FileTime right) => left.SignedValue != right.SignedValue;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(long other) => SignedValue == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(FILETIME left, long right) => left.SignedValue == right;
+    public static bool operator ==(FileTime left, long right) => left.SignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(FILETIME left, long right) => left.SignedValue != right;
+    public static bool operator !=(FileTime left, long right) => left.SignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(ulong other) => UnsignedValue == other;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(FILETIME left, ulong right) => left.UnsignedValue == right;
+    public static bool operator ==(FileTime left, ulong right) => left.UnsignedValue == right;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(FILETIME left, ulong right) => left.UnsignedValue != right;
+    public static bool operator !=(FileTime left, ulong right) => left.UnsignedValue != right;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override int GetHashCode() => SignedValue.GetHashCode();
 
 #if ManagedObjects
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override bool Equals(object? obj) => obj is FILETIME other && Equals(other);
+    public override bool Equals(object? obj) => obj is FileTime other && Equals(other);
 #endif
 
     #endregion
@@ -92,21 +92,21 @@ public readonly struct FILETIME :
 
     /// <summary> Implicitly converts a DateTime to a FILETIME (UTC based). </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator FILETIME(DateTime dt) => new(dt.ToFileTimeUtc());
+    public static implicit operator FileTime(DateTime dt) => new(dt.ToFileTimeUtc());
 
     /// <summary> Implicitly converts a FILETIME to a DateTime (UTC based). </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator DateTime(FILETIME ft) => DateTime.FromFileTimeUtc(ft.SignedValue);
+    public static implicit operator DateTime(FileTime ft) => DateTime.FromFileTimeUtc(ft.SignedValue);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator long(FILETIME ft) => ft.SignedValue;
+    public static explicit operator long(FileTime ft) => ft.SignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FILETIME(long raw) => new(raw);
+    public static explicit operator FileTime(long raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ulong(FILETIME ft) => ft.UnsignedValue;
+    public static explicit operator ulong(FileTime ft) => ft.UnsignedValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator FILETIME(ulong raw) => new(raw);
+    public static explicit operator FileTime(ulong raw) => new(raw);
 
     #endregion
 

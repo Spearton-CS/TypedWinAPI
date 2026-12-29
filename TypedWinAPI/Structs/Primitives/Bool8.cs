@@ -11,7 +11,7 @@ namespace TypedWinAPI;
 /// Represents a Win32 1-byte boolean value.
 /// </summary>
 /// <remarks>
-/// In native Windows API, <c>BOOLEAN</c> is a 8-bit integer where 0 is <c>FALSE</c> 
+/// In native Windows API, <c>Bool8</c> is a 8-bit integer where 0 is <c>FALSE</c> 
 /// and any non-zero value is <c>TRUE</c>. This structure ensures correct marshaling 
 /// and provides seamless integration with .NET <see cref="bool"/>.
 /// </remarks>
@@ -21,22 +21,22 @@ namespace TypedWinAPI;
 #endif
     StructLayout(LayoutKind.Explicit, Size = 1)
 ]
-public readonly struct BOOLEAN :
+public readonly struct Bool8 :
 #if ManagedStrings
     IFormattable, ISpanFormattable, IUtf8SpanFormattable,
-    IParsable<BOOLEAN>, ISpanParsable<BOOLEAN>, IUtf8SpanParsable<BOOLEAN>,
+    IParsable<Bool8>, ISpanParsable<Bool8>, IUtf8SpanParsable<Bool8>,
 #endif
-    IEqualityOperators<BOOLEAN, BOOLEAN, bool>, IEquatable<BOOLEAN>,
-    IEqualityOperators<BOOLEAN, bool, bool>, IEquatable<bool>
+    IEqualityOperators<Bool8, Bool8, bool>, IEquatable<Bool8>,
+    IEqualityOperators<Bool8, bool, bool>, IEquatable<bool>
 {
     #region Construction
 
     /// <summary> Initializes a new instance with a raw unsigned sbyteeger value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public BOOLEAN(byte raw) => RawUnsigned = raw;
+    public Bool8(byte raw) => RawUnsigned = raw;
     /// <summary> Initializes a new instance with a raw signed sbyteeger value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public BOOLEAN(sbyte raw) => RawSigned = raw;
+    public Bool8(sbyte raw) => RawSigned = raw;
 
     #endregion
 
@@ -54,7 +54,7 @@ public readonly struct BOOLEAN :
     /// <summary>
     /// Win32 constant for TRUE (1)
     /// </summary>
-    public static BOOLEAN True
+    public static Bool8 True
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(1);
@@ -62,7 +62,7 @@ public readonly struct BOOLEAN :
     /// <summary>
     /// Win32 constant for FALSE (0)
     /// </summary>
-    public static BOOLEAN False
+    public static Bool8 False
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => new(0);
@@ -72,12 +72,12 @@ public readonly struct BOOLEAN :
 
     #region Logical operators
 
-    /// <summary> Returns true if the <see cref="BOOLEAN"/> represents a non-zero value. </summary>
+    /// <summary> Returns true if the <see cref="Bool8"/> represents a non-zero value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator true(BOOLEAN win32) => (bool)win32;
-    /// <summary> Returns true if the <see cref="BOOLEAN"/> represents a zero value. </summary>
+    public static bool operator true(Bool8 win32) => (bool)win32;
+    /// <summary> Returns true if the <see cref="Bool8"/> represents a zero value. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator false(BOOLEAN win32) => !(bool)win32;
+    public static bool operator false(Bool8 win32) => !(bool)win32;
 
     #endregion
 
@@ -87,28 +87,28 @@ public readonly struct BOOLEAN :
     /// <summary> Compares this instance to a specified object. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override readonly bool Equals([NotNullWhen(true)] object? obj)
-        => obj is BOOLEAN win32 ? this == win32 : obj is bool dotnet && this == dotnet;
+        => obj is Bool8 win32 ? this == win32 : obj is bool dotnet && this == dotnet;
 #endif
 
-    /// <summary> Compares this instance to another <see cref="BOOLEAN"/>. </summary>
+    /// <summary> Compares this instance to another <see cref="Bool8"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(BOOLEAN other) => this == other;
-    /// <summary> Compares two <see cref="BOOLEAN"/> values for equality. </summary>
+    public readonly bool Equals(Bool8 other) => this == other;
+    /// <summary> Compares two <see cref="Bool8"/> values for equality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(BOOLEAN a, BOOLEAN b) => (bool)a == (bool)b;
-    /// <summary> Compares two <see cref="BOOLEAN"/> values for inequality. </summary>
+    public static bool operator ==(Bool8 a, Bool8 b) => (bool)a == (bool)b;
+    /// <summary> Compares two <see cref="Bool8"/> values for inequality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(BOOLEAN a, BOOLEAN b) => (bool)a != (bool)b;
+    public static bool operator !=(Bool8 a, Bool8 b) => (bool)a != (bool)b;
 
     /// <summary> Compares this instance to a standard .NET <see cref="bool"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(bool other) => this == other;
-    /// <summary> Compares a <see cref="BOOLEAN"/> with a <see cref="bool"/> for equality. </summary>
+    /// <summary> Compares a <see cref="Bool8"/> with a <see cref="bool"/> for equality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(BOOLEAN a, bool b) => (bool)a == b;
-    /// <summary> Compares a <see cref="BOOLEAN"/> with a <see cref="bool"/> for inequality. </summary>
+    public static bool operator ==(Bool8 a, bool b) => (bool)a == b;
+    /// <summary> Compares a <see cref="Bool8"/> with a <see cref="bool"/> for inequality. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(BOOLEAN a, bool b) => (bool)a != b;
+    public static bool operator !=(Bool8 a, bool b) => (bool)a != b;
 
     /// <summary> Returns the hash code for this instance. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -157,7 +157,7 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BOOLEAN Parse(string s) => bool.Parse(s);
+    public static Bool8 Parse(string s) => bool.Parse(s);
     /// <summary>
     /// Trying to parse the string representation of the boolean value, can throw and exception
     /// </summary>
@@ -167,7 +167,7 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(string? s, scoped out BOOLEAN result)
+    public static bool TryParse(string? s, scoped out Bool8 result)
     {
         if (bool.TryParse(s, out bool dotnetResult))
         {
@@ -189,7 +189,7 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BOOLEAN Parse(ReadOnlySpan<char> s) => bool.Parse(s);
+    public static Bool8 Parse(ReadOnlySpan<char> s) => bool.Parse(s);
     /// <summary>
     /// Trying to parse the string representation of the boolean value, can throw and exception
     /// </summary>
@@ -199,7 +199,7 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<char> s, scoped out BOOLEAN result)
+    public static bool TryParse(ReadOnlySpan<char> s, scoped out Bool8 result)
     {
         if (bool.TryParse(s, out bool dotnetResult))
         {
@@ -221,9 +221,9 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static BOOLEAN Parse(ReadOnlySpan<byte> s)
+    public static Bool8 Parse(ReadOnlySpan<byte> s)
     {
-        if (TryParse(s, out BOOLEAN result))
+        if (TryParse(s, out Bool8 result))
             return result;
         else
             throw new FormatException("Valid values: true and false (any case)");
@@ -237,7 +237,7 @@ public readonly struct BOOLEAN :
     /// <exception cref="FormatException"></exception>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool TryParse(ReadOnlySpan<byte> s, scoped out BOOLEAN result)
+    public static bool TryParse(ReadOnlySpan<byte> s, scoped out Bool8 result)
     {
         if (Utf8Parser.TryParse(s, out bool dotnetResult, out _))
         {
@@ -262,48 +262,48 @@ public readonly struct BOOLEAN :
         => TryFormat(destination, out written);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static BOOLEAN IParsable<BOOLEAN>.Parse(string s, IFormatProvider? provider) => Parse(s);
+    static Bool8 IParsable<Bool8>.Parse(string s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool IParsable<BOOLEAN>.TryParse(string? s, IFormatProvider? provider, scoped out BOOLEAN result) => TryParse(s, out result);
+    static bool IParsable<Bool8>.TryParse(string? s, IFormatProvider? provider, scoped out Bool8 result) => TryParse(s, out result);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static BOOLEAN ISpanParsable<BOOLEAN>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s);
+    static Bool8 ISpanParsable<Bool8>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool ISpanParsable<BOOLEAN>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out BOOLEAN result) => TryParse(s, out result);
+    static bool ISpanParsable<Bool8>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, scoped out Bool8 result) => TryParse(s, out result);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static BOOLEAN IUtf8SpanParsable<BOOLEAN>.Parse(ReadOnlySpan<byte> s, IFormatProvider? provider) => Parse(s);
+    static Bool8 IUtf8SpanParsable<Bool8>.Parse(ReadOnlySpan<byte> s, IFormatProvider? provider) => Parse(s);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static bool IUtf8SpanParsable<BOOLEAN>.TryParse(ReadOnlySpan<byte> s, IFormatProvider? provider, scoped out BOOLEAN result) => TryParse(s, out result);
+    static bool IUtf8SpanParsable<Bool8>.TryParse(ReadOnlySpan<byte> s, IFormatProvider? provider, scoped out Bool8 result) => TryParse(s, out result);
 
     #endregion
 #endif
 
     #region Cast
 
-    /// <summary> Implicitly converts a <see cref="BOOLEAN"/> to a .NET <see cref="bool"/>. </summary>
+    /// <summary> Implicitly converts a <see cref="Bool8"/> to a .NET <see cref="bool"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator bool(BOOLEAN win32) => win32.RawUnsigned != 0;
-    /// <summary> Implicitly converts a .NET <see cref="bool"/> to a <see cref="BOOLEAN"/>. </summary>
+    public static implicit operator bool(Bool8 win32) => win32.RawUnsigned != 0;
+    /// <summary> Implicitly converts a .NET <see cref="bool"/> to a <see cref="Bool8"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator BOOLEAN(bool dotnet) => new(dotnet ? (byte)1 : (byte)0);
+    public static implicit operator Bool8(bool dotnet) => new(dotnet ? (byte)1 : (byte)0);
 
-    /// <summary> Implicitly converts a <see cref="BOOLEAN"/> to a <see cref="BOOL"/>. </summary>
+    /// <summary> Implicitly converts a <see cref="Bool8"/> to a <see cref="Bool32"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator BOOL(BOOLEAN u1) => u1 ? BOOL.True : BOOL.False;
-    /// <summary> Implicitly converts a <see cref="BOOL"/> to a <see cref="BOOLEAN"/>. </summary>
+    public static implicit operator Bool32(Bool8 u1) => u1 ? Bool32.True : Bool32.False;
+    /// <summary> Implicitly converts a <see cref="Bool32"/> to a <see cref="Bool8"/>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator BOOLEAN(BOOL u32) => u32 ? BOOLEAN.True : BOOLEAN.False;
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator byte(BOOLEAN win32) => win32.RawUnsigned;
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BOOLEAN(byte raw) => new(raw);
+    public static implicit operator Bool8(Bool32 u32) => u32 ? Bool8.True : Bool8.False;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator sbyte(BOOLEAN win32) => win32.RawSigned;
+    public static explicit operator byte(Bool8 win32) => win32.RawUnsigned;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator BOOLEAN(sbyte raw) => new(raw);
+    public static explicit operator Bool8(byte raw) => new(raw);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static explicit operator sbyte(Bool8 win32) => win32.RawSigned;
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static explicit operator Bool8(sbyte raw) => new(raw);
 
     #endregion
 }

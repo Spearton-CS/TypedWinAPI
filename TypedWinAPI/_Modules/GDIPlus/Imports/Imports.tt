@@ -260,8 +260,8 @@
 				new Import("GdipBeginContainerI", "Status",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new PtrParam("dstRect", "RECT", Access.In),
-					new PtrParam("srcRect", "RECT", Access.In),
+					new PtrParam("dstRect", "Rectangle32", Access.In),
+					new PtrParam("srcRect", "Rectangle32", Access.In),
 					new ValueParam("unit", "Unit"),
 					new PtrParam("state", "GraphicsContainer", Access.Out)
 				],
@@ -677,7 +677,7 @@
 					new ValueParam("srcHeight", "float"),
 					new ValueParam("srcUnit", "Unit"),
 					new ValueParam("imageAttributes", "Handle", "Optional."),
-					new ValueParam("callback", "delegate* unmanaged<void*, BOOL>", "Optional abort callback."),
+					new ValueParam("callback", "delegate* unmanaged<void*, Bool32>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
 				false),
@@ -694,7 +694,7 @@
 					new ValueParam("srcHeight", "float"),
 					new ValueParam("srcUnit", "Unit"),
 					new ValueParam("imageAttributes", "Handle", "Optional."),
-					new ValueParam("callback", "delegate* unmanaged<void*, BOOL>", "Optional abort callback."),
+					new ValueParam("callback", "delegate* unmanaged<void*, Bool32>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
 				false),

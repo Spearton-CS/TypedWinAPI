@@ -4,9 +4,9 @@ partial struct WIN32_FIND_DATAW
 {
     public WIN32_FIND_DATAW(
         FileAttributes dwFileAttributes,
-        FILETIME ftCreationTime,
-        FILETIME ftLastAccessTime,
-        FILETIME ftLastWriteTime,
+        FileTime ftCreationTime,
+        FileTime ftLastAccessTime,
+        FileTime ftLastWriteTime,
         uint nFileSizeHigh,
         uint nFileSizeLow)
     {

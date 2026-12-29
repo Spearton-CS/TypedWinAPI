@@ -33,7 +33,7 @@
 | Path | Description |
 | :--- | :---: |
 | `/_Modules/T` | Imports and Types, those associated with "module" `T` of `WinAPI` |
-| `/_Modules/T/_Imports` | Imports, as single `public static unsafe partial class`, but can be multiple `.cs` files |
+| `/_Modules/T/Imports` | Imports, as single `public static unsafe partial class`, but can be multiple `.cs`/`.tt` files |
 | `/_Modules/T/Enums` | Every "Common" `enum` types of "module" `T` of `WinAPI` |
 | `/_Modules/T/Handles` | Every "Common" `struct` types of "module" `T` of `WinAPI` + `T4 (.tt)` templates-generators, that used as Handles |
 | `/_Modules/T/Structs` | Every "Common" `struct` types of "module" `T` of `WinAPI` + `T4 (.tt)` templates-generators |

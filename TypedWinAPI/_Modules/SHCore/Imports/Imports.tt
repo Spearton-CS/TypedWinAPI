@@ -5,21 +5,21 @@
 	BeforeGenerate("TypedWinAPI.SHCore", "TypedWinAPI.User32", "TypedWinAPI.Kernel32");
 	Generate("SHCore", "shcore.dll",
 		new Region("DPI", null,
-			new Import("SetProcessDpiAwareness", "HRESULT",
+			new Import("SetProcessDpiAwareness", "HResult",
 			[
 				new ValueParam("value", "PROCESS_DPI_AWARENESS")
 			],
 			false,
 			"Returns E_ACCESSDENIED if DPI awareness is already set. Prefer User32.SetProcessDpiAwarenessContext."),
 
-			new Import("GetProcessDpiAwareness", "HRESULT",
+			new Import("GetProcessDpiAwareness", "HResult",
 			[
 				new ValueParam("hProcess", "ProcessHandle", "If null, retrieves the awareness of the current process."),
 				new PtrParam("value", "PROCESS_DPI_AWARENESS", Access.Out)
 			],
 			false),
 
-			new Import("GetDpiForMonitor", "HRESULT",
+			new Import("GetDpiForMonitor", "HResult",
 			[
 				new ValueParam("hmon", "MonitorHandle"),
 				new ValueParam("dpiType", "MONITOR_DPI_TYPE"),

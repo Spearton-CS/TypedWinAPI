@@ -29,7 +29,7 @@ public static unsafe partial class SHCore
 		/// <param name="value">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetProcessDpiAwareness", ExactSpelling = true)]
-		public static extern HRESULT SetProcessDpiAwareness(
+		public static extern HResult SetProcessDpiAwareness(
 			PROCESS_DPI_AWARENESS value
 		);
 
@@ -44,7 +44,7 @@ public static unsafe partial class SHCore
 		/// <param name="value">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GetProcessDpiAwareness", ExactSpelling = true)]
-		public static extern HRESULT GetProcessDpiAwareness(
+		public static extern HResult GetProcessDpiAwareness(
 			ProcessHandle hProcess,
 			PROCESS_DPI_AWARENESS* value
 		);
@@ -57,7 +57,7 @@ public static unsafe partial class SHCore
 		/// <param name="value">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT GetProcessDpiAwareness(
+		public static HResult GetProcessDpiAwareness(
 			ProcessHandle hProcess,
 			scoped out PROCESS_DPI_AWARENESS value
 		)
@@ -86,7 +86,7 @@ public static unsafe partial class SHCore
 		/// <param name="dpiY">[Pointer] [Out] Always equals dpiX; must not be null.</param>
 
 		[DllImport(LibName, EntryPoint = "GetDpiForMonitor", ExactSpelling = true)]
-		public static extern HRESULT GetDpiForMonitor(
+		public static extern HResult GetDpiForMonitor(
 			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			uint* dpiX,
@@ -103,7 +103,7 @@ public static unsafe partial class SHCore
 		/// <param name="dpiY">[Pointer] [Out] Always equals dpiX; must not be null.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT GetDpiForMonitor(
+		public static HResult GetDpiForMonitor(
 			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			uint* dpiX,
@@ -129,7 +129,7 @@ public static unsafe partial class SHCore
 		/// <param name="dpiY">[Pointer] [Out] Always equals dpiX; must not be null.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT GetDpiForMonitor(
+		public static HResult GetDpiForMonitor(
 			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			scoped out uint dpiX,
@@ -155,7 +155,7 @@ public static unsafe partial class SHCore
 		/// <param name="dpiY">[Pointer] [Out] Always equals dpiX; must not be null.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HRESULT GetDpiForMonitor(
+		public static HResult GetDpiForMonitor(
 			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			scoped out uint dpiX,

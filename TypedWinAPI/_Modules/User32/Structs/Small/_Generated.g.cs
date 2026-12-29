@@ -18,7 +18,7 @@ public unsafe readonly partial struct KeyEventArgsFlags :
 	#region Construct
 
 	public KeyEventArgsFlags(
-LPARAM lParam
+LParam lParam
 	)
 	{
 		this.lParam = lParam;
@@ -29,7 +29,7 @@ LPARAM lParam
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly LPARAM lParam;
+	[FieldOffset(0)] public readonly LParam lParam;
 
 	#endregion
 
@@ -161,11 +161,11 @@ public unsafe partial struct MINMAXINFO :
 	#region Construct
 
 	public MINMAXINFO(
-POINT ptReserved,
-POINT ptMaxSize,
-POINT ptMaxPosition,
-POINT ptMinTrackSize,
-POINT ptMaxTrackSize
+Point32 ptReserved,
+Point32 ptMaxSize,
+Point32 ptMaxPosition,
+Point32 ptMinTrackSize,
+Point32 ptMaxTrackSize
 	)
 	{
 		this.ptReserved = ptReserved;
@@ -184,15 +184,15 @@ POINT ptMaxTrackSize
 
 	#region Fields
 
-	[FieldOffset(0)] public POINT ptReserved;
+	[FieldOffset(0)] public Point32 ptReserved;
 
-	[FieldOffset(8)] public POINT ptMaxSize;
+	[FieldOffset(8)] public Point32 ptMaxSize;
 
-	[FieldOffset(16)] public POINT ptMaxPosition;
+	[FieldOffset(16)] public Point32 ptMaxPosition;
 
-	[FieldOffset(24)] public POINT ptMinTrackSize;
+	[FieldOffset(24)] public Point32 ptMinTrackSize;
 
-	[FieldOffset(32)] public POINT ptMaxTrackSize;
+	[FieldOffset(32)] public Point32 ptMaxTrackSize;
 
 	#endregion
 
@@ -272,10 +272,10 @@ public unsafe partial struct MSG :
 	public MSG(
 WindowHandle hwnd,
 uint message,
-LPARAM wParam,
-WPARAM lParam,
+LParam wParam,
+WParam lParam,
 uint time,
-POINT pt
+Point32 pt
 	)
 	{
 		this.hwnd = hwnd;
@@ -300,13 +300,13 @@ POINT pt
 
 	[FieldOffset(8)] public uint message;
 
-	[FieldOffset(16)] public LPARAM wParam;
+	[FieldOffset(16)] public LParam wParam;
 
-	[FieldOffset(24)] public WPARAM lParam;
+	[FieldOffset(24)] public WParam lParam;
 
 	[FieldOffset(32)] public uint time;
 
-	[FieldOffset(36)] public POINT pt;
+	[FieldOffset(36)] public Point32 pt;
 
 	#endregion
 
@@ -404,7 +404,7 @@ public unsafe partial struct HELPINFO :
 
 	[FieldOffset(24)] public ulong dwContextId;
 
-	[FieldOffset(32)] public POINT MousePos;
+	[FieldOffset(32)] public Point32 MousePos;
 
 	#endregion
 

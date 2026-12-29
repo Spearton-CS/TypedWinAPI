@@ -5,7 +5,7 @@
 	BeforeGenerate("TypedWinAPI.Kernel32");
 	Generate("Kernel32", "kernel32.dll",
 		new Region("DeviceIoControl", null,
-			new Import("DeviceIoControl", "BOOL",
+			new Import("DeviceIoControl", "Bool32",
 			[
 				new ValueParam("hDevice", "DeviceHandle"),
 				new VariableParam<ValueParam>(
@@ -48,7 +48,7 @@
 			],
 			true),
 
-			new Import("FreeLibrary", "BOOL",
+			new Import("FreeLibrary", "Bool32",
 			[
 				new ValueParam("hLibModule", "ModuleHandle")
 			],
@@ -70,20 +70,20 @@
 				],
 				true),
 
-				new Import("DeleteFileW", "BOOL",
+				new Import("DeleteFileW", "Bool32",
 				[
 					new StringParam("lpFileName", false, Access.In, "Null-terminated.")
 				],
 				true),
 
-				new Import("CreateDirectoryW", "BOOL",
+				new Import("CreateDirectoryW", "Bool32",
 				[
 					new StringParam("lpPathName", false, Access.In, "Null-terminated."),
 					new PtrParam("lpSecurityAttributes", "SECURITY_ATTRIBUTES", Access.OptIn)
 				],
 				true),
 
-				new Import("RemoveDirectoryW", "BOOL",
+				new Import("RemoveDirectoryW", "Bool32",
 				[
 					new StringParam("lpPathName", false, Access.In, "Null-terminated. Directory must be empty.")
 				],
@@ -91,7 +91,7 @@
 			),
 
 			new Region("Settings", null,
-				new Import("SetFilePointerEx", "BOOL",
+				new Import("SetFilePointerEx", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
 					new ValueParam("liDistanceToMove", "long"),
@@ -100,14 +100,14 @@
 				],
 				true),
 
-				new Import("GetFileSizeEx", "BOOL",
+				new Import("GetFileSizeEx", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
 					new PtrParam("lpFileSize", "long", Access.Out)
 				],
 				true),
 
-				new Import("GetFileInformationByHandle", "BOOL",
+				new Import("GetFileInformationByHandle", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
 					new PtrParam("lpFileInformation", "BY_HANDLE_FILE_INFORMATION", Access.Out)
@@ -120,7 +120,7 @@
 				],
 				true),
 
-				new Import("SetFileAttributesW", "BOOL",
+				new Import("SetFileAttributesW", "Bool32",
 				[
 					new StringParam("lpFileName", false, Access.In, "Null-terminated."),
 					new ValueParam("dwFileAttributes", "FileAttributes")
@@ -136,14 +136,14 @@
 				],
 				true),
 
-				new Import("FindNextFileW", "BOOL",
+				new Import("FindNextFileW", "Bool32",
 				[
 					new ValueParam("hFindFile", "FileFindHandle"),
 					new PtrParam("lpFindFileData", "WIN32_FIND_DATAW", Access.Out)
 				],
 				true),
 
-				new Import("FindClose", "BOOL",
+				new Import("FindClose", "Bool32",
 				[
 					new ValueParam("hFindFile", "FileFindHandle")
 				],
@@ -151,7 +151,7 @@
 			),
 
 			new Region("IO", null,
-				new Import("ReadFile", "BOOL",
+				new Import("ReadFile", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
 					new ArrayParam("lpBuffer", "void", Access.OutEscapes, "Must remain pinned until async I/O completes."),
@@ -161,7 +161,7 @@
 				],
 				true),
 
-				new Import("WriteFile", "BOOL",
+				new Import("WriteFile", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
 					new ArrayParam("lpBuffer", "void", Access.InEscapes, "Must remain pinned until async I/O completes."),
@@ -171,7 +171,7 @@
 				],
 				true),
 
-				new Import("FlushFileBuffers", "BOOL",
+				new Import("FlushFileBuffers", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle")
 				],
@@ -192,7 +192,7 @@
 				],
 				true),
 
-				new Import("VirtualFree", "BOOL",
+				new Import("VirtualFree", "Bool32",
 				[
 					new PtrParam("lpAddress", "void", Access.In),
 					new ValueParam("dwSize", "ulong", "Must be 0 if dwFreeType is MEM_RELEASE."),
@@ -200,7 +200,7 @@
 				],
 				true),
 
-				new Import("VirtualProtect", "BOOL",
+				new Import("VirtualProtect", "Bool32",
 				[
 					new PtrParam("lpAddress", "void", Access.In),
 					new ValueParam("dwSize", "ulong"),
@@ -230,7 +230,7 @@
 				false,
 				"Does not set LastError."),
 
-				new Import("HeapFree", "BOOL",
+				new Import("HeapFree", "Bool32",
 				[
 					new ValueParam("hHeap", "HeapHandle"),
 					new ValueParam("dwFlags", "HeapFreeFlags"),
@@ -244,13 +244,13 @@
 		new Region("Processes & Threads",
 		[
 			new Region("Processes", null,
-				new Import("CreateProcessW", "BOOL",
+				new Import("CreateProcessW", "Bool32",
 				[
 					new StringParam("lpApplicationName", false, Access.OptIn, "Null-terminated."),
 					new StringParam("lpCommandLine", false, Access.OptInOut, "Null-terminated. May be modified in-place."),
 					new PtrParam("lpProcessAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
 					new PtrParam("lpThreadAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
-					new ValueParam("bInheritHandles", "BOOL"),
+					new ValueParam("bInheritHandles", "Bool32"),
 					new ValueParam("dwCreationFlags", "ProcessCreationFlags"),
 					new PtrParam("lpEnvironment", "void", Access.OptIn, "If null, inherits caller's environment."),
 					new StringParam("lpCurrentDirectory", false, Access.OptIn, "Null-terminated. If null, inherits caller's directory."),
@@ -262,14 +262,14 @@
 				new Import("GetCurrentProcess", "ProcessHandle", null, false, "Returns a pseudo handle (-1); does not need to be closed."),
 				new Import("GetCurrentProcessId", "uint", null, false),
 
-				new Import("TerminateProcess", "BOOL",
+				new Import("TerminateProcess", "Bool32",
 				[
 					new ValueParam("hProcess", "ProcessHandle"),
 					new ValueParam("uExitCode", "uint")
 				],
 				true),
 
-				new Import("GetExitCodeProcess", "BOOL",
+				new Import("GetExitCodeProcess", "Bool32",
 				[
 					new ValueParam("hProcess", "ProcessHandle"),
 					new PtrParam("lpExitCode", "uint", Access.Out)
@@ -292,20 +292,20 @@
 				new Import("GetCurrentThread", "ThreadHandle", null, false, "Returns a pseudo handle (-2); does not need to be closed."),
 				new Import("GetCurrentThreadId", "uint", null, false),
 
-				new Import("GetExitCodeThread", "BOOL",
+				new Import("GetExitCodeThread", "Bool32",
 				[
 					new ValueParam("hThread", "ThreadHandle"),
 					new PtrParam("lpExitCode", "uint", Access.Out)
 				],
 				true),
 
-				new Import("SuspendThread", "BOOL",
+				new Import("SuspendThread", "Bool32",
 				[
 					new ValueParam("hThread", "ThreadHandle")
 				],
 				true),
 
-				new Import("ResumeThread", "BOOL",
+				new Import("ResumeThread", "Bool32",
 				[
 					new ValueParam("hThread", "ThreadHandle")
 				],
@@ -328,7 +328,7 @@
 				[
 					new ValueParam("hHandle", "Handle"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
-					new ValueParam("bAlertable", "BOOL")
+					new ValueParam("bAlertable", "Bool32")
 				],
 				true),
 
@@ -336,7 +336,7 @@
 				[
 					new ValueParam("nCount", "uint", "Max 64 (MAXIMUM_WAIT_OBJECTS)."),
 					new ArrayParam("lpHandles", "Handle", Access.In),
-					new ValueParam("bWaitAll", "BOOL"),
+					new ValueParam("bWaitAll", "Bool32"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE.")
 				],
 				true),
@@ -345,9 +345,9 @@
 				[
 					new ValueParam("nCount", "uint", "Max 64 (MAXIMUM_WAIT_OBJECTS)."),
 					new ArrayParam("lpHandles", "Handle", Access.In),
-					new ValueParam("bWaitAll", "BOOL"),
+					new ValueParam("bWaitAll", "Bool32"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
-					new ValueParam("bAlertable", "BOOL")
+					new ValueParam("bAlertable", "Bool32")
 				],
 				true),
 
@@ -356,7 +356,7 @@
 					new ValueParam("hObjectToSignal", "Handle"),
 					new ValueParam("hObjectToWaitOn", "Handle"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
-					new ValueParam("bAlertable", "BOOL")
+					new ValueParam("bAlertable", "Bool32")
 				],
 				true)
 			),
@@ -365,8 +365,8 @@
 				new Import("CreateEventW", "EventHandle",
 				[
 					new PtrParam("lpEventAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
-					new ValueParam("bManualReset", "BOOL"),
-					new ValueParam("bInitialState", "BOOL"),
+					new ValueParam("bManualReset", "Bool32"),
+					new ValueParam("bInitialState", "Bool32"),
 					new StringParam("lpName", false, Access.OptIn, "Null-terminated.")
 				],
 				true),
@@ -374,24 +374,24 @@
 				new Import("OpenEventW", "EventHandle",
 				[
 					new ValueParam("dwDesiredAccess", "uint"),
-					new ValueParam("bInheritHandle", "BOOL"),
+					new ValueParam("bInheritHandle", "Bool32"),
 					new StringParam("lpName", false, Access.In, "Null-terminated.")
 				],
 				true),
 
-				new Import("SetEvent", "BOOL",
+				new Import("SetEvent", "Bool32",
 				[
 					new ValueParam("hEvent", "EventHandle")
 				],
 				true),
 
-				new Import("ResetEvent", "BOOL",
+				new Import("ResetEvent", "Bool32",
 				[
 					new ValueParam("hEvent", "EventHandle")
 				],
 				true),
 
-				new Import("PulseEvent", "BOOL",
+				new Import("PulseEvent", "Bool32",
 				[
 					new ValueParam("hEvent", "EventHandle")
 				],
@@ -403,7 +403,7 @@
 				new Import("CreateMutexW", "MutexHandle",
 				[
 					new PtrParam("lpMutexAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
-					new ValueParam("bInitialOwner", "BOOL"),
+					new ValueParam("bInitialOwner", "Bool32"),
 					new StringParam("lpName", false, Access.OptIn, "Null-terminated.")
 				],
 				true),
@@ -411,12 +411,12 @@
 				new Import("OpenMutexW", "MutexHandle",
 				[
 					new ValueParam("dwDesiredAccess", "uint"),
-					new ValueParam("bInheritHandle", "BOOL"),
+					new ValueParam("bInheritHandle", "Bool32"),
 					new StringParam("lpName", false, Access.In, "Null-terminated.")
 				],
 				true),
 
-				new Import("ReleaseMutex", "BOOL",
+				new Import("ReleaseMutex", "Bool32",
 				[
 					new ValueParam("hMutex", "MutexHandle")
 				],
@@ -436,12 +436,12 @@
 				new Import("OpenSemaphoreW", "SemaphoreHandle",
 				[
 					new ValueParam("dwDesiredAccess", "uint"),
-					new ValueParam("bInheritHandle", "BOOL"),
+					new ValueParam("bInheritHandle", "Bool32"),
 					new StringParam("lpName", false, Access.In, "Null-terminated.")
 				],
 				true),
 
-				new Import("ReleaseSemaphore", "BOOL",
+				new Import("ReleaseSemaphore", "Bool32",
 				[
 					new ValueParam("hSemaphore", "SemaphoreHandle"),
 					new ValueParam("lReleaseCount", "int", "Must be > 0."),
@@ -463,7 +463,7 @@
 				],
 				false),
 
-				new Import("TryEnterCriticalSection", "BOOL",
+				new Import("TryEnterCriticalSection", "Bool32",
 				[
 					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes, "Must remain at a fixed memory address.")
 				],
@@ -485,7 +485,7 @@
 		),
 
 		new Region("Other", null,
-			new Import("CloseHandle", "BOOL",
+			new Import("CloseHandle", "Bool32",
 			[
 				new ValueParam("hObject", "Handle")
 			],
