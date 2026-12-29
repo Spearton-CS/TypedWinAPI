@@ -11,9 +11,9 @@
 			],
 			true),
 
-			new Import("ShellExecuteW", "HINSTANCE",
+			new Import("ShellExecuteW", "InstanceHandle",
 			[
-				new ValueParam("hwnd", "HWND"),
+				new ValueParam("hwnd", "WindowHandle"),
 				new StringParam("lpOperation", false, Access.OptIn, "Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb."),
 				new StringParam("lpFile", false, Access.In, "Null-terminated."),
 				new StringParam("lpParameters", false, Access.OptIn, "Null-terminated."),
@@ -21,7 +21,7 @@
 				new ValueParam("nShowCmd", "ShowWindowCommand")
 			],
 			false,
-			"Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError."),
+			"Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError."),
 
 			new Import("SHFileOperationW", "int",
 			[
@@ -43,7 +43,7 @@
 
 			new Import("SHGetFolderPathW", "HRESULT",
 			[
-				new ValueParam("hwnd", "HWND", "Reserved; pass null."),
+				new ValueParam("hwnd", "WindowHandle", "Reserved; pass null."),
 				new ValueParam("csidl", "CSIDL"),
 				new ValueParam("hToken", "TokenHandle", "If null, uses current user; -1 uses default user."),
 				new ValueParam("dwFlags", "SHGetFolderPathFlags"),
@@ -54,7 +54,7 @@
 
 			new Import("SHGetSpecialFolderPathW", "BOOL",
 			[
-				new ValueParam("hwnd", "HWND", "Reserved; pass null."),
+				new ValueParam("hwnd", "WindowHandle", "Reserved; pass null."),
 				new StringParam("pszPath", false, Access.Out, "Buffer of at least MAX_PATH (260) chars."),
 				new ValueParam("csidl", "CSIDL"),
 				new ValueParam("fCreate", "BOOL")

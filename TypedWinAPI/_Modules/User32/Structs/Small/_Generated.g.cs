@@ -87,7 +87,7 @@ public unsafe readonly partial struct TRACKMOUSEEVENT :
 
 	[FieldOffset(4)] public readonly TrackMouseEventFlags dwFlags;
 
-	[FieldOffset(8)] public readonly HWND hwndTrack;
+	[FieldOffset(8)] public readonly WindowHandle hwndTrack;
 
 	[FieldOffset(16)] public readonly uint dwHoverTime;
 
@@ -270,7 +270,7 @@ public unsafe partial struct MSG :
 	#region Construct
 
 	public MSG(
-HWND hwnd,
+WindowHandle hwnd,
 uint message,
 LPARAM wParam,
 WPARAM lParam,
@@ -296,7 +296,7 @@ POINT pt
 
 	#region Fields
 
-	[FieldOffset(0)] public HWND hwnd;
+	[FieldOffset(0)] public WindowHandle hwnd;
 
 	[FieldOffset(8)] public uint message;
 
@@ -398,9 +398,9 @@ public unsafe partial struct HELPINFO :
 
 	[FieldOffset(16)] public Handle hItemHandle;
 
-	[FieldOffset(16)] public HWND hItemHWND;
+	[FieldOffset(16)] public WindowHandle hItemHWND;
 
-	[FieldOffset(16)] public HMENU hItemHMenu;
+	[FieldOffset(16)] public MenuHandle hItemHMenu;
 
 	[FieldOffset(24)] public ulong dwContextId;
 

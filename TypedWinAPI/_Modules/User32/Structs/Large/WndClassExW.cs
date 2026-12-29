@@ -8,16 +8,16 @@ unsafe partial struct WNDCLASSEXW
     public WNDCLASSEXW() => this.cbSize = 80;
     public WNDCLASSEXW(
         ClassStyles style,
-        delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc,
+        delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc,
         int cbClsExtra,
         int cbWndExtra,
-        HINSTANCE hInstance,
-        HICON hIcon,
-        HCURSOR hCursor,
-        HBRUSH hbrBackground,
+        InstanceHandle hInstance,
+        IconHandle hIcon,
+        CursorHandle hCursor,
+        BrushHandle hbrBackground,
         char* lpszMenuName,
         char* lpszClassName,
-        HICON hIconSm)
+        IconHandle hIconSm)
     {
         this.cbSize = 80;
         this.style = style;

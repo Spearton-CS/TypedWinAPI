@@ -87,7 +87,7 @@ public static unsafe partial class SHCore
 
 		[DllImport(LibName, EntryPoint = "GetDpiForMonitor", ExactSpelling = true)]
 		public static extern HRESULT GetDpiForMonitor(
-			HMONITOR hmon,
+			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			uint* dpiX,
 			uint* dpiY
@@ -104,7 +104,7 @@ public static unsafe partial class SHCore
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HRESULT GetDpiForMonitor(
-			HMONITOR hmon,
+			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			uint* dpiX,
 			scoped out uint dpiY
@@ -130,7 +130,7 @@ public static unsafe partial class SHCore
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HRESULT GetDpiForMonitor(
-			HMONITOR hmon,
+			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			scoped out uint dpiX,
 			uint* dpiY
@@ -156,7 +156,7 @@ public static unsafe partial class SHCore
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HRESULT GetDpiForMonitor(
-			HMONITOR hmon,
+			MonitorHandle hmon,
 			MONITOR_DPI_TYPE dpiType,
 			scoped out uint dpiX,
 			scoped out uint dpiY

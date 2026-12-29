@@ -9,7 +9,7 @@
 		"Contains information that the SHFileOperation function uses to perform file operations.",
 		56,
 		StructFlags.None,
-		new Field("hwnd", "User32.HWND", 0, 8, false),
+		new Field("hwnd", "User32.WindowHandle", 0, 8, false),
 		new Field("wFunc", "FileOperationType", 8, 4, false),
 		new Field("pFrom", "char*", 16, 8, false),
 		new Field("pTo", "char*", 24, 8, false),

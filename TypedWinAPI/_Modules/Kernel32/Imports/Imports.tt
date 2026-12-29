@@ -28,14 +28,14 @@
 		),
 
 		new Region("Module Loader", null,
-			new Import("GetModuleHandleW", "HMODULE",
+			new Import("GetModuleHandleW", "ModuleHandle",
 			[
 				new StringParam("lpModuleName", false, Access.OptIn, "Null-terminated. If null, returns handle to current executable.")
 			],
 			true,
 			"Does not increment the module reference count."),
 
-			new Import("LoadLibraryW", "HMODULE",
+			new Import("LoadLibraryW", "ModuleHandle",
 			[
 				new StringParam("lpLibFileName", false, Access.In, "Null-terminated.")
 			],
@@ -43,14 +43,14 @@
 
 			new Import("GetProcAddress", "void*",
 			[
-				new ValueParam("hModule", "HMODULE"),
+				new ValueParam("hModule", "ModuleHandle"),
 				new StringParam("lpProcName", true, Access.In, "Null-terminated, or ordinal in low-order word (high-order word must be 0).")
 			],
 			true),
 
 			new Import("FreeLibrary", "BOOL",
 			[
-				new ValueParam("hLibModule", "HMODULE")
+				new ValueParam("hLibModule", "ModuleHandle")
 			],
 			true)
 		),

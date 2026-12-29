@@ -4,7 +4,7 @@ namespace TypedWinAPI.User32;
 
 partial struct PAINTSTRUCT
 {
-    public PAINTSTRUCT(HDC hdc, BOOL fErase, RECT rcPaint, BOOL fRestore, BOOL fIncUpdate)
+    public PAINTSTRUCT(DeviceContextHandle hdc, BOOL fErase, RECT rcPaint, BOOL fRestore, BOOL fIncUpdate)
     {
         this.hdc = hdc;
         this.fErase = fErase;

@@ -19,7 +19,7 @@ Core Win32 APIs required by almost any desktop, console, or system application.
   - **Scope:** Windowing, message loop, keyboard/mouse/raw input, clipboard, monitors, cursors, icons, menus, hooks, and dialogs.
   - **TODO:** ~150–200 functions (Raw Input, Clipboard, Hooks, Menus, Carets, Timers, Multi-monitor/Display config, Touch/Pointer, Window Stations/Desktops) | ~50–70 structs/primitives/handles.
 - [ ] **`gdi32.dll`** *(Partial — Current: 42 funcs, 10 handles, 3 structs/primitives)*
-  - **Scope:** Classic 2D graphics device interface: device contexts (`HDC`), bitmaps, brushes, pens, fonts, regions, and blitting.
+  - **Scope:** Classic 2D graphics device interface: device contexts (`DeviceContextHandle`), bitmaps, brushes, pens, fonts, regions, and blitting.
   - **TODO:** ~60–90 functions (Paths, Regions, Clipping, World Transforms, DIB sections, Font metrics/enumeration, Printing/Metafile basics) | ~25–40 structs/primitives/handles.
 - [ ] **`advapi32.dll`** *(Partial — Current: 0 funcs, 2 handles, 0 structs/primitives)*
   - **Scope:** Registry, Windows services (SCM), access tokens, ACLs/security descriptors, event logging, and privileges management.

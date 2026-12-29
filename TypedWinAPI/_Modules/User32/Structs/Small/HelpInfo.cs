@@ -12,7 +12,7 @@ partial struct HELPINFO
         this.dwContextId = dwContextId;
         this.MousePos = mousePos;
     }
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, HWND hItemHWND, ulong dwContextId, POINT mousePos)
+    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, WindowHandle hItemHWND, ulong dwContextId, POINT mousePos)
     {
         cbSize = 40;
         this.iContextType = iContextType;
@@ -21,7 +21,7 @@ partial struct HELPINFO
         this.dwContextId = dwContextId;
         this.MousePos = mousePos;
     }
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, HMENU hItemHMenu, ulong dwContextId, POINT mousePos)
+    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, MenuHandle hItemHMenu, ulong dwContextId, POINT mousePos)
     {
         cbSize = 40;
         this.iContextType = iContextType;

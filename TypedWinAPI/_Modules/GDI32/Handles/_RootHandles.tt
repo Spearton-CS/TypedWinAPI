@@ -4,13 +4,9 @@
 	BeforeGenerate("TypedWinAPI.GDI32");
 
 	Generate(
-	new Handle("HDC", null, ["Handle"]),
-	new Handle(
-		"HGDIOBJ", null,
-		["Handle"]),
-	new Handle(
-		"GraphicsHandle", null,
-		["HDC"]));
+	new Handle("DeviceContextHandle", null, ["Handle"]),
+	new Handle("GDIObjectHandle", null, ["Handle"]),
+	new Handle("GraphicsHandle", null, ["DeviceContextHandle"]));
 
 	AfterGenerate();
 #>

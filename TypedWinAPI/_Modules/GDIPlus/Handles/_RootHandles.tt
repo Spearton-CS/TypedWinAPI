@@ -4,42 +4,18 @@
 	BeforeGenerate("TypedWinAPI.GDIPlus");
 
 	Generate(
-	new Handle(
-		"GpSessionToken", null,
-		["Handle"]),
-	new Handle(
-		"GpPen", null,
-		["Handle"]),
-	new Handle(
-		"GpPath", null,
-		["Handle"]),
-	new Handle(
-		"GpMatrix", null,
-		["Handle"]),
-	new Handle(
-		"GpGraphics", null,
-		["Handle"]),
-	new Handle(
-		"GpImage", null,
-		["Handle"]),
-	new Handle(
-		"GpStringFormat", null,
-		["Handle"]),
-	new Handle(
-		"GpBrush", null,
-		["Handle"]),
-	new Handle(
-		"GpFontFamily", null,
-		["Handle"]),
-	new Handle(
-		"GpFontCollection", null,
-		["Handle"]),
-	new Handle(
-		"GpRegion", null,
-		["Handle"]),
-	new Handle(
-		"GpFont", null,
-		["Handle"]));
+	new Handle("GpSessionTokenHandle", null, ["Handle"]),
+	new Handle("GpPenHandle", null, ["Handle"]),
+	new Handle("GpPathHandle", null, ["Handle"]),
+	new Handle("GpMatrixHandle", null, ["Handle"]),
+	new Handle("GpGraphicsHandle", null, ["Handle"]),
+	new Handle("GpImageHandle", null, ["Handle"]),
+	new Handle("GpStringFormatHandle", null, ["Handle"]),
+	new Handle("GpBrushHandle", null, ["Handle"]),
+	new Handle("GpFontFamilyHandle", null, ["Handle"]),
+	new Handle("GpFontCollectionHandle", null, ["Handle"]),
+	new Handle("GpRegionHandle", null, ["Handle"]),
+	new Handle("GpFontHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>

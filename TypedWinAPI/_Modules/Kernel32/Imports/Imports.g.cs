@@ -952,12 +952,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] Null-terminated. If null, returns handle to current executable.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HMODULE GetModuleHandleW(
+		public static ModuleHandle GetModuleHandleW(
 			char* lpModuleName
 		)
 		{
 			int __lastError;
-            HMODULE __retVal;
+            ModuleHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -971,7 +971,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetModuleHandleW", ExactSpelling = true)]
-			static extern HMODULE __GetModuleHandleW(
+			static extern ModuleHandle __GetModuleHandleW(
 				char* lpModuleName
 			);
 		}
@@ -983,7 +983,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] Null-terminated. If null, returns handle to current executable.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HMODULE GetModuleHandleW(
+		public static ModuleHandle GetModuleHandleW(
 			scoped ReadOnlySpan<char> lpModuleName
 		)
 		{
@@ -1006,12 +1006,12 @@ public static unsafe partial class Kernel32
 		/// <param name="lpLibFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HMODULE LoadLibraryW(
+		public static ModuleHandle LoadLibraryW(
 			char* lpLibFileName
 		)
 		{
 			int __lastError;
-            HMODULE __retVal;
+            ModuleHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1025,7 +1025,7 @@ public static unsafe partial class Kernel32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "LoadLibraryW", ExactSpelling = true)]
-			static extern HMODULE __LoadLibraryW(
+			static extern ModuleHandle __LoadLibraryW(
 				char* lpLibFileName
 			);
 		}
@@ -1037,7 +1037,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpLibFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HMODULE LoadLibraryW(
+		public static ModuleHandle LoadLibraryW(
 			scoped ReadOnlySpan<char> lpLibFileName
 		)
 		{
@@ -1062,7 +1062,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
-			HMODULE hModule,
+			ModuleHandle hModule,
 			byte* lpProcName
 		)
 		{
@@ -1083,7 +1083,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "GetProcAddress", ExactSpelling = true)]
 			static extern void* __GetProcAddress(
-				HMODULE hModule,
+				ModuleHandle hModule,
 				byte* lpProcName
 			);
 		}
@@ -1097,7 +1097,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
-			HMODULE hModule,
+			ModuleHandle hModule,
 			scoped ReadOnlySpan<byte> lpProcName
 		)
 		{
@@ -1122,7 +1122,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FreeLibrary(
-			HMODULE hLibModule
+			ModuleHandle hLibModule
 		)
 		{
 			int __lastError;
@@ -1141,7 +1141,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "FreeLibrary", ExactSpelling = true)]
 			static extern BOOL __FreeLibrary(
-				HMODULE hLibModule
+				ModuleHandle hLibModule
 			);
 		}
 

@@ -39,7 +39,7 @@ public enum ExecuteMask : uint
     /// <summary> The execution can be performed on a background thread. </summary>
     ASYNCOK = 0x00100000,
     /// <summary> Use the monitor given by the hMonitor member. </summary>
-    HMONITOR = 0x00200000,
+    MonitorHandle = 0x00200000,
     /// <summary> Do not perform a zone check. </summary>
     NOZONECHECKS = 0x00800000,
     /// <summary> Do not query the class store for the application. </summary>

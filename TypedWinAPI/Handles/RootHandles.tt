@@ -4,8 +4,8 @@
 	BeforeGenerate("TypedWinAPI");
 
 	Generate(
-	new Handle("GlobalHeapHandle", "Handle to global heap", ["Handle"]),
-	new Handle("LocalHeapHandle", "Handle to local heap", ["Handle"]),
+	new Handle("GlobalMemoryHandle", "Handle to a global memory block (WinAPI: HGLOBAL).", ["Handle"]),
+	new Handle("LocalMemoryHandle", "Handle to a local memory block (WinAPI: HLOCAL).", ["Handle"]),
 	new Handle("FileHandle", null, ["Handle"]),
 	new Handle("FileFindHandle", null, ["Handle"]));
 

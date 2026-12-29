@@ -18,9 +18,9 @@ public unsafe partial struct CREATESTRUCTW
 
 	public CREATESTRUCTW(
 void* lpCreateParams,
-Kernel32.HINSTANCE hInstance,
-HMENU hMenu,
-HWND hwndParent,
+Kernel32.InstanceHandle hInstance,
+MenuHandle hMenu,
+WindowHandle hwndParent,
 int cy,
 int cx,
 int y,
@@ -63,11 +63,11 @@ WindowExStyles dwExStyle
 
 	[FieldOffset(0)] public void* lpCreateParams;
 
-	[FieldOffset(8)] public Kernel32.HINSTANCE hInstance;
+	[FieldOffset(8)] public Kernel32.InstanceHandle hInstance;
 
-	[FieldOffset(16)] public HMENU hMenu;
+	[FieldOffset(16)] public MenuHandle hMenu;
 
-	[FieldOffset(24)] public HWND hwndParent;
+	[FieldOffset(24)] public WindowHandle hwndParent;
 
 	[FieldOffset(32)] public int cy;
 
@@ -202,7 +202,7 @@ public unsafe partial struct PAINTSTRUCT
 
 	#region Fields
 
-	[FieldOffset(0)] public GDI32.HDC hdc;
+	[FieldOffset(0)] public GDI32.DeviceContextHandle hdc;
 
 	[FieldOffset(8)] public BOOL fErase;
 
@@ -299,25 +299,25 @@ public unsafe partial struct WNDCLASSEXW
 
 	[FieldOffset(4)] public ClassStyles style;
 
-	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<HWND, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc;
+	[FieldOffset(8)] public delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, LPARAM, WPARAM, LRESULT> lpfnWndProc;
 
 	[FieldOffset(16)] public int cbClsExtra;
 
 	[FieldOffset(20)] public int cbWndExtra;
 
-	[FieldOffset(24)] public Kernel32.HINSTANCE hInstance;
+	[FieldOffset(24)] public Kernel32.InstanceHandle hInstance;
 
-	[FieldOffset(32)] public HICON hIcon;
+	[FieldOffset(32)] public IconHandle hIcon;
 
-	[FieldOffset(40)] public HCURSOR hCursor;
+	[FieldOffset(40)] public CursorHandle hCursor;
 
-	[FieldOffset(48)] public GDI32.HBRUSH hbrBackground;
+	[FieldOffset(48)] public GDI32.BrushHandle hbrBackground;
 
 	[FieldOffset(56)] public char* lpszMenuName;
 
 	[FieldOffset(64)] public char* lpszClassName;
 
-	[FieldOffset(72)] public HICON hIconSm;
+	[FieldOffset(72)] public IconHandle hIconSm;
 
 	#endregion
 
@@ -438,9 +438,9 @@ public unsafe partial struct MSGBOXPARAMSW
 
 	[FieldOffset(0)] public uint cbSize;
 
-	[FieldOffset(8)] public HWND hwndOwner;
+	[FieldOffset(8)] public WindowHandle hwndOwner;
 
-	[FieldOffset(16)] public Kernel32.HINSTANCE hInstance;
+	[FieldOffset(16)] public Kernel32.InstanceHandle hInstance;
 
 	[FieldOffset(24)] public char* lpszText;
 

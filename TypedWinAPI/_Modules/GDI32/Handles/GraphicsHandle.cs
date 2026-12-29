@@ -6,7 +6,7 @@ namespace TypedWinAPI.GDI32;
 unsafe partial struct GraphicsHandle : IDisposable
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static GraphicsHandle CreateCompatible(HDC hdc)
+    public static GraphicsHandle CreateCompatible(DeviceContextHandle hdc)
         => (GraphicsHandle)GDI32.CreateCompatibleDC(hdc);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -16,7 +16,7 @@ unsafe partial struct GraphicsHandle : IDisposable
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly BOOL BitBlt(
-        HDC hdcDest, int xDest, int yDest, int w, int h,
+        DeviceContextHandle hdcDest, int xDest, int yDest, int w, int h,
         int xSrc, int ySrc, TernaryRasterOperations rop)
         => GDI32.BitBlt(hdcDest, xDest, yDest, w, h, this, xSrc, ySrc, rop);
 
@@ -27,7 +27,7 @@ unsafe partial struct GraphicsHandle : IDisposable
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly BOOL StretchBlt(
         int xDest, int yDest, int wDest, int hDest,
-        HDC hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, TernaryRasterOperations rop)
+        DeviceContextHandle hdcSrc, int xSrc, int ySrc, int wSrc, int hSrc, TernaryRasterOperations rop)
         => GDI32.StretchBlt(this, xDest, yDest, wDest, hDest, hdcSrc, xSrc, ySrc, wSrc, hSrc, rop);
 
     #endregion
@@ -60,7 +60,7 @@ unsafe partial struct GraphicsHandle : IDisposable
         => GDI32.SetTextColor(this, crColor);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly HGDIOBJ SelectObject(HGDIOBJ obj)
+    public readonly GDIObjectHandle SelectObject(GDIObjectHandle obj)
         => GDI32.SelectObject(this, obj);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

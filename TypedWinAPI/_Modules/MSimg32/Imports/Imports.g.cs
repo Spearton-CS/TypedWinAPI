@@ -39,12 +39,12 @@ public static unsafe partial class MSimg32
 
 		[DllImport(LibName, EntryPoint = "AlphaBlend", ExactSpelling = true)]
 		public static extern BOOL AlphaBlend(
-			HDC hdcDest,
+			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,
 			int wDest,
 			int hDest,
-			HDC hdcSrc,
+			DeviceContextHandle hdcSrc,
 			int xSrc,
 			int ySrc,
 			int wSrc,
@@ -73,12 +73,12 @@ public static unsafe partial class MSimg32
 
 		[DllImport(LibName, EntryPoint = "TransparentBlt", ExactSpelling = true)]
 		public static extern BOOL TransparentBlt(
-			HDC hdcDest,
+			DeviceContextHandle hdcDest,
 			int xDest,
 			int yDest,
 			int wDest,
 			int hDest,
-			HDC hdcSrc,
+			DeviceContextHandle hdcSrc,
 			int xSrc,
 			int ySrc,
 			int wSrc,
@@ -102,7 +102,7 @@ public static unsafe partial class MSimg32
 
 		[DllImport(LibName, EntryPoint = "GradientFill", ExactSpelling = true)]
 		public static extern BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
 			void* pMesh,
@@ -123,7 +123,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
 			GRADIENT_RECT* pMesh,
@@ -152,7 +152,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
 			scoped ReadOnlySpan<GRADIENT_RECT> pMesh,
@@ -182,7 +182,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
 			GRADIENT_TRIANGLE* pMesh,
@@ -211,7 +211,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			TRIVERTEX* pVertex,
 			uint nVertex,
 			scoped ReadOnlySpan<GRADIENT_TRIANGLE> pMesh,
@@ -241,7 +241,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
 			void* pMesh,
@@ -271,7 +271,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
 			GRADIENT_RECT* pMesh,
@@ -301,7 +301,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
 			scoped ReadOnlySpan<GRADIENT_RECT> pMesh,
@@ -332,7 +332,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
 			GRADIENT_TRIANGLE* pMesh,
@@ -362,7 +362,7 @@ public static unsafe partial class MSimg32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GradientFill(
-			HDC hdc,
+			DeviceContextHandle hdc,
 			scoped ReadOnlySpan<TRIVERTEX> pVertex,
 			uint nVertex,
 			scoped ReadOnlySpan<GRADIENT_TRIANGLE> pMesh,

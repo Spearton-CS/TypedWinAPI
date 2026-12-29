@@ -11,19 +11,19 @@
 		StructFlags.ConstructorOverride,
 		new Field("cbSize", "uint", 0, 4, true),
 		new Field("fMask", "ExecuteMask", 4, 4, false),
-		new Field("hwnd", "User32.HWND", 8, 8, false),
+		new Field("hwnd", "User32.WindowHandle", 8, 8, false),
 		new Field("lpVerb", "char*", 16, 8, false),
 		new Field("lpFile", "char*", 24, 8, false),
 		new Field("lpParameters", "char*", 32, 8, false),
 		new Field("lpDirectory", "char*", 40, 8, false),
 		new Field("nShow", "User32.ShowWindowCommand", 48, 4, false),
-		new Field("hInstApp", "Kernel32.HINSTANCE", 56, 8, false),
+		new Field("hInstApp", "Kernel32.InstanceHandle", 56, 8, false),
 		new Field("lpIDList", "SHITEMID*", 64, 8, false),
 		new Field("lpClass", "char*", 72, 8, false),
 		new Field("hKeyClass", "ADVAPI32.KeyHandle", 80, 8, false),
 		new Field("dwHotKey", "User32.HotKey", 88, 4, false),
-		new Field("hIcon", "User32.HICON", 96, 8, false),
-		new Field("hMonitor", "User32.HMONITOR", 96, 8, false),
+		new Field("hIcon", "User32.IconHandle", 96, 8, false),
+		new Field("hMonitor", "User32.MonitorHandle", 96, 8, false),
 		new Field("hProcess", "Kernel32.ProcessHandle", 104, 8, false)));
 
 	AfterGenerate();

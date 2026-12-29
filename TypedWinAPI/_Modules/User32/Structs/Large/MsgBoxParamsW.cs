@@ -6,8 +6,8 @@ unsafe partial struct MSGBOXPARAMSW
 {
     public MSGBOXPARAMSW() => this.cbSize = 68;
     public MSGBOXPARAMSW(
-        HWND hwndOwner,
-        HINSTANCE hInstance,
+        WindowHandle hwndOwner,
+        InstanceHandle hInstance,
         char* lpszText,
         char* lpszCaption,
         MessageBoxStyle dwStyle,

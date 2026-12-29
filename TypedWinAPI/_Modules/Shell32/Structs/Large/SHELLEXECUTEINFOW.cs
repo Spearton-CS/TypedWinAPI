@@ -8,19 +8,19 @@ unsafe partial struct SHELLEXECUTEINFOW
     public SHELLEXECUTEINFOW() => this.cbSize = 112;
     public SHELLEXECUTEINFOW(
         ExecuteMask fMask,
-        HWND hwnd,
+        WindowHandle hwnd,
         char* lpVerb,
         char* lpFile,
         char* lpParameters,
         char* lpDirectory,
         ShowWindowCommand nShow,
-        HINSTANCE hInstApp,
+        InstanceHandle hInstApp,
         SHITEMID* lpIDList,
         char* lpClass,
         ADVAPI32.KeyHandle hKeyClass,
         HotKey dwHotKey,
-        HICON hIcon,
-        HMONITOR hMonitor,
+        IconHandle hIcon,
+        MonitorHandle hMonitor,
         ProcessHandle hProcess) : this()
     {
         this.fMask = fMask;

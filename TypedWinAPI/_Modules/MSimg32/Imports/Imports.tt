@@ -7,12 +7,12 @@
 		new Region("Transparency & Gradients", null,
 			new Import("AlphaBlend", "BOOL",
 			[
-				new ValueParam("hdcDest", "HDC"),
+				new ValueParam("hdcDest", "DeviceContextHandle"),
 				new ValueParam("xDest", "int"),
 				new ValueParam("yDest", "int"),
 				new ValueParam("wDest", "int", "Must be >= 0 (mirroring is not supported)."),
 				new ValueParam("hDest", "int", "Must be >= 0 (mirroring is not supported)."),
-				new ValueParam("hdcSrc", "HDC"),
+				new ValueParam("hdcSrc", "DeviceContextHandle"),
 				new ValueParam("xSrc", "int"),
 				new ValueParam("ySrc", "int"),
 				new ValueParam("wSrc", "int", "Must be >= 0."),
@@ -23,12 +23,12 @@
 
 			new Import("TransparentBlt", "BOOL",
 			[
-				new ValueParam("hdcDest", "HDC"),
+				new ValueParam("hdcDest", "DeviceContextHandle"),
 				new ValueParam("xDest", "int"),
 				new ValueParam("yDest", "int"),
 				new ValueParam("wDest", "int"),
 				new ValueParam("hDest", "int"),
-				new ValueParam("hdcSrc", "HDC"),
+				new ValueParam("hdcSrc", "DeviceContextHandle"),
 				new ValueParam("xSrc", "int"),
 				new ValueParam("ySrc", "int"),
 				new ValueParam("wSrc", "int"),
@@ -39,7 +39,7 @@
 
 			new Import("GradientFill", "BOOL",
 			[
-				new ValueParam("hdc", "HDC"),
+				new ValueParam("hdc", "DeviceContextHandle"),
 				new ArrayParam("pVertex", "TRIVERTEX", Access.In),
 				new ValueParam("nVertex", "uint"),
 				new VariableParam<ArrayParam>(

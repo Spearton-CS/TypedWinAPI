@@ -4,7 +4,7 @@
 	BeforeGenerate("TypedWinAPI.GDIPlus");
 
 	Generate(
-	new Handle("GpBitmap", null, ["GpImage"]));
+	new Handle("GpBitmapHandle", null, ["GpImageHandle"]));
 
 	AfterGenerate();
 #>

@@ -5,23 +5,23 @@
 
 	Generate(
 	new Handle(
-		"HRGN", null,
-		["HGDIOBJ", "Handle"]),
+		"RegionHandle", null,
+		["GDIObjectHandle", "Handle"]),
 	new Handle(
-		"HPEN", null,
-		["HGDIOBJ", "Handle"]),
+		"PenHandle", null,
+		["GDIObjectHandle", "Handle"]),
 	new Handle(
-		"HPALETTE", null,
-		["HGDIOBJ", "Handle"]),
+		"PaletteHandle", null,
+		["GDIObjectHandle", "Handle"]),
 	new Handle(
-		"HFONT", null,
-		["HGDIOBJ", "Handle"]),
+		"FontHandle", null,
+		["GDIObjectHandle", "Handle"]),
 	new Handle(
-		"HBRUSH", null,
-		["HGDIOBJ", "Handle"]),
+		"BrushHandle", null,
+		["GDIObjectHandle", "Handle"]),
 	new Handle(
-		"HBITMAP", null,
-		["HGDIOBJ", "Handle"]));
+		"BitmapHandle", null,
+		["GDIObjectHandle", "Handle"]));
 
 	AfterGenerate();
 #>

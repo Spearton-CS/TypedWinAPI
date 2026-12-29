@@ -79,7 +79,7 @@ public static unsafe partial class Shell32
 		#region #[Import] [ShellExecuteW]
 
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -89,8 +89,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "ShellExecuteW", ExactSpelling = true)]
-		public static extern HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static extern InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			char* lpFile,
 			char* lpParameters,
@@ -100,7 +100,7 @@ public static unsafe partial class Shell32
 
 		#region [Variants]
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -110,8 +110,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			char* lpFile,
 			char* lpParameters,
@@ -130,7 +130,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -140,8 +140,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			char* lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -160,7 +160,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -170,8 +170,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			char* lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -191,7 +191,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -201,8 +201,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			char* lpParameters,
@@ -221,7 +221,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -231,8 +231,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			char* lpParameters,
@@ -252,7 +252,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -262,8 +262,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -283,7 +283,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -293,8 +293,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			char* lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -315,7 +315,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -325,8 +325,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			char* lpFile,
 			char* lpParameters,
@@ -345,7 +345,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -355,8 +355,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			char* lpFile,
 			char* lpParameters,
@@ -376,7 +376,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -386,8 +386,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			char* lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -407,7 +407,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -417,8 +417,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			char* lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -439,7 +439,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -449,8 +449,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			char* lpParameters,
@@ -470,7 +470,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -480,8 +480,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			char* lpParameters,
@@ -502,7 +502,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -512,8 +512,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -534,7 +534,7 @@ public static unsafe partial class Shell32
 				);
 		}
 		/// <summary>
-		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError.
+		/// Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real InstanceHandle). Does not set LastError.
 		/// </summary>
 		/// <param name="hwnd">[Value] </param>
 		/// <param name="lpOperation">[String] [Utf16] [Optional] [In] Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb.</param>
@@ -544,8 +544,8 @@ public static unsafe partial class Shell32
 		/// <param name="nShowCmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HINSTANCE ShellExecuteW(
-			HWND hwnd,
+		public static InstanceHandle ShellExecuteW(
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> lpOperation,
 			scoped ReadOnlySpan<char> lpFile,
 			scoped ReadOnlySpan<char> lpParameters,
@@ -722,7 +722,7 @@ public static unsafe partial class Shell32
 
 		[DllImport(LibName, EntryPoint = "SHGetFolderPathW", ExactSpelling = true)]
 		public static extern HRESULT SHGetFolderPathW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			CSIDL csidl,
 			TokenHandle hToken,
 			SHGetFolderPathFlags dwFlags,
@@ -741,7 +741,7 @@ public static unsafe partial class Shell32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HRESULT SHGetFolderPathW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			CSIDL csidl,
 			TokenHandle hToken,
 			SHGetFolderPathFlags dwFlags,
@@ -774,7 +774,7 @@ public static unsafe partial class Shell32
 
 		[DllImport(LibName, EntryPoint = "SHGetSpecialFolderPathW", ExactSpelling = true)]
 		public static extern BOOL SHGetSpecialFolderPathW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			char* pszPath,
 			CSIDL csidl,
 			BOOL fCreate
@@ -791,7 +791,7 @@ public static unsafe partial class Shell32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SHGetSpecialFolderPathW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped Span<char> pszPath,
 			CSIDL csidl,
 			BOOL fCreate

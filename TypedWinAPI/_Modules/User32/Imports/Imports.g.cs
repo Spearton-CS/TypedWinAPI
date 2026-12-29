@@ -111,7 +111,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static uint GetDpiForWindow(
-			HWND hwnd
+			WindowHandle hwnd
 		)
 		{
 			int __lastError;
@@ -130,7 +130,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetDpiForWindow", ExactSpelling = true)]
 			static extern uint __GetDpiForWindow(
-				HWND hwnd
+				WindowHandle hwnd
 			);
 		}
 
@@ -187,8 +187,8 @@ public static unsafe partial class User32
 		/// <param name="hwnd">[Value] If null, retrieves the DC for the entire screen.</param>
 
 		[DllImport(LibName, EntryPoint = "GetDC", ExactSpelling = true)]
-		public static extern HDC GetDC(
-			HWND hwnd
+		public static extern DeviceContextHandle GetDC(
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -201,8 +201,8 @@ public static unsafe partial class User32
 		/// <param name="hwnd">[Value] If null, retrieves the DC for the entire screen.</param>
 
 		[DllImport(LibName, EntryPoint = "GetWindowDC", ExactSpelling = true)]
-		public static extern HDC GetWindowDC(
-			HWND hwnd
+		public static extern DeviceContextHandle GetWindowDC(
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -217,8 +217,8 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "ReleaseDC", ExactSpelling = true)]
 		public static extern int ReleaseDC(
-			HWND hwnd,
-			HDC dcHandle
+			WindowHandle hwnd,
+			DeviceContextHandle dcHandle
 		);
 
 		#endregion
@@ -305,7 +305,7 @@ public static unsafe partial class User32
 		/// <param name="param">[Pointer] [Optional] [Escapes] [In] Passed to WM_CREATE via CREATESTRUCT.lpCreateParams.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND CreateWindowExW(
+		public static WindowHandle CreateWindowExW(
 			WindowExStyles exStyle,
 			char* className,
 			char* windowName,
@@ -314,14 +314,14 @@ public static unsafe partial class User32
 			int y,
 			int width,
 			int height,
-			HWND parentHWND,
-			HMENU menuHandle,
-			HINSTANCE instanceHandle,
+			WindowHandle parentHWND,
+			MenuHandle menuHandle,
+			InstanceHandle instanceHandle,
 			void* param
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -346,7 +346,7 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "CreateWindowExW", ExactSpelling = true)]
-			static extern HWND __CreateWindowExW(
+			static extern WindowHandle __CreateWindowExW(
 				WindowExStyles exStyle,
 				char* className,
 				char* windowName,
@@ -355,9 +355,9 @@ public static unsafe partial class User32
 				int y,
 				int width,
 				int height,
-				HWND parentHWND,
-				HMENU menuHandle,
-				HINSTANCE instanceHandle,
+				WindowHandle parentHWND,
+				MenuHandle menuHandle,
+				InstanceHandle instanceHandle,
 				void* param
 			);
 		}
@@ -380,7 +380,7 @@ public static unsafe partial class User32
 		/// <param name="param">[Pointer] [Optional] [Escapes] [In] Passed to WM_CREATE via CREATESTRUCT.lpCreateParams.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND CreateWindowExW(
+		public static WindowHandle CreateWindowExW(
 			WindowExStyles exStyle,
 			char* className,
 			scoped ReadOnlySpan<char> windowName,
@@ -389,9 +389,9 @@ public static unsafe partial class User32
 			int y,
 			int width,
 			int height,
-			HWND parentHWND,
-			HMENU menuHandle,
-			HINSTANCE instanceHandle,
+			WindowHandle parentHWND,
+			MenuHandle menuHandle,
+			InstanceHandle instanceHandle,
 			void* param
 		)
 		{
@@ -428,7 +428,7 @@ public static unsafe partial class User32
 		/// <param name="param">[Pointer] [Optional] [Escapes] [In] Passed to WM_CREATE via CREATESTRUCT.lpCreateParams.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND CreateWindowExW(
+		public static WindowHandle CreateWindowExW(
 			WindowExStyles exStyle,
 			scoped ReadOnlySpan<char> className,
 			char* windowName,
@@ -437,9 +437,9 @@ public static unsafe partial class User32
 			int y,
 			int width,
 			int height,
-			HWND parentHWND,
-			HMENU menuHandle,
-			HINSTANCE instanceHandle,
+			WindowHandle parentHWND,
+			MenuHandle menuHandle,
+			InstanceHandle instanceHandle,
 			void* param
 		)
 		{
@@ -476,7 +476,7 @@ public static unsafe partial class User32
 		/// <param name="param">[Pointer] [Optional] [Escapes] [In] Passed to WM_CREATE via CREATESTRUCT.lpCreateParams.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND CreateWindowExW(
+		public static WindowHandle CreateWindowExW(
 			WindowExStyles exStyle,
 			scoped ReadOnlySpan<char> className,
 			scoped ReadOnlySpan<char> windowName,
@@ -485,9 +485,9 @@ public static unsafe partial class User32
 			int y,
 			int width,
 			int height,
-			HWND parentHWND,
-			HMENU menuHandle,
-			HINSTANCE instanceHandle,
+			WindowHandle parentHWND,
+			MenuHandle menuHandle,
+			InstanceHandle instanceHandle,
 			void* param
 		)
 		{
@@ -527,7 +527,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DestroyWindow(
-			HWND hwnd
+			WindowHandle hwnd
 		)
 		{
 			int __lastError;
@@ -546,7 +546,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "DestroyWindow", ExactSpelling = true)]
 			static extern BOOL __DestroyWindow(
-				HWND hwnd
+				WindowHandle hwnd
 			);
 		}
 
@@ -569,7 +569,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LRESULT DefWindowProcW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WndProcMsgType msg,
 			WPARAM wParam,
 			LPARAM lParam
@@ -594,7 +594,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "DefWindowProcW", ExactSpelling = true)]
 			static extern LRESULT __DefWindowProcW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				WndProcMsgType msg,
 				WPARAM wParam,
 				LPARAM lParam
@@ -631,7 +631,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetMessageW(
 			MSG* msg,
-			HWND hwnd,
+			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax
 		)
@@ -656,7 +656,7 @@ public static unsafe partial class User32
 			[DllImport(LibName, EntryPoint = "GetMessageW", ExactSpelling = true)]
 			static extern BOOL __GetMessageW(
 				MSG* msg,
-				HWND hwnd,
+				WindowHandle hwnd,
 				uint msgFilterMin,
 				uint msgFilterMax
 			);
@@ -674,7 +674,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetMessageW(
 			scoped out MSG msg,
-			HWND hwnd,
+			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax
 		)
@@ -794,7 +794,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL PostMessageW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WndProcMsgType msg,
 			WPARAM wParam,
 			LPARAM lParam
@@ -819,7 +819,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "PostMessageW", ExactSpelling = true)]
 			static extern BOOL __PostMessageW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				WndProcMsgType msg,
 				WPARAM wParam,
 				LPARAM lParam
@@ -842,7 +842,7 @@ public static unsafe partial class User32
 		[DllImport(LibName, EntryPoint = "PeekMessageW", ExactSpelling = true)]
 		public static extern BOOL PeekMessageW(
 			MSG* msg,
-			HWND hwnd,
+			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax,
 			PeekMessageRemoveFlags removeMsg
@@ -861,7 +861,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL PeekMessageW(
 			scoped out MSG msg,
-			HWND hwnd,
+			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax,
 			PeekMessageRemoveFlags removeMsg
@@ -896,7 +896,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LRESULT SendMessageW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WndProcMsgType msg,
 			WPARAM wParam,
 			LPARAM lParam
@@ -921,7 +921,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SendMessageW", ExactSpelling = true)]
 			static extern LRESULT __SendMessageW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				WndProcMsgType msg,
 				WPARAM wParam,
 				LPARAM lParam
@@ -941,7 +941,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetWindowLongPtrW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WindowLongIndex index
 		)
 		{
@@ -962,7 +962,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetWindowLongPtrW", ExactSpelling = true)]
 			static extern void* __GetWindowLongPtrW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				WindowLongIndex index
 			);
 		}
@@ -981,7 +981,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* SetWindowLongPtrW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WindowLongIndex index,
 			long newLong
 		)
@@ -1004,7 +1004,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SetWindowLongPtrW", ExactSpelling = true)]
 			static extern void* __SetWindowLongPtrW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				WindowLongIndex index,
 				long newLong
 			);
@@ -1020,7 +1020,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* SetWindowLongPtrW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			WindowLongIndex index,
 			void* newLong
 		)
@@ -1050,7 +1050,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "ShowWindow", ExactSpelling = true)]
 		public static extern BOOL ShowWindow(
-			HWND hwnd,
+			WindowHandle hwnd,
 			ShowWindowCommand cmdShow
 		);
 
@@ -1065,7 +1065,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "IsWindowVisible", ExactSpelling = true)]
 		public static extern BOOL IsWindowVisible(
-			HWND hwnd
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -1085,7 +1085,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL MoveWindow(
-			HWND hwnd,
+			WindowHandle hwnd,
 			int x,
 			int y,
 			int width,
@@ -1114,7 +1114,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "MoveWindow", ExactSpelling = true)]
 			static extern BOOL __MoveWindow(
-				HWND hwnd,
+				WindowHandle hwnd,
 				int x,
 				int y,
 				int width,
@@ -1141,8 +1141,8 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetWindowPos(
-			HWND hwnd,
-			HWND insertAfterHWND,
+			WindowHandle hwnd,
+			WindowHandle insertAfterHWND,
 			int x,
 			int y,
 			int xCount,
@@ -1172,8 +1172,8 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SetWindowPos", ExactSpelling = true)]
 			static extern BOOL __SetWindowPos(
-				HWND hwnd,
-				HWND insertAfterHWND,
+				WindowHandle hwnd,
+				WindowHandle insertAfterHWND,
 				int x,
 				int y,
 				int xCount,
@@ -1195,7 +1195,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetWindowRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			RECT* rect
 		)
 		{
@@ -1216,7 +1216,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetWindowRect", ExactSpelling = true)]
 			static extern BOOL __GetWindowRect(
-				HWND hwnd,
+				WindowHandle hwnd,
 				RECT* rect
 			);
 		}
@@ -1230,7 +1230,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetWindowRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped out RECT rect
 		)
 		{
@@ -1258,7 +1258,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetClientRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			RECT* rect
 		)
 		{
@@ -1279,7 +1279,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetClientRect", ExactSpelling = true)]
 			static extern BOOL __GetClientRect(
-				HWND hwnd,
+				WindowHandle hwnd,
 				RECT* rect
 			);
 		}
@@ -1293,7 +1293,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetClientRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped out RECT rect
 		)
 		{
@@ -1399,7 +1399,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "ClientToScreen", ExactSpelling = true)]
 		public static extern BOOL ClientToScreen(
-			HWND hwnd,
+			WindowHandle hwnd,
 			POINT* point
 		);
 
@@ -1412,7 +1412,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ClientToScreen(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped ref POINT point
 		)
 		{
@@ -1437,7 +1437,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "ScreenToClient", ExactSpelling = true)]
 		public static extern BOOL ScreenToClient(
-			HWND hwnd,
+			WindowHandle hwnd,
 			POINT* point
 		);
 
@@ -1450,7 +1450,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ScreenToClient(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped ref POINT point
 		)
 		{
@@ -1480,7 +1480,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetWindowTextW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			char* text
 		)
 		{
@@ -1501,7 +1501,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SetWindowTextW", ExactSpelling = true)]
 			static extern BOOL __SetWindowTextW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				char* text
 			);
 		}
@@ -1515,7 +1515,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetWindowTextW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> text
 		)
 		{
@@ -1542,7 +1542,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static int GetWindowTextW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			char* text,
 			int maxCount
 		)
@@ -1565,7 +1565,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetWindowTextW", ExactSpelling = true)]
 			static extern int __GetWindowTextW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				char* text,
 				int maxCount
 			);
@@ -1581,7 +1581,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static int GetWindowTextW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped Span<char> text,
 			int maxCount
 		)
@@ -1608,7 +1608,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static int GetWindowTextLengthW(
-			HWND hwnd
+			WindowHandle hwnd
 		)
 		{
 			int __lastError;
@@ -1627,7 +1627,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetWindowTextLengthW", ExactSpelling = true)]
 			static extern int __GetWindowTextLengthW(
-				HWND hwnd
+				WindowHandle hwnd
 			);
 		}
 
@@ -1646,12 +1646,12 @@ public static unsafe partial class User32
 		/// <param name="hwnd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND SetFocus(
-			HWND hwnd
+		public static WindowHandle SetFocus(
+			WindowHandle hwnd
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1665,8 +1665,8 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SetFocus", ExactSpelling = true)]
-			static extern HWND __SetFocus(
-				HWND hwnd
+			static extern WindowHandle __SetFocus(
+				WindowHandle hwnd
 			);
 		}
 
@@ -1679,7 +1679,7 @@ public static unsafe partial class User32
 		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetFocus", ExactSpelling = true)]
-		public static extern HWND GetFocus(
+		public static extern WindowHandle GetFocus(
 			
 		);
 
@@ -1694,7 +1694,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "SetForegroundWindow", ExactSpelling = true)]
 		public static extern BOOL SetForegroundWindow(
-			HWND hwnd
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -1706,7 +1706,7 @@ public static unsafe partial class User32
 		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetForegroundWindow", ExactSpelling = true)]
-		public static extern HWND GetForegroundWindow(
+		public static extern WindowHandle GetForegroundWindow(
 			
 		);
 
@@ -1723,8 +1723,8 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "EnumChildWindows", ExactSpelling = true)]
 		public static extern BOOL EnumChildWindows(
-			HWND parentHWND,
-			delegate* unmanaged[Fastcall]<HWND, LPARAM, BOOL> enumFuncPointer,
+			WindowHandle parentHWND,
+			delegate* unmanaged[Fastcall]<WindowHandle, LPARAM, BOOL> enumFuncPointer,
 			LPARAM lParam
 		);
 
@@ -1742,15 +1742,15 @@ public static unsafe partial class User32
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND FindWindowExW(
-			HWND parentHWND,
-			HWND childAfterHWND,
+		public static WindowHandle FindWindowExW(
+			WindowHandle parentHWND,
+			WindowHandle childAfterHWND,
 			char* className,
 			char* windowText
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1767,9 +1767,9 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "FindWindowExW", ExactSpelling = true)]
-			static extern HWND __FindWindowExW(
-				HWND parentHWND,
-				HWND childAfterHWND,
+			static extern WindowHandle __FindWindowExW(
+				WindowHandle parentHWND,
+				WindowHandle childAfterHWND,
 				char* className,
 				char* windowText
 			);
@@ -1785,9 +1785,9 @@ public static unsafe partial class User32
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND FindWindowExW(
-			HWND parentHWND,
-			HWND childAfterHWND,
+		public static WindowHandle FindWindowExW(
+			WindowHandle parentHWND,
+			WindowHandle childAfterHWND,
 			char* className,
 			scoped ReadOnlySpan<char> windowText
 		)
@@ -1809,9 +1809,9 @@ public static unsafe partial class User32
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND FindWindowExW(
-			HWND parentHWND,
-			HWND childAfterHWND,
+		public static WindowHandle FindWindowExW(
+			WindowHandle parentHWND,
+			WindowHandle childAfterHWND,
 			scoped ReadOnlySpan<char> className,
 			char* windowText
 		)
@@ -1833,9 +1833,9 @@ public static unsafe partial class User32
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND FindWindowExW(
-			HWND parentHWND,
-			HWND childAfterHWND,
+		public static WindowHandle FindWindowExW(
+			WindowHandle parentHWND,
+			WindowHandle childAfterHWND,
 			scoped ReadOnlySpan<char> className,
 			scoped ReadOnlySpan<char> windowText
 		)
@@ -1864,13 +1864,13 @@ public static unsafe partial class User32
 		/// <param name="cmd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND GetWindow(
-			HWND hwnd,
+		public static WindowHandle GetWindow(
+			WindowHandle hwnd,
 			GetWindowCommand cmd
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1885,8 +1885,8 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetWindow", ExactSpelling = true)]
-			static extern HWND __GetWindow(
-				HWND hwnd,
+			static extern WindowHandle __GetWindow(
+				WindowHandle hwnd,
 				GetWindowCommand cmd
 			);
 		}
@@ -1906,12 +1906,12 @@ public static unsafe partial class User32
 		/// <param name="hwnd">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND GetParent(
-			HWND hwnd
+		public static WindowHandle GetParent(
+			WindowHandle hwnd
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1925,8 +1925,8 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "GetParent", ExactSpelling = true)]
-			static extern HWND __GetParent(
-				HWND hwnd
+			static extern WindowHandle __GetParent(
+				WindowHandle hwnd
 			);
 		}
 
@@ -1942,13 +1942,13 @@ public static unsafe partial class User32
 		/// <param name="newParentHWND">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HWND SetParent(
-			HWND childHWND,
-			HWND newParentHWND
+		public static WindowHandle SetParent(
+			WindowHandle childHWND,
+			WindowHandle newParentHWND
 		)
 		{
 			int __lastError;
-            HWND __retVal;
+            WindowHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -1963,9 +1963,9 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "SetParent", ExactSpelling = true)]
-			static extern HWND __SetParent(
-				HWND childHWND,
-				HWND newParentHWND
+			static extern WindowHandle __SetParent(
+				WindowHandle childHWND,
+				WindowHandle newParentHWND
 			);
 		}
 
@@ -1986,7 +1986,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "InvalidateRect", ExactSpelling = true)]
 		public static extern BOOL InvalidateRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			RECT* rect,
 			BOOL eraseFlag
 		);
@@ -2001,7 +2001,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL InvalidateRect(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped in RECT rect,
 			BOOL eraseFlag
 		)
@@ -2027,7 +2027,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "UpdateWindow", ExactSpelling = true)]
 		public static extern BOOL UpdateWindow(
-			HWND hwnd
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -2041,8 +2041,8 @@ public static unsafe partial class User32
 		/// <param name="paint">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "BeginPaint", ExactSpelling = true)]
-		public static extern HDC BeginPaint(
-			HWND hwnd,
+		public static extern DeviceContextHandle BeginPaint(
+			WindowHandle hwnd,
 			PAINTSTRUCT* paint
 		);
 
@@ -2054,8 +2054,8 @@ public static unsafe partial class User32
 		/// <param name="paint">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HDC BeginPaint(
-			HWND hwnd,
+		public static DeviceContextHandle BeginPaint(
+			WindowHandle hwnd,
 			scoped out PAINTSTRUCT paint
 		)
 		{
@@ -2082,7 +2082,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "EndPaint", ExactSpelling = true)]
 		public static extern BOOL EndPaint(
-			HWND hwnd,
+			WindowHandle hwnd,
 			PAINTSTRUCT* paint
 		);
 
@@ -2095,7 +2095,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL EndPaint(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped in PAINTSTRUCT paint
 		)
 		{
@@ -2121,9 +2121,9 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "FillRect", ExactSpelling = true)]
 		public static extern int FillRect(
-			HDC dcHandle,
+			DeviceContextHandle dcHandle,
 			RECT* rect,
-			HBRUSH brushHandle
+			BrushHandle brushHandle
 		);
 
 		#region [Variants]
@@ -2136,9 +2136,9 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static int FillRect(
-			HDC dcHandle,
+			DeviceContextHandle dcHandle,
 			scoped in RECT rect,
-			HBRUSH brushHandle
+			BrushHandle brushHandle
 		)
 		{
 			fixed (RECT* fixed_rect = &rect)
@@ -2219,8 +2219,8 @@ public static unsafe partial class User32
 		/// <param name="hwnd">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetCapture", ExactSpelling = true)]
-		public static extern HWND SetCapture(
-			HWND hwnd
+		public static extern WindowHandle SetCapture(
+			WindowHandle hwnd
 		);
 
 		#endregion
@@ -2390,8 +2390,8 @@ public static unsafe partial class User32
 		/// <param name="cursorHandle">[Value] If null, removes the cursor from the screen.</param>
 
 		[DllImport(LibName, EntryPoint = "SetCursor", ExactSpelling = true)]
-		public static extern HCURSOR SetCursor(
-			HCURSOR cursorHandle
+		public static extern CursorHandle SetCursor(
+			CursorHandle cursorHandle
 		);
 
 		#endregion
@@ -2413,7 +2413,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetLayeredWindowAttributes(
-			HWND hwnd,
+			WindowHandle hwnd,
 			COLORREF keyColor,
 			BOOLEAN alphaFlag,
 			LayeredWindowFlags flags
@@ -2438,7 +2438,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SetLayeredWindowAttributes", ExactSpelling = true)]
 			static extern BOOL __SetLayeredWindowAttributes(
-				HWND hwnd,
+				WindowHandle hwnd,
 				COLORREF keyColor,
 				BOOLEAN alphaFlag,
 				LayeredWindowFlags flags
@@ -2465,11 +2465,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2500,11 +2500,11 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "UpdateLayeredWindow", ExactSpelling = true)]
 			static extern BOOL __UpdateLayeredWindow(
-				HWND hwnd,
-				HDC dstDCHandle,
+				WindowHandle hwnd,
+				DeviceContextHandle dstDCHandle,
 				POINT* destPoint,
 				SIZE* size,
-				HDC srcDCHandle,
+				DeviceContextHandle srcDCHandle,
 				POINT* srcPoint,
 				COLORREF keyColor,
 				MSimg32.BLENDFUNCTION* blend,
@@ -2528,11 +2528,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2567,11 +2567,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2606,11 +2606,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2646,11 +2646,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2685,11 +2685,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2725,11 +2725,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2765,11 +2765,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			POINT* destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2806,11 +2806,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2845,11 +2845,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2885,11 +2885,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -2925,11 +2925,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			SIZE* size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -2966,11 +2966,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -3006,11 +3006,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			POINT* srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -3047,11 +3047,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			MSimg32.BLENDFUNCTION* blend,
@@ -3088,11 +3088,11 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL UpdateLayeredWindow(
-			HWND hwnd,
-			HDC dstDCHandle,
+			WindowHandle hwnd,
+			DeviceContextHandle dstDCHandle,
 			scoped in POINT destPoint,
 			scoped in SIZE size,
-			HDC srcDCHandle,
+			DeviceContextHandle srcDCHandle,
 			scoped in POINT srcPoint,
 			COLORREF keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
@@ -3137,7 +3137,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			char* text,
 			char* caption,
 			MessageBoxStyle type
@@ -3162,7 +3162,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "MessageBoxW", ExactSpelling = true)]
 			static extern MessageBoxResult __MessageBoxW(
-				HWND hwnd,
+				WindowHandle hwnd,
 				char* text,
 				char* caption,
 				MessageBoxStyle type
@@ -3180,7 +3180,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			char* text,
 			scoped ReadOnlySpan<char> caption,
 			MessageBoxStyle type
@@ -3204,7 +3204,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> text,
 			char* caption,
 			MessageBoxStyle type
@@ -3228,7 +3228,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxW(
-			HWND hwnd,
+			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> text,
 			scoped ReadOnlySpan<char> caption,
 			MessageBoxStyle type
@@ -3316,13 +3316,13 @@ public static unsafe partial class User32
 		/// <param name="cursorName">[String] [Utf16] [In] Null-terminated, or resource ID in low-order word.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HCURSOR LoadCursorW(
-			HINSTANCE instanceHandle,
+		public static CursorHandle LoadCursorW(
+			InstanceHandle instanceHandle,
 			char* cursorName
 		)
 		{
 			int __lastError;
-            HCURSOR __retVal;
+            CursorHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -3337,8 +3337,8 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "LoadCursorW", ExactSpelling = true)]
-			static extern HCURSOR __LoadCursorW(
-				HINSTANCE instanceHandle,
+			static extern CursorHandle __LoadCursorW(
+				InstanceHandle instanceHandle,
 				char* cursorName
 			);
 		}
@@ -3351,8 +3351,8 @@ public static unsafe partial class User32
 		/// <param name="cursorName">[String] [Utf16] [In] Null-terminated, or resource ID in low-order word.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HCURSOR LoadCursorW(
-			HINSTANCE instanceHandle,
+		public static CursorHandle LoadCursorW(
+			InstanceHandle instanceHandle,
 			scoped ReadOnlySpan<char> cursorName
 		)
 		{
@@ -3381,13 +3381,13 @@ public static unsafe partial class User32
 		/// <param name="iconName">[String] [Utf16] [In] Null-terminated, or resource ID in low-order word.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HICON LoadIconW(
-			HINSTANCE instanceHandle,
+		public static IconHandle LoadIconW(
+			InstanceHandle instanceHandle,
 			char* iconName
 		)
 		{
 			int __lastError;
-            HICON __retVal;
+            IconHandle __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -3402,8 +3402,8 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "LoadIconW", ExactSpelling = true)]
-			static extern HICON __LoadIconW(
-				HINSTANCE instanceHandle,
+			static extern IconHandle __LoadIconW(
+				InstanceHandle instanceHandle,
 				char* iconName
 			);
 		}
@@ -3416,8 +3416,8 @@ public static unsafe partial class User32
 		/// <param name="iconName">[String] [Utf16] [In] Null-terminated, or resource ID in low-order word.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static HICON LoadIconW(
-			HINSTANCE instanceHandle,
+		public static IconHandle LoadIconW(
+			InstanceHandle instanceHandle,
 			scoped ReadOnlySpan<char> iconName
 		)
 		{

@@ -3,7 +3,7 @@
 partial struct TRACKMOUSEEVENT
 {
     public TRACKMOUSEEVENT() => cbSize = 24;
-    public TRACKMOUSEEVENT(TrackMouseEventFlags dwFlags, HWND hwndTrack, uint dwHoverTime)
+    public TRACKMOUSEEVENT(TrackMouseEventFlags dwFlags, WindowHandle hwndTrack, uint dwHoverTime)
     {
         cbSize = 24;
         this.dwFlags = dwFlags;

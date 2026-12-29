@@ -21,7 +21,7 @@
 
 			new Import("GetDpiForMonitor", "HRESULT",
 			[
-				new ValueParam("hmon", "HMONITOR"),
+				new ValueParam("hmon", "MonitorHandle"),
 				new ValueParam("dpiType", "MONITOR_DPI_TYPE"),
 				new PtrParam("dpiX", "uint", Access.Out, "Always equals dpiY; must not be null."),
 				new PtrParam("dpiY", "uint", Access.Out, "Always equals dpiX; must not be null.")

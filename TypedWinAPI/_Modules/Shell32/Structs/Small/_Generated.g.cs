@@ -18,7 +18,7 @@ public unsafe partial struct SHFILEOPSTRUCTW :
 	#region Construct
 
 	public SHFILEOPSTRUCTW(
-User32.HWND hwnd,
+User32.WindowHandle hwnd,
 FileOperationType wFunc,
 char* pFrom,
 char* pTo,
@@ -50,7 +50,7 @@ char* lpszProgressTitle
 
 	#region Fields
 
-	[FieldOffset(0)] public User32.HWND hwnd;
+	[FieldOffset(0)] public User32.WindowHandle hwnd;
 
 	[FieldOffset(8)] public FileOperationType wFunc;
 

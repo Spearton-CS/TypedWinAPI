@@ -21,7 +21,7 @@ public unsafe partial struct SHELLEXECUTEINFOW
 
 	[FieldOffset(4)] public ExecuteMask fMask;
 
-	[FieldOffset(8)] public User32.HWND hwnd;
+	[FieldOffset(8)] public User32.WindowHandle hwnd;
 
 	[FieldOffset(16)] public char* lpVerb;
 
@@ -33,7 +33,7 @@ public unsafe partial struct SHELLEXECUTEINFOW
 
 	[FieldOffset(48)] public User32.ShowWindowCommand nShow;
 
-	[FieldOffset(56)] public Kernel32.HINSTANCE hInstApp;
+	[FieldOffset(56)] public Kernel32.InstanceHandle hInstApp;
 
 	[FieldOffset(64)] public SHITEMID* lpIDList;
 
@@ -43,9 +43,9 @@ public unsafe partial struct SHELLEXECUTEINFOW
 
 	[FieldOffset(88)] public User32.HotKey dwHotKey;
 
-	[FieldOffset(96)] public User32.HICON hIcon;
+	[FieldOffset(96)] public User32.IconHandle hIcon;
 
-	[FieldOffset(96)] public User32.HMONITOR hMonitor;
+	[FieldOffset(96)] public User32.MonitorHandle hMonitor;
 
 	[FieldOffset(104)] public Kernel32.ProcessHandle hProcess;
 

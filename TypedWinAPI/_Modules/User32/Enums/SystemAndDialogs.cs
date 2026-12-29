@@ -73,7 +73,7 @@ public enum MessageBoxResult : int
 
 /// <summary>
 /// Standard system cursor identifiers. 
-/// To use, cast the integer value to (char*) and pass to <see cref="User32.LoadCursorW(Kernel32.HINSTANCE, char*)"/>.
+/// To use, cast the integer value to (char*) and pass to <see cref="User32.LoadCursorW(Kernel32.InstanceHandle, char*)"/>.
 /// </summary>
 public enum DefaultCursors : int
 {

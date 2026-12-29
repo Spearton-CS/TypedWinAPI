@@ -4,11 +4,11 @@
 	BeforeGenerate("TypedWinAPI.User32");
 
 	Generate(
-	new Handle("HWND", null, ["Handle"]),
-	new Handle("HMENU", null, ["Handle"]),
-	new Handle("HCURSOR", null, ["Handle"]),
-	new Handle("HICON", null, ["Handle"]),
-	new Handle("HMONITOR", null, ["Handle"]));
+	new Handle("WindowHandle", null, ["Handle"]),
+	new Handle("MenuHandle", null, ["Handle"]),
+	new Handle("CursorHandle", null, ["Handle"]),
+	new Handle("IconHandle", null, ["Handle"]),
+	new Handle("MonitorHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>
