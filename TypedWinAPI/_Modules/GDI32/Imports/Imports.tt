@@ -324,7 +324,7 @@
 					new PtrParam("pbmi", "BITMAPINFOHEADER", Access.In),
 					new ValueParam("iUsage", "DibIUsage"),
 					new PtrParam("ppvBits", "byte*", Access.OptOut, "Receives pointer to the DIB bit values."),
-					new ValueParam("hSection", "HANDLE", "Optional file-mapping object handle."),
+					new ValueParam("hSection", "Handle", "Optional file-mapping object handle."),
 					new ValueParam("dwOffset", "uint", "Ignored if hSection is null. Must be a multiple of sizeof(uint).")
 				],
 				true),

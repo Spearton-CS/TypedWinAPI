@@ -1,8 +1,8 @@
 ﻿<#@ include file="$(ProjectDir)/Common.tt" #>
 <#+
-	public void Generate(params HANDLE[] metas)
+	public void Generate(params Handle[] metas)
 	{
-		foreach (HANDLE meta in metas)
+		foreach (Handle meta in metas)
 		{
 #>
 /// <summary>
@@ -324,7 +324,7 @@ public unsafe readonly partial struct <#= meta.Name #> :
 <#+
 public void BeforeGenerate(string @namespace) => BeforeGenerate(@namespace, new string[0]);
 
-public class HANDLE(
+public class Handle(
 	string Name,
 	string? XAML_Comment,
 	string[] Base)

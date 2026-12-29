@@ -22,7 +22,7 @@ internal unsafe class Program
         using StreamWriter writer = new(File.Create("reflection.txt"), Encoding.UTF8) { AutoFlush = false };
         string limiter = new('=', 100);
         Dictionary<string, List<Type>> namespaces = [];
-        foreach (var type in Assembly.GetAssembly(typeof(HANDLE))!.GetExportedTypes())
+        foreach (var type in Assembly.GetAssembly(typeof(Handle))!.GetExportedTypes())
             if (type.Name[0] == '<' || (type.IsClass && (!type.IsAbstract || !type.IsSealed)))
                 continue;
             else if (namespaces.TryGetValue(type.Namespace!, out var list))

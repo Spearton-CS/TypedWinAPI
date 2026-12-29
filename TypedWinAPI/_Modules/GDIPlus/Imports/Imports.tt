@@ -676,7 +676,7 @@
 					new ValueParam("srcWidth", "float"),
 					new ValueParam("srcHeight", "float"),
 					new ValueParam("srcUnit", "Unit"),
-					new ValueParam("imageAttributes", "HANDLE", "Optional."),
+					new ValueParam("imageAttributes", "Handle", "Optional."),
 					new ValueParam("callback", "delegate* unmanaged<void*, BOOL>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
@@ -693,7 +693,7 @@
 					new ValueParam("srcWidth", "float"),
 					new ValueParam("srcHeight", "float"),
 					new ValueParam("srcUnit", "Unit"),
-					new ValueParam("imageAttributes", "HANDLE", "Optional."),
+					new ValueParam("imageAttributes", "Handle", "Optional."),
 					new ValueParam("callback", "delegate* unmanaged<void*, BOOL>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
@@ -705,8 +705,8 @@
 					new ValueParam("image", "GpImage"),
 					new PtrParam("source", "RectF", Access.OptIn),
 					new ValueParam("matrix", "GpMatrix", "Optional."),
-					new ValueParam("effect", "HANDLE", "Optional."),
-					new ValueParam("imageAttributes", "HANDLE", "Optional."),
+					new ValueParam("effect", "Handle", "Optional."),
+					new ValueParam("imageAttributes", "Handle", "Optional."),
 					new ValueParam("unit", "Unit")
 				],
 				false)

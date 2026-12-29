@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 namespace TypedWinAPI;
 
 /// <summary>
-/// Struct over <see cref="ushort"/> or <see cref="short"/> or <see cref="void"/>*. Abstraction over every HANDLE.
+/// Struct over <see cref="ushort"/> or <see cref="short"/> or <see cref="void"/>*. Abstraction over every Handle.
 /// </summary>
 [
     StructLayout(LayoutKind.Explicit, Size = 2),

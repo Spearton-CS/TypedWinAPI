@@ -176,6 +176,10 @@ Compatible with NativeAOT and trimming.</Description>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
     </None>
+    <None Update="_Modules\MSimg32\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
+    </None>
     <None Update="_Modules\MSimg32\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
@@ -184,9 +188,17 @@ Compatible with NativeAOT and trimming.</Description>
       <LastGenOutput>_Generated.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
+    <None Update="_Modules\SHCore\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
+    </None>
     <None Update="_Modules\Shell32\Handles\RootHandles.tt">
       <LastGenOutput>RootHandles.g.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
+    </None>
+    <None Update="_Modules\Shell32\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\Shell32\Structs\Large\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -368,6 +380,11 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
+    <Compile Update="_Modules\MSimg32\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
+    </Compile>
     <Compile Update="_Modules\MSimg32\Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -383,10 +400,20 @@ Compatible with NativeAOT and trimming.</Description>
       <AutoGen>True</AutoGen>
       <DependentUpon>_Generated.tt</DependentUpon>
     </Compile>
+    <Compile Update="_Modules\SHCore\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
+    </Compile>
     <Compile Update="_Modules\Shell32\Handles\RootHandles.g.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\Shell32\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\Shell32\Structs\Large\_Generated.g.cs">
       <DesignTime>True</DesignTime>

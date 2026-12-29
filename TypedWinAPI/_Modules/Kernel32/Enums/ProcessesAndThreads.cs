@@ -27,10 +27,12 @@ public enum ProcessCreationFlags : uint
     CreateNoWindow = 0x08000000
 }
 
+#pragma warning disable CS0419 // Ambiguous reference in cref attribute
 /// <summary>
 /// Flags that control the creation of a thread in <see cref="Kernel32.CreateThread"/>.
 /// </summary>
 [Flags]
+#pragma warning restore CS0419 // Ambiguous reference in cref attribute
 public enum ThreadCreationFlags : uint
 {
     /// <summary>

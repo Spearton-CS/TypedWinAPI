@@ -17,7 +17,7 @@ namespace TypedWinAPI.User32;
 	SkipLocalsInit]
 public unsafe readonly partial struct HWND :
 	IEqualityOperators<HWND, HWND, bool>, IEquatable<HWND>,
-	IEqualityOperators<HWND, HANDLE, bool>, IEquatable<HANDLE>,
+	IEqualityOperators<HWND, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<HWND, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<HWND, long, bool>, IEquatable<long>,
 
@@ -31,7 +31,7 @@ public unsafe readonly partial struct HWND :
 #endif
 
 	IComparisonOperators<HWND, HWND, bool>, IComparable<HWND>,
-	IComparisonOperators<HWND, HANDLE, bool>, IComparable<HANDLE>,
+	IComparisonOperators<HWND, Handle, bool>, IComparable<Handle>,
     IComparisonOperators<HWND, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<HWND, long, bool>, IComparable<long>
 {
@@ -50,7 +50,7 @@ public unsafe readonly partial struct HWND :
 	public HWND(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HWND(HANDLE @base) => PointerValue = @base.PointerValue;
+	public HWND(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -72,8 +72,8 @@ public unsafe readonly partial struct HWND :
 	{
 		if (obj is HWND other)
 			return this == other;
-		else if (obj is HANDLE @HANDLE)
-			return this == @HANDLE;
+		else if (obj is Handle @Handle)
+			return this == @Handle;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -85,7 +85,7 @@ public unsafe readonly partial struct HWND :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(HWND other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HANDLE other) => this == other;
+	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -99,9 +99,9 @@ public unsafe readonly partial struct HWND :
 	public static bool operator !=(HWND a, HWND b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HWND a, HANDLE b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(HWND a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HWND a, HANDLE b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(HWND a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(HWND a, void* b) => a.PointerValue == b;
@@ -131,8 +131,8 @@ public unsafe readonly partial struct HWND :
 	{
 		if (obj is HWND other)
 			return CompareTo(other);
-		else if (obj is HANDLE @HANDLE)
-			return CompareTo(@HANDLE);
+		else if (obj is Handle @Handle)
+			return CompareTo(@Handle);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -144,7 +144,7 @@ public unsafe readonly partial struct HWND :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(HWND other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -162,13 +162,13 @@ public unsafe readonly partial struct HWND :
 	public static bool operator >=(HWND a, HWND b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HWND a, HANDLE b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(HWND a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HWND a, HANDLE b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(HWND a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HWND a, HANDLE b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(HWND a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HWND a, HANDLE b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(HWND a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(HWND a, void* b) => a.PointerValue < b;
@@ -247,7 +247,7 @@ public unsafe readonly partial struct HWND :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HWND(HANDLE @base) => new(@base);
+	public static explicit operator HWND(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator HWND(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -256,7 +256,7 @@ public unsafe readonly partial struct HWND :
     public static explicit operator HWND(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator HANDLE(HWND self) => new(self.PointerValue);
+	public static implicit operator Handle(HWND self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(HWND h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -275,7 +275,7 @@ public unsafe readonly partial struct HWND :
 	SkipLocalsInit]
 public unsafe readonly partial struct HMENU :
 	IEqualityOperators<HMENU, HMENU, bool>, IEquatable<HMENU>,
-	IEqualityOperators<HMENU, HANDLE, bool>, IEquatable<HANDLE>,
+	IEqualityOperators<HMENU, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<HMENU, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<HMENU, long, bool>, IEquatable<long>,
 
@@ -289,7 +289,7 @@ public unsafe readonly partial struct HMENU :
 #endif
 
 	IComparisonOperators<HMENU, HMENU, bool>, IComparable<HMENU>,
-	IComparisonOperators<HMENU, HANDLE, bool>, IComparable<HANDLE>,
+	IComparisonOperators<HMENU, Handle, bool>, IComparable<Handle>,
     IComparisonOperators<HMENU, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<HMENU, long, bool>, IComparable<long>
 {
@@ -308,7 +308,7 @@ public unsafe readonly partial struct HMENU :
 	public HMENU(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMENU(HANDLE @base) => PointerValue = @base.PointerValue;
+	public HMENU(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -330,8 +330,8 @@ public unsafe readonly partial struct HMENU :
 	{
 		if (obj is HMENU other)
 			return this == other;
-		else if (obj is HANDLE @HANDLE)
-			return this == @HANDLE;
+		else if (obj is Handle @Handle)
+			return this == @Handle;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -343,7 +343,7 @@ public unsafe readonly partial struct HMENU :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(HMENU other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HANDLE other) => this == other;
+	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -357,9 +357,9 @@ public unsafe readonly partial struct HMENU :
 	public static bool operator !=(HMENU a, HMENU b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMENU a, HANDLE b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(HMENU a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMENU a, HANDLE b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(HMENU a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(HMENU a, void* b) => a.PointerValue == b;
@@ -389,8 +389,8 @@ public unsafe readonly partial struct HMENU :
 	{
 		if (obj is HMENU other)
 			return CompareTo(other);
-		else if (obj is HANDLE @HANDLE)
-			return CompareTo(@HANDLE);
+		else if (obj is Handle @Handle)
+			return CompareTo(@Handle);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -402,7 +402,7 @@ public unsafe readonly partial struct HMENU :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(HMENU other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -420,13 +420,13 @@ public unsafe readonly partial struct HMENU :
 	public static bool operator >=(HMENU a, HMENU b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMENU a, HANDLE b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(HMENU a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMENU a, HANDLE b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(HMENU a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMENU a, HANDLE b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(HMENU a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMENU a, HANDLE b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(HMENU a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(HMENU a, void* b) => a.PointerValue < b;
@@ -505,7 +505,7 @@ public unsafe readonly partial struct HMENU :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HMENU(HANDLE @base) => new(@base);
+	public static explicit operator HMENU(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator HMENU(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -514,7 +514,7 @@ public unsafe readonly partial struct HMENU :
     public static explicit operator HMENU(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator HANDLE(HMENU self) => new(self.PointerValue);
+	public static implicit operator Handle(HMENU self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(HMENU h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -533,7 +533,7 @@ public unsafe readonly partial struct HMENU :
 	SkipLocalsInit]
 public unsafe readonly partial struct HCURSOR :
 	IEqualityOperators<HCURSOR, HCURSOR, bool>, IEquatable<HCURSOR>,
-	IEqualityOperators<HCURSOR, HANDLE, bool>, IEquatable<HANDLE>,
+	IEqualityOperators<HCURSOR, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<HCURSOR, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<HCURSOR, long, bool>, IEquatable<long>,
 
@@ -547,7 +547,7 @@ public unsafe readonly partial struct HCURSOR :
 #endif
 
 	IComparisonOperators<HCURSOR, HCURSOR, bool>, IComparable<HCURSOR>,
-	IComparisonOperators<HCURSOR, HANDLE, bool>, IComparable<HANDLE>,
+	IComparisonOperators<HCURSOR, Handle, bool>, IComparable<Handle>,
     IComparisonOperators<HCURSOR, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<HCURSOR, long, bool>, IComparable<long>
 {
@@ -566,7 +566,7 @@ public unsafe readonly partial struct HCURSOR :
 	public HCURSOR(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HCURSOR(HANDLE @base) => PointerValue = @base.PointerValue;
+	public HCURSOR(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -588,8 +588,8 @@ public unsafe readonly partial struct HCURSOR :
 	{
 		if (obj is HCURSOR other)
 			return this == other;
-		else if (obj is HANDLE @HANDLE)
-			return this == @HANDLE;
+		else if (obj is Handle @Handle)
+			return this == @Handle;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -601,7 +601,7 @@ public unsafe readonly partial struct HCURSOR :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(HCURSOR other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HANDLE other) => this == other;
+	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -615,9 +615,9 @@ public unsafe readonly partial struct HCURSOR :
 	public static bool operator !=(HCURSOR a, HCURSOR b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HCURSOR a, HANDLE b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(HCURSOR a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HCURSOR a, HANDLE b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(HCURSOR a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(HCURSOR a, void* b) => a.PointerValue == b;
@@ -647,8 +647,8 @@ public unsafe readonly partial struct HCURSOR :
 	{
 		if (obj is HCURSOR other)
 			return CompareTo(other);
-		else if (obj is HANDLE @HANDLE)
-			return CompareTo(@HANDLE);
+		else if (obj is Handle @Handle)
+			return CompareTo(@Handle);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -660,7 +660,7 @@ public unsafe readonly partial struct HCURSOR :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(HCURSOR other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -678,13 +678,13 @@ public unsafe readonly partial struct HCURSOR :
 	public static bool operator >=(HCURSOR a, HCURSOR b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HCURSOR a, HANDLE b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(HCURSOR a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HCURSOR a, HANDLE b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(HCURSOR a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HCURSOR a, HANDLE b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(HCURSOR a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HCURSOR a, HANDLE b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(HCURSOR a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(HCURSOR a, void* b) => a.PointerValue < b;
@@ -763,7 +763,7 @@ public unsafe readonly partial struct HCURSOR :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HCURSOR(HANDLE @base) => new(@base);
+	public static explicit operator HCURSOR(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator HCURSOR(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -772,7 +772,7 @@ public unsafe readonly partial struct HCURSOR :
     public static explicit operator HCURSOR(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator HANDLE(HCURSOR self) => new(self.PointerValue);
+	public static implicit operator Handle(HCURSOR self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(HCURSOR h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -791,7 +791,7 @@ public unsafe readonly partial struct HCURSOR :
 	SkipLocalsInit]
 public unsafe readonly partial struct HICON :
 	IEqualityOperators<HICON, HICON, bool>, IEquatable<HICON>,
-	IEqualityOperators<HICON, HANDLE, bool>, IEquatable<HANDLE>,
+	IEqualityOperators<HICON, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<HICON, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<HICON, long, bool>, IEquatable<long>,
 
@@ -805,7 +805,7 @@ public unsafe readonly partial struct HICON :
 #endif
 
 	IComparisonOperators<HICON, HICON, bool>, IComparable<HICON>,
-	IComparisonOperators<HICON, HANDLE, bool>, IComparable<HANDLE>,
+	IComparisonOperators<HICON, Handle, bool>, IComparable<Handle>,
     IComparisonOperators<HICON, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<HICON, long, bool>, IComparable<long>
 {
@@ -824,7 +824,7 @@ public unsafe readonly partial struct HICON :
 	public HICON(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HICON(HANDLE @base) => PointerValue = @base.PointerValue;
+	public HICON(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -846,8 +846,8 @@ public unsafe readonly partial struct HICON :
 	{
 		if (obj is HICON other)
 			return this == other;
-		else if (obj is HANDLE @HANDLE)
-			return this == @HANDLE;
+		else if (obj is Handle @Handle)
+			return this == @Handle;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -859,7 +859,7 @@ public unsafe readonly partial struct HICON :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(HICON other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HANDLE other) => this == other;
+	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -873,9 +873,9 @@ public unsafe readonly partial struct HICON :
 	public static bool operator !=(HICON a, HICON b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HICON a, HANDLE b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(HICON a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HICON a, HANDLE b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(HICON a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(HICON a, void* b) => a.PointerValue == b;
@@ -905,8 +905,8 @@ public unsafe readonly partial struct HICON :
 	{
 		if (obj is HICON other)
 			return CompareTo(other);
-		else if (obj is HANDLE @HANDLE)
-			return CompareTo(@HANDLE);
+		else if (obj is Handle @Handle)
+			return CompareTo(@Handle);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -918,7 +918,7 @@ public unsafe readonly partial struct HICON :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(HICON other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -936,13 +936,13 @@ public unsafe readonly partial struct HICON :
 	public static bool operator >=(HICON a, HICON b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HICON a, HANDLE b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(HICON a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HICON a, HANDLE b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(HICON a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HICON a, HANDLE b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(HICON a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HICON a, HANDLE b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(HICON a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(HICON a, void* b) => a.PointerValue < b;
@@ -1021,7 +1021,7 @@ public unsafe readonly partial struct HICON :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HICON(HANDLE @base) => new(@base);
+	public static explicit operator HICON(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator HICON(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1030,7 +1030,7 @@ public unsafe readonly partial struct HICON :
     public static explicit operator HICON(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator HANDLE(HICON self) => new(self.PointerValue);
+	public static implicit operator Handle(HICON self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(HICON h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1049,7 +1049,7 @@ public unsafe readonly partial struct HICON :
 	SkipLocalsInit]
 public unsafe readonly partial struct HMONITOR :
 	IEqualityOperators<HMONITOR, HMONITOR, bool>, IEquatable<HMONITOR>,
-	IEqualityOperators<HMONITOR, HANDLE, bool>, IEquatable<HANDLE>,
+	IEqualityOperators<HMONITOR, Handle, bool>, IEquatable<Handle>,
     IEqualityOperators<HMONITOR, ulong, bool>, IEquatable<ulong>,
     IEqualityOperators<HMONITOR, long, bool>, IEquatable<long>,
 
@@ -1063,7 +1063,7 @@ public unsafe readonly partial struct HMONITOR :
 #endif
 
 	IComparisonOperators<HMONITOR, HMONITOR, bool>, IComparable<HMONITOR>,
-	IComparisonOperators<HMONITOR, HANDLE, bool>, IComparable<HANDLE>,
+	IComparisonOperators<HMONITOR, Handle, bool>, IComparable<Handle>,
     IComparisonOperators<HMONITOR, ulong, bool>, IComparable<ulong>,
     IComparisonOperators<HMONITOR, long, bool>, IComparable<long>
 {
@@ -1082,7 +1082,7 @@ public unsafe readonly partial struct HMONITOR :
 	public HMONITOR(long sig) => SignedValue = sig;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public HMONITOR(HANDLE @base) => PointerValue = @base.PointerValue;
+	public HMONITOR(Handle @base) => PointerValue = @base.PointerValue;
 
 	#endregion
 
@@ -1104,8 +1104,8 @@ public unsafe readonly partial struct HMONITOR :
 	{
 		if (obj is HMONITOR other)
 			return this == other;
-		else if (obj is HANDLE @HANDLE)
-			return this == @HANDLE;
+		else if (obj is Handle @Handle)
+			return this == @Handle;
 		else if (obj is ulong unsig)
 			return this == unsig;
 		else if (obj is long sig)
@@ -1117,7 +1117,7 @@ public unsafe readonly partial struct HMONITOR :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(HMONITOR other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(HANDLE other) => this == other;
+	public readonly bool Equals(Handle other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly bool Equals(ulong other) => this == other;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1131,9 +1131,9 @@ public unsafe readonly partial struct HMONITOR :
 	public static bool operator !=(HMONITOR a, HMONITOR b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(HMONITOR a, HANDLE b) => a.PointerValue == b.PointerValue;
+	public static bool operator ==(HMONITOR a, Handle b) => a.PointerValue == b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(HMONITOR a, HANDLE b) => a.PointerValue != b.PointerValue;
+	public static bool operator !=(HMONITOR a, Handle b) => a.PointerValue != b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(HMONITOR a, void* b) => a.PointerValue == b;
@@ -1163,8 +1163,8 @@ public unsafe readonly partial struct HMONITOR :
 	{
 		if (obj is HMONITOR other)
 			return CompareTo(other);
-		else if (obj is HANDLE @HANDLE)
-			return CompareTo(@HANDLE);
+		else if (obj is Handle @Handle)
+			return CompareTo(@Handle);
 		else if (obj is ulong unsig)
 			return CompareTo(unsig);
 		else if (obj is long sig)
@@ -1176,7 +1176,7 @@ public unsafe readonly partial struct HMONITOR :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(HMONITOR other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly int CompareTo(HANDLE other) => UnsignedValue.CompareTo(other.UnsignedValue);
+	public readonly int CompareTo(Handle other) => UnsignedValue.CompareTo(other.UnsignedValue);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly int CompareTo(ulong other) => UnsignedValue.CompareTo(other);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1194,13 +1194,13 @@ public unsafe readonly partial struct HMONITOR :
 	public static bool operator >=(HMONITOR a, HMONITOR b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <(HMONITOR a, HANDLE b) => a.PointerValue < b.PointerValue;
+	public static bool operator <(HMONITOR a, Handle b) => a.PointerValue < b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >(HMONITOR a, HANDLE b) => a.PointerValue > b.PointerValue;
+	public static bool operator >(HMONITOR a, Handle b) => a.PointerValue > b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator <=(HMONITOR a, HANDLE b) => a.PointerValue <= b.PointerValue;
+	public static bool operator <=(HMONITOR a, Handle b) => a.PointerValue <= b.PointerValue;
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator >=(HMONITOR a, HANDLE b) => a.PointerValue >= b.PointerValue;
+	public static bool operator >=(HMONITOR a, Handle b) => a.PointerValue >= b.PointerValue;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator <(HMONITOR a, void* b) => a.PointerValue < b;
@@ -1279,7 +1279,7 @@ public unsafe readonly partial struct HMONITOR :
 	#region Cast
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static explicit operator HMONITOR(HANDLE @base) => new(@base);
+	public static explicit operator HMONITOR(Handle @base) => new(@base);
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator HMONITOR(void* ptr) => new(ptr);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1288,7 +1288,7 @@ public unsafe readonly partial struct HMONITOR :
     public static explicit operator HMONITOR(long sig) => new(sig);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static implicit operator HANDLE(HMONITOR self) => new(self.PointerValue);
+	public static implicit operator Handle(HMONITOR self) => new(self.PointerValue);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static explicit operator void*(HMONITOR h) => h.PointerValue;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

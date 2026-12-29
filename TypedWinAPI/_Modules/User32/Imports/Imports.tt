@@ -69,7 +69,7 @@
 			),
 
 			new Region("Registration and unregistration", null,
-				new Import("RegisterClassExW", "ATOM",
+				new Import("RegisterClassExW", "Atom",
 				[
 					new PtrParam("classEx", "WNDCLASSEXW", Access.In, "cbSize must be set to sizeof(WNDCLASSEXW).")
 				],
@@ -80,7 +80,7 @@
 				new Import("CreateWindowExW", "HWND",
 				[
 					new ValueParam("exStyle", "WindowExStyles"),
-					new StringParam("className", false, Access.OptIn, "Null-terminated, or an ATOM in the low-order word."),
+					new StringParam("className", false, Access.OptIn, "Null-terminated, or an Atom in the low-order word."),
 					new StringParam("windowName", false, Access.OptIn, "Null-terminated."),
 					new ValueParam("style", "WindowStyles"),
 					new ValueParam("x", "int"),
@@ -320,7 +320,7 @@
 				[
 					new ValueParam("parentHWND", "HWND"),
 					new ValueParam("childAfterHWND", "HWND"),
-					new StringParam("className", false, Access.OptIn, "Null-terminated, or an ATOM in the low-order word."),
+					new StringParam("className", false, Access.OptIn, "Null-terminated, or an Atom in the low-order word."),
 					new StringParam("windowText", false, Access.OptIn, "Null-terminated.")
 				],
 				true),

@@ -4,43 +4,43 @@
 	BeforeGenerate("TypedWinAPI.GDIPlus");
 
 	Generate(
-	new HANDLE(
+	new Handle(
 		"GpSessionToken", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpPen", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpPath", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpMatrix", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpGraphics", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpImage", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpStringFormat", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpBrush", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpFontFamily", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpFontCollection", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpRegion", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GpFont", null,
-		["HANDLE"]));
+		["Handle"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

@@ -4,18 +4,18 @@
 	BeforeGenerate("TypedWinAPI.Kernel32");
 
 	Generate(
-	new HANDLE("HMODULE", "HANDLE to loaded module (.DLL or .EXE)", ["HANDLE"]),
-	new HANDLE("HINSTANCE", "HANDLE to loaded instance (main .EXE)", ["HMODULE", "HANDLE"]),
-	new HANDLE("ResourceHandle", "HANDLE to resource of module", ["HANDLE"]),
-	new HANDLE("DeviceHandle", null, ["HANDLE"]),
-	new HANDLE("EventHandle", null, ["HANDLE"]),
-	new HANDLE("ThreadHandle", null, ["HANDLE"]),
-	new HANDLE("ProcessHandle", null, ["HANDLE"]),
-	new HANDLE("MutexHandle", null, ["HANDLE"]),
-	new HANDLE("SemaphoreHandle", null, ["HANDLE"]),
-	new HANDLE("HeapHandle", "HANDLE to process HEAP", ["HANDLE"])
+	new Handle("HMODULE", "Handle to loaded module (.DLL or .EXE)", ["Handle"]),
+	new Handle("HINSTANCE", "Handle to loaded instance (main .EXE)", ["HMODULE", "Handle"]),
+	new Handle("ResourceHandle", "Handle to resource of module", ["Handle"]),
+	new Handle("DeviceHandle", null, ["Handle"]),
+	new Handle("EventHandle", null, ["Handle"]),
+	new Handle("ThreadHandle", null, ["Handle"]),
+	new Handle("ProcessHandle", null, ["Handle"]),
+	new Handle("MutexHandle", null, ["Handle"]),
+	new Handle("SemaphoreHandle", null, ["Handle"]),
+	new Handle("HeapHandle", "Handle to process HEAP", ["Handle"])
 	);
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

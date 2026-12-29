@@ -4,8 +4,8 @@
 	BeforeGenerate("TypedWinAPI.Shell32");
 
 	Generate(
-	new HANDLE("NameMappingHandle", null, ["HANDLE"]));
+	new Handle("NameMappingHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

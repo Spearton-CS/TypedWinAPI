@@ -1,0 +1,58 @@
+<#@ template debug="false" hostspecific="false" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ include file="$(ProjectDir)/Imports/ImportsComplex.tt" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI.MSimg32", "TypedWinAPI.GDI32");
+	Generate("MSimg32", "msimg32.dll",
+		new Region("Transparency & Gradients", null,
+			new Import("AlphaBlend", "BOOL",
+			[
+				new ValueParam("hdcDest", "HDC"),
+				new ValueParam("xDest", "int"),
+				new ValueParam("yDest", "int"),
+				new ValueParam("wDest", "int", "Must be >= 0 (mirroring is not supported)."),
+				new ValueParam("hDest", "int", "Must be >= 0 (mirroring is not supported)."),
+				new ValueParam("hdcSrc", "HDC"),
+				new ValueParam("xSrc", "int"),
+				new ValueParam("ySrc", "int"),
+				new ValueParam("wSrc", "int", "Must be >= 0."),
+				new ValueParam("hSrc", "int", "Must be >= 0."),
+				new ValueParam("blendFunction", "BLENDFUNCTION")
+			],
+			false),
+
+			new Import("TransparentBlt", "BOOL",
+			[
+				new ValueParam("hdcDest", "HDC"),
+				new ValueParam("xDest", "int"),
+				new ValueParam("yDest", "int"),
+				new ValueParam("wDest", "int"),
+				new ValueParam("hDest", "int"),
+				new ValueParam("hdcSrc", "HDC"),
+				new ValueParam("xSrc", "int"),
+				new ValueParam("ySrc", "int"),
+				new ValueParam("wSrc", "int"),
+				new ValueParam("hSrc", "int"),
+				new ValueParam("crTransparent", "COLORREF", "RGB color in the source bitmap treated as transparent.")
+			],
+			false),
+
+			new Import("GradientFill", "BOOL",
+			[
+				new ValueParam("hdc", "HDC"),
+				new ArrayParam("pVertex", "TRIVERTEX", Access.In),
+				new ValueParam("nVertex", "uint"),
+				new VariableParam<ArrayParam>(
+					new ArrayParam("pMesh", "void", Access.In, "Array of GRADIENT_RECT (rect modes) or GRADIENT_TRIANGLE (triangle mode)."),
+					"{variant}",
+					new ArrayParam("pMesh", "GRADIENT_RECT", Access.In, "Used with GRADIENT_FILL_RECT_H or GRADIENT_FILL_RECT_V."),
+					new ArrayParam("pMesh", "GRADIENT_TRIANGLE", Access.In, "Used with GRADIENT_FILL_TRIANGLE.")
+				),
+				new ValueParam("nMesh", "uint"),
+				new ValueParam("dwMode", "GradientFillMode")
+			],
+			false)
+		)
+	);
+	AfterGenerate();
+#>

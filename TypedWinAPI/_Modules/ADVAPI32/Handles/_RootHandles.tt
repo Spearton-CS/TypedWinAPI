@@ -4,9 +4,9 @@
 	BeforeGenerate("TypedWinAPI.ADVAPI32");
 
 	Generate(
-	new HANDLE("KeyHandle", "HANDLE to registry key", ["HANDLE"]),
-	new HANDLE("TokenHandle", null, ["HANDLE"]));
+	new Handle("KeyHandle", "Handle to registry key", ["Handle"]),
+	new Handle("TokenHandle", null, ["Handle"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

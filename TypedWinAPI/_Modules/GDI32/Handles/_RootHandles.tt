@@ -4,14 +4,14 @@
 	BeforeGenerate("TypedWinAPI.GDI32");
 
 	Generate(
-	new HANDLE("HDC", null, ["HANDLE"]),
-	new HANDLE(
+	new Handle("HDC", null, ["Handle"]),
+	new Handle(
 		"HGDIOBJ", null,
-		["HANDLE"]),
-	new HANDLE(
+		["Handle"]),
+	new Handle(
 		"GraphicsHandle", null,
 		["HDC"]));
 
 	AfterGenerate();
 #>
-<#@ include file="$(ProjectDir)/Handles/HANDLE.tt" #>
+<#@ include file="$(ProjectDir)/Handles/Handle.tt" #>

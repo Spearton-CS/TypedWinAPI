@@ -319,14 +319,14 @@
 			new Region("Wait Functions", null,
 				new Import("WaitForSingleObject", "WaitResult",
 				[
-					new ValueParam("hHandle", "HANDLE"),
+					new ValueParam("hHandle", "Handle"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE.")
 				],
 				true),
 
 				new Import("WaitForSingleObjectEx", "WaitResult",
 				[
-					new ValueParam("hHandle", "HANDLE"),
+					new ValueParam("hHandle", "Handle"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
 					new ValueParam("bAlertable", "BOOL")
 				],
@@ -335,7 +335,7 @@
 				new Import("WaitForMultipleObjects", "WaitResult",
 				[
 					new ValueParam("nCount", "uint", "Max 64 (MAXIMUM_WAIT_OBJECTS)."),
-					new ArrayParam("lpHandles", "HANDLE", Access.In),
+					new ArrayParam("lpHandles", "Handle", Access.In),
 					new ValueParam("bWaitAll", "BOOL"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE.")
 				],
@@ -344,7 +344,7 @@
 				new Import("WaitForMultipleObjectsEx", "WaitResult",
 				[
 					new ValueParam("nCount", "uint", "Max 64 (MAXIMUM_WAIT_OBJECTS)."),
-					new ArrayParam("lpHandles", "HANDLE", Access.In),
+					new ArrayParam("lpHandles", "Handle", Access.In),
 					new ValueParam("bWaitAll", "BOOL"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
 					new ValueParam("bAlertable", "BOOL")
@@ -353,8 +353,8 @@
 
 				new Import("SignalObjectAndWait", "WaitResult",
 				[
-					new ValueParam("hObjectToSignal", "HANDLE"),
-					new ValueParam("hObjectToWaitOn", "HANDLE"),
+					new ValueParam("hObjectToSignal", "Handle"),
+					new ValueParam("hObjectToWaitOn", "Handle"),
 					new ValueParam("dwMilliseconds", "uint", "0xFFFFFFFF = INFINITE."),
 					new ValueParam("bAlertable", "BOOL")
 				],
@@ -487,7 +487,7 @@
 		new Region("Other", null,
 			new Import("CloseHandle", "BOOL",
 			[
-				new ValueParam("hObject", "HANDLE")
+				new ValueParam("hObject", "Handle")
 			],
 			true)
 		)

@@ -1252,7 +1252,7 @@ public static unsafe partial class GDI32
 			BITMAPINFOHEADER* pbmi,
 			DibIUsage iUsage,
 			byte** ppvBits,
-			HANDLE hSection,
+			Handle hSection,
 			uint dwOffset
 		)
 		{
@@ -1281,7 +1281,7 @@ public static unsafe partial class GDI32
 				BITMAPINFOHEADER* pbmi,
 				DibIUsage iUsage,
 				byte** ppvBits,
-				HANDLE hSection,
+				Handle hSection,
 				uint dwOffset
 			);
 		}
@@ -1303,7 +1303,7 @@ public static unsafe partial class GDI32
 			BITMAPINFOHEADER* pbmi,
 			DibIUsage iUsage,
 			scoped out byte* ppvBits,
-			HANDLE hSection,
+			Handle hSection,
 			uint dwOffset
 		)
 		{
@@ -1335,7 +1335,7 @@ public static unsafe partial class GDI32
 			scoped in BITMAPINFOHEADER pbmi,
 			DibIUsage iUsage,
 			byte** ppvBits,
-			HANDLE hSection,
+			Handle hSection,
 			uint dwOffset
 		)
 		{
@@ -1365,7 +1365,7 @@ public static unsafe partial class GDI32
 			scoped in BITMAPINFOHEADER pbmi,
 			DibIUsage iUsage,
 			scoped out byte* ppvBits,
-			HANDLE hSection,
+			Handle hSection,
 			uint dwOffset
 		)
 		{

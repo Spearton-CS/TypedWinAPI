@@ -4446,7 +4446,7 @@ public static unsafe partial class GDIPlus
 			float srcWidth,
 			float srcHeight,
 			Unit srcUnit,
-			HANDLE imageAttributes,
+			Handle imageAttributes,
 			delegate* unmanaged<void*, BOOL> callback,
 			void* callbackData
 		);
@@ -4482,7 +4482,7 @@ public static unsafe partial class GDIPlus
 			float srcWidth,
 			float srcHeight,
 			Unit srcUnit,
-			HANDLE imageAttributes,
+			Handle imageAttributes,
 			delegate* unmanaged<void*, BOOL> callback,
 			void* callbackData
 		);
@@ -4515,7 +4515,7 @@ public static unsafe partial class GDIPlus
 			float srcWidth,
 			float srcHeight,
 			Unit srcUnit,
-			HANDLE imageAttributes,
+			Handle imageAttributes,
 			delegate* unmanaged<void*, BOOL> callback,
 			void* callbackData
 		)
@@ -4560,8 +4560,8 @@ public static unsafe partial class GDIPlus
 			GpImage image,
 			RectF* source,
 			GpMatrix matrix,
-			HANDLE effect,
-			HANDLE imageAttributes,
+			Handle effect,
+			Handle imageAttributes,
 			Unit unit
 		);
 
@@ -4583,8 +4583,8 @@ public static unsafe partial class GDIPlus
 			GpImage image,
 			scoped in RectF source,
 			GpMatrix matrix,
-			HANDLE effect,
-			HANDLE imageAttributes,
+			Handle effect,
+			Handle imageAttributes,
 			Unit unit
 		)
 		{

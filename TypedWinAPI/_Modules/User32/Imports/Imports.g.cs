@@ -236,12 +236,12 @@ public static unsafe partial class User32
 		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WNDCLASSEXW).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ATOM RegisterClassExW(
+		public static Atom RegisterClassExW(
 			WNDCLASSEXW* classEx
 		)
 		{
 			int __lastError;
-            ATOM __retVal;
+            Atom __retVal;
             {
                 Marshal.SetLastSystemError(0);
                 __retVal =
@@ -255,7 +255,7 @@ public static unsafe partial class User32
             return __retVal;
 
 			[DllImport(LibName, EntryPoint = "RegisterClassExW", ExactSpelling = true)]
-			static extern ATOM __RegisterClassExW(
+			static extern Atom __RegisterClassExW(
 				WNDCLASSEXW* classEx
 			);
 		}
@@ -267,7 +267,7 @@ public static unsafe partial class User32
 		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WNDCLASSEXW).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static ATOM RegisterClassExW(
+		public static Atom RegisterClassExW(
 			scoped in WNDCLASSEXW classEx
 		)
 		{
@@ -292,7 +292,7 @@ public static unsafe partial class User32
 		/// <![CDATA[CreateWindowExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
 		/// <param name="exStyle">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 		/// <param name="style">[Value] </param>
 		/// <param name="x">[Value] </param>
@@ -367,7 +367,7 @@ public static unsafe partial class User32
 		/// <![CDATA[CreateWindowExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
 		/// <param name="exStyle">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 		/// <param name="style">[Value] </param>
 		/// <param name="x">[Value] </param>
@@ -415,7 +415,7 @@ public static unsafe partial class User32
 		/// <![CDATA[CreateWindowExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
 		/// <param name="exStyle">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 		/// <param name="style">[Value] </param>
 		/// <param name="x">[Value] </param>
@@ -463,7 +463,7 @@ public static unsafe partial class User32
 		/// <![CDATA[CreateWindowExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
 		/// <param name="exStyle">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 		/// <param name="style">[Value] </param>
 		/// <param name="x">[Value] </param>
@@ -1738,7 +1738,7 @@ public static unsafe partial class User32
 		/// </summary>
 		/// <param name="parentHWND">[Value] </param>
 		/// <param name="childAfterHWND">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1781,7 +1781,7 @@ public static unsafe partial class User32
 		/// </summary>
 		/// <param name="parentHWND">[Value] </param>
 		/// <param name="childAfterHWND">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1805,7 +1805,7 @@ public static unsafe partial class User32
 		/// </summary>
 		/// <param name="parentHWND">[Value] </param>
 		/// <param name="childAfterHWND">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1829,7 +1829,7 @@ public static unsafe partial class User32
 		/// </summary>
 		/// <param name="parentHWND">[Value] </param>
 		/// <param name="childAfterHWND">[Value] </param>
-		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an ATOM in the low-order word.</param>
+		/// <param name="className">[String] [Utf16] [Optional] [In] Null-terminated, or an Atom in the low-order word.</param>
 		/// <param name="windowText">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]

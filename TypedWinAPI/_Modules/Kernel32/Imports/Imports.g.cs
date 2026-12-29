@@ -9043,7 +9043,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForSingleObject(
-			HANDLE hHandle,
+			Handle hHandle,
 			uint dwMilliseconds
 		)
 		{
@@ -9064,7 +9064,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "WaitForSingleObject", ExactSpelling = true)]
 			static extern WaitResult __WaitForSingleObject(
-				HANDLE hHandle,
+				Handle hHandle,
 				uint dwMilliseconds
 			);
 		}
@@ -9083,7 +9083,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForSingleObjectEx(
-			HANDLE hHandle,
+			Handle hHandle,
 			uint dwMilliseconds,
 			BOOL bAlertable
 		)
@@ -9106,7 +9106,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "WaitForSingleObjectEx", ExactSpelling = true)]
 			static extern WaitResult __WaitForSingleObjectEx(
-				HANDLE hHandle,
+				Handle hHandle,
 				uint dwMilliseconds,
 				BOOL bAlertable
 			);
@@ -9128,7 +9128,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
-			HANDLE* lpHandles,
+			Handle* lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds
 		)
@@ -9153,7 +9153,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "WaitForMultipleObjects", ExactSpelling = true)]
 			static extern WaitResult __WaitForMultipleObjects(
 				uint nCount,
-				HANDLE* lpHandles,
+				Handle* lpHandles,
 				BOOL bWaitAll,
 				uint dwMilliseconds
 			);
@@ -9171,12 +9171,12 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
-			scoped ReadOnlySpan<HANDLE> lpHandles,
+			scoped ReadOnlySpan<Handle> lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds
 		)
 		{
-			fixed (HANDLE* fixed_lpHandles = lpHandles)
+			fixed (Handle* fixed_lpHandles = lpHandles)
 				return WaitForMultipleObjects(
 					nCount,
 					fixed_lpHandles,
@@ -9204,7 +9204,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjectsEx(
 			uint nCount,
-			HANDLE* lpHandles,
+			Handle* lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds,
 			BOOL bAlertable
@@ -9231,7 +9231,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "WaitForMultipleObjectsEx", ExactSpelling = true)]
 			static extern WaitResult __WaitForMultipleObjectsEx(
 				uint nCount,
-				HANDLE* lpHandles,
+				Handle* lpHandles,
 				BOOL bWaitAll,
 				uint dwMilliseconds,
 				BOOL bAlertable
@@ -9251,13 +9251,13 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjectsEx(
 			uint nCount,
-			scoped ReadOnlySpan<HANDLE> lpHandles,
+			scoped ReadOnlySpan<Handle> lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds,
 			BOOL bAlertable
 		)
 		{
-			fixed (HANDLE* fixed_lpHandles = lpHandles)
+			fixed (Handle* fixed_lpHandles = lpHandles)
 				return WaitForMultipleObjectsEx(
 					nCount,
 					fixed_lpHandles,
@@ -9284,8 +9284,8 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult SignalObjectAndWait(
-			HANDLE hObjectToSignal,
-			HANDLE hObjectToWaitOn,
+			Handle hObjectToSignal,
+			Handle hObjectToWaitOn,
 			uint dwMilliseconds,
 			BOOL bAlertable
 		)
@@ -9309,8 +9309,8 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "SignalObjectAndWait", ExactSpelling = true)]
 			static extern WaitResult __SignalObjectAndWait(
-				HANDLE hObjectToSignal,
-				HANDLE hObjectToWaitOn,
+				Handle hObjectToSignal,
+				Handle hObjectToWaitOn,
 				uint dwMilliseconds,
 				BOOL bAlertable
 			);
@@ -10290,7 +10290,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CloseHandle(
-			HANDLE hObject
+			Handle hObject
 		)
 		{
 			int __lastError;
@@ -10309,7 +10309,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "CloseHandle", ExactSpelling = true)]
 			static extern BOOL __CloseHandle(
-				HANDLE hObject
+				Handle hObject
 			);
 		}
 

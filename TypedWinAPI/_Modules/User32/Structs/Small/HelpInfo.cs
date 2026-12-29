@@ -3,7 +3,7 @@
 partial struct HELPINFO
 {
     public HELPINFO() => cbSize = 40;
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, HANDLE hItemHandle, ulong dwContextId, POINT mousePos)
+    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, Handle hItemHandle, ulong dwContextId, POINT mousePos)
     {
         cbSize = 40;
         this.iContextType = iContextType;

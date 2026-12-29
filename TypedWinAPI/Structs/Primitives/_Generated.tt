@@ -63,7 +63,7 @@
 		new Field("SignedValue", "long", 0, 8, true),
 		new Field("UnsignedValue", "ulong", 0, 8, true),
 		new Field("PointerValue", "void*", 0, 8, true),
-		new Field("HandleValue", "HANDLE", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
 		"LRESULT",
@@ -75,7 +75,7 @@
 		new Field("SignedValue", "long", 0, 8, true),
 		new Field("UnsignedValue", "ulong", 0, 8, true),
 		new Field("PointerValue", "void*", 0, 8, true),
-		new Field("HandleValue", "HANDLE", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)),
 	new Struct(
 		"LPARAM",
@@ -87,7 +87,7 @@
 		new Field("SignedValue", "long", 0, 8, true),
 		new Field("UnsignedValue", "ulong", 0, 8, true),
 		new Field("PointerValue", "void*", 0, 8, true),
-		new Field("HandleValue", "HANDLE", 0, 8, true),
+		new Field("HandleValue", "Handle", 0, 8, true),
 		new Field("Handle16Value", "Handle16", 0, 2, true)));
 
 	AfterGenerate();

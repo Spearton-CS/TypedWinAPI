@@ -1,0 +1,67 @@
+<#@ template debug="false" hostspecific="false" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ include file="$(ProjectDir)/Imports/ImportsComplex.tt" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI.Shell32", "TypedWinAPI.ADVAPI32", "TypedWinAPI.User32", "TypedWinAPI.Kernel32");
+	Generate("Shell32", "shell32.dll",
+		new Region("Execution and operations", null,
+			new Import("ShellExecuteExW", "BOOL",
+			[
+				new PtrParam("pExecInfo", "SHELLEXECUTEINFOW", Access.InOut, "cbSize must be set to sizeof(SHELLEXECUTEINFOW).")
+			],
+			true),
+
+			new Import("ShellExecuteW", "HINSTANCE",
+			[
+				new ValueParam("hwnd", "HWND"),
+				new StringParam("lpOperation", false, Access.OptIn, "Null-terminated verb (e.g. 'open', 'runas'). If null, uses the default verb."),
+				new StringParam("lpFile", false, Access.In, "Null-terminated."),
+				new StringParam("lpParameters", false, Access.OptIn, "Null-terminated."),
+				new StringParam("lpDirectory", false, Access.OptIn, "Null-terminated."),
+				new ValueParam("nShowCmd", "ShowWindowCommand")
+			],
+			false,
+			"Returns a value <![CDATA[>]]> 32 on success; <![CDATA[<=]]> 32 is an error code (not a real HINSTANCE). Does not set LastError."),
+
+			new Import("SHFileOperationW", "int",
+			[
+				new PtrParam("lpFileOp", "SHFILEOPSTRUCTW", Access.InOut, "pFrom and pTo must be double-null-terminated.")
+			],
+			false,
+			"Returns 0 on success, or an error code (not standard Win32). Deprecated; prefer IFileOperation.")
+		),
+
+		new Region("Special folders and Known folders", null,
+			new Import("SHGetKnownFolderPath", "HRESULT",
+			[
+				new PtrParam("rfid", "Guid", Access.In),
+				new ValueParam("dwFlags", "KnownFolderFlags"),
+				new ValueParam("hToken", "TokenHandle", "If null, uses current user; -1 uses default user."),
+				new PtrParam("ppszPath", "char*", Access.Out, "Must be freed with CoTaskMemFree.")
+			],
+			false),
+
+			new Import("SHGetFolderPathW", "HRESULT",
+			[
+				new ValueParam("hwnd", "HWND", "Reserved; pass null."),
+				new ValueParam("csidl", "CSIDL"),
+				new ValueParam("hToken", "TokenHandle", "If null, uses current user; -1 uses default user."),
+				new ValueParam("dwFlags", "SHGetFolderPathFlags"),
+				new StringParam("pszPath", false, Access.Out, "Buffer of at least MAX_PATH (260) chars.")
+			],
+			false,
+			"Deprecated; prefer SHGetKnownFolderPath."),
+
+			new Import("SHGetSpecialFolderPathW", "BOOL",
+			[
+				new ValueParam("hwnd", "HWND", "Reserved; pass null."),
+				new StringParam("pszPath", false, Access.Out, "Buffer of at least MAX_PATH (260) chars."),
+				new ValueParam("csidl", "CSIDL"),
+				new ValueParam("fCreate", "BOOL")
+			],
+			false,
+			"Deprecated; prefer SHGetKnownFolderPath.")
+		)
+	);
+	AfterGenerate();
+#>
