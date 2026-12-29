@@ -21,9 +21,9 @@
 					new ValueParam("dwIoControlCode", "StorageControlCode"),
 					new ValueParam("dwIoControlCode", "VideoControlCode")
 				),
-				new ValueParam("lpInBuffer", "void*"),
+				new PtrParam("lpInBuffer", "void", Access.In),
 				new ValueParam("nInBufferSize", "uint"),
-				new ValueParam("lpOutBuffer", "void*"),
+				new PtrParam("lpOutBuffer", "void", Access.Out),
 				new ValueParam("nOutBufferSize", "uint"),
 				new PtrParam("lpBytesReturned", "uint", Access.OptOut),
 				new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes)

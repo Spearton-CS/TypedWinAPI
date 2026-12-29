@@ -10,6 +10,9 @@ using System.Numerics;
 
 namespace TypedWinAPI.Kernel32.Imports;
 
+/// <summary>
+/// API imports from <![CDATA[kernel32.dll]]>
+/// </summary>
 public static unsafe partial class Kernel32
 {
 	public const string LibName = "kernel32.dll";
@@ -18,6 +21,18 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [DeviceIoControl]
 
+
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -65,6 +80,17 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -90,6 +116,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -117,6 +154,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -145,6 +193,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -169,6 +228,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -194,6 +264,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -221,6 +302,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -249,6 +341,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -273,6 +376,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -298,6 +412,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -325,6 +450,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -353,6 +489,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -377,6 +524,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -402,6 +560,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -429,6 +598,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -457,6 +637,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -481,6 +672,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -506,6 +708,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -533,6 +746,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -561,6 +785,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -585,6 +820,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -610,6 +856,17 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -637,6 +894,17 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[DeviceIoControl]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hDevice">[Value] </param>
+		/// <param name="dwIoControlCode">[Value] </param>
+		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="nInBufferSize">[Value] </param>
+		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="nOutBufferSize">[Value] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -677,6 +945,11 @@ public static unsafe partial class Kernel32
 		#region #[Import] [GetModuleHandleW]
 
 
+		/// <summary>
+		/// <![CDATA[GetModuleHandleW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE GetModuleHandleW(
 			char* lpModuleName
@@ -702,10 +975,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetModuleHandleW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE GetModuleHandleW(
-			ReadOnlySpan<char> lpModuleName
+			scoped ReadOnlySpan<char> lpModuleName
 		)
 		{
 			fixed (char* fixed_lpModuleName = lpModuleName)
@@ -720,6 +997,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [LoadLibraryW]
 
+
+		/// <summary>
+		/// <![CDATA[LoadLibraryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpLibFileName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE LoadLibraryW(
@@ -746,10 +1028,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[LoadLibraryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpLibFileName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE LoadLibraryW(
-			ReadOnlySpan<char> lpLibFileName
+			scoped ReadOnlySpan<char> lpLibFileName
 		)
 		{
 			fixed (char* fixed_lpLibFileName = lpLibFileName)
@@ -764,6 +1050,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetProcAddress]
 
+
+		/// <summary>
+		/// <![CDATA[GetProcAddress]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hModule">[Value] </param>
+		/// <param name="lpProcName">[String] [Utf8] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
@@ -793,11 +1085,16 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetProcAddress]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hModule">[Value] </param>
+		/// <param name="lpProcName">[String] [Utf8] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
 			HMODULE hModule,
-			ReadOnlySpan<byte> lpProcName
+			scoped ReadOnlySpan<byte> lpProcName
 		)
 		{
 			fixed (byte* fixed_lpProcName = lpProcName)
@@ -813,6 +1110,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [FreeLibrary]
 
+
+		/// <summary>
+		/// <![CDATA[FreeLibrary]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hLibModule">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FreeLibrary(
@@ -849,6 +1151,17 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [CreateFileW]
 
+
+		/// <summary>
+		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="dwShareMode">[Value] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwCreationDisposition">[Value] </param>
+		/// <param name="dwFlagsAndAttributes">[Value] </param>
+		/// <param name="hTemplateFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -893,6 +1206,16 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="dwShareMode">[Value] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwCreationDisposition">[Value] </param>
+		/// <param name="dwFlagsAndAttributes">[Value] </param>
+		/// <param name="hTemplateFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -916,10 +1239,20 @@ public static unsafe partial class Kernel32
 					hTemplateFile
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="dwShareMode">[Value] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwCreationDisposition">[Value] </param>
+		/// <param name="dwFlagsAndAttributes">[Value] </param>
+		/// <param name="hTemplateFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
-			ReadOnlySpan<char> lpFileName,
+			scoped ReadOnlySpan<char> lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
 			SECURITY_ATTRIBUTES* lpSecurityAttributes,
@@ -939,10 +1272,20 @@ public static unsafe partial class Kernel32
 					hTemplateFile
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="dwShareMode">[Value] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwCreationDisposition">[Value] </param>
+		/// <param name="dwFlagsAndAttributes">[Value] </param>
+		/// <param name="hTemplateFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
-			ReadOnlySpan<char> lpFileName,
+			scoped ReadOnlySpan<char> lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
 			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes,
@@ -971,6 +1314,11 @@ public static unsafe partial class Kernel32
 		#region #[Import] [DeleteFileW]
 
 
+		/// <summary>
+		/// <![CDATA[DeleteFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeleteFileW(
 			char* lpFileName
@@ -996,10 +1344,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[DeleteFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeleteFileW(
-			ReadOnlySpan<char> lpFileName
+			scoped ReadOnlySpan<char> lpFileName
 		)
 		{
 			fixed (char* fixed_lpFileName = lpFileName)
@@ -1014,6 +1366,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [CreateDirectoryW]
 
+
+		/// <summary>
+		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateDirectoryW(
@@ -1043,6 +1401,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateDirectoryW(
@@ -1056,10 +1419,15 @@ public static unsafe partial class Kernel32
 					fixed_lpSecurityAttributes
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateDirectoryW(
-			ReadOnlySpan<char> lpPathName,
+			scoped ReadOnlySpan<char> lpPathName,
 			SECURITY_ATTRIBUTES* lpSecurityAttributes
 		)
 		{
@@ -1069,10 +1437,15 @@ public static unsafe partial class Kernel32
 					lpSecurityAttributes
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateDirectoryW(
-			ReadOnlySpan<char> lpPathName,
+			scoped ReadOnlySpan<char> lpPathName,
 			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes
 		)
 		{
@@ -1090,6 +1463,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [RemoveDirectoryW]
 
+
+		/// <summary>
+		/// <![CDATA[RemoveDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL RemoveDirectoryW(
@@ -1116,10 +1494,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[RemoveDirectoryW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpPathName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL RemoveDirectoryW(
-			ReadOnlySpan<char> lpPathName
+			scoped ReadOnlySpan<char> lpPathName
 		)
 		{
 			fixed (char* fixed_lpPathName = lpPathName)
@@ -1138,6 +1520,14 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [SetFilePointerEx]
 
+
+		/// <summary>
+		/// <![CDATA[SetFilePointerEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="liDistanceToMove">[Value] </param>
+		/// <param name="lpNewFilePointer">[Pointer] [Optional] [Out] </param>
+		/// <param name="dwMoveMethod">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetFilePointerEx(
@@ -1173,6 +1563,13 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[SetFilePointerEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="liDistanceToMove">[Value] </param>
+		/// <param name="lpNewFilePointer">[Pointer] [Optional] [Out] </param>
+		/// <param name="dwMoveMethod">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetFilePointerEx(
@@ -1199,6 +1596,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetFileSizeEx]
 
+
+		/// <summary>
+		/// <![CDATA[GetFileSizeEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpFileSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetFileSizeEx(
@@ -1228,6 +1631,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetFileSizeEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpFileSize">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetFileSizeEx(
@@ -1250,6 +1658,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetFileInformationByHandle]
 
+
+		/// <summary>
+		/// <![CDATA[GetFileInformationByHandle]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpFileInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetFileInformationByHandle(
@@ -1279,6 +1693,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetFileInformationByHandle]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpFileInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetFileInformationByHandle(
@@ -1301,6 +1720,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetFileAttributesW]
 
+
+		/// <summary>
+		/// <![CDATA[GetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileAttributes GetFileAttributesW(
@@ -1327,10 +1751,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileAttributes GetFileAttributesW(
-			ReadOnlySpan<char> lpFileName
+			scoped ReadOnlySpan<char> lpFileName
 		)
 		{
 			fixed (char* fixed_lpFileName = lpFileName)
@@ -1345,6 +1773,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [SetFileAttributesW]
 
+
+		/// <summary>
+		/// <![CDATA[SetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetFileAttributesW(
@@ -1374,10 +1808,15 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[SetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetFileAttributesW(
-			ReadOnlySpan<char> lpFileName,
+			scoped ReadOnlySpan<char> lpFileName,
 			FileAttributes dwFileAttributes
 		)
 		{
@@ -1398,6 +1837,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [FindFirstFileW]
 
+
+		/// <summary>
+		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
@@ -1427,6 +1872,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
@@ -1442,10 +1892,15 @@ public static unsafe partial class Kernel32
 					fixed_lpFindFileData
 				);
 		}
+		/// <summary>
+		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
-			ReadOnlySpan<char> lpFileName,
+			scoped ReadOnlySpan<char> lpFileName,
 			WIN32_FIND_DATAW* lpFindFileData
 		)
 		{
@@ -1455,10 +1910,15 @@ public static unsafe partial class Kernel32
 					lpFindFileData
 				);
 		}
+		/// <summary>
+		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
-			ReadOnlySpan<char> lpFileName,
+			scoped ReadOnlySpan<char> lpFileName,
 			scoped out WIN32_FIND_DATAW lpFindFileData
 		)
 		{
@@ -1478,6 +1938,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [FindNextFileW]
 
+
+		/// <summary>
+		/// <![CDATA[FindNextFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFindFile">[Value] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FindNextFileW(
@@ -1507,6 +1973,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[FindNextFileW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFindFile">[Value] </param>
+		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FindNextFileW(
@@ -1529,6 +2000,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [FindClose]
 
+
+		/// <summary>
+		/// <![CDATA[FindClose]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFindFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FindClose(
@@ -1563,6 +2039,15 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [ReadFile]
 
+
+		/// <summary>
+		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToRead">[Value] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -1601,6 +2086,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToRead">[Value] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -1620,6 +2113,14 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToRead">[Value] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -1641,6 +2142,14 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToRead">[Value] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -1670,6 +2179,15 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [WriteFile]
 
+
+		/// <summary>
+		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToWrite">[Value] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -1708,6 +2226,14 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToWrite">[Value] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -1727,6 +2253,14 @@ public static unsafe partial class Kernel32
 					fixed_lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToWrite">[Value] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -1748,6 +2282,14 @@ public static unsafe partial class Kernel32
 					lpOverlapped
 				);
 		}
+		/// <summary>
+		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
+		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="nNumberOfBytesToWrite">[Value] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -1777,6 +2319,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [FlushFileBuffers]
 
+
+		/// <summary>
+		/// <![CDATA[FlushFileBuffers]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hFile">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL FlushFileBuffers(
@@ -1815,6 +2362,14 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [VirtualAlloc]
 
+
+		/// <summary>
+		/// <![CDATA[VirtualAlloc]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="dwSize">[Value] </param>
+		/// <param name="flAllocationType">[Value] </param>
+		/// <param name="flProtect">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* VirtualAlloc(
@@ -1855,6 +2410,13 @@ public static unsafe partial class Kernel32
 		#region #[Import] [VirtualFree]
 
 
+		/// <summary>
+		/// <![CDATA[VirtualFree]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="dwSize">[Value] </param>
+		/// <param name="dwFreeType">[Value] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL VirtualFree(
 			void* lpAddress,
@@ -1891,6 +2453,14 @@ public static unsafe partial class Kernel32
 		#region #[Import] [VirtualProtect]
 
 
+		/// <summary>
+		/// <![CDATA[VirtualProtect]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="dwSize">[Value] </param>
+		/// <param name="flNewProtect">[Value] </param>
+		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL VirtualProtect(
 			void* lpAddress,
@@ -1925,6 +2495,13 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[VirtualProtect]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="dwSize">[Value] </param>
+		/// <param name="flNewProtect">[Value] </param>
+		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL VirtualProtect(
@@ -1951,6 +2528,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [VirtualQuery]
 
+
+		/// <summary>
+		/// <![CDATA[VirtualQuery]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpBuffer">[Pointer] [Out] </param>
+		/// <param name="dwLength">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ulong VirtualQuery(
@@ -1983,6 +2567,12 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[VirtualQuery]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpBuffer">[Pointer] [Out] </param>
+		/// <param name="dwLength">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ulong VirtualQuery(
@@ -2011,6 +2601,10 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetProcessHeap]
 
+
+		/// <summary>
+		/// <![CDATA[GetProcessHeap]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HeapHandle GetProcessHeap(
@@ -2041,6 +2635,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [HeapAlloc]
 
+		/// <summary>
+		/// <![CDATA[HeapAlloc]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hHeap">[Value] </param>
+		/// <param name="dwFlags">[Value] </param>
+		/// <param name="dwBytes">[Value] </param>
+
 		[DllImport(LibName, EntryPoint = "HeapAlloc", ExactSpelling = true)]
 		public static extern void* HeapAlloc(
 			HeapHandle hHeap,
@@ -2052,6 +2653,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [HeapFree]
 
+
+		/// <summary>
+		/// <![CDATA[HeapFree]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hHeap">[Value] </param>
+		/// <param name="dwFlags">[Value] </param>
+		/// <param name="lpMem">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL HeapFree(
@@ -2096,6 +2704,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [CreateProcessW]
 
+
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2149,6 +2771,19 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2180,6 +2815,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2209,6 +2857,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2241,6 +2902,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2251,7 +2925,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2270,6 +2944,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2280,7 +2967,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2302,6 +2989,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2312,7 +3012,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2332,6 +3032,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2342,7 +3055,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2365,6 +3078,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2394,6 +3120,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2426,6 +3165,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2456,6 +3208,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2489,6 +3254,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2499,7 +3277,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2519,6 +3297,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2529,7 +3320,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2552,6 +3343,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2562,7 +3366,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2583,6 +3387,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2593,7 +3410,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2617,6 +3434,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2646,6 +3476,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2678,6 +3521,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2708,6 +3564,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2741,6 +3610,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2751,7 +3633,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2771,6 +3653,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2781,7 +3676,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2804,6 +3699,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2814,7 +3722,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -2835,6 +3743,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2845,7 +3766,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -2869,6 +3790,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2899,6 +3833,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2932,6 +3879,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2963,6 +3923,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -2997,6 +3970,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -3007,7 +3993,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3028,6 +4014,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -3038,7 +4037,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3062,6 +4061,19 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -3072,7 +4084,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3094,6 +4106,19 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
@@ -3104,7 +4129,7 @@ public static unsafe partial class Kernel32
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3129,11 +4154,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3158,11 +4196,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3190,11 +4241,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3220,11 +4284,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3253,17 +4330,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3283,17 +4373,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3316,17 +4419,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3347,17 +4463,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3381,11 +4510,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3411,11 +4553,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3444,11 +4599,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3475,11 +4643,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3509,17 +4690,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3540,17 +4734,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3574,17 +4781,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3606,17 +4826,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3641,11 +4874,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3671,11 +4917,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3704,11 +4963,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3735,11 +5007,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3769,17 +5054,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3800,17 +5098,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3834,17 +5145,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -3866,17 +5190,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -3901,11 +5238,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3932,11 +5282,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3966,11 +5329,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -3998,11 +5374,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -4033,17 +5422,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4065,17 +5467,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4100,17 +5515,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4133,17 +5561,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
 			char* lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4169,10 +5610,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4198,10 +5652,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4230,10 +5697,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4260,10 +5740,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4293,17 +5786,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4323,17 +5829,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4356,17 +5875,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4387,17 +5919,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4421,10 +5966,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -4451,10 +6009,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -4484,10 +6055,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -4515,10 +6099,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -4549,17 +6146,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4580,17 +6190,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4614,17 +6237,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4646,17 +6282,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4681,10 +6330,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4711,10 +6373,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4744,10 +6419,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4775,10 +6463,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
@@ -4809,17 +6510,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4840,17 +6554,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4874,17 +6601,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -4906,17 +6646,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -4941,10 +6694,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -4972,10 +6738,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -5006,10 +6785,23 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -5038,10 +6830,23 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
@@ -5073,17 +6878,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5105,17 +6923,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5140,17 +6971,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5173,17 +7017,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
+			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5209,11 +7066,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5239,11 +7109,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5272,11 +7155,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5303,11 +7199,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5337,17 +7246,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5368,17 +7290,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5402,17 +7337,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5434,17 +7382,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5469,11 +7430,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5500,11 +7474,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5534,11 +7521,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5566,11 +7566,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5601,17 +7614,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5633,17 +7659,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5668,17 +7707,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5701,17 +7753,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			SECURITY_ATTRIBUTES* lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5737,11 +7802,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5768,11 +7846,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5802,11 +7893,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5834,11 +7938,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -5869,17 +7986,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5901,17 +8031,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -5936,17 +8079,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -5969,17 +8125,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			SECURITY_ATTRIBUTES* lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -6005,11 +8174,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -6037,11 +8219,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -6072,11 +8267,24 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -6105,11 +8313,24 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
@@ -6141,17 +8362,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -6174,17 +8408,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			STARTUPINFOW* lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -6210,17 +8457,30 @@ public static unsafe partial class Kernel32
 					fixed_lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			PROCESS_INFORMATION* lpProcessInformation
 		)
@@ -6244,17 +8504,30 @@ public static unsafe partial class Kernel32
 					lpProcessInformation
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInheritHandles">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpEnvironment">[Value] </param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpStartupInfo">[Pointer] [In] </param>
+		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CreateProcessW(
-			ReadOnlySpan<char> lpApplicationName,
-			Span<char> lpCommandLine,
+			scoped ReadOnlySpan<char> lpApplicationName,
+			scoped Span<char> lpCommandLine,
 			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
 			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
 			BOOL bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
-			ReadOnlySpan<char> lpCurrentDirectory,
+			scoped ReadOnlySpan<char> lpCurrentDirectory,
 			scoped in STARTUPINFOW lpStartupInfo,
 			scoped out PROCESS_INFORMATION lpProcessInformation
 		)
@@ -6288,6 +8561,10 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetCurrentProcess]
 
+		/// <summary>
+		/// <![CDATA[GetCurrentProcess]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+
 		[DllImport(LibName, EntryPoint = "GetCurrentProcess", ExactSpelling = true)]
 		public static extern ProcessHandle GetCurrentProcess(
 			
@@ -6296,6 +8573,10 @@ public static unsafe partial class Kernel32
 		#endregion
 
 		#region #[Import] [GetCurrentProcessId]
+
+		/// <summary>
+		/// <![CDATA[GetCurrentProcessId]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetCurrentProcessId", ExactSpelling = true)]
 		public static extern uint GetCurrentProcessId(
@@ -6306,6 +8587,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [TerminateProcess]
 
+
+		/// <summary>
+		/// <![CDATA[TerminateProcess]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hProcess">[Value] </param>
+		/// <param name="uExitCode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL TerminateProcess(
@@ -6340,6 +8627,12 @@ public static unsafe partial class Kernel32
 		#region #[Import] [GetExitCodeProcess]
 
 
+		/// <summary>
+		/// <![CDATA[GetExitCodeProcess]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hProcess">[Value] </param>
+		/// <param name="lpExitCode">[Pointer] [Out] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetExitCodeProcess(
 			ProcessHandle hProcess,
@@ -6368,6 +8661,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetExitCodeProcess]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hProcess">[Value] </param>
+		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetExitCodeProcess(
@@ -6394,6 +8692,16 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [CreateThread]
 
+
+		/// <summary>
+		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="lpStartAddress">[Value] </param>
+		/// <param name="lpParameter">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
@@ -6435,6 +8743,15 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="lpStartAddress">[Value] </param>
+		/// <param name="lpParameter">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
@@ -6458,6 +8775,15 @@ public static unsafe partial class Kernel32
 					fixed_lpThreadId
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="lpStartAddress">[Value] </param>
+		/// <param name="lpParameter">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
@@ -6479,6 +8805,15 @@ public static unsafe partial class Kernel32
 					lpThreadId
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="lpStartAddress">[Value] </param>
+		/// <param name="lpParameter">[Value] </param>
+		/// <param name="dwCreationFlags">[Value] </param>
+		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
@@ -6510,6 +8845,10 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetCurrentThread]
 
+		/// <summary>
+		/// <![CDATA[GetCurrentThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+
 		[DllImport(LibName, EntryPoint = "GetCurrentThread", ExactSpelling = true)]
 		public static extern ThreadHandle GetCurrentThread(
 			
@@ -6518,6 +8857,10 @@ public static unsafe partial class Kernel32
 		#endregion
 
 		#region #[Import] [GetCurrentThreadId]
+
+		/// <summary>
+		/// <![CDATA[GetCurrentThreadId]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetCurrentThreadId", ExactSpelling = true)]
 		public static extern uint GetCurrentThreadId(
@@ -6528,6 +8871,12 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [GetExitCodeThread]
 
+
+		/// <summary>
+		/// <![CDATA[GetExitCodeThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hThread">[Value] </param>
+		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetExitCodeThread(
@@ -6557,6 +8906,11 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[GetExitCodeThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hThread">[Value] </param>
+		/// <param name="lpExitCode">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL GetExitCodeThread(
@@ -6579,6 +8933,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [SuspendThread]
 
+
+		/// <summary>
+		/// <![CDATA[SuspendThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hThread">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SuspendThread(
@@ -6609,6 +8968,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [ResumeThread]
 
+
+		/// <summary>
+		/// <![CDATA[ResumeThread]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hThread">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ResumeThread(
@@ -6648,6 +9012,12 @@ public static unsafe partial class Kernel32
 		#region #[Import] [WaitForSingleObject]
 
 
+		/// <summary>
+		/// <![CDATA[WaitForSingleObject]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hHandle">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForSingleObject(
 			HANDLE hHandle,
@@ -6680,6 +9050,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [WaitForSingleObjectEx]
 
+
+		/// <summary>
+		/// <![CDATA[WaitForSingleObjectEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hHandle">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForSingleObjectEx(
@@ -6717,6 +9094,14 @@ public static unsafe partial class Kernel32
 		#region #[Import] [WaitForMultipleObjects]
 
 
+		/// <summary>
+		/// <![CDATA[WaitForMultipleObjects]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="nCount">[Value] </param>
+		/// <param name="lpHandles">[Array] [In] </param>
+		/// <param name="bWaitAll">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
@@ -6751,11 +9136,18 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[WaitForMultipleObjects]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="nCount">[Value] </param>
+		/// <param name="lpHandles">[Array] [In] </param>
+		/// <param name="bWaitAll">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
 			uint nCount,
-			ReadOnlySpan<HANDLE> lpHandles,
+			scoped ReadOnlySpan<HANDLE> lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds
 		)
@@ -6775,6 +9167,15 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [WaitForMultipleObjectsEx]
 
+
+		/// <summary>
+		/// <![CDATA[WaitForMultipleObjectsEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="nCount">[Value] </param>
+		/// <param name="lpHandles">[Array] [In] </param>
+		/// <param name="bWaitAll">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjectsEx(
@@ -6813,11 +9214,19 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[WaitForMultipleObjectsEx]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="nCount">[Value] </param>
+		/// <param name="lpHandles">[Array] [In] </param>
+		/// <param name="bWaitAll">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjectsEx(
 			uint nCount,
-			ReadOnlySpan<HANDLE> lpHandles,
+			scoped ReadOnlySpan<HANDLE> lpHandles,
 			BOOL bWaitAll,
 			uint dwMilliseconds,
 			BOOL bAlertable
@@ -6839,6 +9248,14 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [SignalObjectAndWait]
 
+
+		/// <summary>
+		/// <![CDATA[SignalObjectAndWait]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hObjectToSignal">[Value] </param>
+		/// <param name="hObjectToWaitOn">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult SignalObjectAndWait(
@@ -6883,6 +9300,14 @@ public static unsafe partial class Kernel32
 		#region #[Import] [CreateEventW]
 
 
+		/// <summary>
+		/// <![CDATA[CreateEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bManualReset">[Value] </param>
+		/// <param name="bInitialState">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			SECURITY_ATTRIBUTES* lpEventAttributes,
@@ -6917,13 +9342,20 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bManualReset">[Value] </param>
+		/// <param name="bInitialState">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			SECURITY_ATTRIBUTES* lpEventAttributes,
 			BOOL bManualReset,
 			BOOL bInitialState,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -6934,6 +9366,13 @@ public static unsafe partial class Kernel32
 					fixed_lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bManualReset">[Value] </param>
+		/// <param name="bInitialState">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
@@ -6951,13 +9390,20 @@ public static unsafe partial class Kernel32
 					lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bManualReset">[Value] </param>
+		/// <param name="bInitialState">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
 			scoped in SECURITY_ATTRIBUTES lpEventAttributes,
 			BOOL bManualReset,
 			BOOL bInitialState,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (SECURITY_ATTRIBUTES* fixed_lpEventAttributes = &lpEventAttributes)
@@ -6976,6 +9422,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [OpenEventW]
 
+
+		/// <summary>
+		/// <![CDATA[OpenEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
@@ -7008,12 +9461,18 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[OpenEventW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
 			uint dwDesiredAccess,
 			BOOL bInheritHandle,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -7030,6 +9489,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [SetEvent]
 
+
+		/// <summary>
+		/// <![CDATA[SetEvent]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hEvent">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL SetEvent(
@@ -7061,6 +9525,11 @@ public static unsafe partial class Kernel32
 		#region #[Import] [ResetEvent]
 
 
+		/// <summary>
+		/// <![CDATA[ResetEvent]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hEvent">[Value] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ResetEvent(
 			EventHandle hEvent
@@ -7090,6 +9559,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [PulseEvent]
 
+
+		/// <summary>
+		/// <![CDATA[PulseEvent]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hEvent">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL PulseEvent(
@@ -7125,6 +9599,13 @@ public static unsafe partial class Kernel32
 		#region #[Import] [CreateMutexW]
 
 
+		/// <summary>
+		/// <![CDATA[CreateMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInitialOwner">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			SECURITY_ATTRIBUTES* lpMutexAttributes,
@@ -7156,12 +9637,18 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInitialOwner">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			SECURITY_ATTRIBUTES* lpMutexAttributes,
 			BOOL bInitialOwner,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -7171,6 +9658,12 @@ public static unsafe partial class Kernel32
 					fixed_lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInitialOwner">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
@@ -7186,12 +9679,18 @@ public static unsafe partial class Kernel32
 					lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="bInitialOwner">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
 			scoped in SECURITY_ATTRIBUTES lpMutexAttributes,
 			BOOL bInitialOwner,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (SECURITY_ATTRIBUTES* fixed_lpMutexAttributes = &lpMutexAttributes)
@@ -7209,6 +9708,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [OpenMutexW]
 
+
+		/// <summary>
+		/// <![CDATA[OpenMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
@@ -7241,12 +9747,18 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[OpenMutexW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
 			uint dwDesiredAccess,
 			BOOL bInheritHandle,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -7263,6 +9775,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [ReleaseMutex]
 
+
+		/// <summary>
+		/// <![CDATA[ReleaseMutex]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hMutex">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReleaseMutex(
@@ -7298,6 +9815,14 @@ public static unsafe partial class Kernel32
 		#region #[Import] [CreateSemaphoreW]
 
 
+		/// <summary>
+		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] </param>
+		/// <param name="lMaximumCount">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
 			SECURITY_ATTRIBUTES* lpSemaphoreAttributes,
@@ -7332,13 +9857,20 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] </param>
+		/// <param name="lMaximumCount">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
 			SECURITY_ATTRIBUTES* lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -7349,6 +9881,13 @@ public static unsafe partial class Kernel32
 					fixed_lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] </param>
+		/// <param name="lMaximumCount">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
@@ -7366,13 +9905,20 @@ public static unsafe partial class Kernel32
 					lpName
 				);
 		}
+		/// <summary>
+		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] </param>
+		/// <param name="lMaximumCount">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
 			scoped in SECURITY_ATTRIBUTES lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (SECURITY_ATTRIBUTES* fixed_lpSemaphoreAttributes = &lpSemaphoreAttributes)
@@ -7391,6 +9937,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [OpenSemaphoreW]
 
+
+		/// <summary>
+		/// <![CDATA[OpenSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
@@ -7423,12 +9976,18 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[OpenSemaphoreW]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="dwDesiredAccess">[Value] </param>
+		/// <param name="bInheritHandle">[Value] </param>
+		/// <param name="lpName">[String] [Utf16] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
 			uint dwDesiredAccess,
 			BOOL bInheritHandle,
-			ReadOnlySpan<char> lpName
+			scoped ReadOnlySpan<char> lpName
 		)
 		{
 			fixed (char* fixed_lpName = lpName)
@@ -7445,6 +10004,13 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [ReleaseSemaphore]
 
+
+		/// <summary>
+		/// <![CDATA[ReleaseSemaphore]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hSemaphore">[Value] </param>
+		/// <param name="lReleaseCount">[Value] </param>
+		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReleaseSemaphore(
@@ -7477,6 +10043,12 @@ public static unsafe partial class Kernel32
 			);
 		}
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[ReleaseSemaphore]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hSemaphore">[Value] </param>
+		/// <param name="lReleaseCount">[Value] </param>
+		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReleaseSemaphore(
@@ -7505,11 +10077,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [InitializeCriticalSection]
 
+		/// <summary>
+		/// <![CDATA[InitializeCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] </param>
+
 		[DllImport(LibName, EntryPoint = "InitializeCriticalSection", ExactSpelling = true)]
 		public static extern void InitializeCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[InitializeCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void InitializeCriticalSection(
@@ -7530,11 +10111,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [EnterCriticalSection]
 
+		/// <summary>
+		/// <![CDATA[EnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+
 		[DllImport(LibName, EntryPoint = "EnterCriticalSection", ExactSpelling = true)]
 		public static extern void EnterCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[EnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void EnterCriticalSection(
@@ -7553,11 +10143,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [TryEnterCriticalSection]
 
+		/// <summary>
+		/// <![CDATA[TryEnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+
 		[DllImport(LibName, EntryPoint = "TryEnterCriticalSection", ExactSpelling = true)]
 		public static extern BOOL TryEnterCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[TryEnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL TryEnterCriticalSection(
@@ -7576,11 +10175,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [LeaveCriticalSection]
 
+		/// <summary>
+		/// <![CDATA[LeaveCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+
 		[DllImport(LibName, EntryPoint = "LeaveCriticalSection", ExactSpelling = true)]
 		public static extern void LeaveCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[LeaveCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void LeaveCriticalSection(
@@ -7599,11 +10207,20 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [DeleteCriticalSection]
 
+		/// <summary>
+		/// <![CDATA[DeleteCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+
 		[DllImport(LibName, EntryPoint = "DeleteCriticalSection", ExactSpelling = true)]
 		public static extern void DeleteCriticalSection(
 			CRITICAL_SECTION* lpCriticalSection
 		);
 		#region [Variants]
+		/// <summary>
+		/// <![CDATA[DeleteCriticalSection]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void DeleteCriticalSection(
@@ -7628,6 +10245,11 @@ public static unsafe partial class Kernel32
 
 		#region #[Import] [CloseHandle]
 
+
+		/// <summary>
+		/// <![CDATA[CloseHandle]]> from <![CDATA[kernel32.dll]]>
+		/// </summary>
+		/// <param name="hObject">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL CloseHandle(

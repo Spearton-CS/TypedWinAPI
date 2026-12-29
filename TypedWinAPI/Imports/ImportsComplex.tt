@@ -8,14 +8,17 @@
 public void Generate(string className, string libName, params Region[] regions)
 {
 #>
+/// <summary>
+/// API imports from <![CDATA[<#= libName #>]]>
+/// </summary>
 public static unsafe partial class <#= className #>
 {
 	public const string LibName = "<#= libName #>";
-<#+foreach (Region region in regions) GenerateRegion(region, 0);#>
+<#+foreach (Region region in regions) GenerateRegion(libName, region, 0);#>
 }
 <#+}#>
 <#+
-private void GenerateRegion(Region region, uint depth)
+private void GenerateRegion(string libName, Region region, uint depth)
 {
 #>
 
@@ -25,12 +28,24 @@ private void GenerateRegion(Region region, uint depth)
 	{
 		depth++;
 		foreach (Region subRegion in region.SubRegions)
-			GenerateRegion(subRegion, depth);
+			GenerateRegion(libName, subRegion, depth);
 	}
 #>
 <#+
-	foreach (Import import in region.Imports)
+
+	for (int i = 0; i < region.Imports.Length; i++)
 	{
+		Import import = region.Imports[i];
+		if (import.Comment is null) region.Imports[i] = import = import with { Comment = $"<![CDATA[{import.Name}]]> from <![CDATA[{libName}]]>" };
+#>
+<#+
+		if (import.IfPreprocessors is not null)
+		{
+#>
+
+		#if <#= Join(import.IfPreprocessors, " && ") #>
+<#+
+		}
 #>
 
 		#region #[Import] [<#=import.Name#>]
@@ -41,6 +56,14 @@ if (import.Params is not null) GenerateVariants(import);
 #>
 
 		#endregion
+<#+
+		if (import.IfPreprocessors is not null)
+		{
+#>
+		#endif
+<#+
+		}
+#>
 <#+
 	}
 #>
@@ -61,6 +84,7 @@ private void GenerateRawImport(Import import)
 	{
 #>
 
+<#= BuildSummary(import, rawParams) #>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static <#= import.ReturnType #> <#= import.Name #>(
 			<#= Join(rawParams, ",\r\n\t\t\t") #>
@@ -111,6 +135,7 @@ private void GenerateRawImport(Import import)
 	else
 	{
 #>
+<#= BuildSummary(import, rawParams) #>
 		[DllImport(LibName, EntryPoint = "<#= import.Name #>", ExactSpelling = true)]
 		public static extern <#= import.ReturnType #> <#= import.Name #>(
 			<#= Join(rawParams, ",\r\n\t\t\t") #>
@@ -123,6 +148,7 @@ private void GenerateRawImport(Import import)
 private void GenerateVariants(Import import)
 {
 	int count = import.Params!.Length;
+	
 	RawParam[][] paramVariants = new RawParam[count][];
 
 	bool hasAnyVariants = false;
@@ -168,7 +194,7 @@ private void GenerateVariants(Import import)
 private void GenerateRaw(Import import, RawParam[] rawParams)
 {
 #>
-
+<#= BuildSummary(import, rawParams) #>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static <#= import.ReturnType #> <#= import.Name #>(
 			<#= JoinSignatures(rawParams, ",\r\n\t\t\t") #>
@@ -227,7 +253,8 @@ private string JoinSignatures(RawParam[] rawParams, string limiter = ",\r\n")
 	StringBuilder sb = new();
 	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
 	{
-		sb.Append(rawParams[i].Signature);
+		RawParam rawParam = rawParams[i];
+		sb.Append(rawParam.Type); sb.Append(' '); sb.Append(rawParam.Name);
 		if (i != last) sb.Append(limiter);
 	}
 	return sb.ToString();
@@ -240,6 +267,36 @@ private string JoinCallArgs(RawParam[] rawParams, string limiter = ",\r\n")
 		sb.Append(rawParams[i].CallArg);
 		if (i != last) sb.Append(limiter);
 	}
+	return sb.ToString();
+}
+
+private string BuildSummary(Import import, ValueParam[]? rawParams)
+{
+	StringBuilder sb = new();
+
+	sb.AppendLine("\t\t/// <summary>");
+	sb.Append("\t\t/// "); sb.AppendLine(import.Comment);
+	sb.AppendLine("\t\t/// </summary>");
+	if (rawParams is not null) for (int i = 0; i < rawParams.Length; i++)
+	{
+		sb.Append("\t\t/// <param name=\""); sb.Append(rawParams[i].Name); sb.Append("\">"); import.Params[i].BuildComment(sb); sb.AppendLine("</param>");
+	}
+
+	return sb.ToString();
+}
+
+private string BuildSummary(Import import, RawParam[] rawParams)
+{
+	StringBuilder sb = new();
+
+	sb.AppendLine("\t\t/// <summary>");
+	sb.Append("\t\t/// "); sb.AppendLine(import.Comment);
+	sb.AppendLine("\t\t/// </summary>");
+	foreach (RawParam rawParam in rawParams)
+	{
+		sb.Append("\t\t/// <param name=\""); sb.Append(rawParam.Name); sb.Append("\">"); sb.Append(rawParam.Comment); sb.AppendLine("</param>");
+	}
+
 	return sb.ToString();
 }
 
@@ -268,160 +325,157 @@ private ValueParam ToRawValueParam(Param param)
 
 private RawParam[] ToRaw(Param param)
 {
+	List<RawParam> result = new();
+
 	if (param is VariableParam<ValueParam> vVParam)
-		return ToRaw(vVParam);
+	{
+		result.Add(ToRaw(vVParam.BaseParam, null));
+		foreach (var v in vVParam.Variants)
+			result.Add(ToRaw(v, vVParam.ConversionCode));
+	}
 	else if (param is VariableParam<PtrParam> vPParam)
-		return ToRaw(vPParam);
+	{
+		ToRaw(result, vPParam.BaseParam, null);
+		foreach (var v in vPParam.Variants)
+			ToRaw(result, v, vPParam.ConversionCode);
+	}
 	else if (param is VariableParam<ArrayParam> vAParam)
-		return ToRaw(vAParam);
+	{
+		ToRaw(result, vAParam.BaseParam, null, null);
+		string basePtrType = vAParam.BaseParam.Type;
+		foreach (var v in vAParam.Variants)
+			ToRaw(result, v, vAParam.ConversionCode, basePtrType);
+	}
 	else if (param is VariableParam<StringParam> vSParam)
-		return ToRaw(vSParam);
+	{
+		ToRaw(result, vSParam.BaseParam, null, null);
+		string basePtrType = vSParam.BaseParam.Utf8 ? "byte" : "char";
+		foreach (var v in vSParam.Variants)
+			ToRaw(result, v, vSParam.ConversionCode, basePtrType);
+	}
 	else if (param is ValueParam vParam)
-	{
-		RawParam[] result = new RawParam[1];
-		result[0] = ToRaw(vParam, null);
-		return result;
-	}
+		result.Add(ToRaw(vParam, null));
+	else if (param is PtrParam pParam)
+		ToRaw(result, pParam, null);
+	else if (param is ArrayParam aParam)
+		ToRaw(result, aParam, null, null);
+	else if (param is StringParam sParam)
+		ToRaw(result, sParam, null, null);
 	else
-	{
-		RawParam[] result = new RawParam[2];
+		throw new("Unexpected Param type");
 
-		if (param is PtrParam pParam)
-			ToRaw(result, 0, pParam, null);
-		else if (param is ArrayParam aParam)
-			ToRaw(result, 0, aParam, null, null);
-		else if (param is StringParam sParam)
-			ToRaw(result, 0, sParam, null, null);
-		else
-			throw new("Unexpected Param type");
-
-		return result;
-	}
+	return result.ToArray();
 }
 
 #region ToRaw
 
-private RawParam[] ToRaw(VariableParam<ValueParam> vVParam)
-{
-	RawParam[] result = new RawParam[vVParam.Variants.Length + 1];
-
-	ValueParam baseParam = vVParam.BaseParam;
-	result[0] = ToRaw(baseParam, null);
-
-	ValueParam[] variants = vVParam.Variants;
-	string convCode = vVParam.ConversionCode;
-	for (int i = 0; i < variants.Length; i++)
-		result[i + 1] = ToRaw(variants[i], convCode);
-
-	return result;
-}
 private RawParam ToRaw(ValueParam vParam, string? convCode)
-	=> new RawParam($"{vParam.Type} {vParam.Name}", convCode is null ? vParam.Name : convCode.Replace("{variant}", vParam.Name), null, null);
-
-private RawParam[] ToRaw(VariableParam<PtrParam> vPParam)
-{
-	RawParam[] result = new RawParam[(vPParam.Variants.Length * 2) + 2];
-
-	PtrParam baseParam = vPParam.BaseParam;
-	ToRaw(result, 0, baseParam, null);
-
-	PtrParam[] variants = vPParam.Variants;
-	string convCode = vPParam.ConversionCode;
-	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
-		ToRaw(result, j, variants[i], convCode);
-
-	return result;
-}
-private void ToRaw(RawParam[] output, int idx, PtrParam pParam, string? convCode)
-{
-	string
-		escapesMod = pParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
-		accessMod;
-
-	if (pParam.Access.HasFlag(Access.In))
-		if (pParam.Access.HasFlag(Access.Out))
-			accessMod = "ref";
-		else
-			accessMod = "in";
-	else
-		accessMod = "out";
-
-	string?
-		prepareLine = (pParam.Access.HasFlag(Access.Out) && !pParam.Access.HasFlag(Access.In))
-			? $"Unsafe.SkipInit(out {pParam.Name});"
-			: null;
-	string
-		fixedName = $"fixed_{pParam.Name}",
-		fixedArg = convCode is null ? $"&{pParam.Name}" : $"&({convCode.Replace("{variant}", pParam.Name)})";
-
-	output[idx] = new RawParam($"{pParam.Type}* {pParam.Name}", convCode is null ? pParam.Name : convCode.Replace("{variant}", pParam.Name), null, null);
-	output[idx + 1] = new RawParam($"{escapesMod}{accessMod} {pParam.Type} {pParam.Name}", fixedName, prepareLine, $"fixed ({pParam.Type}* {fixedName} = {fixedArg})");
-}
-
-private RawParam[] ToRaw(VariableParam<ArrayParam> vAParam)
-{
-	RawParam[] result = new RawParam[(vAParam.Variants.Length * 2) + 2];
-
-	ArrayParam baseParam = vAParam.BaseParam;
-	ToRaw(result, 0, baseParam, null, null);
-
-	ArrayParam[] variants = vAParam.Variants;
-	string convCode = vAParam.ConversionCode;
-	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
-		ToRaw(result, j, variants[i], convCode, baseParam.Type);
-
-	return result;
-}
-private void ToRaw(RawParam[] output, int idx, ArrayParam aParam, string? convCode, string? basePtrType)
-{
-	string
-		fixedName = $"fixed_{aParam.Name}",
-		fixedArg = convCode is null ? aParam.Name : convCode.Replace("{variant}", aParam.Name);
-
-	output[idx] = new RawParam(
-		$"{aParam.Type}* {aParam.Name}",
-		(basePtrType is null || basePtrType == aParam.Type) ? aParam.Name : $"({basePtrType}*){aParam.Name}",
-		null, null);
-
-	output[idx + 1] = new RawParam(
-		aParam.Access.HasFlag(Access.Out) ? $"Span<{aParam.Type}> {aParam.Name}" : $"ReadOnlySpan<{aParam.Type}> {aParam.Name}",
-		(basePtrType is null || basePtrType == aParam.Type) ? fixedName : $"({basePtrType}*){fixedName}",
+	=> new RawParam(
+		vParam.Name,
+		vParam.Type,
+		convCode is null ? vParam.Name : convCode.Replace("{variant}", vParam.Name),
 		null,
-		$"fixed ({aParam.Type}* {fixedName} = {fixedArg})");
+		null,
+		vParam.BuildComment());
+
+private void ToRaw(List<RawParam> output, PtrParam pParam, string? convCode)
+{
+	string comment = pParam.BuildComment();
+
+	output.Add(new RawParam(
+		pParam.Name,
+		$"{pParam.Type}*",
+		convCode is null ? pParam.Name : convCode.Replace("{variant}", pParam.Name),
+		null,
+		null,
+		comment));
+
+	if (pParam.Type != "void")
+	{
+		string
+			escapesMod = pParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+			fixedName = $"fixed_{pParam.Name}",
+			fixedArg = convCode is null ? $"&{pParam.Name}" : $"&({convCode.Replace("{variant}", pParam.Name)})",
+			accessMod;
+
+		string?
+			prepareLine = (pParam.Access.HasFlag(Access.Out) && !pParam.Access.HasFlag(Access.In))
+				? $"Unsafe.SkipInit(out {pParam.Name});"
+				: null;
+
+		if (pParam.Access.HasFlag(Access.In))
+			if (pParam.Access.HasFlag(Access.Out))
+				accessMod = "ref";
+			else
+				accessMod = "in";
+		else
+			accessMod = "out";
+
+		output.Add(new RawParam(
+			pParam.Name,
+			$"{escapesMod}{accessMod} {pParam.Type}",
+			fixedName,
+			prepareLine,
+			$"fixed ({pParam.Type}* {fixedName} = {fixedArg})",
+			comment));
+	}
 }
 
-private RawParam[] ToRaw(VariableParam<StringParam> vSParam)
+private void ToRaw(List<RawParam> output, ArrayParam aParam, string? convCode, string? basePtrType)
 {
-	RawParam[] result = new RawParam[(vSParam.Variants.Length * 2) + 2];
+	string comment = aParam.BuildComment();
 
-	StringParam baseParam = vSParam.BaseParam;
-	ToRaw(result, 0, baseParam, null, null);
+	output.Add(new RawParam(
+		aParam.Name,
+		$"{aParam.Type}*",
+		(basePtrType is null || basePtrType == aParam.Type) ? aParam.Name : $"({basePtrType}*){aParam.Name}",
+		null,
+		null,
+		comment));
 
-	StringParam[] variants = vSParam.Variants;
-	string
-		convCode = vSParam.ConversionCode,
-		basePtrType = baseParam.Utf8 ? "byte" : "char";
-	for (int i = 0, j = 2; i < variants.Length; i++, j += 2)
-		ToRaw(result, j, variants[i], convCode, basePtrType);
+	if (aParam.Type != "void")
+	{
+		string
+			escapesMod = aParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+			spanType = aParam.Access.HasFlag(Access.Out) ? "Span" : "ReadOnlySpan",
+			fixedName = $"fixed_{aParam.Name}",
+			fixedArg = convCode is null ? aParam.Name : convCode.Replace("{variant}", aParam.Name);
 
-	return result;
+		output.Add(new RawParam(
+			aParam.Name,
+			$"{escapesMod}{spanType}<{aParam.Type}>",
+			(basePtrType is null || basePtrType == aParam.Type) ? fixedName : $"({basePtrType}*){fixedName}",
+			null,
+			$"fixed ({aParam.Type}* {fixedName} = {fixedArg})",
+			comment));
+	}
 }
-private void ToRaw(RawParam[] output, int idx, StringParam sParam, string? convCode, string? basePtrType)
+
+private void ToRaw(List<RawParam> output, StringParam sParam, string? convCode, string? basePtrType)
 {
 	string
+		escapesMod = sParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+		spanType = sParam.Access.HasFlag(Access.Out) ? "Span" : "ReadOnlySpan",
 		charType = sParam.Utf8 ? "byte" : "char",
 		fixedName = $"fixed_{sParam.Name}",
-		fixedArg = convCode is null ? sParam.Name : convCode.Replace("{variant}", sParam.Name);
+		fixedArg = convCode is null ? sParam.Name : convCode.Replace("{variant}", sParam.Name),
+		comment = sParam.BuildComment();
 
-	output[idx] = new RawParam($"{charType}* {sParam.Name}",
+	output.Add(new RawParam(
+		sParam.Name,
+		$"{charType}*",
 		(basePtrType is null || basePtrType == charType) ? sParam.Name : $"({basePtrType}*){sParam.Name}",
-		null, null);
+		null,
+		null,
+		comment));
 
-	output[idx + 1] = new RawParam(
-		sParam.Access.HasFlag(Access.Out) ? $"Span<{charType}> {sParam.Name}" : $"ReadOnlySpan<{charType}> {sParam.Name}",
+	output.Add(new RawParam(
+		sParam.Name,
+		$"{escapesMod}{spanType}<{charType}>",
 		(basePtrType is null || basePtrType == charType) ? fixedName : $"({basePtrType}*){fixedName}",
 		null,
-		$"fixed ({charType}* {fixedName} = {fixedArg})");
+		$"fixed ({charType}* {fixedName} = {fixedArg})",
+		comment));
 }
 
 #endregion
@@ -437,30 +491,129 @@ public readonly record struct Import(
 	Param[]? Params = null,
 	bool SetLastError = false,
 	string? Comment = null,
-	IfPreprocessors IfPreprocessors = IfPreprocessors.None);
+	string[]? IfPreprocessors = null);
 		
 #region Params
 
-public abstract record Param(string Name, string? Comment = null);
+public abstract record Param(
+	string Name,
+	string? Comment = null)
+{
+	public string BuildComment()
+	{
+		StringBuilder sb = new();
+		BuildComment(sb);
+		return sb.ToString();
+	}
+	public void BuildComment(StringBuilder sb)
+	{
+		Param realThis;
+		if (this is VariableParam<ValueParam> vVParam) realThis = vVParam.BaseParam;
+		else if (this is VariableParam<PtrParam> vPParam) realThis = vPParam.BaseParam;
+		else if (this is VariableParam<ArrayParam> vAParam) realThis = vAParam.BaseParam;
+		else if (this is VariableParam<StringParam> vSParam) realThis = vSParam.BaseParam;
+		else realThis = this;
 
-public sealed record ValueParam(string Name, string Type, string? Comment = null) : Param(Name, Comment);
+		Access access = Access.None;
+		if (realThis is ValueParam vParam)
+			sb.Append("[Value] ");
+		else if (realThis is PtrParam pParam)
+		{
+			sb.Append("[Pointer] ");
 
-public sealed record PtrParam(string Name, string Type, Access Access, string? Comment = null) : Param(Name, Comment);
+			access = pParam.Access;
 
-public sealed record ArrayParam(string Name, string Type, Access Access, string? Comment = null) : Param(Name, Comment);
+			if (pParam.Access.HasFlag(Access.Opt))
+				sb.Append("[Optional] ");
+			if (pParam.Access.HasFlag(Access.Escapes))
+				sb.Append("[Escapes] ");
+		}
+		else if (realThis is ArrayParam aParam)
+		{
+			sb.Append("[Array] ");
 
-public sealed record StringParam(string Name, bool Utf8, Access Access, string? Comment = null) : Param(Name, Comment);
+			access = aParam.Access;
 
-public sealed record VariableParam<TParam>(TParam BaseParam, string ConversionCode, params TParam[] Variants) : Param(BaseParam.Name, BaseParam.Comment)
-	where TParam : Param;
+			if (aParam.Access.HasFlag(Access.Opt))
+				sb.Append("[Optional] ");
+			if (aParam.Access.HasFlag(Access.Escapes))
+				sb.Append("[Escapes] ");
+		}
+		else if (realThis is StringParam sParam)
+		{
+			sb.Append("[String] ");
+			sb.Append(sParam.Utf8 ? "[Utf8] " : "[Utf16] ");
 
-private readonly record struct RawParam(string Signature, string CallArg, string? PrepareLine, string? PinLine);
+			access = sParam.Access;
+
+			if (sParam.Access.HasFlag(Access.Opt))
+				sb.Append("[Optional] ");
+			if (sParam.Access.HasFlag(Access.Escapes))
+				sb.Append("[Escapes] ");
+		}
+
+		if (access.HasFlag(Access.Out))
+			if (access.HasFlag(Access.In))
+				sb.Append("[InOut] ");
+			else
+				sb.Append("[Out] ");
+		else if (access.HasFlag(Access.In))
+			sb.Append("[In] ");
+
+		if (Comment is not null)
+			sb.Append(Comment);
+	}
+}
+
+public sealed record ValueParam(
+	string Name,
+	string Type,
+	string? Comment = null)
+		: Param(Name, Comment);
+
+public sealed record PtrParam(
+	string Name,
+	string Type,
+	Access Access,
+	string? Comment = null)
+		: Param(Name, Comment);
+
+public sealed record ArrayParam(
+	string Name,
+	string Type,
+	Access Access,
+	string? Comment = null)
+		: Param(Name, Comment);
+
+public sealed record StringParam(
+	string Name,
+	bool Utf8,
+	Access Access,
+	string? Comment = null)
+		: Param(Name, Comment);
+
+public sealed record VariableParam<TParam>(
+	TParam BaseParam,
+	string ConversionCode,
+	params TParam[] Variants)
+		: Param(BaseParam.Name, BaseParam.Comment)
+		where TParam : Param;
+
+private sealed record RawParam(
+	string Name,
+	string Type,
+	string CallArg,
+	string? PrepareLine,
+	string? PinLine,
+	string Comment);
 
 #endregion
 
 [Flags]
 public enum Access : uint
 {
+	None = 0,
+
 	In = 1U << 0,
 	Out = 1U << 1,
 
@@ -481,14 +634,5 @@ public enum Access : uint
 	OptInEscapes = OptIn | Escapes,
 	OptOutEscapes = OptOut | Escapes,
 	OptInOutEscapes = OptInOut | Escapes
-}
-
-[Flags]
-public enum IfPreprocessors : ulong
-{
-	None,
-
-	ManagedObjects = 1U << 0,
-	ManagedStrings = 1U << 1
 }
 #>
