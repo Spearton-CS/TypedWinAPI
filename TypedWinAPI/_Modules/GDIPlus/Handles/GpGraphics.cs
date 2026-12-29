@@ -139,8 +139,8 @@ unsafe partial struct GpGraphics : IDisposable
         => GDIPlus.GdipDrawImageRect(this, image, x, y, width, height);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly Status DrawImagePoints(GpImage image, in PointF destPoints, int count = 3)
-        => GDIPlus.GdipDrawImagePoints(this, image, in destPoints, count);
+    public readonly Status DrawImagePoints(GpImage image, scoped ReadOnlySpan<PointF> destPoints, int count = 3)
+        => GDIPlus.GdipDrawImagePoints(this, image, destPoints, count);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly Status DrawImagePointRect(
@@ -161,11 +161,11 @@ unsafe partial struct GpGraphics : IDisposable
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly Status DrawImagePointsRect(
-        GpImage image, int count,
+        GpImage image, scoped ReadOnlySpan<PointF> points, int count,
         float srcX, float srcY, float srcWidth, float srcHeight,
         Unit srcUnit, HANDLE imageAttributes,
         delegate* unmanaged<void*, BOOL> callback = null, void* callbackData = null)
-        => GDIPlus.GdipDrawImagePointsRect(this, image, count, srcX, srcY, srcWidth, srcHeight, srcUnit, imageAttributes, callback, callbackData);
+        => GDIPlus.GdipDrawImagePointsRect(this, image, points, count, srcX, srcY, srcWidth, srcHeight, srcUnit, imageAttributes, callback, callbackData);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly Status DrawImageFX(

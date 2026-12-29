@@ -27,10 +27,11 @@
 	<Description>.NET 10+ thin library for strong typing over Windows API.
 Compatible with NativeAOT and trimming.</Description>
 	<PackageReleaseNotes>
-		Stable release with SOME breaking changes from 1.0.3.
+		Release with BREAKING changes from 1.0.3.
 		- Some strictly typed params|fields (e.g: Kernel32.ThreadCreationFlags)
 		- A "thousands" of overloads, math-complete grid of overloads per Import (T4-generated)
 		- T4 DllImport generation instead of LibraryImport ones
+		- Changed naming policy, check new README.md
 		- Generally INTERNAL changes, such as T4-generation of Imports instead of manual C# LibraryImport
 	</PackageReleaseNotes>
 	<EmbedAllSources>True</EmbedAllSources>
@@ -142,6 +143,10 @@ Compatible with NativeAOT and trimming.</Description>
     <None Update="_Modules\GDIPlus\Handles\_RootHandles.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_RootHandles.g.cs</LastGenOutput>
+    </None>
+    <None Update="_Modules\GDIPlus\Imports\Imports.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Imports.g.cs</LastGenOutput>
     </None>
     <None Update="_Modules\GDIPlus\Structs\Primitives\_Generated.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -307,6 +312,11 @@ Compatible with NativeAOT and trimming.</Description>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>_RootHandles.tt</DependentUpon>
+    </Compile>
+    <Compile Update="_Modules\GDIPlus\Imports\Imports.g.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Imports.tt</DependentUpon>
     </Compile>
     <Compile Update="_Modules\GDIPlus\Structs\Primitives\Generated.g.cs">
       <DesignTime>True</DesignTime>
