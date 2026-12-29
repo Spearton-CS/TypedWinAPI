@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Numerics;
 
 
-namespace TypedWinAPI.Kernel32.Imports;
+namespace TypedWinAPI.Kernel32;
 
 /// <summary>
 /// API imports from <![CDATA[kernel32.dll]]>
@@ -27,12 +27,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -85,12 +85,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -121,12 +121,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -159,12 +159,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -198,12 +198,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -233,12 +233,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -269,12 +269,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -307,12 +307,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -346,12 +346,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -381,12 +381,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -417,12 +417,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -455,12 +455,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -494,12 +494,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -529,12 +529,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -565,12 +565,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -603,12 +603,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -642,12 +642,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -677,12 +677,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -713,12 +713,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -751,12 +751,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -790,12 +790,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -825,12 +825,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -861,12 +861,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -899,12 +899,12 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hDevice">[Value] </param>
 		/// <param name="dwIoControlCode">[Value] </param>
-		/// <param name="lpInBuffer">[Value] </param>
+		/// <param name="lpInBuffer">[Pointer] [Optional] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nInBufferSize">[Value] </param>
-		/// <param name="lpOutBuffer">[Value] </param>
+		/// <param name="lpOutBuffer">[Pointer] [Optional] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nOutBufferSize">[Value] </param>
-		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpBytesReturned">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeviceIoControl(
@@ -946,9 +946,9 @@ public static unsafe partial class Kernel32
 
 
 		/// <summary>
-		/// <![CDATA[GetModuleHandleW]]> from <![CDATA[kernel32.dll]]>
+		/// Does not increment the module reference count.
 		/// </summary>
-		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] Null-terminated. If null, returns handle to current executable.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE GetModuleHandleW(
@@ -976,9 +976,9 @@ public static unsafe partial class Kernel32
 		}
 		#region [Variants]
 		/// <summary>
-		/// <![CDATA[GetModuleHandleW]]> from <![CDATA[kernel32.dll]]>
+		/// Does not increment the module reference count.
 		/// </summary>
-		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpModuleName">[String] [Utf16] [Optional] [In] Null-terminated. If null, returns handle to current executable.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE GetModuleHandleW(
@@ -1001,7 +1001,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[LoadLibraryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpLibFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpLibFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE LoadLibraryW(
@@ -1031,7 +1031,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[LoadLibraryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpLibFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpLibFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HMODULE LoadLibraryW(
@@ -1055,7 +1055,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[GetProcAddress]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hModule">[Value] </param>
-		/// <param name="lpProcName">[String] [Utf8] [In] </param>
+		/// <param name="lpProcName">[String] [Utf8] [In] Null-terminated, or ordinal in low-order word (high-order word must be 0).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
@@ -1089,7 +1089,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[GetProcAddress]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hModule">[Value] </param>
-		/// <param name="lpProcName">[String] [Utf8] [In] </param>
+		/// <param name="lpProcName">[String] [Utf8] [In] Null-terminated, or ordinal in low-order word (high-order word must be 0).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void* GetProcAddress(
@@ -1155,13 +1155,13 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="dwShareMode">[Value] </param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="dwCreationDisposition">[Value] </param>
 		/// <param name="dwFlagsAndAttributes">[Value] </param>
-		/// <param name="hTemplateFile">[Value] </param>
+		/// <param name="hTemplateFile">[Value] Optional. Must have GENERIC_READ access.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -1209,13 +1209,13 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="dwShareMode">[Value] </param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="dwCreationDisposition">[Value] </param>
 		/// <param name="dwFlagsAndAttributes">[Value] </param>
-		/// <param name="hTemplateFile">[Value] </param>
+		/// <param name="hTemplateFile">[Value] Optional. Must have GENERIC_READ access.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -1242,13 +1242,13 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="dwShareMode">[Value] </param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="dwCreationDisposition">[Value] </param>
 		/// <param name="dwFlagsAndAttributes">[Value] </param>
-		/// <param name="hTemplateFile">[Value] </param>
+		/// <param name="hTemplateFile">[Value] Optional. Must have GENERIC_READ access.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -1275,13 +1275,13 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="dwShareMode">[Value] </param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="dwCreationDisposition">[Value] </param>
 		/// <param name="dwFlagsAndAttributes">[Value] </param>
-		/// <param name="hTemplateFile">[Value] </param>
+		/// <param name="hTemplateFile">[Value] Optional. Must have GENERIC_READ access.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileHandle CreateFileW(
@@ -1317,7 +1317,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[DeleteFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeleteFileW(
@@ -1347,7 +1347,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[DeleteFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL DeleteFileW(
@@ -1370,7 +1370,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1404,7 +1404,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1422,7 +1422,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1440,7 +1440,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="lpSecurityAttributes">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1467,7 +1467,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[RemoveDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated. Directory must be empty.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL RemoveDirectoryW(
@@ -1497,7 +1497,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[RemoveDirectoryW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpPathName">[String] [Utf16] [In] </param>
+		/// <param name="lpPathName">[String] [Utf16] [In] Null-terminated. Directory must be empty.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL RemoveDirectoryW(
@@ -1724,7 +1724,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[GetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileAttributes GetFileAttributesW(
@@ -1754,7 +1754,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[GetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileAttributes GetFileAttributesW(
@@ -1777,7 +1777,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[SetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1811,7 +1811,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[SetFileAttributesW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated.</param>
 		/// <param name="dwFileAttributes">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1841,7 +1841,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated. Supports wildcards (* and ?).</param>
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1875,7 +1875,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated. Supports wildcards (* and ?).</param>
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1895,7 +1895,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated. Supports wildcards (* and ?).</param>
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1913,7 +1913,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[FindFirstFileW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpFileName">[String] [Utf16] [In] </param>
+		/// <param name="lpFileName">[String] [Utf16] [In] Null-terminated. Supports wildcards (* and ?).</param>
 		/// <param name="lpFindFileData">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2044,10 +2044,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToRead">[Value] </param>
-		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -2090,10 +2090,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToRead">[Value] </param>
-		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -2117,10 +2117,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToRead">[Value] </param>
-		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -2146,10 +2146,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReadFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [Out] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToRead">[Value] </param>
-		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesRead">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL ReadFile(
@@ -2184,10 +2184,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToWrite">[Value] </param>
-		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -2230,10 +2230,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToWrite">[Value] </param>
-		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -2257,10 +2257,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToWrite">[Value] </param>
-		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -2286,10 +2286,10 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WriteFile]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hFile">[Value] </param>
-		/// <param name="lpBuffer">[Value] </param>
+		/// <param name="lpBuffer">[Array] [Escapes] [In] Must remain pinned until async I/O completes.</param>
 		/// <param name="nNumberOfBytesToWrite">[Value] </param>
-		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] </param>
-		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] </param>
+		/// <param name="lpNumberOfBytesWritten">[Pointer] [Optional] [Out] Required if lpOverlapped is null.</param>
+		/// <param name="lpOverlapped">[Pointer] [Optional] [Escapes] [InOut] Must remain pinned until async I/O completes.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL WriteFile(
@@ -2366,7 +2366,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualAlloc]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [Optional] [In] If null, the system chooses the address.</param>
 		/// <param name="dwSize">[Value] </param>
 		/// <param name="flAllocationType">[Value] </param>
 		/// <param name="flProtect">[Value] </param>
@@ -2413,8 +2413,8 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualFree]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
-		/// <param name="dwSize">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [In] </param>
+		/// <param name="dwSize">[Value] Must be 0 if dwFreeType is MEM_RELEASE.</param>
 		/// <param name="dwFreeType">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2456,7 +2456,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualProtect]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [In] </param>
 		/// <param name="dwSize">[Value] </param>
 		/// <param name="flNewProtect">[Value] </param>
 		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
@@ -2498,7 +2498,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualProtect]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [In] </param>
 		/// <param name="dwSize">[Value] </param>
 		/// <param name="flNewProtect">[Value] </param>
 		/// <param name="lpflOldProtect">[Pointer] [Out] </param>
@@ -2532,7 +2532,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualQuery]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [Optional] [In] </param>
 		/// <param name="lpBuffer">[Pointer] [Out] </param>
 		/// <param name="dwLength">[Value] </param>
 
@@ -2570,7 +2570,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[VirtualQuery]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpAddress">[Value] </param>
+		/// <param name="lpAddress">[Pointer] [Optional] [In] </param>
 		/// <param name="lpBuffer">[Pointer] [Out] </param>
 		/// <param name="dwLength">[Value] </param>
 
@@ -2636,7 +2636,7 @@ public static unsafe partial class Kernel32
 		#region #[Import] [HeapAlloc]
 
 		/// <summary>
-		/// <![CDATA[HeapAlloc]]> from <![CDATA[kernel32.dll]]>
+		/// Does not set LastError.
 		/// </summary>
 		/// <param name="hHeap">[Value] </param>
 		/// <param name="dwFlags">[Value] </param>
@@ -2659,7 +2659,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hHeap">[Value] </param>
 		/// <param name="dwFlags">[Value] </param>
-		/// <param name="lpMem">[Value] </param>
+		/// <param name="lpMem">[Pointer] [Optional] [In] Null is safely ignored.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL HeapFree(
@@ -2708,14 +2708,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2774,14 +2774,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2818,14 +2818,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2860,14 +2860,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2905,14 +2905,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2947,14 +2947,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -2992,14 +2992,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3035,14 +3035,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3081,14 +3081,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3123,14 +3123,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3168,14 +3168,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3211,14 +3211,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3257,14 +3257,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3300,14 +3300,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3346,14 +3346,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3390,14 +3390,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3437,14 +3437,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3479,14 +3479,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3524,14 +3524,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3567,14 +3567,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3613,14 +3613,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3656,14 +3656,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3702,14 +3702,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3746,14 +3746,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3793,14 +3793,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3836,14 +3836,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3882,14 +3882,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3926,14 +3926,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -3973,14 +3973,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4017,14 +4017,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4064,14 +4064,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4109,14 +4109,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4157,14 +4157,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4199,14 +4199,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4244,14 +4244,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4287,14 +4287,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4333,14 +4333,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4376,14 +4376,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4422,14 +4422,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4466,14 +4466,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4513,14 +4513,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4556,14 +4556,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4602,14 +4602,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4646,14 +4646,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4693,14 +4693,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4737,14 +4737,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4784,14 +4784,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4829,14 +4829,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4877,14 +4877,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4920,14 +4920,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -4966,14 +4966,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5010,14 +5010,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5057,14 +5057,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5101,14 +5101,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5148,14 +5148,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5193,14 +5193,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5241,14 +5241,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5285,14 +5285,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5332,14 +5332,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5377,14 +5377,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5425,14 +5425,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5470,14 +5470,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5518,14 +5518,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5564,14 +5564,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5613,14 +5613,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5655,14 +5655,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5700,14 +5700,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5743,14 +5743,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5789,14 +5789,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5832,14 +5832,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5878,14 +5878,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5922,14 +5922,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -5969,14 +5969,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6012,14 +6012,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6058,14 +6058,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6102,14 +6102,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6149,14 +6149,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6193,14 +6193,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6240,14 +6240,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6285,14 +6285,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6333,14 +6333,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6376,14 +6376,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6422,14 +6422,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6466,14 +6466,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6513,14 +6513,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6557,14 +6557,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6604,14 +6604,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6649,14 +6649,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6697,14 +6697,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6741,14 +6741,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6788,14 +6788,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6833,14 +6833,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6881,14 +6881,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6926,14 +6926,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -6974,14 +6974,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7020,14 +7020,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7069,14 +7069,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7112,14 +7112,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7158,14 +7158,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7202,14 +7202,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7249,14 +7249,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7293,14 +7293,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7340,14 +7340,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7385,14 +7385,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7433,14 +7433,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7477,14 +7477,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7524,14 +7524,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7569,14 +7569,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7617,14 +7617,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7662,14 +7662,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7710,14 +7710,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7756,14 +7756,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7805,14 +7805,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7849,14 +7849,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7896,14 +7896,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7941,14 +7941,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -7989,14 +7989,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8034,14 +8034,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8082,14 +8082,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8128,14 +8128,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8177,14 +8177,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8222,14 +8222,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8270,14 +8270,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8316,14 +8316,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8365,14 +8365,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8411,14 +8411,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8460,14 +8460,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8507,14 +8507,14 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[CreateProcessW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] </param>
-		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] </param>
+		/// <param name="lpApplicationName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
+		/// <param name="lpCommandLine">[String] [Utf16] [Optional] [InOut] Null-terminated. May be modified in-place.</param>
 		/// <param name="lpProcessAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInheritHandles">[Value] </param>
 		/// <param name="dwCreationFlags">[Value] </param>
-		/// <param name="lpEnvironment">[Value] </param>
-		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpEnvironment">[Pointer] [Optional] [In] If null, inherits caller's environment.</param>
+		/// <param name="lpCurrentDirectory">[String] [Utf16] [Optional] [In] Null-terminated. If null, inherits caller's directory.</param>
 		/// <param name="lpStartupInfo">[Pointer] [In] </param>
 		/// <param name="lpProcessInformation">[Pointer] [Out] </param>
 
@@ -8562,7 +8562,7 @@ public static unsafe partial class Kernel32
 		#region #[Import] [GetCurrentProcess]
 
 		/// <summary>
-		/// <![CDATA[GetCurrentProcess]]> from <![CDATA[kernel32.dll]]>
+		/// Returns a pseudo handle (-1); does not need to be closed.
 		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetCurrentProcess", ExactSpelling = true)]
@@ -8697,9 +8697,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="dwStackSize">[Value] 0 uses default executable stack size.</param>
 		/// <param name="lpStartAddress">[Value] </param>
-		/// <param name="lpParameter">[Value] </param>
+		/// <param name="lpParameter">[Pointer] [Optional] [Escapes] [In] Must remain valid for the lifetime of the thread.</param>
 		/// <param name="dwCreationFlags">[Value] </param>
 		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
@@ -8747,9 +8747,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="dwStackSize">[Value] 0 uses default executable stack size.</param>
 		/// <param name="lpStartAddress">[Value] </param>
-		/// <param name="lpParameter">[Value] </param>
+		/// <param name="lpParameter">[Pointer] [Optional] [Escapes] [In] Must remain valid for the lifetime of the thread.</param>
 		/// <param name="dwCreationFlags">[Value] </param>
 		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
@@ -8779,9 +8779,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="dwStackSize">[Value] 0 uses default executable stack size.</param>
 		/// <param name="lpStartAddress">[Value] </param>
-		/// <param name="lpParameter">[Value] </param>
+		/// <param name="lpParameter">[Pointer] [Optional] [Escapes] [In] Must remain valid for the lifetime of the thread.</param>
 		/// <param name="dwCreationFlags">[Value] </param>
 		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
@@ -8809,9 +8809,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateThread]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpThreadAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="dwStackSize">[Value] </param>
+		/// <param name="dwStackSize">[Value] 0 uses default executable stack size.</param>
 		/// <param name="lpStartAddress">[Value] </param>
-		/// <param name="lpParameter">[Value] </param>
+		/// <param name="lpParameter">[Pointer] [Optional] [Escapes] [In] Must remain valid for the lifetime of the thread.</param>
 		/// <param name="dwCreationFlags">[Value] </param>
 		/// <param name="lpThreadId">[Pointer] [Optional] [Out] </param>
 
@@ -8846,7 +8846,7 @@ public static unsafe partial class Kernel32
 		#region #[Import] [GetCurrentThread]
 
 		/// <summary>
-		/// <![CDATA[GetCurrentThread]]> from <![CDATA[kernel32.dll]]>
+		/// Returns a pseudo handle (-2); does not need to be closed.
 		/// </summary>
 
 		[DllImport(LibName, EntryPoint = "GetCurrentThread", ExactSpelling = true)]
@@ -9016,7 +9016,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WaitForSingleObject]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hHandle">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForSingleObject(
@@ -9055,7 +9055,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[WaitForSingleObjectEx]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hHandle">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -9097,10 +9097,10 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjects]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="nCount">[Value] </param>
+		/// <param name="nCount">[Value] Max 64 (MAXIMUM_WAIT_OBJECTS).</param>
 		/// <param name="lpHandles">[Array] [In] </param>
 		/// <param name="bWaitAll">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
@@ -9139,10 +9139,10 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjects]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="nCount">[Value] </param>
+		/// <param name="nCount">[Value] Max 64 (MAXIMUM_WAIT_OBJECTS).</param>
 		/// <param name="lpHandles">[Array] [In] </param>
 		/// <param name="bWaitAll">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static WaitResult WaitForMultipleObjects(
@@ -9171,10 +9171,10 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjectsEx]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="nCount">[Value] </param>
+		/// <param name="nCount">[Value] Max 64 (MAXIMUM_WAIT_OBJECTS).</param>
 		/// <param name="lpHandles">[Array] [In] </param>
 		/// <param name="bWaitAll">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -9217,10 +9217,10 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[WaitForMultipleObjectsEx]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="nCount">[Value] </param>
+		/// <param name="nCount">[Value] Max 64 (MAXIMUM_WAIT_OBJECTS).</param>
 		/// <param name="lpHandles">[Array] [In] </param>
 		/// <param name="bWaitAll">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -9254,7 +9254,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="hObjectToSignal">[Value] </param>
 		/// <param name="hObjectToWaitOn">[Value] </param>
-		/// <param name="dwMilliseconds">[Value] </param>
+		/// <param name="dwMilliseconds">[Value] 0xFFFFFFFF = INFINITE.</param>
 		/// <param name="bAlertable">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -9306,7 +9306,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bManualReset">[Value] </param>
 		/// <param name="bInitialState">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
@@ -9348,7 +9348,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bManualReset">[Value] </param>
 		/// <param name="bInitialState">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
@@ -9372,7 +9372,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bManualReset">[Value] </param>
 		/// <param name="bInitialState">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
@@ -9396,7 +9396,7 @@ public static unsafe partial class Kernel32
 		/// <param name="lpEventAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bManualReset">[Value] </param>
 		/// <param name="bInitialState">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
@@ -9428,7 +9428,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
@@ -9466,7 +9466,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle OpenEventW(
@@ -9561,7 +9561,7 @@ public static unsafe partial class Kernel32
 
 
 		/// <summary>
-		/// <![CDATA[PulseEvent]]> from <![CDATA[kernel32.dll]]>
+		/// Unreliable (can miss threads removed from wait state by kernel APC); prefer SetEvent.
 		/// </summary>
 		/// <param name="hEvent">[Value] </param>
 
@@ -9604,7 +9604,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInitialOwner">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
@@ -9642,7 +9642,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInitialOwner">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
@@ -9663,7 +9663,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInitialOwner">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
@@ -9684,7 +9684,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="lpMutexAttributes">[Pointer] [Optional] [In] </param>
 		/// <param name="bInitialOwner">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
@@ -9714,7 +9714,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
@@ -9752,7 +9752,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle OpenMutexW(
@@ -9819,9 +9819,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="lInitialCount">[Value] </param>
-		/// <param name="lMaximumCount">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] Must be in [0, lMaximumCount].</param>
+		/// <param name="lMaximumCount">[Value] Must be > 0.</param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
@@ -9861,9 +9861,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="lInitialCount">[Value] </param>
-		/// <param name="lMaximumCount">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] Must be in [0, lMaximumCount].</param>
+		/// <param name="lMaximumCount">[Value] Must be > 0.</param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
@@ -9885,9 +9885,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="lInitialCount">[Value] </param>
-		/// <param name="lMaximumCount">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] Must be in [0, lMaximumCount].</param>
+		/// <param name="lMaximumCount">[Value] Must be > 0.</param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
@@ -9909,9 +9909,9 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[CreateSemaphoreW]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="lpSemaphoreAttributes">[Pointer] [Optional] [In] </param>
-		/// <param name="lInitialCount">[Value] </param>
-		/// <param name="lMaximumCount">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [Optional] [In] </param>
+		/// <param name="lInitialCount">[Value] Must be in [0, lMaximumCount].</param>
+		/// <param name="lMaximumCount">[Value] Must be > 0.</param>
+		/// <param name="lpName">[String] [Utf16] [Optional] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
@@ -9943,7 +9943,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
@@ -9981,7 +9981,7 @@ public static unsafe partial class Kernel32
 		/// </summary>
 		/// <param name="dwDesiredAccess">[Value] </param>
 		/// <param name="bInheritHandle">[Value] </param>
-		/// <param name="lpName">[String] [Utf16] [In] </param>
+		/// <param name="lpName">[String] [Utf16] [In] Null-terminated.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle OpenSemaphoreW(
@@ -10009,7 +10009,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReleaseSemaphore]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hSemaphore">[Value] </param>
-		/// <param name="lReleaseCount">[Value] </param>
+		/// <param name="lReleaseCount">[Value] Must be > 0.</param>
 		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -10047,7 +10047,7 @@ public static unsafe partial class Kernel32
 		/// <![CDATA[ReleaseSemaphore]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
 		/// <param name="hSemaphore">[Value] </param>
-		/// <param name="lReleaseCount">[Value] </param>
+		/// <param name="lReleaseCount">[Value] Must be > 0.</param>
 		/// <param name="lpPreviousCount">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -10080,7 +10080,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[InitializeCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] Must remain at a fixed memory address until deleted.</param>
 
 		[DllImport(LibName, EntryPoint = "InitializeCriticalSection", ExactSpelling = true)]
 		public static extern void InitializeCriticalSection(
@@ -10090,7 +10090,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[InitializeCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [Out] Must remain at a fixed memory address until deleted.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void InitializeCriticalSection(
@@ -10114,7 +10114,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[EnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[DllImport(LibName, EntryPoint = "EnterCriticalSection", ExactSpelling = true)]
 		public static extern void EnterCriticalSection(
@@ -10124,7 +10124,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[EnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void EnterCriticalSection(
@@ -10146,7 +10146,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[TryEnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[DllImport(LibName, EntryPoint = "TryEnterCriticalSection", ExactSpelling = true)]
 		public static extern BOOL TryEnterCriticalSection(
@@ -10156,7 +10156,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[TryEnterCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static BOOL TryEnterCriticalSection(
@@ -10178,7 +10178,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[LeaveCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[DllImport(LibName, EntryPoint = "LeaveCriticalSection", ExactSpelling = true)]
 		public static extern void LeaveCriticalSection(
@@ -10188,7 +10188,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[LeaveCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void LeaveCriticalSection(
@@ -10210,7 +10210,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[DeleteCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[DllImport(LibName, EntryPoint = "DeleteCriticalSection", ExactSpelling = true)]
 		public static extern void DeleteCriticalSection(
@@ -10220,7 +10220,7 @@ public static unsafe partial class Kernel32
 		/// <summary>
 		/// <![CDATA[DeleteCriticalSection]]> from <![CDATA[kernel32.dll]]>
 		/// </summary>
-		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] </param>
+		/// <param name="lpCriticalSection">[Pointer] [Escapes] [InOut] Must remain at a fixed memory address.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void DeleteCriticalSection(
