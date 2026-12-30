@@ -267,6 +267,79 @@ public unsafe readonly struct TestFunctionHandle :
     public static explicit operator long(TestFunctionHandle h) => h.SignedValue;
 
     #endregion
+
+    #region Invoke
+
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+    /// <param name="a">[Pointer] [Optional] [InOut] </param>
+    /// <param name="b">[Pointer] [Optional] [InOut] </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly void Invoke(
+        int* a,
+        int* b
+    ) => ((delegate* unmanaged<int*, int*, void>)PointerValue)(
+        a,
+        b
+    );
+
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+    /// <param name="a">[Pointer] [Optional] [InOut] </param>
+    /// <param name="b">[Pointer] [Optional] [InOut] </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly void Invoke(
+        int* a,
+        scoped ref int b
+    )
+    {
+        fixed (int* fixed_b = &b)
+            Invoke(
+                a,
+                fixed_b
+            );
+    }
+
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+    /// <param name="a">[Pointer] [Optional] [InOut] </param>
+    /// <param name="b">[Pointer] [Optional] [InOut] </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly void Invoke(
+        scoped ref int a,
+        int* b
+    )
+    {
+        fixed (int* fixed_a = &a)
+            Invoke(
+                fixed_a,
+                b
+            );
+    }
+
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+    /// <param name="a">[Pointer] [Optional] [InOut] </param>
+    /// <param name="b">[Pointer] [Optional] [InOut] </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly void Invoke(
+        scoped ref int a,
+        scoped ref int b
+    )
+    {
+        fixed (int* fixed_a = &a)
+        fixed (int* fixed_b = &b)
+            Invoke(
+                fixed_a,
+                fixed_b
+            );
+    }
+
+    #endregion
 }
 #nullable disable
 

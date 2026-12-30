@@ -5,31 +5,76 @@
         StringBuilder sb = new();
 		foreach (Handle meta in metas)
 		{
-            string
-                delegateStart;
+            string delegateStart;
             List<string> varDelegates = new();
             {
+                sb.Clear();
+                sb.Append("delegate* ");
+                if (!meta.Managed) sb.Append("un");
+                sb.Append("managed");
+                if (meta.CallConvention is not null)
                 {
-                    sb.Clear();
-
-                    sb.Append("delegate* ");
-
-                    if (!meta.Managed) sb.Append("un");
-                    sb.Append("managed");
-
-                    if (meta.CallConvention is not null)
-                    {
-                        sb.Append("["); sb.Append(meta.CallConvention); sb.Append("]");
-                    }
-
-                    delegateStart = sb.ToString();
+                    sb.Append('['); sb.Append(meta.CallConvention); sb.Append(']');
                 }
-                if (meta.Params is not null)
+                delegateStart = sb.ToString();
+
+                if (meta.Params is not null && meta.Params.Length > 0)
                 {
                     int count = meta.Params.Length;
                     string[][] paramVariants = new string[count][];
+                    List<string> pList = new();
+                    HashSet<string> seen = new();
+
                     for (int i = 0; i < count; i++)
-                        paramVariants[i] = GetDelegateParamTypes(meta.Params[i]);
+                    {
+                        pList.Clear();
+                        seen.Clear();
+
+                        Param[] items = meta.Params[i] switch
+                        {
+                            VariableParam<ValueParam> v  => [v.BaseParam, .. v.Variants],
+                            VariableParam<PtrParam> v    => [v.BaseParam, .. v.Variants],
+                            VariableParam<ArrayParam> v  => [v.BaseParam, .. v.Variants],
+                            VariableParam<StringParam> v => [v.BaseParam, .. v.Variants],
+                            _                            => [meta.Params[i]]
+                        };
+
+                        foreach (Param item in items)
+                        {
+                            if (item is ValueParam vp)
+                            {
+                                if (seen.Add(vp.Type)) pList.Add(vp.Type);
+                            }
+                            else if (item is PtrParam pp)
+                            {
+                                string ptrType = $"{pp.Type}*";
+                                if (seen.Add(ptrType)) pList.Add(ptrType);
+
+                                if (pp.Type != "void")
+                                {
+                                    string mod = pp.Access.HasFlag(Access.In)
+                                        ? (pp.Access.HasFlag(Access.Out) ? "ref" : "in")
+                                        : "out";
+                                    string refType = $"{mod} {pp.Type}";
+                                    if (seen.Add(refType)) pList.Add(refType);
+                                }
+                            }
+                            else if (item is ArrayParam ap)
+                            {
+                                string ptrType = $"{ap.Type}*";
+                                if (seen.Add(ptrType)) pList.Add(ptrType);
+                            }
+                            else if (item is StringParam sp)
+                            {
+                                string ptrType = sp.Utf8 ? "byte*" : "char*";
+                                if (seen.Add(ptrType)) pList.Add(ptrType);
+                            }
+                            else
+                                throw new("Unexpected Param type");
+                        }
+
+                        paramVariants[i] = pList.ToArray();
+                    }
 
                     int[] idx = new int[count];
                     while (true)
@@ -302,67 +347,119 @@ public unsafe readonly struct <#= meta.Name #> :
     public static explicit operator long(<#= meta.Name #> h) => h.SignedValue;
 
     #endregion
+
+    #region Invoke
+
+<#+
+            if (meta.Params is null || meta.Params.Length == 0)
+            {
+#>
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly <#= meta.ReturnType #> Invoke()
+        => ((<#= varDelegates[0] #>)PointerValue)();
+<#+
+            }
+            else
+            {
+                ValueParam[] rawParams = ToRawValueParams(meta.Params);
+#>
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+<#+
+                for (int i = 0; i < rawParams.Length; i++)
+                {
+#>
+    /// <param name="<#= rawParams[i].Name #>"><#= meta.Params[i].BuildComment() #></param>
+<#+
+                }
+#>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly <#= meta.ReturnType #> Invoke(
+        <#= Join(rawParams, ",\r\n        ") #>
+    ) => ((<#= varDelegates[0] #>)PointerValue)(
+        <#= JoinNames(rawParams, ",\r\n        ") #>
+    );
+<#+
+                int count = meta.Params.Length;
+                RawParam[][] paramVariants = new RawParam[count][];
+                bool hasAnyVariants = false;
+                for (int i = 0; i < count; i++)
+                {
+                    paramVariants[i] = ToRaw(meta.Params[i]);
+                    if (paramVariants[i].Length > 1)
+                        hasAnyVariants = true;
+                }
+
+                if (hasAnyVariants)
+                {
+                    int[] idx = new int[count];
+                    RawParam[] selectedVariants = new RawParam[count];
+                    while (true)
+                    {
+                        int pos = count - 1;
+                        while (pos >= 0)
+                        {
+                            if (++idx[pos] < paramVariants[pos].Length) break;
+                            idx[pos] = 0;
+                            --pos;
+                        }
+                        if (pos < 0) break;
+
+                        for (int i = 0; i < count; i++)
+                            selectedVariants[i] = paramVariants[i][idx[i]];
+#>
+
+    /// <summary>
+    /// Invokes the underlying function pointer.
+    /// </summary>
+<#+
+                        foreach (RawParam rawParam in selectedVariants)
+                        {
+#>
+    /// <param name="<#= rawParam.Name #>"><#= rawParam.Comment #></param>
+<#+
+                        }
+#>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public readonly <#= meta.ReturnType #> Invoke(
+        <#= JoinSignatures(selectedVariants, ",\r\n        ") #>
+    )
+    {
+<#+
+                        foreach (RawParam rawParam in selectedVariants) if (rawParam.PrepareLine is not null)
+                        {
+#>
+        <#= rawParam.PrepareLine #>
+<#+
+                        }
+                        foreach (RawParam rawParam in selectedVariants) if (rawParam.PinLine is not null)
+                        {
+#>
+        <#= rawParam.PinLine #>
+<#+
+                        }
+#>
+            <#= meta.ReturnType == "void" ? "" : "return " #>Invoke(
+                <#= JoinCallArgs(selectedVariants, ",\r\n                ") #>
+            );
+    }
+<#+
+                    }
+                }
+            }
+#>
+
+    #endregion
 }
 <#+
 		}
 	}
 #>
 <#+
-private string[] GetDelegateParamTypes(Param param)
-{
-    List<string> output = new();
-
-    if (param is VariableParam<ValueParam> vV)
-    {
-        AddUnique(output, vV.BaseParam.Type);
-        foreach (var v in vV.Variants) AddUnique(output, v.Type);
-    }
-    else if (param is VariableParam<PtrParam> vP)
-    {
-        AddPtrVariants(output, vP.BaseParam);
-        foreach (var v in vP.Variants) AddPtrVariants(output, v);
-    }
-    else if (param is VariableParam<ArrayParam> vA)
-    {
-        AddUnique(output, $"{vA.BaseParam.Type}*");
-        foreach (var v in vA.Variants) AddUnique(output, $"{v.Type}*");
-    }
-    else if (param is VariableParam<StringParam> vS)
-    {
-        AddUnique(output, vS.BaseParam.Utf8 ? "byte*" : "char*");
-        foreach (var v in vS.Variants) AddUnique(output, v.Utf8 ? "byte*" : "char*");
-    }
-    else if (param is ValueParam vParam)
-        AddUnique(output, vParam.Type);
-    else if (param is PtrParam pParam)
-        AddPtrVariants(output, pParam);
-    else if (param is ArrayParam aParam)
-        AddUnique(output, $"{aParam.Type}*");
-    else if (param is StringParam sParam)
-        AddUnique(output, sParam.Utf8 ? "byte*" : "char*");
-    else
-        throw new("Unexpected Param type");
-
-    return output.ToArray();
-}
-
-private void AddPtrVariants(List<string> output, PtrParam pParam)
-{
-    AddUnique(output, $"{pParam.Type}*");
-    if (pParam.Type != "void")
-    {
-        string mod = pParam.Access.HasFlag(Access.In)
-            ? (pParam.Access.HasFlag(Access.Out) ? "ref" : "in")
-            : "out";
-        AddUnique(output, $"{mod} {pParam.Type}");
-    }
-}
-
-private static void AddUnique(List<string> list, string value)
-{
-    if (!list.Contains(value)) list.Add(value);
-}
-
 public sealed record Handle(
 	string Name,
 	string? XAML_Comment,

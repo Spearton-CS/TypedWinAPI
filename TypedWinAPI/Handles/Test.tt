@@ -10,8 +10,8 @@
 		false,
 		null,
 		"void",
-		new PtrParam("BlaBla", "int", Access.OptInOut),
-		new PtrParam("BlaBla", "int", Access.OptInOut))
+		new PtrParam("a", "int", Access.OptInOut),
+		new PtrParam("b", "int", Access.OptInOut))
 	);
 
 	AfterGenerate();

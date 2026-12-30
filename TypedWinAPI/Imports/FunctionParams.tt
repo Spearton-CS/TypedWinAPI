@@ -92,6 +92,190 @@ public ValueParam[] ToRawValueParams(Param[] @params)
 	return result;
 }
 
+public string JoinSignatures(RawParam[] rawParams, string limiter = ",\r\n")
+{
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		RawParam rawParam = rawParams[i];
+		sb.Append(rawParam.Type); sb.Append(' '); sb.Append(rawParam.Name);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+public string JoinCallArgs(RawParam[] rawParams, string limiter = ",\r\n")
+{
+	StringBuilder sb = new();
+	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
+	{
+		sb.Append(rawParams[i].CallArg);
+		if (i != last) sb.Append(limiter);
+	}
+	return sb.ToString();
+}
+
+public RawParam[] ToRaw(Param param)
+{
+	List<RawParam> result = new();
+
+	if (param is VariableParam<ValueParam> vVParam)
+	{
+		result.Add(ToRaw(vVParam.BaseParam, null));
+		foreach (var v in vVParam.Variants)
+			result.Add(ToRaw(v, vVParam.ConversionCode));
+	}
+	else if (param is VariableParam<PtrParam> vPParam)
+	{
+		ToRaw(result, vPParam.BaseParam, null);
+		foreach (var v in vPParam.Variants)
+			ToRaw(result, v, vPParam.ConversionCode);
+	}
+	else if (param is VariableParam<ArrayParam> vAParam)
+	{
+		ToRaw(result, vAParam.BaseParam, null, null);
+		string basePtrType = vAParam.BaseParam.Type;
+		foreach (var v in vAParam.Variants)
+			ToRaw(result, v, vAParam.ConversionCode, basePtrType);
+	}
+	else if (param is VariableParam<StringParam> vSParam)
+	{
+		ToRaw(result, vSParam.BaseParam, null, null);
+		string basePtrType = vSParam.BaseParam.Utf8 ? "byte" : "char";
+		foreach (var v in vSParam.Variants)
+			ToRaw(result, v, vSParam.ConversionCode, basePtrType);
+	}
+	else if (param is ValueParam vParam)
+		result.Add(ToRaw(vParam, null));
+	else if (param is PtrParam pParam)
+		ToRaw(result, pParam, null);
+	else if (param is ArrayParam aParam)
+		ToRaw(result, aParam, null, null);
+	else if (param is StringParam sParam)
+		ToRaw(result, sParam, null, null);
+	else
+		throw new("Unexpected Param type");
+
+	return result.ToArray();
+}
+
+#region ToRaw
+
+public RawParam ToRaw(ValueParam vParam, string? convCode)
+	=> new RawParam(
+		vParam.Name,
+		vParam.Type,
+		convCode is null ? vParam.Name : convCode.Replace("{variant}", vParam.Name),
+		null,
+		null,
+		vParam.BuildComment());
+
+public void ToRaw(List<RawParam> output, PtrParam pParam, string? convCode)
+{
+	string comment = pParam.BuildComment();
+
+	output.Add(new RawParam(
+		pParam.Name,
+		$"{pParam.Type}*",
+		convCode is null ? pParam.Name : convCode.Replace("{variant}", pParam.Name),
+		null,
+		null,
+		comment));
+
+	if (pParam.Type != "void")
+	{
+		string
+			escapesMod = pParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+			fixedName = $"fixed_{pParam.Name}",
+			fixedArg = convCode is null ? $"&{pParam.Name}" : $"&({convCode.Replace("{variant}", pParam.Name)})",
+			accessMod;
+
+		string?
+			prepareLine = (pParam.Access.HasFlag(Access.Out) && !pParam.Access.HasFlag(Access.In))
+				? (pParam.Type.EndsWith("*") || pParam.Type.StartsWith("delegate*"))
+					? $"{pParam.Name} = null; //Instead of Unsafe.SkipInit(out {pParam.Name}) cause generic can't be pointer type."
+					: $"Unsafe.SkipInit(out {pParam.Name});"
+				: null;
+
+		if (pParam.Access.HasFlag(Access.In))
+			if (pParam.Access.HasFlag(Access.Out))
+				accessMod = "ref";
+			else
+				accessMod = "in";
+		else
+			accessMod = "out";
+
+		output.Add(new RawParam(
+			pParam.Name,
+			$"{escapesMod}{accessMod} {pParam.Type}",
+			fixedName,
+			prepareLine,
+			$"fixed ({pParam.Type}* {fixedName} = {fixedArg})",
+			comment));
+	}
+}
+
+public void ToRaw(List<RawParam> output, ArrayParam aParam, string? convCode, string? basePtrType)
+{
+	string comment = aParam.BuildComment();
+
+	output.Add(new RawParam(
+		aParam.Name,
+		$"{aParam.Type}*",
+		(basePtrType is null || basePtrType == aParam.Type) ? aParam.Name : $"({basePtrType}*){aParam.Name}",
+		null,
+		null,
+		comment));
+
+	if (CanBeGenericArg(aParam.Type))
+	{
+		string
+			escapesMod = aParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+			spanType = aParam.Access.HasFlag(Access.Out) ? "Span" : "ReadOnlySpan",
+			fixedName = $"fixed_{aParam.Name}",
+			fixedArg = convCode is null ? aParam.Name : convCode.Replace("{variant}", aParam.Name);
+
+		output.Add(new RawParam(
+			aParam.Name,
+			$"{escapesMod}{spanType}<{aParam.Type}>",
+			(basePtrType is null || basePtrType == aParam.Type) ? fixedName : $"({basePtrType}*){fixedName}",
+			null,
+			$"fixed ({aParam.Type}* {fixedName} = {fixedArg})",
+			comment));
+	}
+}
+
+public void ToRaw(List<RawParam> output, StringParam sParam, string? convCode, string? basePtrType)
+{
+	string
+		escapesMod = sParam.Access.HasFlag(Access.Escapes) ? "" : "scoped ",
+		spanType = sParam.Access.HasFlag(Access.Out) ? "Span" : "ReadOnlySpan",
+		charType = sParam.Utf8 ? "byte" : "char",
+		fixedName = $"fixed_{sParam.Name}",
+		fixedArg = convCode is null ? sParam.Name : convCode.Replace("{variant}", sParam.Name),
+		comment = sParam.BuildComment();
+
+	output.Add(new RawParam(
+		sParam.Name,
+		$"{charType}*",
+		(basePtrType is null || basePtrType == charType) ? sParam.Name : $"({basePtrType}*){sParam.Name}",
+		null,
+		null,
+		comment));
+
+	output.Add(new RawParam(
+		sParam.Name,
+		$"{escapesMod}{spanType}<{charType}>",
+		(basePtrType is null || basePtrType == charType) ? fixedName : $"({basePtrType}*){fixedName}",
+		null,
+		$"fixed ({charType}* {fixedName} = {fixedArg})",
+		comment));
+}
+
+#endregion
+
+public bool CanBeGenericArg(string type)
+	=> type != "void" && !type.EndsWith("*") && !type.StartsWith("delegate*");
+
 public abstract record Param(
 	string Name,
 	string? Comment = null)
@@ -195,6 +379,14 @@ public sealed record VariableParam<TParam>(
 	params TParam[] Variants)
 		: Param(BaseParam.Name, BaseParam.Comment)
 		where TParam : Param;
+
+public sealed record RawParam(
+	string Name,
+	string Type,
+	string CallArg,
+	string? PrepareLine,
+	string? PinLine,
+	string Comment);
 
 [Flags]
 public enum Access : uint
