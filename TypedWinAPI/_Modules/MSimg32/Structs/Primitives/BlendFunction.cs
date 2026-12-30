@@ -3,21 +3,21 @@
 namespace TypedWinAPI.MSimg32;
 
 [SkipLocalsInit]
-partial struct BLENDFUNCTION
+partial struct BlendFunction
 {
-    public BLENDFUNCTION() => UnsignedRaw = 0;
-    public BLENDFUNCTION(uint unsig) => UnsignedRaw = unsig;
-    public BLENDFUNCTION(int sig) => SignedRaw = sig;
-    public BLENDFUNCTION(byte constantAlpha, bool usePerPixelAlpha)
+    public BlendFunction() => UnsignedRaw = 0;
+    public BlendFunction(uint unsig) => UnsignedRaw = unsig;
+    public BlendFunction(int sig) => SignedRaw = sig;
+    public BlendFunction(byte constantAlpha, bool usePerPixelAlpha)
     {
-        BlendOp = BlendOp.SourceOver;
+        BlendOperation = BlendOperation.SourceOver;
         BlendFlags = 0;
         SourceConstantAlpha = constantAlpha;
         AlphaFormat = usePerPixelAlpha ? AlphaFormat.SourceAlpha: AlphaFormat.None;
     }
-    public BLENDFUNCTION(BlendOp blendOp, byte blendFlags, byte sourceConstantAlpha, AlphaFormat alphaFormat)
+    public BlendFunction(BlendOperation blendOp, byte blendFlags, byte sourceConstantAlpha, AlphaFormat alphaFormat)
     {
-        BlendOp = blendOp;
+        BlendOperation = blendOp;
         BlendFlags = blendFlags;
         SourceConstantAlpha = sourceConstantAlpha;
         AlphaFormat = alphaFormat;

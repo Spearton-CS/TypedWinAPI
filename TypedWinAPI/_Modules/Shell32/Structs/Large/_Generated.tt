@@ -5,26 +5,26 @@
 
 	Generate(
 	new Struct(
-		"SHELLEXECUTEINFOW",
-		null,
+		"ShellExecuteInfo",
+		"Blittable (unmanaged) struct with size 112. Contains information used by ShellExecuteExW. WinAPI: SHELLEXECUTEINFOW",
 		112,
 		StructFlags.ConstructorOverride,
-		new Field("cbSize", "uint", 0, 4, true),
-		new Field("fMask", "ExecuteMask", 4, 4, false),
-		new Field("hwnd", "User32.WindowHandle", 8, 8, false),
-		new Field("lpVerb", "char*", 16, 8, false),
-		new Field("lpFile", "char*", 24, 8, false),
-		new Field("lpParameters", "char*", 32, 8, false),
-		new Field("lpDirectory", "char*", 40, 8, false),
-		new Field("nShow", "User32.ShowWindowCommand", 48, 4, false),
-		new Field("hInstApp", "Kernel32.InstanceHandle", 56, 8, false),
-		new Field("lpIDList", "SHITEMID*", 64, 8, false),
-		new Field("lpClass", "char*", 72, 8, false),
-		new Field("hKeyClass", "ADVAPI32.KeyHandle", 80, 8, false),
-		new Field("dwHotKey", "User32.HotKey", 88, 4, false),
-		new Field("hIcon", "User32.IconHandle", 96, 8, false),
-		new Field("hMonitor", "User32.MonitorHandle", 96, 8, false),
-		new Field("hProcess", "Kernel32.ProcessHandle", 104, 8, false)));
+		new Field("Size", "uint", 0, 4, true),                              // WinAPI: cbSize (must be 112)
+		new Field("Flags", "ShellExecuteFlags", 4, 4, false),               // WinAPI: fMask
+		new Field("Window", "User32.WindowHandle", 8, 8, false),            // WinAPI: hwnd
+		new Field("Verb", "char*", 16, 8, false),                           // WinAPI: lpVerb
+		new Field("File", "char*", 24, 8, false),                           // WinAPI: lpFile
+		new Field("Parameters", "char*", 32, 8, false),                     // WinAPI: lpParameters
+		new Field("Directory", "char*", 40, 8, false),                      // WinAPI: lpDirectory
+		new Field("ShowCommand", "User32.ShowWindowCommand", 48, 4, false), // WinAPI: nShow
+		new Field("AppInstance", "Kernel32.InstanceHandle", 56, 8, false),  // WinAPI: hInstApp (<= 32 is an error code)
+		new Field("ItemIdList", "ShellItemId*", 64, 8, false),              // WinAPI: lpIDList
+		new Field("ClassName", "char*", 72, 8, false),                      // WinAPI: lpClass
+		new Field("ClassKey", "ADVAPI32.KeyHandle", 80, 8, false),          // WinAPI: hkeyClass
+		new Field("HotKey", "User32.HotKey", 88, 4, false),                 // WinAPI: dwHotKey
+		new Field("Icon", "User32.IconHandle", 96, 8, false),               // WinAPI: hIcon (union with Monitor)
+		new Field("Monitor", "User32.MonitorHandle", 96, 8, false),         // WinAPI: hMonitor (union with Icon)
+		new Field("Process", "Kernel32.ProcessHandle", 104, 8, false)));    // WinAPI: hProcess
 
 	AfterGenerate();
 #>

@@ -2472,7 +2472,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2507,7 +2507,7 @@ public static unsafe partial class User32
 				DeviceContextHandle srcDCHandle,
 				Point32* srcPoint,
 				ColorRGBX32 keyColor,
-				MSimg32.BLENDFUNCTION* blend,
+				MSimg32.BlendFunction* blend,
 				UpdateLayeredWindowFlags flags
 			);
 		}
@@ -2535,11 +2535,11 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2574,7 +2574,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2613,12 +2613,12 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Point32* fixed_srcPoint = &srcPoint)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2653,7 +2653,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2692,12 +2692,12 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Size32* fixed_size = &size)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2732,7 +2732,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2772,13 +2772,13 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Size32* fixed_size = &size)
 			fixed (Point32* fixed_srcPoint = &srcPoint)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2813,7 +2813,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2852,12 +2852,12 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Point32* fixed_destPoint = &destPoint)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2892,7 +2892,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -2932,13 +2932,13 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Point32* fixed_destPoint = &destPoint)
 			fixed (Point32* fixed_srcPoint = &srcPoint)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -2973,7 +2973,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -3013,13 +3013,13 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Point32* fixed_destPoint = &destPoint)
 			fixed (Size32* fixed_size = &size)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,
@@ -3054,7 +3054,7 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			MSimg32.BLENDFUNCTION* blend,
+			MSimg32.BlendFunction* blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
@@ -3095,14 +3095,14 @@ public static unsafe partial class User32
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
 			ColorRGBX32 keyColor,
-			scoped in MSimg32.BLENDFUNCTION blend,
+			scoped in MSimg32.BlendFunction blend,
 			UpdateLayeredWindowFlags flags
 		)
 		{
 			fixed (Point32* fixed_destPoint = &destPoint)
 			fixed (Size32* fixed_size = &size)
 			fixed (Point32* fixed_srcPoint = &srcPoint)
-			fixed (MSimg32.BLENDFUNCTION* fixed_blend = &blend)
+			fixed (MSimg32.BlendFunction* fixed_blend = &blend)
 				return UpdateLayeredWindow(
 					hwnd,
 					dstDCHandle,

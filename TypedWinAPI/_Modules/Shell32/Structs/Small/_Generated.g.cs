@@ -9,40 +9,40 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Contains information that the SHFileOperation function uses to perform file operations.
+/// Blittable (unmanaged) struct with size 56. Contains information that SHFileOperationW uses to perform file operations. WinAPI: SHFILEOPSTRUCTW
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 56)]
-public unsafe partial struct SHFILEOPSTRUCTW :
-	IEqualityOperators<SHFILEOPSTRUCTW, SHFILEOPSTRUCTW, bool>, IEquatable<SHFILEOPSTRUCTW>
+public unsafe partial struct ShellFileOperationInfo :
+	IEqualityOperators<ShellFileOperationInfo, ShellFileOperationInfo, bool>, IEquatable<ShellFileOperationInfo>
 {
 	#region Construct
 
-	public SHFILEOPSTRUCTW(
-User32.WindowHandle hwnd,
-FileOperationType wFunc,
-char* pFrom,
-char* pTo,
-FileOperationFlags fFlags,
-Bool32 fAnyOperationsAborted,
-NameMappingHandle hNameMappings,
-char* lpszProgressTitle
+	public ShellFileOperationInfo(
+User32.WindowHandle Window,
+FileOperationType Operation,
+char* From,
+char* To,
+FileOperationFlags Flags,
+Bool32 AnyOperationsAborted,
+NameMappingHandle NameMappings,
+char* ProgressTitle
 	)
 	{
-		this.hwnd = hwnd;
+		this.Window = Window;
 
-		this.wFunc = wFunc;
+		this.Operation = Operation;
 
-		this.pFrom = pFrom;
+		this.From = From;
 
-		this.pTo = pTo;
+		this.To = To;
 
-		this.fFlags = fFlags;
+		this.Flags = Flags;
 
-		this.fAnyOperationsAborted = fAnyOperationsAborted;
+		this.AnyOperationsAborted = AnyOperationsAborted;
 
-		this.hNameMappings = hNameMappings;
+		this.NameMappings = NameMappings;
 
-		this.lpszProgressTitle = lpszProgressTitle;
+		this.ProgressTitle = ProgressTitle;
 
 	}
 
@@ -50,21 +50,21 @@ char* lpszProgressTitle
 
 	#region Fields
 
-	[FieldOffset(0)] public User32.WindowHandle hwnd;
+	[FieldOffset(0)] public User32.WindowHandle Window;
 
-	[FieldOffset(8)] public FileOperationType wFunc;
+	[FieldOffset(8)] public FileOperationType Operation;
 
-	[FieldOffset(16)] public char* pFrom;
+	[FieldOffset(16)] public char* From;
 
-	[FieldOffset(24)] public char* pTo;
+	[FieldOffset(24)] public char* To;
 
-	[FieldOffset(32)] public FileOperationFlags fFlags;
+	[FieldOffset(32)] public FileOperationFlags Flags;
 
-	[FieldOffset(36)] public Bool32 fAnyOperationsAborted;
+	[FieldOffset(36)] public Bool32 AnyOperationsAborted;
 
-	[FieldOffset(40)] public NameMappingHandle hNameMappings;
+	[FieldOffset(40)] public NameMappingHandle NameMappings;
 
-	[FieldOffset(48)] public char* lpszProgressTitle;
+	[FieldOffset(48)] public char* ProgressTitle;
 
 	#endregion
 
@@ -72,51 +72,51 @@ char* lpszProgressTitle
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SHFILEOPSTRUCTW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is ShellFileOperationInfo other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SHFILEOPSTRUCTW other) => this == other;
+	public readonly bool Equals(ShellFileOperationInfo other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SHFILEOPSTRUCTW a, SHFILEOPSTRUCTW b)
+	public static bool operator ==(ShellFileOperationInfo a, ShellFileOperationInfo b)
 	{
 		return
-		a.hwnd == b.hwnd &&
+		a.Window == b.Window &&
 
-		a.wFunc == b.wFunc &&
+		a.Operation == b.Operation &&
 
-		a.pFrom == b.pFrom &&
+		a.From == b.From &&
 
-		a.pTo == b.pTo &&
+		a.To == b.To &&
 
-		a.fFlags == b.fFlags &&
+		a.Flags == b.Flags &&
 
-		a.fAnyOperationsAborted == b.fAnyOperationsAborted &&
+		a.AnyOperationsAborted == b.AnyOperationsAborted &&
 
-		a.hNameMappings == b.hNameMappings &&
+		a.NameMappings == b.NameMappings &&
 
-		a.lpszProgressTitle == b.lpszProgressTitle
+		a.ProgressTitle == b.ProgressTitle
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SHFILEOPSTRUCTW a, SHFILEOPSTRUCTW b)
+	public static bool operator !=(ShellFileOperationInfo a, ShellFileOperationInfo b)
 	{
 		return
-		!(a.hwnd == b.hwnd) ||
+		!(a.Window == b.Window) ||
 
-		!(a.wFunc == b.wFunc) ||
+		!(a.Operation == b.Operation) ||
 
-		!(a.pFrom == b.pFrom) ||
+		!(a.From == b.From) ||
 
-		!(a.pTo == b.pTo) ||
+		!(a.To == b.To) ||
 
-		!(a.fFlags == b.fFlags) ||
+		!(a.Flags == b.Flags) ||
 
-		!(a.fAnyOperationsAborted == b.fAnyOperationsAborted) ||
+		!(a.AnyOperationsAborted == b.AnyOperationsAborted) ||
 
-		!(a.hNameMappings == b.hNameMappings) ||
+		!(a.NameMappings == b.NameMappings) ||
 
-		!(a.lpszProgressTitle == b.lpszProgressTitle)
+		!(a.ProgressTitle == b.ProgressTitle)
 ;
 	}
 
@@ -127,23 +127,23 @@ char* lpszProgressTitle
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	SHFILEOPSTRUCTW
+	ShellFileOperationInfo
 	{
-		hwnd: {{hwnd}},
+		Window: {{Window}},
 
-		wFunc: {{wFunc}},
+		Operation: {{Operation}},
 
-		pFrom: {{(ulong)pFrom:X16}},
+		From: {{(ulong)From:X16}},
 
-		pTo: {{(ulong)pTo:X16}},
+		To: {{(ulong)To:X16}},
 
-		fFlags: {{fFlags}},
+		Flags: {{Flags}},
 
-		fAnyOperationsAborted: {{fAnyOperationsAborted}},
+		AnyOperationsAborted: {{AnyOperationsAborted}},
 
-		hNameMappings: {{hNameMappings}},
+		NameMappings: {{NameMappings}},
 
-		lpszProgressTitle: {{(ulong)lpszProgressTitle:X16}}
+		ProgressTitle: {{(ulong)ProgressTitle:X16}}
 	}
 	""";
 

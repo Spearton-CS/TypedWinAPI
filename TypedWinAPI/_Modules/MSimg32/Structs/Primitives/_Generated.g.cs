@@ -9,11 +9,11 @@ using System.Numerics;
 namespace TypedWinAPI.MSimg32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 BLENDFUNCTION
+/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 BlendFunction
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct BLENDFUNCTION :
-	IEqualityOperators<BLENDFUNCTION, BLENDFUNCTION, bool>, IEquatable<BLENDFUNCTION>
+public unsafe readonly partial struct BlendFunction :
+	IEqualityOperators<BlendFunction, BlendFunction, bool>, IEquatable<BlendFunction>
 {
 
 	#region Fields
@@ -22,7 +22,7 @@ public unsafe readonly partial struct BLENDFUNCTION :
 
 	[FieldOffset(0)] public readonly uint UnsignedRaw;
 
-	[FieldOffset(0)] public readonly BlendOp BlendOp;
+	[FieldOffset(0)] public readonly BlendOperation BlendOperation;
 
 	[FieldOffset(1)] public readonly byte BlendFlags;
 
@@ -36,20 +36,20 @@ public unsafe readonly partial struct BLENDFUNCTION :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is BLENDFUNCTION other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is BlendFunction other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(BLENDFUNCTION other) => this == other;
+	public readonly bool Equals(BlendFunction other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(BLENDFUNCTION a, BLENDFUNCTION b)
+	public static bool operator ==(BlendFunction a, BlendFunction b)
 	{
 		return
 		a.SignedRaw == b.SignedRaw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(BLENDFUNCTION a, BLENDFUNCTION b)
+	public static bool operator !=(BlendFunction a, BlendFunction b)
 	{
 		return
 		!(a.SignedRaw == b.SignedRaw)
@@ -63,13 +63,13 @@ public unsafe readonly partial struct BLENDFUNCTION :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	BLENDFUNCTION
+	BlendFunction
 	{
 		SignedRaw: {{SignedRaw}},
 
 		UnsignedRaw: {{UnsignedRaw}},
 
-		BlendOp: {{BlendOp}},
+		BlendOperation: {{BlendOperation}},
 
 		BlendFlags: {{BlendFlags}},
 
@@ -87,12 +87,12 @@ public unsafe readonly partial struct BLENDFUNCTION :
 /// Specifies the index of two vertices in the pVertex array in the GradientFill function.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct GRADIENT_RECT :
-	IEqualityOperators<GRADIENT_RECT, GRADIENT_RECT, bool>, IEquatable<GRADIENT_RECT>
+public unsafe readonly partial struct GradientRectangle :
+	IEqualityOperators<GradientRectangle, GradientRectangle, bool>, IEquatable<GradientRectangle>
 {
 	#region Construct
 
-	public GRADIENT_RECT(
+	public GradientRectangle(
 	uint UpperLeft,
 	uint LowerRight
 	)
@@ -117,13 +117,13 @@ public unsafe readonly partial struct GRADIENT_RECT :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is GRADIENT_RECT other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GradientRectangle other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GRADIENT_RECT other) => this == other;
+	public readonly bool Equals(GradientRectangle other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GRADIENT_RECT a, GRADIENT_RECT b)
+	public static bool operator ==(GradientRectangle a, GradientRectangle b)
 	{
 		return
 		a.UpperLeft == b.UpperLeft &&
@@ -132,7 +132,7 @@ public unsafe readonly partial struct GRADIENT_RECT :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GRADIENT_RECT a, GRADIENT_RECT b)
+	public static bool operator !=(GradientRectangle a, GradientRectangle b)
 	{
 		return
 		!(a.UpperLeft == b.UpperLeft) &&
@@ -148,7 +148,7 @@ public unsafe readonly partial struct GRADIENT_RECT :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	GRADIENT_RECT
+	GradientRectangle
 	{
 		UpperLeft: {{UpperLeft}},
 

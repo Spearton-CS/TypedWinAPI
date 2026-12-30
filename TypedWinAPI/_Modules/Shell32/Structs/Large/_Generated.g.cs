@@ -9,45 +9,45 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 SHELLEXECUTEINFOW
+/// Blittable (unmanaged) struct with size 112. Contains information used by ShellExecuteExW. WinAPI: SHELLEXECUTEINFOW
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 112)]
-public unsafe partial struct SHELLEXECUTEINFOW
+public unsafe partial struct ShellExecuteInfo
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly uint cbSize;
+	[FieldOffset(0)] public readonly uint Size;
 
-	[FieldOffset(4)] public ExecuteMask fMask;
+	[FieldOffset(4)] public ShellExecuteFlags Flags;
 
-	[FieldOffset(8)] public User32.WindowHandle hwnd;
+	[FieldOffset(8)] public User32.WindowHandle Window;
 
-	[FieldOffset(16)] public char* lpVerb;
+	[FieldOffset(16)] public char* Verb;
 
-	[FieldOffset(24)] public char* lpFile;
+	[FieldOffset(24)] public char* File;
 
-	[FieldOffset(32)] public char* lpParameters;
+	[FieldOffset(32)] public char* Parameters;
 
-	[FieldOffset(40)] public char* lpDirectory;
+	[FieldOffset(40)] public char* Directory;
 
-	[FieldOffset(48)] public User32.ShowWindowCommand nShow;
+	[FieldOffset(48)] public User32.ShowWindowCommand ShowCommand;
 
-	[FieldOffset(56)] public Kernel32.InstanceHandle hInstApp;
+	[FieldOffset(56)] public Kernel32.InstanceHandle AppInstance;
 
-	[FieldOffset(64)] public SHITEMID* lpIDList;
+	[FieldOffset(64)] public ShellItemId* ItemIdList;
 
-	[FieldOffset(72)] public char* lpClass;
+	[FieldOffset(72)] public char* ClassName;
 
-	[FieldOffset(80)] public ADVAPI32.KeyHandle hKeyClass;
+	[FieldOffset(80)] public ADVAPI32.KeyHandle ClassKey;
 
-	[FieldOffset(88)] public User32.HotKey dwHotKey;
+	[FieldOffset(88)] public User32.HotKey HotKey;
 
-	[FieldOffset(96)] public User32.IconHandle hIcon;
+	[FieldOffset(96)] public User32.IconHandle Icon;
 
-	[FieldOffset(96)] public User32.MonitorHandle hMonitor;
+	[FieldOffset(96)] public User32.MonitorHandle Monitor;
 
-	[FieldOffset(104)] public Kernel32.ProcessHandle hProcess;
+	[FieldOffset(104)] public Kernel32.ProcessHandle Process;
 
 	#endregion
 
@@ -55,79 +55,79 @@ public unsafe partial struct SHELLEXECUTEINFOW
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SHELLEXECUTEINFOW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is ShellExecuteInfo other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in SHELLEXECUTEINFOW other) => this == other;
+	public readonly bool Equals(scoped in ShellExecuteInfo other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in SHELLEXECUTEINFOW a, scoped in SHELLEXECUTEINFOW b)
+	public static bool operator ==(scoped in ShellExecuteInfo a, scoped in ShellExecuteInfo b)
 	{
 		return
-		a.cbSize == b.cbSize &&
+		a.Size == b.Size &&
 
-		a.fMask == b.fMask &&
+		a.Flags == b.Flags &&
 
-		a.hwnd == b.hwnd &&
+		a.Window == b.Window &&
 
-		a.lpVerb == b.lpVerb &&
+		a.Verb == b.Verb &&
 
-		a.lpFile == b.lpFile &&
+		a.File == b.File &&
 
-		a.lpParameters == b.lpParameters &&
+		a.Parameters == b.Parameters &&
 
-		a.lpDirectory == b.lpDirectory &&
+		a.Directory == b.Directory &&
 
-		a.nShow == b.nShow &&
+		a.ShowCommand == b.ShowCommand &&
 
-		a.hInstApp == b.hInstApp &&
+		a.AppInstance == b.AppInstance &&
 
-		a.lpIDList == b.lpIDList &&
+		a.ItemIdList == b.ItemIdList &&
 
-		a.lpClass == b.lpClass &&
+		a.ClassName == b.ClassName &&
 
-		a.hKeyClass == b.hKeyClass &&
+		a.ClassKey == b.ClassKey &&
 
-		a.dwHotKey == b.dwHotKey &&
+		a.HotKey == b.HotKey &&
 
-		a.hIcon == b.hIcon &&
+		a.Icon == b.Icon &&
 
-		a.hProcess == b.hProcess
+		a.Process == b.Process
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in SHELLEXECUTEINFOW a, scoped in SHELLEXECUTEINFOW b)
+	public static bool operator !=(scoped in ShellExecuteInfo a, scoped in ShellExecuteInfo b)
 	{
 		return
-		!(a.cbSize == b.cbSize) ||
+		!(a.Size == b.Size) ||
 
-		!(a.fMask == b.fMask) ||
+		!(a.Flags == b.Flags) ||
 
-		!(a.hwnd == b.hwnd) ||
+		!(a.Window == b.Window) ||
 
-		!(a.lpVerb == b.lpVerb) ||
+		!(a.Verb == b.Verb) ||
 
-		!(a.lpFile == b.lpFile) ||
+		!(a.File == b.File) ||
 
-		!(a.lpParameters == b.lpParameters) ||
+		!(a.Parameters == b.Parameters) ||
 
-		!(a.lpDirectory == b.lpDirectory) ||
+		!(a.Directory == b.Directory) ||
 
-		!(a.nShow == b.nShow) ||
+		!(a.ShowCommand == b.ShowCommand) ||
 
-		!(a.hInstApp == b.hInstApp) ||
+		!(a.AppInstance == b.AppInstance) ||
 
-		!(a.lpIDList == b.lpIDList) ||
+		!(a.ItemIdList == b.ItemIdList) ||
 
-		!(a.lpClass == b.lpClass) ||
+		!(a.ClassName == b.ClassName) ||
 
-		!(a.hKeyClass == b.hKeyClass) ||
+		!(a.ClassKey == b.ClassKey) ||
 
-		!(a.dwHotKey == b.dwHotKey) ||
+		!(a.HotKey == b.HotKey) ||
 
-		!(a.hIcon == b.hIcon) ||
+		!(a.Icon == b.Icon) ||
 
-		!(a.hProcess == b.hProcess)
+		!(a.Process == b.Process)
 ;
 	}
 
@@ -138,39 +138,39 @@ public unsafe partial struct SHELLEXECUTEINFOW
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	SHELLEXECUTEINFOW
+	ShellExecuteInfo
 	{
-		cbSize: {{cbSize}},
+		Size: {{Size}},
 
-		fMask: {{fMask}},
+		Flags: {{Flags}},
 
-		hwnd: {{hwnd}},
+		Window: {{Window}},
 
-		lpVerb: {{(ulong)lpVerb:X16}},
+		Verb: {{(ulong)Verb:X16}},
 
-		lpFile: {{(ulong)lpFile:X16}},
+		File: {{(ulong)File:X16}},
 
-		lpParameters: {{(ulong)lpParameters:X16}},
+		Parameters: {{(ulong)Parameters:X16}},
 
-		lpDirectory: {{(ulong)lpDirectory:X16}},
+		Directory: {{(ulong)Directory:X16}},
 
-		nShow: {{nShow}},
+		ShowCommand: {{ShowCommand}},
 
-		hInstApp: {{hInstApp}},
+		AppInstance: {{AppInstance}},
 
-		lpIDList: {{(ulong)lpIDList:X16}},
+		ItemIdList: {{(ulong)ItemIdList:X16}},
 
-		lpClass: {{(ulong)lpClass:X16}},
+		ClassName: {{(ulong)ClassName:X16}},
 
-		hKeyClass: {{hKeyClass}},
+		ClassKey: {{ClassKey}},
 
-		dwHotKey: {{dwHotKey}},
+		HotKey: {{HotKey}},
 
-		hIcon: {{hIcon}},
+		Icon: {{Icon}},
 
-		hMonitor: {{hMonitor}},
+		Monitor: {{Monitor}},
 
-		hProcess: {{hProcess}}
+		Process: {{Process}}
 	}
 	""";
 

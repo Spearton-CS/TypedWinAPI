@@ -9,19 +9,19 @@ using System.Numerics;
 namespace TypedWinAPI.Shell32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 2. Abstraction over Win32 SHITEMID
+/// Blittable (unmanaged) variable-length header with size 2. Followed in memory by raw item ID bytes. WinAPI: SHITEMID
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 2)]
-public unsafe readonly partial struct SHITEMID :
-	IEqualityOperators<SHITEMID, SHITEMID, bool>, IEquatable<SHITEMID>
+public unsafe readonly partial struct ShellItemId :
+	IEqualityOperators<ShellItemId, ShellItemId, bool>, IEquatable<ShellItemId>
 {
 	#region Construct
 
-	public SHITEMID(
-	ushort cb
+	public ShellItemId(
+	ushort Size
 	)
 	{
-		this.cb = cb;
+		this.Size = Size;
 
 	}
 
@@ -29,7 +29,7 @@ public unsafe readonly partial struct SHITEMID :
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly ushort cb;
+	[FieldOffset(0)] public readonly ushort Size;
 
 	#endregion
 
@@ -37,23 +37,23 @@ public unsafe readonly partial struct SHITEMID :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is SHITEMID other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is ShellItemId other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(SHITEMID other) => this == other;
+	public readonly bool Equals(ShellItemId other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(SHITEMID a, SHITEMID b)
+	public static bool operator ==(ShellItemId a, ShellItemId b)
 	{
 		return
-		a.cb == b.cb
+		a.Size == b.Size
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(SHITEMID a, SHITEMID b)
+	public static bool operator !=(ShellItemId a, ShellItemId b)
 	{
 		return
-		!(a.cb == b.cb)
+		!(a.Size == b.Size)
 ;
 	}
 
@@ -64,9 +64,9 @@ public unsafe readonly partial struct SHITEMID :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	SHITEMID
+	ShellItemId
 	{
-		cb: {{cb}}
+		Size: {{Size}}
 	}
 	""";
 

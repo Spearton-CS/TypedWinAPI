@@ -7,7 +7,7 @@
 		new Region("DPI", null,
 			new Import("SetProcessDpiAwareness", "HResult",
 			[
-				new ValueParam("value", "PROCESS_DPI_AWARENESS")
+				new ValueParam("value", "ProcessDpiAwareness")
 			],
 			false,
 			"Returns E_ACCESSDENIED if DPI awareness is already set. Prefer User32.SetProcessDpiAwarenessContext."),
@@ -15,14 +15,14 @@
 			new Import("GetProcessDpiAwareness", "HResult",
 			[
 				new ValueParam("hProcess", "ProcessHandle", "If null, retrieves the awareness of the current process."),
-				new PtrParam("value", "PROCESS_DPI_AWARENESS", Access.Out)
+				new PtrParam("value", "ProcessDpiAwareness", Access.Out)
 			],
 			false),
 
 			new Import("GetDpiForMonitor", "HResult",
 			[
 				new ValueParam("hmon", "MonitorHandle"),
-				new ValueParam("dpiType", "MONITOR_DPI_TYPE"),
+				new ValueParam("dpiType", "MonitorDpiType"),
 				new PtrParam("dpiX", "uint", Access.Out, "Always equals dpiY; must not be null."),
 				new PtrParam("dpiY", "uint", Access.Out, "Always equals dpiX; must not be null.")
 			],

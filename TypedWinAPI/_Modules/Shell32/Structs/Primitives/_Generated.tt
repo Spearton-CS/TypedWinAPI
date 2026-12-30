@@ -5,11 +5,11 @@
 
 	Generate(
 	new Struct(
-		"SHITEMID",
-		null,
+		"ShellItemId",
+		"Blittable (unmanaged) variable-length header with size 2. Followed in memory by raw item ID bytes. WinAPI: SHITEMID",
 		2,
 		StructFlags.ReadOnly,
-		new Field("cb", "ushort", 0, 2, true)));
+		new Field("Size", "ushort", 0, 2, true))); // WinAPI: cb (total byte size including Size; 0 terminates ITEMIDLIST)
 
 	AfterGenerate();
 #>

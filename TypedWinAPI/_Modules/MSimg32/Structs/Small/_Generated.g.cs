@@ -12,12 +12,12 @@ namespace TypedWinAPI.MSimg32;
 /// Specifies the index of three vertices in the pVertex array in the GradientFill function.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 12)]
-public unsafe partial struct GRADIENT_TRIANGLE :
-	IEqualityOperators<GRADIENT_TRIANGLE, GRADIENT_TRIANGLE, bool>, IEquatable<GRADIENT_TRIANGLE>
+public unsafe partial struct GradientTriangle :
+	IEqualityOperators<GradientTriangle, GradientTriangle, bool>, IEquatable<GradientTriangle>
 {
 	#region Construct
 
-	public GRADIENT_TRIANGLE(
+	public GradientTriangle(
 uint Vertex1,
 uint Vertex2,
 uint Vertex3
@@ -47,13 +47,13 @@ uint Vertex3
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is GRADIENT_TRIANGLE other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GradientTriangle other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GRADIENT_TRIANGLE other) => this == other;
+	public readonly bool Equals(GradientTriangle other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GRADIENT_TRIANGLE a, GRADIENT_TRIANGLE b)
+	public static bool operator ==(GradientTriangle a, GradientTriangle b)
 	{
 		return
 		a.Vertex1 == b.Vertex1 &&
@@ -64,7 +64,7 @@ uint Vertex3
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GRADIENT_TRIANGLE a, GRADIENT_TRIANGLE b)
+	public static bool operator !=(GradientTriangle a, GradientTriangle b)
 	{
 		return
 		!(a.Vertex1 == b.Vertex1) ||
@@ -82,7 +82,7 @@ uint Vertex3
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	GRADIENT_TRIANGLE
+	GradientTriangle
 	{
 		Vertex1: {{Vertex1}},
 
@@ -99,31 +99,31 @@ uint Vertex3
 /// Contains color information and position information for GradientFill.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct TRIVERTEX :
-	IEqualityOperators<TRIVERTEX, TRIVERTEX, bool>, IEquatable<TRIVERTEX>
+public unsafe partial struct TriangleVertex :
+	IEqualityOperators<TriangleVertex, TriangleVertex, bool>, IEquatable<TriangleVertex>
 {
 	#region Construct
 
-	public TRIVERTEX(
-int x,
-int y,
-ushort Red,
-ushort Green,
-ushort Blue,
-ushort Alpha
+	public TriangleVertex(
+int X,
+int Y,
+ushort R,
+ushort G,
+ushort B,
+ushort A
 	)
 	{
-		this.x = x;
+		this.X = X;
 
-		this.y = y;
+		this.Y = Y;
 
-		this.Red = Red;
+		this.R = R;
 
-		this.Green = Green;
+		this.G = G;
 
-		this.Blue = Blue;
+		this.B = B;
 
-		this.Alpha = Alpha;
+		this.A = A;
 
 	}
 
@@ -131,17 +131,17 @@ ushort Alpha
 
 	#region Fields
 
-	[FieldOffset(0)] public int x;
+	[FieldOffset(0)] public int X;
 
-	[FieldOffset(4)] public int y;
+	[FieldOffset(4)] public int Y;
 
-	[FieldOffset(8)] public ushort Red;
+	[FieldOffset(8)] public ushort R;
 
-	[FieldOffset(10)] public ushort Green;
+	[FieldOffset(10)] public ushort G;
 
-	[FieldOffset(12)] public ushort Blue;
+	[FieldOffset(12)] public ushort B;
 
-	[FieldOffset(14)] public ushort Alpha;
+	[FieldOffset(14)] public ushort A;
 
 	#endregion
 
@@ -149,43 +149,43 @@ ushort Alpha
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is TRIVERTEX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is TriangleVertex other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(TRIVERTEX other) => this == other;
+	public readonly bool Equals(TriangleVertex other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(TRIVERTEX a, TRIVERTEX b)
+	public static bool operator ==(TriangleVertex a, TriangleVertex b)
 	{
 		return
-		a.x == b.x &&
+		a.X == b.X &&
 
-		a.y == b.y &&
+		a.Y == b.Y &&
 
-		a.Red == b.Red &&
+		a.R == b.R &&
 
-		a.Green == b.Green &&
+		a.G == b.G &&
 
-		a.Blue == b.Blue &&
+		a.B == b.B &&
 
-		a.Alpha == b.Alpha
+		a.A == b.A
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(TRIVERTEX a, TRIVERTEX b)
+	public static bool operator !=(TriangleVertex a, TriangleVertex b)
 	{
 		return
-		!(a.x == b.x) ||
+		!(a.X == b.X) ||
 
-		!(a.y == b.y) ||
+		!(a.Y == b.Y) ||
 
-		!(a.Red == b.Red) ||
+		!(a.R == b.R) ||
 
-		!(a.Green == b.Green) ||
+		!(a.G == b.G) ||
 
-		!(a.Blue == b.Blue) ||
+		!(a.B == b.B) ||
 
-		!(a.Alpha == b.Alpha)
+		!(a.A == b.A)
 ;
 	}
 
@@ -196,19 +196,19 @@ ushort Alpha
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	TRIVERTEX
+	TriangleVertex
 	{
-		x: {{x}},
+		X: {{X}},
 
-		y: {{y}},
+		Y: {{Y}},
 
-		Red: {{Red}},
+		R: {{R}},
 
-		Green: {{Green}},
+		G: {{G}},
 
-		Blue: {{Blue}},
+		B: {{B}},
 
-		Alpha: {{Alpha}}
+		A: {{A}}
 	}
 	""";
 

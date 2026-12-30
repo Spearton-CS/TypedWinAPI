@@ -28,11 +28,11 @@ public static unsafe partial class Shell32
 		/// <summary>
 		/// <![CDATA[ShellExecuteExW]]> from <![CDATA[shell32.dll]]>
 		/// </summary>
-		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(SHELLEXECUTEINFOW).</param>
+		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(ShellExecuteInfo).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 ShellExecuteExW(
-			SHELLEXECUTEINFOW* pExecInfo
+			ShellExecuteInfo* pExecInfo
 		)
 		{
 			int __lastError;
@@ -51,7 +51,7 @@ public static unsafe partial class Shell32
 
 			[DllImport(LibName, EntryPoint = "ShellExecuteExW", ExactSpelling = true)]
 			static extern Bool32 __ShellExecuteExW(
-				SHELLEXECUTEINFOW* pExecInfo
+				ShellExecuteInfo* pExecInfo
 			);
 		}
 
@@ -59,14 +59,14 @@ public static unsafe partial class Shell32
 		/// <summary>
 		/// <![CDATA[ShellExecuteExW]]> from <![CDATA[shell32.dll]]>
 		/// </summary>
-		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(SHELLEXECUTEINFOW).</param>
+		/// <param name="pExecInfo">[Pointer] [InOut] cbSize must be set to sizeof(ShellExecuteInfo).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 ShellExecuteExW(
-			scoped ref SHELLEXECUTEINFOW pExecInfo
+			scoped ref ShellExecuteInfo pExecInfo
 		)
 		{
-			fixed (SHELLEXECUTEINFOW* fixed_pExecInfo = &pExecInfo)
+			fixed (ShellExecuteInfo* fixed_pExecInfo = &pExecInfo)
 				return ShellExecuteExW(
 					fixed_pExecInfo
 				);
@@ -580,7 +580,7 @@ public static unsafe partial class Shell32
 
 		[DllImport(LibName, EntryPoint = "SHFileOperationW", ExactSpelling = true)]
 		public static extern int SHFileOperationW(
-			SHFILEOPSTRUCTW* lpFileOp
+			ShellFileOperationInfo* lpFileOp
 		);
 
 		#region [Variants]
@@ -591,10 +591,10 @@ public static unsafe partial class Shell32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static int SHFileOperationW(
-			scoped ref SHFILEOPSTRUCTW lpFileOp
+			scoped ref ShellFileOperationInfo lpFileOp
 		)
 		{
-			fixed (SHFILEOPSTRUCTW* fixed_lpFileOp = &lpFileOp)
+			fixed (ShellFileOperationInfo* fixed_lpFileOp = &lpFileOp)
 				return SHFileOperationW(
 					fixed_lpFileOp
 				);
@@ -723,9 +723,9 @@ public static unsafe partial class Shell32
 		[DllImport(LibName, EntryPoint = "SHGetFolderPathW", ExactSpelling = true)]
 		public static extern HResult SHGetFolderPathW(
 			WindowHandle hwnd,
-			CSIDL csidl,
+			SpecialFolder csidl,
 			TokenHandle hToken,
-			SHGetFolderPathFlags dwFlags,
+			ShellFolderPathType dwFlags,
 			char* pszPath
 		);
 
@@ -742,9 +742,9 @@ public static unsafe partial class Shell32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HResult SHGetFolderPathW(
 			WindowHandle hwnd,
-			CSIDL csidl,
+			SpecialFolder csidl,
 			TokenHandle hToken,
-			SHGetFolderPathFlags dwFlags,
+			ShellFolderPathType dwFlags,
 			scoped Span<char> pszPath
 		)
 		{
@@ -776,7 +776,7 @@ public static unsafe partial class Shell32
 		public static extern Bool32 SHGetSpecialFolderPathW(
 			WindowHandle hwnd,
 			char* pszPath,
-			CSIDL csidl,
+			SpecialFolder csidl,
 			Bool32 fCreate
 		);
 
@@ -793,7 +793,7 @@ public static unsafe partial class Shell32
 		public static Bool32 SHGetSpecialFolderPathW(
 			WindowHandle hwnd,
 			scoped Span<char> pszPath,
-			CSIDL csidl,
+			SpecialFolder csidl,
 			Bool32 fCreate
 		)
 		{

@@ -49,7 +49,7 @@ public static unsafe partial class MSimg32
 			int ySrc,
 			int wSrc,
 			int hSrc,
-			BLENDFUNCTION blendFunction
+			BlendFunction blendFunction
 		);
 
 		#endregion
@@ -96,14 +96,14 @@ public static unsafe partial class MSimg32
 		/// <param name="hdc">[Value] </param>
 		/// <param name="pVertex">[Array] [In] </param>
 		/// <param name="nVertex">[Value] </param>
-		/// <param name="pMesh">[Array] [In] Array of GRADIENT_RECT (rect modes) or GRADIENT_TRIANGLE (triangle mode).</param>
+		/// <param name="pMesh">[Array] [In] Array of GradientRectangle (rect modes) or GradientTriangle (triangle mode).</param>
 		/// <param name="nMesh">[Value] </param>
 		/// <param name="dwMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GradientFill", ExactSpelling = true)]
 		public static extern Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			TRIVERTEX* pVertex,
+			TriangleVertex* pVertex,
 			uint nVertex,
 			void* pMesh,
 			uint nMesh,
@@ -124,9 +124,9 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			TRIVERTEX* pVertex,
+			TriangleVertex* pVertex,
 			uint nVertex,
-			GRADIENT_RECT* pMesh,
+			GradientRectangle* pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
@@ -153,14 +153,14 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			TRIVERTEX* pVertex,
+			TriangleVertex* pVertex,
 			uint nVertex,
-			scoped ReadOnlySpan<GRADIENT_RECT> pMesh,
+			scoped ReadOnlySpan<GradientRectangle> pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (GRADIENT_RECT* fixed_pMesh = pMesh)
+			fixed (GradientRectangle* fixed_pMesh = pMesh)
 				return GradientFill(
 					hdc,
 					pVertex,
@@ -183,9 +183,9 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			TRIVERTEX* pVertex,
+			TriangleVertex* pVertex,
 			uint nVertex,
-			GRADIENT_TRIANGLE* pMesh,
+			GradientTriangle* pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
@@ -212,14 +212,14 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			TRIVERTEX* pVertex,
+			TriangleVertex* pVertex,
 			uint nVertex,
-			scoped ReadOnlySpan<GRADIENT_TRIANGLE> pMesh,
+			scoped ReadOnlySpan<GradientTriangle> pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (GRADIENT_TRIANGLE* fixed_pMesh = pMesh)
+			fixed (GradientTriangle* fixed_pMesh = pMesh)
 				return GradientFill(
 					hdc,
 					pVertex,
@@ -235,21 +235,21 @@ public static unsafe partial class MSimg32
 		/// <param name="hdc">[Value] </param>
 		/// <param name="pVertex">[Array] [In] </param>
 		/// <param name="nVertex">[Value] </param>
-		/// <param name="pMesh">[Array] [In] Array of GRADIENT_RECT (rect modes) or GRADIENT_TRIANGLE (triangle mode).</param>
+		/// <param name="pMesh">[Array] [In] Array of GradientRectangle (rect modes) or GradientTriangle (triangle mode).</param>
 		/// <param name="nMesh">[Value] </param>
 		/// <param name="dwMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<TRIVERTEX> pVertex,
+			scoped ReadOnlySpan<TriangleVertex> pVertex,
 			uint nVertex,
 			void* pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (TRIVERTEX* fixed_pVertex = pVertex)
+			fixed (TriangleVertex* fixed_pVertex = pVertex)
 				return GradientFill(
 					hdc,
 					fixed_pVertex,
@@ -272,14 +272,14 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<TRIVERTEX> pVertex,
+			scoped ReadOnlySpan<TriangleVertex> pVertex,
 			uint nVertex,
-			GRADIENT_RECT* pMesh,
+			GradientRectangle* pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (TRIVERTEX* fixed_pVertex = pVertex)
+			fixed (TriangleVertex* fixed_pVertex = pVertex)
 				return GradientFill(
 					hdc,
 					fixed_pVertex,
@@ -302,15 +302,15 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<TRIVERTEX> pVertex,
+			scoped ReadOnlySpan<TriangleVertex> pVertex,
 			uint nVertex,
-			scoped ReadOnlySpan<GRADIENT_RECT> pMesh,
+			scoped ReadOnlySpan<GradientRectangle> pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (TRIVERTEX* fixed_pVertex = pVertex)
-			fixed (GRADIENT_RECT* fixed_pMesh = pMesh)
+			fixed (TriangleVertex* fixed_pVertex = pVertex)
+			fixed (GradientRectangle* fixed_pMesh = pMesh)
 				return GradientFill(
 					hdc,
 					fixed_pVertex,
@@ -333,14 +333,14 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<TRIVERTEX> pVertex,
+			scoped ReadOnlySpan<TriangleVertex> pVertex,
 			uint nVertex,
-			GRADIENT_TRIANGLE* pMesh,
+			GradientTriangle* pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (TRIVERTEX* fixed_pVertex = pVertex)
+			fixed (TriangleVertex* fixed_pVertex = pVertex)
 				return GradientFill(
 					hdc,
 					fixed_pVertex,
@@ -363,15 +363,15 @@ public static unsafe partial class MSimg32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GradientFill(
 			DeviceContextHandle hdc,
-			scoped ReadOnlySpan<TRIVERTEX> pVertex,
+			scoped ReadOnlySpan<TriangleVertex> pVertex,
 			uint nVertex,
-			scoped ReadOnlySpan<GRADIENT_TRIANGLE> pMesh,
+			scoped ReadOnlySpan<GradientTriangle> pMesh,
 			uint nMesh,
 			GradientFillMode dwMode
 		)
 		{
-			fixed (TRIVERTEX* fixed_pVertex = pVertex)
-			fixed (GRADIENT_TRIANGLE* fixed_pMesh = pMesh)
+			fixed (TriangleVertex* fixed_pVertex = pVertex)
+			fixed (GradientTriangle* fixed_pMesh = pMesh)
 				return GradientFill(
 					hdc,
 					fixed_pVertex,

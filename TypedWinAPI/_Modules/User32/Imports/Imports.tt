@@ -452,7 +452,7 @@
 					new ValueParam("srcDCHandle", "DeviceContextHandle"),
 					new PtrParam("srcPoint", "Point32", Access.OptIn),
 					new ValueParam("keyColor", "ColorRGBX32"),
-					new PtrParam("blend", "MSimg32.BLENDFUNCTION", Access.OptIn),
+					new PtrParam("blend", "MSimg32.BlendFunction", Access.OptIn),
 					new ValueParam("flags", "UpdateLayeredWindowFlags")
 				],
 				true)

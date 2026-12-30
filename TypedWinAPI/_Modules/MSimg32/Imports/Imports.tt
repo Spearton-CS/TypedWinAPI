@@ -17,7 +17,7 @@
 				new ValueParam("ySrc", "int"),
 				new ValueParam("wSrc", "int", "Must be >= 0."),
 				new ValueParam("hSrc", "int", "Must be >= 0."),
-				new ValueParam("blendFunction", "BLENDFUNCTION")
+				new ValueParam("blendFunction", "BlendFunction")
 			],
 			false),
 
@@ -40,13 +40,13 @@
 			new Import("GradientFill", "Bool32",
 			[
 				new ValueParam("hdc", "DeviceContextHandle"),
-				new ArrayParam("pVertex", "TRIVERTEX", Access.In),
+				new ArrayParam("pVertex", "TriangleVertex", Access.In),
 				new ValueParam("nVertex", "uint"),
 				new VariableParam<ArrayParam>(
-					new ArrayParam("pMesh", "void", Access.In, "Array of GRADIENT_RECT (rect modes) or GRADIENT_TRIANGLE (triangle mode)."),
+					new ArrayParam("pMesh", "void", Access.In, "Array of GradientRectangle (rect modes) or GradientTriangle (triangle mode)."),
 					"{variant}",
-					new ArrayParam("pMesh", "GRADIENT_RECT", Access.In, "Used with GRADIENT_FILL_RECT_H or GRADIENT_FILL_RECT_V."),
-					new ArrayParam("pMesh", "GRADIENT_TRIANGLE", Access.In, "Used with GRADIENT_FILL_TRIANGLE.")
+					new ArrayParam("pMesh", "GradientRectangle", Access.In, "Used with GRADIENT_FILL_RECT_H or GRADIENT_FILL_RECT_V."),
+					new ArrayParam("pMesh", "GradientTriangle", Access.In, "Used with GRADIENT_FILL_TRIANGLE.")
 				),
 				new ValueParam("nMesh", "uint"),
 				new ValueParam("dwMode", "GradientFillMode")

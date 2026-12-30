@@ -5,7 +5,7 @@
 
 	Generate(
 	new Struct(
-		"GRADIENT_TRIANGLE",
+		"GradientTriangle",
 		"Specifies the index of three vertices in the pVertex array in the GradientFill function.",
 		12,
 		StructFlags.None,
@@ -13,16 +13,16 @@
 		new Field("Vertex2", "uint", 4, 4, false),
 		new Field("Vertex3", "uint", 8, 4, false)),
 	new Struct(
-		"TRIVERTEX",
+		"TriangleVertex",
 		"Contains color information and position information for GradientFill.",
 		16,
 		StructFlags.None,
-		new Field("x", "int", 0, 4, false),
-		new Field("y", "int", 4, 4, false),
-		new Field("Red", "ushort", 8, 2, false),
-		new Field("Green", "ushort", 10, 2, false),
-		new Field("Blue", "ushort", 12, 2, false),
-		new Field("Alpha", "ushort", 14, 2, false)));
+		new Field("X", "int", 0, 4, false),
+		new Field("Y", "int", 4, 4, false),
+		new Field("R", "ushort", 8, 2, false),
+		new Field("G", "ushort", 10, 2, false),
+		new Field("B", "ushort", 12, 2, false),
+		new Field("A", "ushort", 14, 2, false)));
 
 	AfterGenerate();
 #>

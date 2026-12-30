@@ -1,61 +1,29 @@
 ﻿namespace TypedWinAPI.SHCore;
 
 /// <summary>
-/// Specifies DPI measurement modes for a monitor.
+/// Specifies DPI measurement modes for a monitor. WinAPI: MonitorDpiType (MDT_*)
 /// </summary>
-/// <remarks>Values are expressed in dots per inch (DPI). Use EFFECTIVE_DPI for UI scaling, ANGULAR_DPI for
-/// angular/optical rendering, and RAW_DPI for the monitor's EDID-reported native DPI, which may differ from logical or
-/// OS-scaled DPI.</remarks>
-public enum MONITOR_DPI_TYPE
+public enum MonitorDpiType : int
 {
-    /// <summary>
-    /// The effective DPI used to determine the scale factor for UI elements.
-    /// </summary>
-    /// <remarks>Expressed in dots per inch (DPI); use when calculating UI scaling across display
-    /// densities.</remarks>
-    EFFECTIVE_DPI = 0,
-
-    /// <summary>
-    /// Angular dots-per-inch (DPI) measurement used for specific optical rendering.
-    /// </summary>
-    /// <remarks>Represents the angular DPI mode used by optical rendering subsystems to control angular
-    /// resolution.</remarks>
-    ANGULAR_DPI = 1,
-
-    /// <summary>
-    /// Raw DPI value reported by the monitor's EDID.
-    /// </summary>
-    /// <remarks>EDID (Extended Display Identification Data) reported native dots-per-inch; may differ from OS
-    /// scaling or logical DPI.</remarks>
-    RAW_DPI = 2
+    /// <summary> Effective DPI used for UI scaling. WinAPI: MDT_EFFECTIVE_DPI </summary>
+    Effective = 0,
+    /// <summary> Alias for Effective. WinAPI: MDT_DEFAULT </summary>
+    Default = 0,
+    /// <summary> Angular DPI for optical rendering. WinAPI: MDT_ANGULAR_DPI </summary>
+    Angular = 1,
+    /// <summary> Native DPI reported by the monitor's EDID. WinAPI: MDT_RAW_DPI </summary>
+    Raw = 2
 }
 
 /// <summary>
-/// Defines DPI-awareness levels for a process that control how Windows scales the process on displays with different
-/// DPI settings.
+/// Defines DPI-awareness levels for a process. WinAPI: ProcessDpiAwareness
 /// </summary>
-/// <remarks>Used with Windows DPI APIs to control scaling behavior</remarks>
-public enum PROCESS_DPI_AWARENESS
+public enum ProcessDpiAwareness : int
 {
-    Invalid = -1,
-    /// <summary>
-    /// Old behavior, Windows does stretching of window... Worst one
-    /// </summary>
+    /// <summary> Process does not scale for DPI changes; Windows stretches the window. WinAPI: PROCESS_DPI_UNAWARE </summary>
     Unaware = 0,
-
-    /// <summary>
-    /// Indicates the application is DPI-aware for the primary monitor only.
-    /// </summary>
-    /// <remarks>Does not support per-monitor DPI. When moved to a monitor with a different DPI, the system
-    /// may scale the window bitmap and cause blurring.</remarks>
+    /// <summary> DPI-aware for the primary monitor only. WinAPI: PROCESS_SYSTEM_DPI_AWARE </summary>
     SystemAware = 1,
-
-    /// <summary>
-    /// Application is per-monitor DPI aware and re-renders when the DPI changes or when moved between monitors so
-    /// rendering remains pixel-perfect.
-    /// </summary>
-    /// <remarks>Supported on Windows 8.1 and later. The application must handle DPI-change notifications (for
-    /// example, WM_DPICHANGED) and scale or redraw UI and resources when the DPI changes. Opt in using a per-monitor
-    /// DPI-aware manifest or the appropriate DPI-awareness APIs.</remarks>
+    /// <summary> Per-monitor DPI aware. WinAPI: PROCESS_PER_MONITOR_DPI_AWARE </summary>
     PerMonitorAware = 2
 }

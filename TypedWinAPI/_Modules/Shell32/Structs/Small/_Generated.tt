@@ -5,18 +5,18 @@
 
 	Generate(
 	new Struct(
-		"SHFILEOPSTRUCTW",
-		"Contains information that the SHFileOperation function uses to perform file operations.",
+		"ShellFileOperationInfo",
+		"Blittable (unmanaged) struct with size 56. Contains information that SHFileOperationW uses to perform file operations. WinAPI: SHFILEOPSTRUCTW",
 		56,
 		StructFlags.None,
-		new Field("hwnd", "User32.WindowHandle", 0, 8, false),
-		new Field("wFunc", "FileOperationType", 8, 4, false),
-		new Field("pFrom", "char*", 16, 8, false),
-		new Field("pTo", "char*", 24, 8, false),
-		new Field("fFlags", "FileOperationFlags", 32, 2, false),
-		new Field("fAnyOperationsAborted", "Bool32", 36, 4, false),
-		new Field("hNameMappings", "NameMappingHandle", 40, 8, false), 
-		new Field("lpszProgressTitle", "char*", 48, 8, false)));
+		new Field("Window", "User32.WindowHandle", 0, 8, false),                  // WinAPI: hwnd
+		new Field("Operation", "FileOperationType", 8, 4, false),                 // WinAPI: wFunc
+		new Field("From", "char*", 16, 8, false),                                 // WinAPI: pFrom (double-null-terminated)
+		new Field("To", "char*", 24, 8, false),                                   // WinAPI: pTo (double-null-terminated)
+		new Field("Flags", "FileOperationFlags", 32, 2, false),                   // WinAPI: fFlags
+		new Field("AnyOperationsAborted", "Bool32", 36, 4, false),                // WinAPI: fAnyOperationsAborted
+		new Field("NameMappings", "NameMappingHandle", 40, 8, false),             // WinAPI: hNameMappings
+		new Field("ProgressTitle", "char*", 48, 8, false)));                      // WinAPI: lpszProgressTitle
 
 	AfterGenerate();
 #>
