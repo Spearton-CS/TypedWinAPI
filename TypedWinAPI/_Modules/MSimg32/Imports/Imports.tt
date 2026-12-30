@@ -33,7 +33,7 @@
 				new ValueParam("ySrc", "int"),
 				new ValueParam("wSrc", "int"),
 				new ValueParam("hSrc", "int"),
-				new ValueParam("crTransparent", "ColorRGBX", "RGB color in the source bitmap treated as transparent.")
+				new ValueParam("crTransparent", "ColorRGBX32", "RGB color in the source bitmap treated as transparent.")
 			],
 			false),
 

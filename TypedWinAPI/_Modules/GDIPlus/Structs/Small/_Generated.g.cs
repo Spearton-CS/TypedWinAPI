@@ -9,24 +9,26 @@ using System.Numerics;
 namespace TypedWinAPI.GDIPlus;
 
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 RectF
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 GpRectangle32
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe readonly partial struct RectF :
-	IEqualityOperators<RectF, RectF, bool>, IEquatable<RectF>
+public unsafe readonly partial struct GpRectangle32 :
+	IEqualityOperators<GpRectangle32, GpRectangle32, bool>, IEquatable<GpRectangle32>
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly PointF Location;
+	[FieldOffset(0)] public readonly Point32 Location;
 
-	[FieldOffset(0)] public readonly float X;
+	[FieldOffset(0)] public readonly int X;
 
-	[FieldOffset(4)] public readonly float Y;
+	[FieldOffset(4)] public readonly int Y;
 
-	[FieldOffset(8)] public readonly float Width;
+	[FieldOffset(8)] public readonly Size32 Size;
 
-	[FieldOffset(12)] public readonly float Height;
+	[FieldOffset(8)] public readonly int Width;
+
+	[FieldOffset(12)] public readonly int Height;
 
 	#endregion
 
@@ -34,31 +36,27 @@ public unsafe readonly partial struct RectF :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is RectF other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GpRectangle32 other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(RectF other) => this == other;
+	public readonly bool Equals(GpRectangle32 other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(RectF a, RectF b)
+	public static bool operator ==(GpRectangle32 a, GpRectangle32 b)
 	{
 		return
 		a.Location == b.Location &&
 
-		a.Width == b.Width &&
-
-		a.Height == b.Height
+		a.Size == b.Size
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(RectF a, RectF b)
+	public static bool operator !=(GpRectangle32 a, GpRectangle32 b)
 	{
 		return
 		!(a.Location == b.Location) ||
 
-		!(a.Width == b.Width) ||
-
-		!(a.Height == b.Height)
+		!(a.Size == b.Size)
 ;
 	}
 
@@ -69,13 +67,15 @@ public unsafe readonly partial struct RectF :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	RectF
+	GpRectangle32
 	{
 		Location: {{Location}},
 
 		X: {{X}},
 
 		Y: {{Y}},
+
+		Size: {{Size}},
 
 		Width: {{Width}},
 
@@ -87,22 +87,100 @@ public unsafe readonly partial struct RectF :
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 GdiplusStartupInput
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 GpRectangle32F
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe readonly partial struct GpRectangle32F :
+	IEqualityOperators<GpRectangle32F, GpRectangle32F, bool>, IEquatable<GpRectangle32F>
+{
+
+	#region Fields
+
+	[FieldOffset(0)] public readonly Point32F Location;
+
+	[FieldOffset(0)] public readonly float X;
+
+	[FieldOffset(4)] public readonly float Y;
+
+	[FieldOffset(8)] public readonly Size32F Size;
+
+	[FieldOffset(8)] public readonly float Width;
+
+	[FieldOffset(12)] public readonly float Height;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is GpRectangle32F other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(GpRectangle32F other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(GpRectangle32F a, GpRectangle32F b)
+	{
+		return
+		a.Location == b.Location &&
+
+		a.Size == b.Size
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(GpRectangle32F a, GpRectangle32F b)
+	{
+		return
+		!(a.Location == b.Location) ||
+
+		!(a.Size == b.Size)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	GpRectangle32F
+	{
+		Location: {{Location}},
+
+		X: {{X}},
+
+		Y: {{Y}},
+
+		Size: {{Size}},
+
+		Width: {{Width}},
+
+		Height: {{Height}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+/// <summary>
+/// Blittable (unmanaged) small struct with size 24. Abstraction over Win32 GpStartupInput
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct GdiplusStartupInput :
-	IEqualityOperators<GdiplusStartupInput, GdiplusStartupInput, bool>, IEquatable<GdiplusStartupInput>
+public unsafe partial struct GpStartupInput :
+	IEqualityOperators<GpStartupInput, GpStartupInput, bool>, IEquatable<GpStartupInput>
 {
 	#region Construct
 
-	public GdiplusStartupInput(
-uint GdiplusVersion,
-delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback,
+	public GpStartupInput(
+uint GpVersion,
+delegate* unmanaged<GpDebugEventLevel, sbyte*, void> DebugEventCallback,
 Bool32 SuppressBackgroundThread,
 Bool32 SuppressExternalCodecs
 	)
 	{
-		this.GdiplusVersion = GdiplusVersion;
+		this.GpVersion = GpVersion;
 
 		this.DebugEventCallback = DebugEventCallback;
 
@@ -116,9 +194,9 @@ Bool32 SuppressExternalCodecs
 
 	#region Fields
 
-	[FieldOffset(0)] public uint GdiplusVersion;
+	[FieldOffset(0)] public uint GpVersion;
 
-	[FieldOffset(8)] public delegate* unmanaged<DebugEventLevel, sbyte*, void> DebugEventCallback;
+	[FieldOffset(8)] public delegate* unmanaged<GpDebugEventLevel, sbyte*, void> DebugEventCallback;
 
 	[FieldOffset(16)] public Bool32 SuppressBackgroundThread;
 
@@ -130,16 +208,16 @@ Bool32 SuppressExternalCodecs
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is GdiplusStartupInput other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GpStartupInput other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GdiplusStartupInput other) => this == other;
+	public readonly bool Equals(GpStartupInput other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GdiplusStartupInput a, GdiplusStartupInput b)
+	public static bool operator ==(GpStartupInput a, GpStartupInput b)
 	{
 		return
-		a.GdiplusVersion == b.GdiplusVersion &&
+		a.GpVersion == b.GpVersion &&
 
 		a.DebugEventCallback == b.DebugEventCallback &&
 
@@ -149,10 +227,10 @@ Bool32 SuppressExternalCodecs
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GdiplusStartupInput a, GdiplusStartupInput b)
+	public static bool operator !=(GpStartupInput a, GpStartupInput b)
 	{
 		return
-		!(a.GdiplusVersion == b.GdiplusVersion) ||
+		!(a.GpVersion == b.GpVersion) ||
 
 		!(a.DebugEventCallback == b.DebugEventCallback) ||
 
@@ -169,9 +247,9 @@ Bool32 SuppressExternalCodecs
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	GdiplusStartupInput
+	GpStartupInput
 	{
-		GdiplusVersion: {{GdiplusVersion}},
+		GpVersion: {{GpVersion}},
 
 		DebugEventCallback: {{(ulong)DebugEventCallback:X16}},
 
@@ -185,17 +263,17 @@ Bool32 SuppressExternalCodecs
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 GdiplusStartupOutput
+/// Blittable (unmanaged) small struct with size 16. Abstraction over Win32 GpStartupOutput
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe readonly partial struct GdiplusStartupOutput :
-	IEqualityOperators<GdiplusStartupOutput, GdiplusStartupOutput, bool>, IEquatable<GdiplusStartupOutput>
+public unsafe readonly partial struct GpStartupOutput :
+	IEqualityOperators<GpStartupOutput, GpStartupOutput, bool>, IEquatable<GpStartupOutput>
 {
 	#region Construct
 
-	public GdiplusStartupOutput(
-delegate* unmanaged<out ulong, Status> NotificationHook,
-delegate* unmanaged<long, void> NotificationUnhook
+	public GpStartupOutput(
+delegate* unmanaged<out ulong, GpStatus> NotificationHook,
+delegate* unmanaged<ulong, void> NotificationUnhook
 	)
 	{
 		this.NotificationHook = NotificationHook;
@@ -208,9 +286,9 @@ delegate* unmanaged<long, void> NotificationUnhook
 
 	#region Fields
 
-	[FieldOffset(0)] public readonly delegate* unmanaged<out ulong, Status> NotificationHook;
+	[FieldOffset(0)] public readonly delegate* unmanaged<out ulong, GpStatus> NotificationHook;
 
-	[FieldOffset(8)] public readonly delegate* unmanaged<long, void> NotificationUnhook;
+	[FieldOffset(8)] public readonly delegate* unmanaged<ulong, void> NotificationUnhook;
 
 	#endregion
 
@@ -218,13 +296,13 @@ delegate* unmanaged<long, void> NotificationUnhook
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is GdiplusStartupOutput other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is GpStartupOutput other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(GdiplusStartupOutput other) => this == other;
+	public readonly bool Equals(GpStartupOutput other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(GdiplusStartupOutput a, GdiplusStartupOutput b)
+	public static bool operator ==(GpStartupOutput a, GpStartupOutput b)
 	{
 		return
 		a.NotificationHook == b.NotificationHook &&
@@ -233,7 +311,7 @@ delegate* unmanaged<long, void> NotificationUnhook
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(GdiplusStartupOutput a, GdiplusStartupOutput b)
+	public static bool operator !=(GpStartupOutput a, GpStartupOutput b)
 	{
 		return
 		!(a.NotificationHook == b.NotificationHook) ||
@@ -249,7 +327,7 @@ delegate* unmanaged<long, void> NotificationUnhook
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	GdiplusStartupOutput
+	GpStartupOutput
 	{
 		NotificationHook: {{(ulong)NotificationHook:X16}},
 

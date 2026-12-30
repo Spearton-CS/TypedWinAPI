@@ -30,10 +30,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[DllImport(LibName, EntryPoint = "GdiplusStartup", ExactSpelling = true)]
-		public static extern Status GdiplusStartup(
+		public static extern GpStatus GdiplusStartup(
 			GpSessionTokenHandle* token,
-			GdiplusStartupInput* input,
-			GdiplusStartupOutput* output
+			GpStartupInput* input,
+			GpStartupOutput* output
 		);
 
 		#region [Variants]
@@ -45,15 +45,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			GpSessionTokenHandle* token,
-			GdiplusStartupInput* input,
-			scoped out GdiplusStartupOutput output
+			GpStartupInput* input,
+			scoped out GpStartupOutput output
 		)
 		{
 			Unsafe.SkipInit(out output);
 
-			fixed (GdiplusStartupOutput* fixed_output = &output)
+			fixed (GpStartupOutput* fixed_output = &output)
 				return GdiplusStartup(
 					token,
 					input,
@@ -68,13 +68,13 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			GpSessionTokenHandle* token,
-			scoped in GdiplusStartupInput input,
-			GdiplusStartupOutput* output
+			scoped in GpStartupInput input,
+			GpStartupOutput* output
 		)
 		{
-			fixed (GdiplusStartupInput* fixed_input = &input)
+			fixed (GpStartupInput* fixed_input = &input)
 				return GdiplusStartup(
 					token,
 					fixed_input,
@@ -89,16 +89,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			GpSessionTokenHandle* token,
-			scoped in GdiplusStartupInput input,
-			scoped out GdiplusStartupOutput output
+			scoped in GpStartupInput input,
+			scoped out GpStartupOutput output
 		)
 		{
 			Unsafe.SkipInit(out output);
 
-			fixed (GdiplusStartupInput* fixed_input = &input)
-			fixed (GdiplusStartupOutput* fixed_output = &output)
+			fixed (GpStartupInput* fixed_input = &input)
+			fixed (GpStartupOutput* fixed_output = &output)
 				return GdiplusStartup(
 					token,
 					fixed_input,
@@ -113,10 +113,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			scoped out GpSessionTokenHandle token,
-			GdiplusStartupInput* input,
-			GdiplusStartupOutput* output
+			GpStartupInput* input,
+			GpStartupOutput* output
 		)
 		{
 			Unsafe.SkipInit(out token);
@@ -136,10 +136,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			scoped out GpSessionTokenHandle token,
-			GdiplusStartupInput* input,
-			scoped out GdiplusStartupOutput output
+			GpStartupInput* input,
+			scoped out GpStartupOutput output
 		)
 		{
 			Unsafe.SkipInit(out token);
@@ -147,7 +147,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out output);
 
 			fixed (GpSessionTokenHandle* fixed_token = &token)
-			fixed (GdiplusStartupOutput* fixed_output = &output)
+			fixed (GpStartupOutput* fixed_output = &output)
 				return GdiplusStartup(
 					fixed_token,
 					input,
@@ -162,16 +162,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			scoped out GpSessionTokenHandle token,
-			scoped in GdiplusStartupInput input,
-			GdiplusStartupOutput* output
+			scoped in GpStartupInput input,
+			GpStartupOutput* output
 		)
 		{
 			Unsafe.SkipInit(out token);
 
 			fixed (GpSessionTokenHandle* fixed_token = &token)
-			fixed (GdiplusStartupInput* fixed_input = &input)
+			fixed (GpStartupInput* fixed_input = &input)
 				return GdiplusStartup(
 					fixed_token,
 					fixed_input,
@@ -186,10 +186,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="output">[Pointer] [Optional] [Out] Required only when SuppressBackgroundThread is true.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdiplusStartup(
+		public static GpStatus GdiplusStartup(
 			scoped out GpSessionTokenHandle token,
-			scoped in GdiplusStartupInput input,
-			scoped out GdiplusStartupOutput output
+			scoped in GpStartupInput input,
+			scoped out GpStartupOutput output
 		)
 		{
 			Unsafe.SkipInit(out token);
@@ -197,8 +197,8 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out output);
 
 			fixed (GpSessionTokenHandle* fixed_token = &token)
-			fixed (GdiplusStartupInput* fixed_input = &input)
-			fixed (GdiplusStartupOutput* fixed_output = &output)
+			fixed (GpStartupInput* fixed_input = &input)
+			fixed (GpStartupOutput* fixed_output = &output)
 				return GdiplusStartup(
 					fixed_token,
 					fixed_input,
@@ -239,7 +239,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateFromHDC", ExactSpelling = true)]
-		public static extern Status GdipCreateFromHDC(
+		public static extern GpStatus GdipCreateFromHDC(
 			DeviceContextHandle hdc,
 			GpGraphicsHandle* graphics
 		);
@@ -252,7 +252,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateFromHDC(
+		public static GpStatus GdipCreateFromHDC(
 			DeviceContextHandle hdc,
 			scoped out GpGraphicsHandle graphics
 		)
@@ -280,7 +280,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateBitmapFromHBITMAP", ExactSpelling = true)]
-		public static extern Status GdipCreateBitmapFromHBITMAP(
+		public static extern GpStatus GdipCreateBitmapFromHBITMAP(
 			BitmapHandle hbm,
 			PaletteHandle hpal,
 			GpBitmapHandle* bitmap
@@ -295,7 +295,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateBitmapFromHBITMAP(
+		public static GpStatus GdipCreateBitmapFromHBITMAP(
 			BitmapHandle hbm,
 			PaletteHandle hpal,
 			scoped out GpBitmapHandle bitmap
@@ -328,11 +328,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateBitmapFromScan0", ExactSpelling = true)]
-		public static extern Status GdipCreateBitmapFromScan0(
+		public static extern GpStatus GdipCreateBitmapFromScan0(
 			int width,
 			int height,
 			int stride,
-			PixelFormat format,
+			GpPixelFormat format,
 			byte* scan0,
 			GpBitmapHandle* bitmap
 		);
@@ -349,11 +349,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateBitmapFromScan0(
+		public static GpStatus GdipCreateBitmapFromScan0(
 			int width,
 			int height,
 			int stride,
-			PixelFormat format,
+			GpPixelFormat format,
 			byte* scan0,
 			scoped out GpBitmapHandle bitmap
 		)
@@ -381,11 +381,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateBitmapFromScan0(
+		public static GpStatus GdipCreateBitmapFromScan0(
 			int width,
 			int height,
 			int stride,
-			PixelFormat format,
+			GpPixelFormat format,
 			Span<byte> scan0,
 			GpBitmapHandle* bitmap
 		)
@@ -411,11 +411,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="bitmap">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateBitmapFromScan0(
+		public static GpStatus GdipCreateBitmapFromScan0(
 			int width,
 			int height,
 			int stride,
-			PixelFormat format,
+			GpPixelFormat format,
 			Span<byte> scan0,
 			scoped out GpBitmapHandle bitmap
 		)
@@ -449,10 +449,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="pen">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreatePen1", ExactSpelling = true)]
-		public static extern Status GdipCreatePen1(
-			ARGB color,
+		public static extern GpStatus GdipCreatePen1(
+			ColorBGRA32 color,
 			float width,
-			Unit unit,
+			GpUnit unit,
 			GpPenHandle* pen
 		);
 
@@ -466,10 +466,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="pen">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreatePen1(
-			ARGB color,
+		public static GpStatus GdipCreatePen1(
+			ColorBGRA32 color,
 			float width,
-			Unit unit,
+			GpUnit unit,
 			scoped out GpPenHandle pen
 		)
 		{
@@ -497,8 +497,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateSolidFill", ExactSpelling = true)]
-		public static extern Status GdipCreateSolidFill(
-			ARGB color,
+		public static extern GpStatus GdipCreateSolidFill(
+			ColorBGRA32 color,
 			GpBrushHandle* brush
 		);
 
@@ -510,8 +510,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateSolidFill(
-			ARGB color,
+		public static GpStatus GdipCreateSolidFill(
+			ColorBGRA32 color,
 			scoped out GpBrushHandle brush
 		)
 		{
@@ -541,12 +541,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateLineBrush", ExactSpelling = true)]
-		public static extern Status GdipCreateLineBrush(
-			PointF* pt1,
-			PointF* pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static extern GpStatus GdipCreateLineBrush(
+			Point32F* pt1,
+			Point32F* pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			GpBrushHandle* brush
 		);
 
@@ -562,12 +562,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			PointF* pt1,
-			PointF* pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			Point32F* pt1,
+			Point32F* pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			scoped out GpBrushHandle brush
 		)
 		{
@@ -594,16 +594,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			PointF* pt1,
-			scoped in PointF pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			Point32F* pt1,
+			scoped in Point32F pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			GpBrushHandle* brush
 		)
 		{
-			fixed (PointF* fixed_pt2 = &pt2)
+			fixed (Point32F* fixed_pt2 = &pt2)
 				return GdipCreateLineBrush(
 					pt1,
 					fixed_pt2,
@@ -624,18 +624,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			PointF* pt1,
-			scoped in PointF pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			Point32F* pt1,
+			scoped in Point32F pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			scoped out GpBrushHandle brush
 		)
 		{
 			Unsafe.SkipInit(out brush);
 
-			fixed (PointF* fixed_pt2 = &pt2)
+			fixed (Point32F* fixed_pt2 = &pt2)
 			fixed (GpBrushHandle* fixed_brush = &brush)
 				return GdipCreateLineBrush(
 					pt1,
@@ -657,16 +657,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			scoped in PointF pt1,
-			PointF* pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			scoped in Point32F pt1,
+			Point32F* pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			GpBrushHandle* brush
 		)
 		{
-			fixed (PointF* fixed_pt1 = &pt1)
+			fixed (Point32F* fixed_pt1 = &pt1)
 				return GdipCreateLineBrush(
 					fixed_pt1,
 					pt2,
@@ -687,18 +687,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			scoped in PointF pt1,
-			PointF* pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			scoped in Point32F pt1,
+			Point32F* pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			scoped out GpBrushHandle brush
 		)
 		{
 			Unsafe.SkipInit(out brush);
 
-			fixed (PointF* fixed_pt1 = &pt1)
+			fixed (Point32F* fixed_pt1 = &pt1)
 			fixed (GpBrushHandle* fixed_brush = &brush)
 				return GdipCreateLineBrush(
 					fixed_pt1,
@@ -720,17 +720,17 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			scoped in PointF pt1,
-			scoped in PointF pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			scoped in Point32F pt1,
+			scoped in Point32F pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			GpBrushHandle* brush
 		)
 		{
-			fixed (PointF* fixed_pt1 = &pt1)
-			fixed (PointF* fixed_pt2 = &pt2)
+			fixed (Point32F* fixed_pt1 = &pt1)
+			fixed (Point32F* fixed_pt2 = &pt2)
 				return GdipCreateLineBrush(
 					fixed_pt1,
 					fixed_pt2,
@@ -751,19 +751,19 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateLineBrush(
-			scoped in PointF pt1,
-			scoped in PointF pt2,
-			ARGB color1,
-			ARGB color2,
-			WrapMode wrapMode,
+		public static GpStatus GdipCreateLineBrush(
+			scoped in Point32F pt1,
+			scoped in Point32F pt2,
+			ColorBGRA32 color1,
+			ColorBGRA32 color2,
+			GpWrapMode wrapMode,
 			scoped out GpBrushHandle brush
 		)
 		{
 			Unsafe.SkipInit(out brush);
 
-			fixed (PointF* fixed_pt1 = &pt1)
-			fixed (PointF* fixed_pt2 = &pt2)
+			fixed (Point32F* fixed_pt1 = &pt1)
+			fixed (Point32F* fixed_pt2 = &pt2)
 			fixed (GpBrushHandle* fixed_brush = &brush)
 				return GdipCreateLineBrush(
 					fixed_pt1,
@@ -789,7 +789,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="fontFamily">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateFontFamilyFromName", ExactSpelling = true)]
-		public static extern Status GdipCreateFontFamilyFromName(
+		public static extern GpStatus GdipCreateFontFamilyFromName(
 			char* name,
 			GpFontCollectionHandle fontCollection,
 			GpFontFamilyHandle* fontFamily
@@ -804,7 +804,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="fontFamily">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateFontFamilyFromName(
+		public static GpStatus GdipCreateFontFamilyFromName(
 			char* name,
 			GpFontCollectionHandle fontCollection,
 			scoped out GpFontFamilyHandle fontFamily
@@ -827,7 +827,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="fontFamily">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateFontFamilyFromName(
+		public static GpStatus GdipCreateFontFamilyFromName(
 			scoped ReadOnlySpan<char> name,
 			GpFontCollectionHandle fontCollection,
 			GpFontFamilyHandle* fontFamily
@@ -848,7 +848,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="fontFamily">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateFontFamilyFromName(
+		public static GpStatus GdipCreateFontFamilyFromName(
 			scoped ReadOnlySpan<char> name,
 			GpFontCollectionHandle fontCollection,
 			scoped out GpFontFamilyHandle fontFamily
@@ -881,11 +881,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="font">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateFont", ExactSpelling = true)]
-		public static extern Status GdipCreateFont(
+		public static extern GpStatus GdipCreateFont(
 			GpFontFamilyHandle fontFamily,
 			float emSize,
-			FontStyle style,
-			Unit unit,
+			GpFontStyles style,
+			GpUnit unit,
 			GpFontHandle* font
 		);
 
@@ -900,11 +900,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="font">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateFont(
+		public static GpStatus GdipCreateFont(
 			GpFontFamilyHandle fontFamily,
 			float emSize,
-			FontStyle style,
-			Unit unit,
+			GpFontStyles style,
+			GpUnit unit,
 			scoped out GpFontHandle font
 		)
 		{
@@ -933,8 +933,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreatePath", ExactSpelling = true)]
-		public static extern Status GdipCreatePath(
-			FillMode fillMode,
+		public static extern GpStatus GdipCreatePath(
+			GpFillMode fillMode,
 			GpPathHandle* path
 		);
 
@@ -946,8 +946,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreatePath(
-			FillMode fillMode,
+		public static GpStatus GdipCreatePath(
+			GpFillMode fillMode,
 			scoped out GpPathHandle path
 		)
 		{
@@ -974,8 +974,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="format">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateStringFormat", ExactSpelling = true)]
-		public static extern Status GdipCreateStringFormat(
-			StringFormatFlags formatAttributes,
+		public static extern GpStatus GdipCreateStringFormat(
+			GpStringFormatFlags formatAttributes,
 			Kernel32.LANGID language,
 			GpStringFormatHandle* format
 		);
@@ -989,8 +989,8 @@ public static unsafe partial class GDIPlus
 		/// <param name="format">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateStringFormat(
-			StringFormatFlags formatAttributes,
+		public static GpStatus GdipCreateStringFormat(
+			GpStringFormatFlags formatAttributes,
 			Kernel32.LANGID language,
 			scoped out GpStringFormatHandle format
 		)
@@ -1017,7 +1017,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="matrix">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCreateMatrix", ExactSpelling = true)]
-		public static extern Status GdipCreateMatrix(
+		public static extern GpStatus GdipCreateMatrix(
 			GpMatrixHandle* matrix
 		);
 
@@ -1028,7 +1028,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="matrix">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCreateMatrix(
+		public static GpStatus GdipCreateMatrix(
 			scoped out GpMatrixHandle matrix
 		)
 		{
@@ -1057,7 +1057,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="image">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipLoadImageFromFile", ExactSpelling = true)]
-		public static extern Status GdipLoadImageFromFile(
+		public static extern GpStatus GdipLoadImageFromFile(
 			char* filename,
 			GpImageHandle* image
 		);
@@ -1070,7 +1070,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="image">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipLoadImageFromFile(
+		public static GpStatus GdipLoadImageFromFile(
 			char* filename,
 			scoped out GpImageHandle image
 		)
@@ -1090,7 +1090,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="image">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipLoadImageFromFile(
+		public static GpStatus GdipLoadImageFromFile(
 			scoped ReadOnlySpan<char> filename,
 			GpImageHandle* image
 		)
@@ -1108,7 +1108,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="image">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipLoadImageFromFile(
+		public static GpStatus GdipLoadImageFromFile(
 			scoped ReadOnlySpan<char> filename,
 			scoped out GpImageHandle image
 		)
@@ -1139,7 +1139,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteGraphics", ExactSpelling = true)]
-		public static extern Status GdipDeleteGraphics(
+		public static extern GpStatus GdipDeleteGraphics(
 			GpGraphicsHandle graphics
 		);
 
@@ -1153,7 +1153,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="pen">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeletePen", ExactSpelling = true)]
-		public static extern Status GdipDeletePen(
+		public static extern GpStatus GdipDeletePen(
 			GpPenHandle pen
 		);
 
@@ -1167,7 +1167,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteBrush", ExactSpelling = true)]
-		public static extern Status GdipDeleteBrush(
+		public static extern GpStatus GdipDeleteBrush(
 			GpBrushHandle brush
 		);
 
@@ -1181,7 +1181,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="font">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteFont", ExactSpelling = true)]
-		public static extern Status GdipDeleteFont(
+		public static extern GpStatus GdipDeleteFont(
 			GpFontHandle font
 		);
 
@@ -1195,7 +1195,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="fontFamily">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteFontFamily", ExactSpelling = true)]
-		public static extern Status GdipDeleteFontFamily(
+		public static extern GpStatus GdipDeleteFontFamily(
 			GpFontFamilyHandle fontFamily
 		);
 
@@ -1209,7 +1209,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeletePath", ExactSpelling = true)]
-		public static extern Status GdipDeletePath(
+		public static extern GpStatus GdipDeletePath(
 			GpPathHandle path
 		);
 
@@ -1223,7 +1223,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="format">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteStringFormat", ExactSpelling = true)]
-		public static extern Status GdipDeleteStringFormat(
+		public static extern GpStatus GdipDeleteStringFormat(
 			GpStringFormatHandle format
 		);
 
@@ -1237,7 +1237,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="matrix">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDeleteMatrix", ExactSpelling = true)]
-		public static extern Status GdipDeleteMatrix(
+		public static extern GpStatus GdipDeleteMatrix(
 			GpMatrixHandle matrix
 		);
 
@@ -1255,7 +1255,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="image">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDisposeImage", ExactSpelling = true)]
-		public static extern Status GdipDisposeImage(
+		public static extern GpStatus GdipDisposeImage(
 			GpImageHandle image
 		);
 
@@ -1274,7 +1274,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="cloneBrush">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipCloneBrush", ExactSpelling = true)]
-		public static extern Status GdipCloneBrush(
+		public static extern GpStatus GdipCloneBrush(
 			GpBrushHandle brush,
 			GpBrushHandle* cloneBrush
 		);
@@ -1287,7 +1287,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="cloneBrush">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipCloneBrush(
+		public static GpStatus GdipCloneBrush(
 			GpBrushHandle brush,
 			scoped out GpBrushHandle cloneBrush
 		)
@@ -1314,7 +1314,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="clonePen">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipClonePen", ExactSpelling = true)]
-		public static extern Status GdipClonePen(
+		public static extern GpStatus GdipClonePen(
 			GpPenHandle pen,
 			GpPenHandle* clonePen
 		);
@@ -1327,7 +1327,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="clonePen">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipClonePen(
+		public static GpStatus GdipClonePen(
 			GpPenHandle pen,
 			scoped out GpPenHandle clonePen
 		)
@@ -1366,13 +1366,13 @@ public static unsafe partial class GDIPlus
 		/// <param name="combineMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetClipRectI", ExactSpelling = true)]
-		public static extern Status GdipSetClipRectI(
+		public static extern GpStatus GdipSetClipRectI(
 			GpGraphicsHandle graphics,
 			int x,
 			int y,
 			int w,
 			int h,
-			CombineMode combineMode
+			GpCombineMode combineMode
 		);
 
 		#endregion
@@ -1390,13 +1390,13 @@ public static unsafe partial class GDIPlus
 		/// <param name="combineMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetClipRect", ExactSpelling = true)]
-		public static extern Status GdipSetClipRect(
+		public static extern GpStatus GdipSetClipRect(
 			GpGraphicsHandle graphics,
 			float x,
 			float y,
 			float w,
 			float h,
-			CombineMode combineMode
+			GpCombineMode combineMode
 		);
 
 		#endregion
@@ -1409,7 +1409,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipResetClip", ExactSpelling = true)]
-		public static extern Status GdipResetClip(
+		public static extern GpStatus GdipResetClip(
 			GpGraphicsHandle graphics
 		);
 
@@ -1425,10 +1425,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="combineMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetClipPath", ExactSpelling = true)]
-		public static extern Status GdipSetClipPath(
+		public static extern GpStatus GdipSetClipPath(
 			GpGraphicsHandle graphics,
 			GpPathHandle path,
-			CombineMode combineMode
+			GpCombineMode combineMode
 		);
 
 		#endregion
@@ -1443,10 +1443,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="combineMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetClipRegion", ExactSpelling = true)]
-		public static extern Status GdipSetClipRegion(
+		public static extern GpStatus GdipSetClipRegion(
 			GpGraphicsHandle graphics,
 			GpRegionHandle region,
-			CombineMode combineMode
+			GpCombineMode combineMode
 		);
 
 		#endregion
@@ -1464,9 +1464,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipBeginContainer2", ExactSpelling = true)]
-		public static extern Status GdipBeginContainer2(
+		public static extern GpStatus GdipBeginContainer2(
 			GpGraphicsHandle graphics,
-			GraphicsContainer* state
+			GpGraphicsContainer* state
 		);
 
 		#region [Variants]
@@ -1477,14 +1477,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer2(
+		public static GpStatus GdipBeginContainer2(
 			GpGraphicsHandle graphics,
-			scoped out GraphicsContainer state
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainer2(
 					graphics,
 					fixed_state
@@ -1507,12 +1507,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipBeginContainerI", ExactSpelling = true)]
-		public static extern Status GdipBeginContainerI(
+		public static extern GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			Rectangle32* dstRect,
-			Rectangle32* srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			GpRectangle32* dstRect,
+			GpRectangle32* srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		);
 
 		#region [Variants]
@@ -1526,17 +1526,17 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			Rectangle32* dstRect,
-			Rectangle32* srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			GpRectangle32* dstRect,
+			GpRectangle32* srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
 					dstRect,
@@ -1555,15 +1555,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			Rectangle32* dstRect,
-			scoped in Rectangle32 srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			GpRectangle32* dstRect,
+			scoped in GpRectangle32 srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (Rectangle32* fixed_srcRect = &srcRect)
+			fixed (GpRectangle32* fixed_srcRect = &srcRect)
 				return GdipBeginContainerI(
 					graphics,
 					dstRect,
@@ -1582,18 +1582,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			Rectangle32* dstRect,
-			scoped in Rectangle32 srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			GpRectangle32* dstRect,
+			scoped in GpRectangle32 srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (Rectangle32* fixed_srcRect = &srcRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32* fixed_srcRect = &srcRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
 					dstRect,
@@ -1612,15 +1612,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in Rectangle32 dstRect,
-			Rectangle32* srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			scoped in GpRectangle32 dstRect,
+			GpRectangle32* srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (Rectangle32* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32* fixed_dstRect = &dstRect)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1639,18 +1639,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in Rectangle32 dstRect,
-			Rectangle32* srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			scoped in GpRectangle32 dstRect,
+			GpRectangle32* srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (Rectangle32* fixed_dstRect = &dstRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32* fixed_dstRect = &dstRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1669,16 +1669,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in Rectangle32 dstRect,
-			scoped in Rectangle32 srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			scoped in GpRectangle32 dstRect,
+			scoped in GpRectangle32 srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (Rectangle32* fixed_dstRect = &dstRect)
-			fixed (Rectangle32* fixed_srcRect = &srcRect)
+			fixed (GpRectangle32* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32* fixed_srcRect = &srcRect)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1697,19 +1697,19 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainerI(
+		public static GpStatus GdipBeginContainerI(
 			GpGraphicsHandle graphics,
-			scoped in Rectangle32 dstRect,
-			scoped in Rectangle32 srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			scoped in GpRectangle32 dstRect,
+			scoped in GpRectangle32 srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (Rectangle32* fixed_dstRect = &dstRect)
-			fixed (Rectangle32* fixed_srcRect = &srcRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32* fixed_srcRect = &srcRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainerI(
 					graphics,
 					fixed_dstRect,
@@ -1735,12 +1735,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipBeginContainer", ExactSpelling = true)]
-		public static extern Status GdipBeginContainer(
+		public static extern GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			RectF* dstRect,
-			RectF* srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			GpRectangle32F* dstRect,
+			GpRectangle32F* srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		);
 
 		#region [Variants]
@@ -1754,17 +1754,17 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			RectF* dstRect,
-			RectF* srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			GpRectangle32F* dstRect,
+			GpRectangle32F* srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainer(
 					graphics,
 					dstRect,
@@ -1783,15 +1783,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			RectF* dstRect,
-			scoped in RectF srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			GpRectangle32F* dstRect,
+			scoped in GpRectangle32F srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (RectF* fixed_srcRect = &srcRect)
+			fixed (GpRectangle32F* fixed_srcRect = &srcRect)
 				return GdipBeginContainer(
 					graphics,
 					dstRect,
@@ -1810,18 +1810,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			RectF* dstRect,
-			scoped in RectF srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			GpRectangle32F* dstRect,
+			scoped in GpRectangle32F srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RectF* fixed_srcRect = &srcRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32F* fixed_srcRect = &srcRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainer(
 					graphics,
 					dstRect,
@@ -1840,15 +1840,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			scoped in RectF dstRect,
-			RectF* srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			scoped in GpRectangle32F dstRect,
+			GpRectangle32F* srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (RectF* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32F* fixed_dstRect = &dstRect)
 				return GdipBeginContainer(
 					graphics,
 					fixed_dstRect,
@@ -1867,18 +1867,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			scoped in RectF dstRect,
-			RectF* srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			scoped in GpRectangle32F dstRect,
+			GpRectangle32F* srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RectF* fixed_dstRect = &dstRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32F* fixed_dstRect = &dstRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainer(
 					graphics,
 					fixed_dstRect,
@@ -1897,16 +1897,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			scoped in RectF dstRect,
-			scoped in RectF srcRect,
-			Unit unit,
-			GraphicsContainer* state
+			scoped in GpRectangle32F dstRect,
+			scoped in GpRectangle32F srcRect,
+			GpUnit unit,
+			GpGraphicsContainer* state
 		)
 		{
-			fixed (RectF* fixed_dstRect = &dstRect)
-			fixed (RectF* fixed_srcRect = &srcRect)
+			fixed (GpRectangle32F* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32F* fixed_srcRect = &srcRect)
 				return GdipBeginContainer(
 					graphics,
 					fixed_dstRect,
@@ -1925,19 +1925,19 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipBeginContainer(
+		public static GpStatus GdipBeginContainer(
 			GpGraphicsHandle graphics,
-			scoped in RectF dstRect,
-			scoped in RectF srcRect,
-			Unit unit,
-			scoped out GraphicsContainer state
+			scoped in GpRectangle32F dstRect,
+			scoped in GpRectangle32F srcRect,
+			GpUnit unit,
+			scoped out GpGraphicsContainer state
 		)
 		{
 			Unsafe.SkipInit(out state);
 
-			fixed (RectF* fixed_dstRect = &dstRect)
-			fixed (RectF* fixed_srcRect = &srcRect)
-			fixed (GraphicsContainer* fixed_state = &state)
+			fixed (GpRectangle32F* fixed_dstRect = &dstRect)
+			fixed (GpRectangle32F* fixed_srcRect = &srcRect)
+			fixed (GpGraphicsContainer* fixed_state = &state)
 				return GdipBeginContainer(
 					graphics,
 					fixed_dstRect,
@@ -1960,9 +1960,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="state">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipEndContainer", ExactSpelling = true)]
-		public static extern Status GdipEndContainer(
+		public static extern GpStatus GdipEndContainer(
 			GpGraphicsHandle graphics,
-			GraphicsContainer state
+			GpGraphicsContainer state
 		);
 
 		#endregion
@@ -1984,11 +1984,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="order">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipTranslateWorldTransform", ExactSpelling = true)]
-		public static extern Status GdipTranslateWorldTransform(
+		public static extern GpStatus GdipTranslateWorldTransform(
 			GpGraphicsHandle graphics,
 			float dx,
 			float dy,
-			MatrixOrder order
+			GpMatrixOrder order
 		);
 
 		#endregion
@@ -2004,11 +2004,11 @@ public static unsafe partial class GDIPlus
 		/// <param name="order">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipScaleWorldTransform", ExactSpelling = true)]
-		public static extern Status GdipScaleWorldTransform(
+		public static extern GpStatus GdipScaleWorldTransform(
 			GpGraphicsHandle graphics,
 			float sx,
 			float sy,
-			MatrixOrder order
+			GpMatrixOrder order
 		);
 
 		#endregion
@@ -2023,10 +2023,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="order">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipRotateWorldTransform", ExactSpelling = true)]
-		public static extern Status GdipRotateWorldTransform(
+		public static extern GpStatus GdipRotateWorldTransform(
 			GpGraphicsHandle graphics,
 			float angle,
-			MatrixOrder order
+			GpMatrixOrder order
 		);
 
 		#endregion
@@ -2039,7 +2039,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipResetWorldTransform", ExactSpelling = true)]
-		public static extern Status GdipResetWorldTransform(
+		public static extern GpStatus GdipResetWorldTransform(
 			GpGraphicsHandle graphics
 		);
 
@@ -2060,9 +2060,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="smoothingMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetSmoothingMode", ExactSpelling = true)]
-		public static extern Status GdipSetSmoothingMode(
+		public static extern GpStatus GdipSetSmoothingMode(
 			GpGraphicsHandle graphics,
-			SmoothingMode smoothingMode
+			GpSmoothingMode smoothingMode
 		);
 
 		#endregion
@@ -2076,9 +2076,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="hint">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetTextRenderingHint", ExactSpelling = true)]
-		public static extern Status GdipSetTextRenderingHint(
+		public static extern GpStatus GdipSetTextRenderingHint(
 			GpGraphicsHandle graphics,
-			TextRenderingHint hint
+			GpTextRenderingHint hint
 		);
 
 		#endregion
@@ -2092,9 +2092,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="pixelOffsetMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetPixelOffsetMode", ExactSpelling = true)]
-		public static extern Status GdipSetPixelOffsetMode(
+		public static extern GpStatus GdipSetPixelOffsetMode(
 			GpGraphicsHandle graphics,
-			PixelOffsetMode pixelOffsetMode
+			GpPixelOffsetMode pixelOffsetMode
 		);
 
 		#endregion
@@ -2108,9 +2108,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="interpolationMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetInterpolationMode", ExactSpelling = true)]
-		public static extern Status GdipSetInterpolationMode(
+		public static extern GpStatus GdipSetInterpolationMode(
 			GpGraphicsHandle graphics,
-			InterpolationMode interpolationMode
+			GpInterpolationMode interpolationMode
 		);
 
 		#endregion
@@ -2124,7 +2124,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="matrix">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetWorldTransform", ExactSpelling = true)]
-		public static extern Status GdipSetWorldTransform(
+		public static extern GpStatus GdipSetWorldTransform(
 			GpGraphicsHandle graphics,
 			GpMatrixHandle matrix
 		);
@@ -2140,9 +2140,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="compositingMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetCompositingMode", ExactSpelling = true)]
-		public static extern Status GdipSetCompositingMode(
+		public static extern GpStatus GdipSetCompositingMode(
 			GpGraphicsHandle graphics,
-			CompositingMode compositingMode
+			GpCompositingMode compositingMode
 		);
 
 		#endregion
@@ -2156,9 +2156,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="compositingQuality">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetCompositingQuality", ExactSpelling = true)]
-		public static extern Status GdipSetCompositingQuality(
+		public static extern GpStatus GdipSetCompositingQuality(
 			GpGraphicsHandle graphics,
-			CompositingQuality compositingQuality
+			GpCompositingQuality compositingQuality
 		);
 
 		#endregion
@@ -2172,9 +2172,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="unit">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetPageUnit", ExactSpelling = true)]
-		public static extern Status GdipSetPageUnit(
+		public static extern GpStatus GdipSetPageUnit(
 			GpGraphicsHandle graphics,
-			Unit unit
+			GpUnit unit
 		);
 
 		#endregion
@@ -2192,9 +2192,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="align">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetStringFormatAlign", ExactSpelling = true)]
-		public static extern Status GdipSetStringFormatAlign(
+		public static extern GpStatus GdipSetStringFormatAlign(
 			GpStringFormatHandle format,
-			StringAlignment align
+			GpStringAlignment align
 		);
 
 		#endregion
@@ -2208,9 +2208,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="align">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetStringFormatLineAlign", ExactSpelling = true)]
-		public static extern Status GdipSetStringFormatLineAlign(
+		public static extern GpStatus GdipSetStringFormatLineAlign(
 			GpStringFormatHandle format,
-			StringAlignment align
+			GpStringAlignment align
 		);
 
 		#endregion
@@ -2224,9 +2224,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="trimming">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetStringFormatTrimming", ExactSpelling = true)]
-		public static extern Status GdipSetStringFormatTrimming(
+		public static extern GpStatus GdipSetStringFormatTrimming(
 			GpStringFormatHandle format,
-			StringTrimming trimming
+			GpStringTrimming trimming
 		);
 
 		#endregion
@@ -2240,9 +2240,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="hotkeyPrefix">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipSetStringFormatHotkeyPrefix", ExactSpelling = true)]
-		public static extern Status GdipSetStringFormatHotkeyPrefix(
+		public static extern GpStatus GdipSetStringFormatHotkeyPrefix(
 			GpStringFormatHandle format,
-			HotkeyPrefix hotkeyPrefix
+			GpHotkeyPrefix hotkeyPrefix
 		);
 
 		#endregion
@@ -2260,7 +2260,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="width">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipGetImageWidth", ExactSpelling = true)]
-		public static extern Status GdipGetImageWidth(
+		public static extern GpStatus GdipGetImageWidth(
 			GpImageHandle image,
 			uint* width
 		);
@@ -2273,7 +2273,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="width">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipGetImageWidth(
+		public static GpStatus GdipGetImageWidth(
 			GpImageHandle image,
 			scoped out uint width
 		)
@@ -2300,7 +2300,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipGetImageHeight", ExactSpelling = true)]
-		public static extern Status GdipGetImageHeight(
+		public static extern GpStatus GdipGetImageHeight(
 			GpImageHandle image,
 			uint* height
 		);
@@ -2313,7 +2313,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipGetImageHeight(
+		public static GpStatus GdipGetImageHeight(
 			GpImageHandle image,
 			scoped out uint height
 		)
@@ -2340,7 +2340,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Pointer] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipGetImageGraphicsContext", ExactSpelling = true)]
-		public static extern Status GdipGetImageGraphicsContext(
+		public static extern GpStatus GdipGetImageGraphicsContext(
 			GpImageHandle image,
 			GpGraphicsHandle* graphics
 		);
@@ -2353,7 +2353,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="graphics">[Pointer] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipGetImageGraphicsContext(
+		public static GpStatus GdipGetImageGraphicsContext(
 			GpImageHandle image,
 			scoped out GpGraphicsHandle graphics
 		)
@@ -2389,7 +2389,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="y2">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipAddPathLine", ExactSpelling = true)]
-		public static extern Status GdipAddPathLine(
+		public static extern GpStatus GdipAddPathLine(
 			GpPathHandle path,
 			float x1,
 			float y1,
@@ -2407,7 +2407,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipClosePathFigure", ExactSpelling = true)]
-		public static extern Status GdipClosePathFigure(
+		public static extern GpStatus GdipClosePathFigure(
 			GpPathHandle path
 		);
 
@@ -2425,7 +2425,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipAddPathRectangle", ExactSpelling = true)]
-		public static extern Status GdipAddPathRectangle(
+		public static extern GpStatus GdipAddPathRectangle(
 			GpPathHandle path,
 			float x,
 			float y,
@@ -2449,7 +2449,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="sweepAngle">[Value] In degrees.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipAddPathArc", ExactSpelling = true)]
-		public static extern Status GdipAddPathArc(
+		public static extern GpStatus GdipAddPathArc(
 			GpPathHandle path,
 			float x,
 			float y,
@@ -2477,7 +2477,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="y4">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipAddPathBezier", ExactSpelling = true)]
-		public static extern Status GdipAddPathBezier(
+		public static extern GpStatus GdipAddPathBezier(
 			GpPathHandle path,
 			float x1,
 			float y1,
@@ -2503,7 +2503,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipAddPathEllipse", ExactSpelling = true)]
-		public static extern Status GdipAddPathEllipse(
+		public static extern GpStatus GdipAddPathEllipse(
 			GpPathHandle path,
 			float x,
 			float y,
@@ -2532,7 +2532,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="y2">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawLine", ExactSpelling = true)]
-		public static extern Status GdipDrawLine(
+		public static extern GpStatus GdipDrawLine(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			float x1,
@@ -2556,7 +2556,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawRectangle", ExactSpelling = true)]
-		public static extern Status GdipDrawRectangle(
+		public static extern GpStatus GdipDrawRectangle(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			float x,
@@ -2577,7 +2577,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawPath", ExactSpelling = true)]
-		public static extern Status GdipDrawPath(
+		public static extern GpStatus GdipDrawPath(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			GpPathHandle path
@@ -2598,7 +2598,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawEllipse", ExactSpelling = true)]
-		public static extern Status GdipDrawEllipse(
+		public static extern GpStatus GdipDrawEllipse(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			float x,
@@ -2620,10 +2620,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be >= 2.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawLines", ExactSpelling = true)]
-		public static extern Status GdipDrawLines(
+		public static extern GpStatus GdipDrawLines(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
-			PointF* points,
+			Point32F* points,
 			int count
 		);
 
@@ -2637,14 +2637,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be >= 2.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawLines(
+		public static GpStatus GdipDrawLines(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
-			scoped ReadOnlySpan<PointF> points,
+			scoped ReadOnlySpan<Point32F> points,
 			int count
 		)
 		{
-			fixed (PointF* fixed_points = points)
+			fixed (Point32F* fixed_points = points)
 				return GdipDrawLines(
 					graphics,
 					pen,
@@ -2672,7 +2672,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="sweepAngle">[Value] In degrees.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawArc", ExactSpelling = true)]
-		public static extern Status GdipDrawArc(
+		public static extern GpStatus GdipDrawArc(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			float x,
@@ -2702,7 +2702,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="y4">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawBezier", ExactSpelling = true)]
-		public static extern Status GdipDrawBezier(
+		public static extern GpStatus GdipDrawBezier(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
 			float x1,
@@ -2728,10 +2728,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be >= 3.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawPolygon", ExactSpelling = true)]
-		public static extern Status GdipDrawPolygon(
+		public static extern GpStatus GdipDrawPolygon(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
-			PointF* points,
+			Point32F* points,
 			int count
 		);
 
@@ -2745,14 +2745,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be >= 3.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawPolygon(
+		public static GpStatus GdipDrawPolygon(
 			GpGraphicsHandle graphics,
 			GpPenHandle pen,
-			scoped ReadOnlySpan<PointF> points,
+			scoped ReadOnlySpan<Point32F> points,
 			int count
 		)
 		{
-			fixed (PointF* fixed_points = points)
+			fixed (Point32F* fixed_points = points)
 				return GdipDrawPolygon(
 					graphics,
 					pen,
@@ -2785,14 +2785,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipMeasureString", ExactSpelling = true)]
-		public static extern Status GdipMeasureString(
+		public static extern GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		);
@@ -2812,14 +2812,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -2853,14 +2853,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -2894,14 +2894,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -2938,21 +2938,21 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
 		{
 			Unsafe.SkipInit(out boundingBox);
 
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 				return GdipMeasureString(
 					graphics,
 					text,
@@ -2979,14 +2979,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -2995,7 +2995,7 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -3023,14 +3023,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -3039,7 +3039,7 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out codepointsFitted);
 
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -3067,14 +3067,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3085,7 +3085,7 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -3114,19 +3114,19 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
 		{
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 				return GdipMeasureString(
 					graphics,
 					text,
@@ -3153,21 +3153,21 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
 		{
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -3195,21 +3195,21 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
 		{
 			Unsafe.SkipInit(out codepointsFitted);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -3237,14 +3237,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3253,7 +3253,7 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -3282,22 +3282,22 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
 		{
 			Unsafe.SkipInit(out boundingBox);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 				return GdipMeasureString(
 					graphics,
 					text,
@@ -3324,14 +3324,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3340,8 +3340,8 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -3369,14 +3369,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -3385,8 +3385,8 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out codepointsFitted);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -3414,14 +3414,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3432,8 +3432,8 @@ public static unsafe partial class GDIPlus
 
 			Unsafe.SkipInit(out linesFilled);
 
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -3462,14 +3462,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
@@ -3501,14 +3501,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3543,14 +3543,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -3585,14 +3585,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3630,14 +3630,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
@@ -3645,7 +3645,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out boundingBox);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 				return GdipMeasureString(
 					graphics,
 					fixed_text,
@@ -3672,14 +3672,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3689,7 +3689,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -3717,14 +3717,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -3734,7 +3734,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out codepointsFitted);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -3762,14 +3762,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3781,7 +3781,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -3810,20 +3810,20 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
 		{
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 				return GdipMeasureString(
 					graphics,
 					fixed_text,
@@ -3850,14 +3850,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3865,7 +3865,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -3893,14 +3893,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -3908,7 +3908,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out codepointsFitted);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -3936,14 +3936,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			RectF* boundingBox,
+			GpRectangle32F* boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -3953,7 +3953,7 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -3982,14 +3982,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			int* linesFilled
 		)
@@ -3997,8 +3997,8 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out boundingBox);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 				return GdipMeasureString(
 					graphics,
 					fixed_text,
@@ -4025,14 +4025,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			int* codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -4042,8 +4042,8 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
 					graphics,
@@ -4071,14 +4071,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			int* linesFilled
 		)
@@ -4088,8 +4088,8 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out codepointsFitted);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 				return GdipMeasureString(
 					graphics,
@@ -4117,14 +4117,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="linesFilled">[Pointer] [Optional] [Out] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipMeasureString(
+		public static GpStatus GdipMeasureString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
-			scoped out RectF boundingBox,
+			scoped out GpRectangle32F boundingBox,
 			scoped out int codepointsFitted,
 			scoped out int linesFilled
 		)
@@ -4136,8 +4136,8 @@ public static unsafe partial class GDIPlus
 			Unsafe.SkipInit(out linesFilled);
 
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
-			fixed (RectF* fixed_boundingBox = &boundingBox)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_boundingBox = &boundingBox)
 			fixed (int* fixed_codepointsFitted = &codepointsFitted)
 			fixed (int* fixed_linesFilled = &linesFilled)
 				return GdipMeasureString(
@@ -4171,12 +4171,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawString", ExactSpelling = true)]
-		public static extern Status GdipDrawString(
+		public static extern GpStatus GdipDrawString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
 			GpBrushHandle brush
 		);
@@ -4194,17 +4194,17 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawString(
+		public static GpStatus GdipDrawString(
 			GpGraphicsHandle graphics,
 			char* text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
 			GpBrushHandle brush
 		)
 		{
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 				return GdipDrawString(
 					graphics,
 					text,
@@ -4227,12 +4227,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawString(
+		public static GpStatus GdipDrawString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			RectF* layoutRect,
+			GpRectangle32F* layoutRect,
 			GpStringFormatHandle stringFormat,
 			GpBrushHandle brush
 		)
@@ -4260,18 +4260,18 @@ public static unsafe partial class GDIPlus
 		/// <param name="brush">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawString(
+		public static GpStatus GdipDrawString(
 			GpGraphicsHandle graphics,
 			scoped ReadOnlySpan<char> text,
 			int length,
 			GpFontHandle font,
-			scoped in RectF layoutRect,
+			scoped in GpRectangle32F layoutRect,
 			GpStringFormatHandle stringFormat,
 			GpBrushHandle brush
 		)
 		{
 			fixed (char* fixed_text = text)
-			fixed (RectF* fixed_layoutRect = &layoutRect)
+			fixed (GpRectangle32F* fixed_layoutRect = &layoutRect)
 				return GdipDrawString(
 					graphics,
 					fixed_text,
@@ -4302,7 +4302,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="y">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImage", ExactSpelling = true)]
-		public static extern Status GdipDrawImage(
+		public static extern GpStatus GdipDrawImage(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
 			float x,
@@ -4324,7 +4324,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImageRect", ExactSpelling = true)]
-		public static extern Status GdipDrawImageRect(
+		public static extern GpStatus GdipDrawImageRect(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
 			float x,
@@ -4346,10 +4346,10 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be 3.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImagePoints", ExactSpelling = true)]
-		public static extern Status GdipDrawImagePoints(
+		public static extern GpStatus GdipDrawImagePoints(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			PointF* destPoints,
+			Point32F* destPoints,
 			int count
 		);
 
@@ -4363,14 +4363,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="count">[Value] Must be 3.</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawImagePoints(
+		public static GpStatus GdipDrawImagePoints(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			scoped ReadOnlySpan<PointF> destPoints,
+			scoped ReadOnlySpan<Point32F> destPoints,
 			int count
 		)
 		{
-			fixed (PointF* fixed_destPoints = destPoints)
+			fixed (Point32F* fixed_destPoints = destPoints)
 				return GdipDrawImagePoints(
 					graphics,
 					image,
@@ -4399,7 +4399,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="srcUnit">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImagePointRect", ExactSpelling = true)]
-		public static extern Status GdipDrawImagePointRect(
+		public static extern GpStatus GdipDrawImagePointRect(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
 			float x,
@@ -4408,7 +4408,7 @@ public static unsafe partial class GDIPlus
 			float srcY,
 			float srcWidth,
 			float srcHeight,
-			Unit srcUnit
+			GpUnit srcUnit
 		);
 
 		#endregion
@@ -4434,7 +4434,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="callbackData">[Pointer] [Optional] [In] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImageRectRect", ExactSpelling = true)]
-		public static extern Status GdipDrawImageRectRect(
+		public static extern GpStatus GdipDrawImageRectRect(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
 			float destX,
@@ -4445,7 +4445,7 @@ public static unsafe partial class GDIPlus
 			float srcY,
 			float srcWidth,
 			float srcHeight,
-			Unit srcUnit,
+			GpUnit srcUnit,
 			Handle imageAttributes,
 			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
@@ -4472,16 +4472,16 @@ public static unsafe partial class GDIPlus
 		/// <param name="callbackData">[Pointer] [Optional] [In] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImagePointsRect", ExactSpelling = true)]
-		public static extern Status GdipDrawImagePointsRect(
+		public static extern GpStatus GdipDrawImagePointsRect(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			PointF* points,
+			Point32F* points,
 			int count,
 			float srcX,
 			float srcY,
 			float srcWidth,
 			float srcHeight,
-			Unit srcUnit,
+			GpUnit srcUnit,
 			Handle imageAttributes,
 			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
@@ -4505,22 +4505,22 @@ public static unsafe partial class GDIPlus
 		/// <param name="callbackData">[Pointer] [Optional] [In] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawImagePointsRect(
+		public static GpStatus GdipDrawImagePointsRect(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			scoped ReadOnlySpan<PointF> points,
+			scoped ReadOnlySpan<Point32F> points,
 			int count,
 			float srcX,
 			float srcY,
 			float srcWidth,
 			float srcHeight,
-			Unit srcUnit,
+			GpUnit srcUnit,
 			Handle imageAttributes,
 			delegate* unmanaged<void*, Bool32> callback,
 			void* callbackData
 		)
 		{
-			fixed (PointF* fixed_points = points)
+			fixed (Point32F* fixed_points = points)
 				return GdipDrawImagePointsRect(
 					graphics,
 					image,
@@ -4555,14 +4555,14 @@ public static unsafe partial class GDIPlus
 		/// <param name="unit">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipDrawImageFX", ExactSpelling = true)]
-		public static extern Status GdipDrawImageFX(
+		public static extern GpStatus GdipDrawImageFX(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			RectF* source,
+			GpRectangle32F* source,
 			GpMatrixHandle matrix,
 			Handle effect,
 			Handle imageAttributes,
-			Unit unit
+			GpUnit unit
 		);
 
 		#region [Variants]
@@ -4578,17 +4578,17 @@ public static unsafe partial class GDIPlus
 		/// <param name="unit">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipDrawImageFX(
+		public static GpStatus GdipDrawImageFX(
 			GpGraphicsHandle graphics,
 			GpImageHandle image,
-			scoped in RectF source,
+			scoped in GpRectangle32F source,
 			GpMatrixHandle matrix,
 			Handle effect,
 			Handle imageAttributes,
-			Unit unit
+			GpUnit unit
 		)
 		{
-			fixed (RectF* fixed_source = &source)
+			fixed (GpRectangle32F* fixed_source = &source)
 				return GdipDrawImageFX(
 					graphics,
 					image,
@@ -4619,9 +4619,9 @@ public static unsafe partial class GDIPlus
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipGraphicsClear", ExactSpelling = true)]
-		public static extern Status GdipGraphicsClear(
+		public static extern GpStatus GdipGraphicsClear(
 			GpGraphicsHandle graphics,
-			ARGB color
+			ColorBGRA32 color
 		);
 
 		#endregion
@@ -4639,7 +4639,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipFillRectangle", ExactSpelling = true)]
-		public static extern Status GdipFillRectangle(
+		public static extern GpStatus GdipFillRectangle(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
 			float x,
@@ -4660,7 +4660,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="path">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipFillPath", ExactSpelling = true)]
-		public static extern Status GdipFillPath(
+		public static extern GpStatus GdipFillPath(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
 			GpPathHandle path
@@ -4681,7 +4681,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="height">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipFillEllipse", ExactSpelling = true)]
-		public static extern Status GdipFillEllipse(
+		public static extern GpStatus GdipFillEllipse(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
 			float x,
@@ -4704,12 +4704,12 @@ public static unsafe partial class GDIPlus
 		/// <param name="fillMode">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "GdipFillPolygon", ExactSpelling = true)]
-		public static extern Status GdipFillPolygon(
+		public static extern GpStatus GdipFillPolygon(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
-			PointF* points,
+			Point32F* points,
 			int count,
-			FillMode fillMode
+			GpFillMode fillMode
 		);
 
 		#region [Variants]
@@ -4723,15 +4723,15 @@ public static unsafe partial class GDIPlus
 		/// <param name="fillMode">[Value] </param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public static Status GdipFillPolygon(
+		public static GpStatus GdipFillPolygon(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
-			scoped ReadOnlySpan<PointF> points,
+			scoped ReadOnlySpan<Point32F> points,
 			int count,
-			FillMode fillMode
+			GpFillMode fillMode
 		)
 		{
-			fixed (PointF* fixed_points = points)
+			fixed (Point32F* fixed_points = points)
 				return GdipFillPolygon(
 					graphics,
 					brush,
@@ -4760,7 +4760,7 @@ public static unsafe partial class GDIPlus
 		/// <param name="sweepAngle">[Value] In degrees.</param>
 
 		[DllImport(LibName, EntryPoint = "GdipFillPie", ExactSpelling = true)]
-		public static extern Status GdipFillPie(
+		public static extern GpStatus GdipFillPie(
 			GpGraphicsHandle graphics,
 			GpBrushHandle brush,
 			float x,

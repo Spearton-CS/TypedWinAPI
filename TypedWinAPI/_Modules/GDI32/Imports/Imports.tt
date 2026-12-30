@@ -23,14 +23,14 @@
 
 				new Import("CreateSolidBrush", "BrushHandle",
 				[
-					new ValueParam("crColor", "ColorRGBX")
+					new ValueParam("crColor", "ColorRGBX32")
 				],
 				false),
 
 				new Import("CreateHatchBrush", "BrushHandle",
 				[
 					new ValueParam("iHatch", "HatchStyle"),
-					new ValueParam("color", "ColorRGBX")
+					new ValueParam("color", "ColorRGBX32")
 				],
 				false),
 
@@ -38,7 +38,7 @@
 				[
 					new ValueParam("fnPenStyle", "PenStyles"),
 					new ValueParam("nWidth", "int", "0 creates a 1-pixel cosmetic pen regardless of transformations."),
-					new ValueParam("crColor", "ColorRGBX")
+					new ValueParam("crColor", "ColorRGBX32")
 				],
 				false),
 
@@ -150,26 +150,26 @@
 				],
 				false),
 
-				new Import("SetBkColor", "ColorRGBX",
+				new Import("SetBkColor", "ColorRGBX32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "ColorRGBX")
+					new ValueParam("color", "ColorRGBX32")
 				],
 				false,
 				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),
 
-				new Import("SetDCBrushColor", "ColorRGBX",
+				new Import("SetDCBrushColor", "ColorRGBX32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "ColorRGBX")
+					new ValueParam("color", "ColorRGBX32")
 				],
 				false,
 				"Requires DC_BRUSH to be selected. Returns CLR_INVALID on failure."),
 
-				new Import("SetDCPenColor", "ColorRGBX",
+				new Import("SetDCPenColor", "ColorRGBX32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("color", "ColorRGBX")
+					new ValueParam("color", "ColorRGBX32")
 				],
 				false,
 				"Requires DC_PEN to be selected. Returns CLR_INVALID on failure."),
@@ -243,10 +243,10 @@
 			),
 
 			new Region("Text", null,
-				new Import("SetTextColor", "ColorRGBX",
+				new Import("SetTextColor", "ColorRGBX32",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
-					new ValueParam("crColor", "ColorRGBX")
+					new ValueParam("crColor", "ColorRGBX32")
 				],
 				false,
 				"Returns previous color, or CLR_INVALID (0xFFFFFFFF) on failure."),

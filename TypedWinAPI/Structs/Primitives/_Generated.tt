@@ -34,6 +34,22 @@
 		StructFlags.ReadOnly,
 		new Field("Width", "int", 0, 4, true),
 		new Field("Height", "int", 4, 4, true)),
+
+	new Struct(
+		"Point32F",
+		null,
+		8,
+		StructFlags.ReadOnly,
+		new Field("X", "float", 0, 4, true),
+		new Field("Y", "float", 4, 4, true)),
+	new Struct(
+		"Size32F",
+		null,
+		8,
+		StructFlags.ReadOnly,
+		new Field("Width", "float", 0, 4, true),
+		new Field("Height", "float", 4, 4, true)),
+
 	new Struct(
 		"Point16",
 		null,
@@ -43,7 +59,7 @@
 		new Field("Y", "short", 2, 2, true)),
 
 	new Struct(
-		"ColorRGBX",
+		"ColorRGBX32",
 		"RGBX (0xXXBBGGRR) color format",
 		4,
 		StructFlags.ReadOnly,
@@ -52,6 +68,16 @@
 		new Field("G", "byte", 1, 1, true),
 		new Field("B", "byte", 2, 1, true),
 		new Field("X", "byte", 3, 1, true)),
+	new Struct(
+		"ColorBGRA32",
+		null,
+		4,
+		StructFlags.ReadOnly,
+		new Field("Raw", "uint", 0, 4, true),
+		new Field("B", "byte", 0, 1, true),
+		new Field("G", "byte", 1, 1, true),
+		new Field("R", "byte", 2, 1, true),
+		new Field("A", "byte", 3, 1, true)),
 
 	new Struct(
 		"WParam",

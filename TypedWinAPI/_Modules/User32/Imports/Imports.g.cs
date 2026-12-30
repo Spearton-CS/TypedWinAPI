@@ -2414,7 +2414,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 SetLayeredWindowAttributes(
 			WindowHandle hwnd,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			Bool8 alphaFlag,
 			LayeredWindowFlags flags
 		)
@@ -2439,7 +2439,7 @@ public static unsafe partial class User32
 			[DllImport(LibName, EntryPoint = "SetLayeredWindowAttributes", ExactSpelling = true)]
 			static extern Bool32 __SetLayeredWindowAttributes(
 				WindowHandle hwnd,
-				ColorRGBX keyColor,
+				ColorRGBX32 keyColor,
 				Bool8 alphaFlag,
 				LayeredWindowFlags flags
 			);
@@ -2471,7 +2471,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2506,7 +2506,7 @@ public static unsafe partial class User32
 				Size32* size,
 				DeviceContextHandle srcDCHandle,
 				Point32* srcPoint,
-				ColorRGBX keyColor,
+				ColorRGBX32 keyColor,
 				MSimg32.BLENDFUNCTION* blend,
 				UpdateLayeredWindowFlags flags
 			);
@@ -2534,7 +2534,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2573,7 +2573,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2612,7 +2612,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2652,7 +2652,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2691,7 +2691,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2731,7 +2731,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2771,7 +2771,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2812,7 +2812,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2851,7 +2851,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2891,7 +2891,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2931,7 +2931,7 @@ public static unsafe partial class User32
 			Size32* size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -2972,7 +2972,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -3012,7 +3012,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			Point32* srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -3053,7 +3053,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			MSimg32.BLENDFUNCTION* blend,
 			UpdateLayeredWindowFlags flags
 		)
@@ -3094,7 +3094,7 @@ public static unsafe partial class User32
 			scoped in Size32 size,
 			DeviceContextHandle srcDCHandle,
 			scoped in Point32 srcPoint,
-			ColorRGBX keyColor,
+			ColorRGBX32 keyColor,
 			scoped in MSimg32.BLENDFUNCTION blend,
 			UpdateLayeredWindowFlags flags
 		)

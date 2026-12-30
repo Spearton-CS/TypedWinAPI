@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 
 namespace TypedWinAPI.GDI32;
 
-partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<ColorBGRX, ColorRGBX, bool>
+partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint, bool>, IEquatable<ColorRGBX32>, IEqualityOperators<ColorBGRX, ColorRGBX32, bool>
 {
     public ColorBGRX(byte r, byte g, byte b, byte x = 0)
     {
@@ -118,11 +118,11 @@ partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint,
     public static bool operator !=(ColorBGRX a, uint b) => a.Raw != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(ColorRGBX cref) => this == cref;
+    public readonly bool Equals(ColorRGBX32 cref) => this == cref;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(ColorBGRX a, ColorRGBX b) => a.Raw == b.ToBGRX(true);
+    public static bool operator ==(ColorBGRX a, ColorRGBX32 b) => a.Raw == b.ToBGRX(true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(ColorBGRX a, ColorRGBX b) => a.Raw != b.ToBGRX(true);
+    public static bool operator !=(ColorBGRX a, ColorRGBX32 b) => a.Raw != b.ToBGRX(true);
 
     #endregion
 
@@ -134,9 +134,9 @@ partial struct ColorBGRX : IEquatable<uint>, IEqualityOperators<ColorBGRX, uint,
     public static explicit operator ColorBGRX(uint raw) => new(raw);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ColorRGBX(ColorBGRX quad) => ColorRGBX.FromBGRX(quad.Raw, true);
+    public static explicit operator ColorRGBX32(ColorBGRX quad) => ColorRGBX32.FromBGRX(quad.Raw, true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ColorBGRX(ColorRGBX cref) => FromRGBX(cref.Raw, true);
+    public static explicit operator ColorBGRX(ColorRGBX32 cref) => FromRGBX(cref.Raw, true);
 
     #endregion
 }

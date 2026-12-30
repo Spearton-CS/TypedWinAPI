@@ -83,7 +83,7 @@ public static unsafe partial class MSimg32
 			int ySrc,
 			int wSrc,
 			int hSrc,
-			ColorRGBX crTransparent
+			ColorRGBX32 crTransparent
 		);
 
 		#endregion

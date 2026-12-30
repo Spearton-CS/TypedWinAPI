@@ -5,33 +5,45 @@
 
 	Generate(
 	new Struct(
-		"RectF",
+		"GpRectangle32",
 		null,
 		16,
 		StructFlags.ConstructorOverride | StructFlags.ReadOnly,
-		new Field("Location", "PointF", 0, 8, false),
+		new Field("Location", "Point32", 0, 8, false),
+		new Field("X", "int", 0, 4, false),
+		new Field("Y", "int", 4, 4, false),
+		new Field("Size", "Size32", 8, 8, false),
+		new Field("Width", "int", 8, 4, false),
+		new Field("Height", "int", 12, 4, false)),
+	new Struct(
+		"GpRectangle32F",
+		null,
+		16,
+		StructFlags.ConstructorOverride | StructFlags.ReadOnly,
+		new Field("Location", "Point32F", 0, 8, false),
 		new Field("X", "float", 0, 4, false),
 		new Field("Y", "float", 4, 4, false),
+		new Field("Size", "Size32F", 8, 8, false),
 		new Field("Width", "float", 8, 4, false),
 		new Field("Height", "float", 12, 4, false)),
 		
 	new Struct(
-		"GdiplusStartupInput",
+		"GpStartupInput",
 		null,
 		24,
 		StructFlags.None,
-		new Field("GdiplusVersion", "uint", 0, 4, false), //1
-		new Field("DebugEventCallback", "delegate* unmanaged<DebugEventLevel, sbyte*, void>", 8, 8, false),
+		new Field("GpVersion", "uint", 0, 4, false), //1
+		new Field("DebugEventCallback", "delegate* unmanaged<GpDebugEventLevel, sbyte*, void>", 8, 8, false),
 		new Field("SuppressBackgroundThread", "Bool32", 16, 4, false),
 		new Field("SuppressExternalCodecs", "Bool32", 20, 4, false)),
 		
 	new Struct(
-		"GdiplusStartupOutput",
+		"GpStartupOutput",
 		null,
 		16,
 		StructFlags.ReadOnly,
-		new Field("NotificationHook", "delegate* unmanaged<out ulong, Status>", 0, 8, false),
-		new Field("NotificationUnhook", "delegate* unmanaged<long, void>", 8, 8, false)));
+		new Field("NotificationHook", "delegate* unmanaged<out ulong, GpStatus>", 0, 8, false),
+		new Field("NotificationUnhook", "delegate* unmanaged<ulong, void>", 8, 8, false)));
 
 	AfterGenerate();
 #>

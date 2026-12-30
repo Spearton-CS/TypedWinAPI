@@ -5,11 +5,11 @@
 	BeforeGenerate("TypedWinAPI.GDIPlus", "TypedWinAPI.GDI32");
 	Generate("GDIPlus", "gdiplus.dll",
 		new Region("Init and Deinit", null,
-			new Import("GdiplusStartup", "Status",
+			new Import("GdiplusStartup", "GpStatus",
 			[
 				new PtrParam("token", "GpSessionTokenHandle", Access.Out),
-				new PtrParam("input", "GdiplusStartupInput", Access.In, "GdiplusVersion must be set to 1."),
-				new PtrParam("output", "GdiplusStartupOutput", Access.OptOut, "Required only when SuppressBackgroundThread is true.")
+				new PtrParam("input", "GpStartupInput", Access.In, "GdiplusVersion must be set to 1."),
+				new PtrParam("output", "GpStartupOutput", Access.OptOut, "Required only when SuppressBackgroundThread is true.")
 			],
 			false),
 
@@ -23,14 +23,14 @@
 		new Region("Live cycle",
 		[
 			new Region("Create", null,
-				new Import("GdipCreateFromHDC", "Status",
+				new Import("GdipCreateFromHDC", "GpStatus",
 				[
 					new ValueParam("hdc", "DeviceContextHandle"),
 					new PtrParam("graphics", "GpGraphicsHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateBitmapFromHBITMAP", "Status",
+				new Import("GdipCreateBitmapFromHBITMAP", "GpStatus",
 				[
 					new ValueParam("hbm", "BitmapHandle"),
 					new ValueParam("hpal", "PaletteHandle", "Optional palette handle."),
@@ -38,45 +38,45 @@
 				],
 				false),
 
-				new Import("GdipCreateBitmapFromScan0", "Status",
+				new Import("GdipCreateBitmapFromScan0", "GpStatus",
 				[
 					new ValueParam("width", "int"),
 					new ValueParam("height", "int"),
 					new ValueParam("stride", "int", "Must be a multiple of 4. Negative value indicates bottom-up layout."),
-					new ValueParam("format", "PixelFormat"),
+					new ValueParam("format", "GpPixelFormat"),
 					new ArrayParam("scan0", "byte", Access.OptInOutEscapes, "If null, GDI+ allocates the buffer. Otherwise must remain pinned for the lifetime of the bitmap."),
 					new PtrParam("bitmap", "GpBitmapHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreatePen1", "Status",
+				new Import("GdipCreatePen1", "GpStatus",
 				[
-					new ValueParam("color", "ARGB"),
+					new ValueParam("color", "ColorBGRA32"),
 					new ValueParam("width", "float"),
-					new ValueParam("unit", "Unit"),
+					new ValueParam("unit", "GpUnit"),
 					new PtrParam("pen", "GpPenHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateSolidFill", "Status",
+				new Import("GdipCreateSolidFill", "GpStatus",
 				[
-					new ValueParam("color", "ARGB"),
+					new ValueParam("color", "ColorBGRA32"),
 					new PtrParam("brush", "GpBrushHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateLineBrush", "Status",
+				new Import("GdipCreateLineBrush", "GpStatus",
 				[
-					new PtrParam("pt1", "PointF", Access.In),
-					new PtrParam("pt2", "PointF", Access.In),
-					new ValueParam("color1", "ARGB"),
-					new ValueParam("color2", "ARGB"),
-					new ValueParam("wrapMode", "WrapMode"),
+					new PtrParam("pt1", "Point32F", Access.In),
+					new PtrParam("pt2", "Point32F", Access.In),
+					new ValueParam("color1", "ColorBGRA32"),
+					new ValueParam("color2", "ColorBGRA32"),
+					new ValueParam("wrapMode", "GpWrapMode"),
 					new PtrParam("brush", "GpBrushHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateFontFamilyFromName", "Status",
+				new Import("GdipCreateFontFamilyFromName", "GpStatus",
 				[
 					new StringParam("name", false, Access.In, "Null-terminated."),
 					new ValueParam("fontCollection", "GpFontCollectionHandle", "If null, searches installed system fonts."),
@@ -84,32 +84,32 @@
 				],
 				false),
 
-				new Import("GdipCreateFont", "Status",
+				new Import("GdipCreateFont", "GpStatus",
 				[
 					new ValueParam("fontFamily", "GpFontFamilyHandle"),
 					new ValueParam("emSize", "float"),
-					new ValueParam("style", "FontStyle"),
-					new ValueParam("unit", "Unit"),
+					new ValueParam("style", "GpFontStyles"),
+					new ValueParam("unit", "GpUnit"),
 					new PtrParam("font", "GpFontHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreatePath", "Status",
+				new Import("GdipCreatePath", "GpStatus",
 				[
-					new ValueParam("fillMode", "FillMode"),
+					new ValueParam("fillMode", "GpFillMode"),
 					new PtrParam("path", "GpPathHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateStringFormat", "Status",
+				new Import("GdipCreateStringFormat", "GpStatus",
 				[
-					new ValueParam("formatAttributes", "StringFormatFlags"),
+					new ValueParam("formatAttributes", "GpStringFormatFlags"),
 					new ValueParam("language", "Kernel32.LANGID", "0 uses user default language."),
 					new PtrParam("format", "GpStringFormatHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipCreateMatrix", "Status",
+				new Import("GdipCreateMatrix", "GpStatus",
 				[
 					new PtrParam("matrix", "GpMatrixHandle", Access.Out)
 				],
@@ -117,7 +117,7 @@
 			),
 
 			new Region("Load", null,
-				new Import("GdipLoadImageFromFile", "Status",
+				new Import("GdipLoadImageFromFile", "GpStatus",
 				[
 					new StringParam("filename", false, Access.In, "Null-terminated. File remains locked until GdipDisposeImage is called."),
 					new PtrParam("image", "GpImageHandle", Access.Out)
@@ -126,49 +126,49 @@
 			),
 
 			new Region("Delete", null,
-				new Import("GdipDeleteGraphics", "Status",
+				new Import("GdipDeleteGraphics", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle")
 				],
 				false),
 
-				new Import("GdipDeletePen", "Status",
+				new Import("GdipDeletePen", "GpStatus",
 				[
 					new ValueParam("pen", "GpPenHandle")
 				],
 				false),
 
-				new Import("GdipDeleteBrush", "Status",
+				new Import("GdipDeleteBrush", "GpStatus",
 				[
 					new ValueParam("brush", "GpBrushHandle")
 				],
 				false),
 
-				new Import("GdipDeleteFont", "Status",
+				new Import("GdipDeleteFont", "GpStatus",
 				[
 					new ValueParam("font", "GpFontHandle")
 				],
 				false),
 
-				new Import("GdipDeleteFontFamily", "Status",
+				new Import("GdipDeleteFontFamily", "GpStatus",
 				[
 					new ValueParam("fontFamily", "GpFontFamilyHandle")
 				],
 				false),
 
-				new Import("GdipDeletePath", "Status",
+				new Import("GdipDeletePath", "GpStatus",
 				[
 					new ValueParam("path", "GpPathHandle")
 				],
 				false),
 
-				new Import("GdipDeleteStringFormat", "Status",
+				new Import("GdipDeleteStringFormat", "GpStatus",
 				[
 					new ValueParam("format", "GpStringFormatHandle")
 				],
 				false),
 
-				new Import("GdipDeleteMatrix", "Status",
+				new Import("GdipDeleteMatrix", "GpStatus",
 				[
 					new ValueParam("matrix", "GpMatrixHandle")
 				],
@@ -176,7 +176,7 @@
 			),
 
 			new Region("Dispose", null,
-				new Import("GdipDisposeImage", "Status",
+				new Import("GdipDisposeImage", "GpStatus",
 				[
 					new ValueParam("image", "GpImageHandle")
 				],
@@ -184,14 +184,14 @@
 			),
 
 			new Region("Clone", null,
-				new Import("GdipCloneBrush", "Status",
+				new Import("GdipCloneBrush", "GpStatus",
 				[
 					new ValueParam("brush", "GpBrushHandle"),
 					new PtrParam("cloneBrush", "GpBrushHandle", Access.Out)
 				],
 				false),
 
-				new Import("GdipClonePen", "Status",
+				new Import("GdipClonePen", "GpStatus",
 				[
 					new ValueParam("pen", "GpPenHandle"),
 					new PtrParam("clonePen", "GpPenHandle", Access.Out)
@@ -204,83 +204,83 @@
 		new Region("Clipping and containering",
 		[
 			new Region("Clip", null,
-				new Import("GdipSetClipRectI", "Status",
+				new Import("GdipSetClipRectI", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("x", "int"),
 					new ValueParam("y", "int"),
 					new ValueParam("w", "int"),
 					new ValueParam("h", "int"),
-					new ValueParam("combineMode", "CombineMode")
+					new ValueParam("combineMode", "GpCombineMode")
 				],
 				false),
 
-				new Import("GdipSetClipRect", "Status",
+				new Import("GdipSetClipRect", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("x", "float"),
 					new ValueParam("y", "float"),
 					new ValueParam("w", "float"),
 					new ValueParam("h", "float"),
-					new ValueParam("combineMode", "CombineMode")
+					new ValueParam("combineMode", "GpCombineMode")
 				],
 				false),
 
-				new Import("GdipResetClip", "Status",
+				new Import("GdipResetClip", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle")
 				],
 				false),
 
-				new Import("GdipSetClipPath", "Status",
+				new Import("GdipSetClipPath", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("path", "GpPathHandle"),
-					new ValueParam("combineMode", "CombineMode")
+					new ValueParam("combineMode", "GpCombineMode")
 				],
 				false),
 
-				new Import("GdipSetClipRegion", "Status",
+				new Import("GdipSetClipRegion", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("region", "GpRegionHandle"),
-					new ValueParam("combineMode", "CombineMode")
+					new ValueParam("combineMode", "GpCombineMode")
 				],
 				false)
 			),
 
 			new Region("Container", null,
-				new Import("GdipBeginContainer2", "Status",
+				new Import("GdipBeginContainer2", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new PtrParam("state", "GraphicsContainer", Access.Out)
+					new PtrParam("state", "GpGraphicsContainer", Access.Out)
 				],
 				false),
 
-				new Import("GdipBeginContainerI", "Status",
+				new Import("GdipBeginContainerI", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new PtrParam("dstRect", "Rectangle32", Access.In),
-					new PtrParam("srcRect", "Rectangle32", Access.In),
-					new ValueParam("unit", "Unit"),
-					new PtrParam("state", "GraphicsContainer", Access.Out)
+					new PtrParam("dstRect", "GpRectangle32", Access.In),
+					new PtrParam("srcRect", "GpRectangle32", Access.In),
+					new ValueParam("unit", "GpUnit"),
+					new PtrParam("state", "GpGraphicsContainer", Access.Out)
 				],
 				false),
 
-				new Import("GdipBeginContainer", "Status",
+				new Import("GdipBeginContainer", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new PtrParam("dstRect", "RectF", Access.In),
-					new PtrParam("srcRect", "RectF", Access.In),
-					new ValueParam("unit", "Unit"),
-					new PtrParam("state", "GraphicsContainer", Access.Out)
+					new PtrParam("dstRect", "GpRectangle32F", Access.In),
+					new PtrParam("srcRect", "GpRectangle32F", Access.In),
+					new ValueParam("unit", "GpUnit"),
+					new PtrParam("state", "GpGraphicsContainer", Access.Out)
 				],
 				false),
 
-				new Import("GdipEndContainer", "Status",
+				new Import("GdipEndContainer", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("state", "GraphicsContainer")
+					new ValueParam("state", "GpGraphicsContainer")
 				],
 				false)
 			)
@@ -288,33 +288,33 @@
 		),
 
 		new Region("Coordinates", null,
-			new Import("GdipTranslateWorldTransform", "Status",
+			new Import("GdipTranslateWorldTransform", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("dx", "float"),
 				new ValueParam("dy", "float"),
-				new ValueParam("order", "MatrixOrder")
+				new ValueParam("order", "GpMatrixOrder")
 			],
 			false),
 
-			new Import("GdipScaleWorldTransform", "Status",
+			new Import("GdipScaleWorldTransform", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("sx", "float"),
 				new ValueParam("sy", "float"),
-				new ValueParam("order", "MatrixOrder")
+				new ValueParam("order", "GpMatrixOrder")
 			],
 			false),
 
-			new Import("GdipRotateWorldTransform", "Status",
+			new Import("GdipRotateWorldTransform", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("angle", "float", "Clockwise rotation in degrees."),
-				new ValueParam("order", "MatrixOrder")
+				new ValueParam("order", "GpMatrixOrder")
 			],
 			false),
 
-			new Import("GdipResetWorldTransform", "Status",
+			new Import("GdipResetWorldTransform", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle")
 			],
@@ -324,109 +324,109 @@
 		new Region("Settings",
 		[
 			new Region("Graphics", null,
-				new Import("GdipSetSmoothingMode", "Status",
+				new Import("GdipSetSmoothingMode", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("smoothingMode", "SmoothingMode")
+					new ValueParam("smoothingMode", "GpSmoothingMode")
 				],
 				false),
 
-				new Import("GdipSetTextRenderingHint", "Status",
+				new Import("GdipSetTextRenderingHint", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("hint", "TextRenderingHint")
+					new ValueParam("hint", "GpTextRenderingHint")
 				],
 				false),
 
-				new Import("GdipSetPixelOffsetMode", "Status",
+				new Import("GdipSetPixelOffsetMode", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("pixelOffsetMode", "PixelOffsetMode")
+					new ValueParam("pixelOffsetMode", "GpPixelOffsetMode")
 				],
 				false),
 
-				new Import("GdipSetInterpolationMode", "Status",
+				new Import("GdipSetInterpolationMode", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("interpolationMode", "InterpolationMode")
+					new ValueParam("interpolationMode", "GpInterpolationMode")
 				],
 				false),
 
-				new Import("GdipSetWorldTransform", "Status",
+				new Import("GdipSetWorldTransform", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("matrix", "GpMatrixHandle")
 				],
 				false),
 
-				new Import("GdipSetCompositingMode", "Status",
+				new Import("GdipSetCompositingMode", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("compositingMode", "CompositingMode")
+					new ValueParam("compositingMode", "GpCompositingMode")
 				],
 				false),
 
-				new Import("GdipSetCompositingQuality", "Status",
+				new Import("GdipSetCompositingQuality", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("compositingQuality", "CompositingQuality")
+					new ValueParam("compositingQuality", "GpCompositingQuality")
 				],
 				false),
 
-				new Import("GdipSetPageUnit", "Status",
+				new Import("GdipSetPageUnit", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
-					new ValueParam("unit", "Unit")
+					new ValueParam("unit", "GpUnit")
 				],
 				false)
 			),
 
 			new Region("StringFormat", null,
-				new Import("GdipSetStringFormatAlign", "Status",
+				new Import("GdipSetStringFormatAlign", "GpStatus",
 				[
 					new ValueParam("format", "GpStringFormatHandle"),
-					new ValueParam("align", "StringAlignment")
+					new ValueParam("align", "GpStringAlignment")
 				],
 				false),
 
-				new Import("GdipSetStringFormatLineAlign", "Status",
+				new Import("GdipSetStringFormatLineAlign", "GpStatus",
 				[
 					new ValueParam("format", "GpStringFormatHandle"),
-					new ValueParam("align", "StringAlignment")
+					new ValueParam("align", "GpStringAlignment")
 				],
 				false),
 
-				new Import("GdipSetStringFormatTrimming", "Status",
+				new Import("GdipSetStringFormatTrimming", "GpStatus",
 				[
 					new ValueParam("format", "GpStringFormatHandle"),
-					new ValueParam("trimming", "StringTrimming")
+					new ValueParam("trimming", "GpStringTrimming")
 				],
 				false),
 
-				new Import("GdipSetStringFormatHotkeyPrefix", "Status",
+				new Import("GdipSetStringFormatHotkeyPrefix", "GpStatus",
 				[
 					new ValueParam("format", "GpStringFormatHandle"),
-					new ValueParam("hotkeyPrefix", "HotkeyPrefix")
+					new ValueParam("hotkeyPrefix", "GpHotkeyPrefix")
 				],
 				false)
 			),
 
 			new Region("Image", null,
-				new Import("GdipGetImageWidth", "Status",
+				new Import("GdipGetImageWidth", "GpStatus",
 				[
 					new ValueParam("image", "GpImageHandle"),
 					new PtrParam("width", "uint", Access.Out)
 				],
 				false),
 
-				new Import("GdipGetImageHeight", "Status",
+				new Import("GdipGetImageHeight", "GpStatus",
 				[
 					new ValueParam("image", "GpImageHandle"),
 					new PtrParam("height", "uint", Access.Out)
 				],
 				false),
 
-				new Import("GdipGetImageGraphicsContext", "Status",
+				new Import("GdipGetImageGraphicsContext", "GpStatus",
 				[
 					new ValueParam("image", "GpImageHandle"),
 					new PtrParam("graphics", "GpGraphicsHandle", Access.Out)
@@ -437,7 +437,7 @@
 		),
 
 		new Region("Path", null,
-			new Import("GdipAddPathLine", "Status",
+			new Import("GdipAddPathLine", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle"),
 				new ValueParam("x1", "float"),
@@ -447,13 +447,13 @@
 			],
 			false),
 
-			new Import("GdipClosePathFigure", "Status",
+			new Import("GdipClosePathFigure", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle")
 			],
 			false),
 
-			new Import("GdipAddPathRectangle", "Status",
+			new Import("GdipAddPathRectangle", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle"),
 				new ValueParam("x", "float"),
@@ -463,7 +463,7 @@
 			],
 			false),
 
-			new Import("GdipAddPathArc", "Status",
+			new Import("GdipAddPathArc", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle"),
 				new ValueParam("x", "float"),
@@ -475,7 +475,7 @@
 			],
 			false),
 
-			new Import("GdipAddPathBezier", "Status",
+			new Import("GdipAddPathBezier", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle"),
 				new ValueParam("x1", "float"),
@@ -489,7 +489,7 @@
 			],
 			false),
 
-			new Import("GdipAddPathEllipse", "Status",
+			new Import("GdipAddPathEllipse", "GpStatus",
 			[
 				new ValueParam("path", "GpPathHandle"),
 				new ValueParam("x", "float"),
@@ -503,7 +503,7 @@
 		new Region("Draw",
 		[
 			new Region("Primitives", null,
-				new Import("GdipDrawLine", "Status",
+				new Import("GdipDrawLine", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -514,7 +514,7 @@
 				],
 				false),
 
-				new Import("GdipDrawRectangle", "Status",
+				new Import("GdipDrawRectangle", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -525,7 +525,7 @@
 				],
 				false),
 
-				new Import("GdipDrawPath", "Status",
+				new Import("GdipDrawPath", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -533,7 +533,7 @@
 				],
 				false),
 
-				new Import("GdipDrawEllipse", "Status",
+				new Import("GdipDrawEllipse", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -544,16 +544,16 @@
 				],
 				false),
 
-				new Import("GdipDrawLines", "Status",
+				new Import("GdipDrawLines", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
-					new ArrayParam("points", "PointF", Access.In),
+					new ArrayParam("points", "Point32F", Access.In),
 					new ValueParam("count", "int", "Must be >= 2.")
 				],
 				false),
 
-				new Import("GdipDrawArc", "Status",
+				new Import("GdipDrawArc", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -566,7 +566,7 @@
 				],
 				false),
 
-				new Import("GdipDrawBezier", "Status",
+				new Import("GdipDrawBezier", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
@@ -581,38 +581,38 @@
 				],
 				false),
 
-				new Import("GdipDrawPolygon", "Status",
+				new Import("GdipDrawPolygon", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("pen", "GpPenHandle"),
-					new ArrayParam("points", "PointF", Access.In),
+					new ArrayParam("points", "Point32F", Access.In),
 					new ValueParam("count", "int", "Must be >= 3.")
 				],
 				false)
 			),
 
 			new Region("Text", null,
-				new Import("GdipMeasureString", "Status",
+				new Import("GdipMeasureString", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new StringParam("text", false, Access.In, "Must be null-terminated if length is -1."),
 					new ValueParam("length", "int", "-1 for null-terminated string."),
 					new ValueParam("font", "GpFontHandle"),
-					new PtrParam("layoutRect", "RectF", Access.In),
+					new PtrParam("layoutRect", "GpRectangle32F", Access.In),
 					new ValueParam("stringFormat", "GpStringFormatHandle", "Optional."),
-					new PtrParam("boundingBox", "RectF", Access.Out),
+					new PtrParam("boundingBox", "GpRectangle32F", Access.Out),
 					new PtrParam("codepointsFitted", "int", Access.OptOut),
 					new PtrParam("linesFilled", "int", Access.OptOut)
 				],
 				false),
 
-				new Import("GdipDrawString", "Status",
+				new Import("GdipDrawString", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new StringParam("text", false, Access.In, "Must be null-terminated if length is -1."),
 					new ValueParam("length", "int", "-1 for null-terminated string."),
 					new ValueParam("font", "GpFontHandle"),
-					new PtrParam("layoutRect", "RectF", Access.In),
+					new PtrParam("layoutRect", "GpRectangle32F", Access.In),
 					new ValueParam("stringFormat", "GpStringFormatHandle", "Optional."),
 					new ValueParam("brush", "GpBrushHandle")
 				],
@@ -620,7 +620,7 @@
 			),
 
 			new Region("Images", null,
-				new Import("GdipDrawImage", "Status",
+				new Import("GdipDrawImage", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
@@ -629,7 +629,7 @@
 				],
 				false),
 
-				new Import("GdipDrawImageRect", "Status",
+				new Import("GdipDrawImageRect", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
@@ -640,16 +640,16 @@
 				],
 				false),
 
-				new Import("GdipDrawImagePoints", "Status",
+				new Import("GdipDrawImagePoints", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
-					new ArrayParam("destPoints", "PointF", Access.In, "Parallelogram vertices: top-left, top-right, bottom-left."),
+					new ArrayParam("destPoints", "Point32F", Access.In, "Parallelogram vertices: top-left, top-right, bottom-left."),
 					new ValueParam("count", "int", "Must be 3.")
 				],
 				false),
 
-				new Import("GdipDrawImagePointRect", "Status",
+				new Import("GdipDrawImagePointRect", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
@@ -659,11 +659,11 @@
 					new ValueParam("srcY", "float"),
 					new ValueParam("srcWidth", "float"),
 					new ValueParam("srcHeight", "float"),
-					new ValueParam("srcUnit", "Unit")
+					new ValueParam("srcUnit", "GpUnit")
 				],
 				false),
 
-				new Import("GdipDrawImageRectRect", "Status",
+				new Import("GdipDrawImageRectRect", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
@@ -675,39 +675,39 @@
 					new ValueParam("srcY", "float"),
 					new ValueParam("srcWidth", "float"),
 					new ValueParam("srcHeight", "float"),
-					new ValueParam("srcUnit", "Unit"),
+					new ValueParam("srcUnit", "GpUnit"),
 					new ValueParam("imageAttributes", "Handle", "Optional."),
 					new ValueParam("callback", "delegate* unmanaged<void*, Bool32>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
 				false),
 
-				new Import("GdipDrawImagePointsRect", "Status",
+				new Import("GdipDrawImagePointsRect", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
-					new ArrayParam("points", "PointF", Access.In, "Parallelogram vertices: top-left, top-right, bottom-left."),
+					new ArrayParam("points", "Point32F", Access.In, "Parallelogram vertices: top-left, top-right, bottom-left."),
 					new ValueParam("count", "int", "Must be 3."),
 					new ValueParam("srcX", "float"),
 					new ValueParam("srcY", "float"),
 					new ValueParam("srcWidth", "float"),
 					new ValueParam("srcHeight", "float"),
-					new ValueParam("srcUnit", "Unit"),
+					new ValueParam("srcUnit", "GpUnit"),
 					new ValueParam("imageAttributes", "Handle", "Optional."),
 					new ValueParam("callback", "delegate* unmanaged<void*, Bool32>", "Optional abort callback."),
 					new PtrParam("callbackData", "void", Access.OptIn)
 				],
 				false),
 
-				new Import("GdipDrawImageFX", "Status",
+				new Import("GdipDrawImageFX", "GpStatus",
 				[
 					new ValueParam("graphics", "GpGraphicsHandle"),
 					new ValueParam("image", "GpImageHandle"),
-					new PtrParam("source", "RectF", Access.OptIn),
+					new PtrParam("source", "GpRectangle32F", Access.OptIn),
 					new ValueParam("matrix", "GpMatrixHandle", "Optional."),
 					new ValueParam("effect", "Handle", "Optional."),
 					new ValueParam("imageAttributes", "Handle", "Optional."),
-					new ValueParam("unit", "Unit")
+					new ValueParam("unit", "GpUnit")
 				],
 				false)
 			)
@@ -715,14 +715,14 @@
 		),
 
 		new Region("Fill", null,
-			new Import("GdipGraphicsClear", "Status",
+			new Import("GdipGraphicsClear", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
-				new ValueParam("color", "ARGB")
+				new ValueParam("color", "ColorBGRA32")
 			],
 			false),
 
-			new Import("GdipFillRectangle", "Status",
+			new Import("GdipFillRectangle", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("brush", "GpBrushHandle"),
@@ -733,7 +733,7 @@
 			],
 			false),
 
-			new Import("GdipFillPath", "Status",
+			new Import("GdipFillPath", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("brush", "GpBrushHandle"),
@@ -741,7 +741,7 @@
 			],
 			false),
 
-			new Import("GdipFillEllipse", "Status",
+			new Import("GdipFillEllipse", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("brush", "GpBrushHandle"),
@@ -752,17 +752,17 @@
 			],
 			false),
 
-			new Import("GdipFillPolygon", "Status",
+			new Import("GdipFillPolygon", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("brush", "GpBrushHandle"),
-				new ArrayParam("points", "PointF", Access.In),
+				new ArrayParam("points", "Point32F", Access.In),
 				new ValueParam("count", "int", "Must be >= 3."),
-				new ValueParam("fillMode", "FillMode")
+				new ValueParam("fillMode", "GpFillMode")
 			],
 			false),
 
-			new Import("GdipFillPie", "Status",
+			new Import("GdipFillPie", "GpStatus",
 			[
 				new ValueParam("graphics", "GpGraphicsHandle"),
 				new ValueParam("brush", "GpBrushHandle"),

@@ -3,11 +3,11 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace TypedWinAPI.GDIPlus;
+namespace TypedWinAPI;
 
-partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IEquatable<ColorRGBX>, IEqualityOperators<ARGB, ColorRGBX, bool>, IEquatable<GDI32.ColorBGRX>, IEqualityOperators<ARGB, GDI32.ColorBGRX, bool>
+partial struct ColorBGRA32 : IEquatable<uint>, IEqualityOperators<ColorBGRA32, uint, bool>, IEquatable<ColorRGBX32>, IEqualityOperators<ColorBGRA32, ColorRGBX32, bool>, IEquatable<GDI32.ColorBGRX>, IEqualityOperators<ColorBGRA32, GDI32.ColorBGRX, bool>
 {
-    public ARGB(byte b, byte g, byte r, byte a)
+    public ColorBGRA32(byte b, byte g, byte r, byte a)
     {
         B = b; G = g; R = r; A = a;
     }
@@ -32,7 +32,7 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     /// <param name="keepA"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ARGB FromRGBX(uint value, [ConstantExpected] bool keepA = false)
+    public static ColorBGRA32 FromRGBX(uint value, [ConstantExpected] bool keepA = false)
         => new(keepA
             ? BinaryPrimitives.ReverseEndianness(value << 8) | (value & 0xFF000000)
             : BinaryPrimitives.ReverseEndianness(value << 8));
@@ -44,7 +44,7 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     /// <param name="keepA"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ARGB FromXRGB(uint value, [ConstantExpected] bool keepA = false)
+    public static ColorBGRA32 FromXRGB(uint value, [ConstantExpected] bool keepA = false)
         => new(BinaryPrimitives.ReverseEndianness(keepA
             ? value
             : (value & 0xFFFFFF00)));
@@ -56,7 +56,7 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     /// <param name="keepA"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static ARGB FromXBGR(uint value, [ConstantExpected] bool keepA = false)
+    public static ColorBGRA32 FromXBGR(uint value, [ConstantExpected] bool keepA = false)
         => new(keepA
             ? (value >> 8) | (value << 24)
             : (value >> 8));
@@ -105,42 +105,42 @@ partial struct ARGB : IEquatable<uint>, IEqualityOperators<ARGB, uint, bool>, IE
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(uint raw) => this == raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(ARGB a, uint b) => a.Raw == b;
+    public static bool operator ==(ColorBGRA32 a, uint b) => a.Raw == b;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(ARGB a, uint b) => a.Raw != b;
+    public static bool operator !=(ColorBGRA32 a, uint b) => a.Raw != b;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly bool Equals(ColorRGBX cref) => this == cref;
+    public readonly bool Equals(ColorRGBX32 cref) => this == cref;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(ARGB a, ColorRGBX b) => a.Raw == b.ToXRGB(true);
+    public static bool operator ==(ColorBGRA32 a, ColorRGBX32 b) => a.Raw == b.ToXRGB(true);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(ARGB a, ColorRGBX b) => a.Raw != b.ToXRGB(true);
+    public static bool operator !=(ColorBGRA32 a, ColorRGBX32 b) => a.Raw != b.ToXRGB(true);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly bool Equals(GDI32.ColorBGRX quad) => this == quad;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(ARGB a, GDI32.ColorBGRX b) => a.Raw == b.Raw;
+    public static bool operator ==(ColorBGRA32 a, GDI32.ColorBGRX b) => a.Raw == b.Raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(ARGB a, GDI32.ColorBGRX b) => a.Raw != b.Raw;
+    public static bool operator !=(ColorBGRA32 a, GDI32.ColorBGRX b) => a.Raw != b.Raw;
 
     #endregion
 
     #region Cast
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator uint(ARGB color) => color.Raw;
+    public static explicit operator uint(ColorBGRA32 color) => color.Raw;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ARGB(uint argb) => new(argb);
+    public static explicit operator ColorBGRA32(uint argb) => new(argb);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ColorRGBX(ARGB color) => new(color.ToRGBX(true));
+    public static explicit operator ColorRGBX32(ColorBGRA32 color) => new(color.ToRGBX(true));
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ARGB(ColorRGBX color) => new(color.ToXRGB(true));
+    public static explicit operator ColorBGRA32(ColorRGBX32 color) => new(color.ToXRGB(true));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator GDI32.ColorBGRX(ARGB color) => new(color.Raw);
+    public static explicit operator GDI32.ColorBGRX(ColorBGRA32 color) => new(color.Raw);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static explicit operator ARGB(GDI32.ColorBGRX quad) => new(quad.Raw);
+    public static explicit operator ColorBGRA32(GDI32.ColorBGRX quad) => new(quad.Raw);
 
     #endregion
 }

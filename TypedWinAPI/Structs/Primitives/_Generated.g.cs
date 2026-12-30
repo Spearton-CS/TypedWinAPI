@@ -181,6 +181,160 @@ public unsafe readonly partial struct Size32 :
 }
 
 /// <summary>
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 Point32F
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 8)]
+public unsafe readonly partial struct Point32F :
+	IEqualityOperators<Point32F, Point32F, bool>, IEquatable<Point32F>
+{
+	#region Construct
+
+	public Point32F(
+	float X,
+	float Y
+	)
+	{
+		this.X = X;
+
+		this.Y = Y;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public readonly float X;
+
+	[FieldOffset(4)] public readonly float Y;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is Point32F other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(Point32F other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(Point32F a, Point32F b)
+	{
+		return
+		a.X == b.X &&
+
+		a.Y == b.Y
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(Point32F a, Point32F b)
+	{
+		return
+		!(a.X == b.X) &&
+
+		!(a.Y == b.Y)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	Point32F
+	{
+		X: {{X}},
+
+		Y: {{Y}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+
+/// <summary>
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 Size32F
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 8)]
+public unsafe readonly partial struct Size32F :
+	IEqualityOperators<Size32F, Size32F, bool>, IEquatable<Size32F>
+{
+	#region Construct
+
+	public Size32F(
+	float Width,
+	float Height
+	)
+	{
+		this.Width = Width;
+
+		this.Height = Height;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public readonly float Width;
+
+	[FieldOffset(4)] public readonly float Height;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is Size32F other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(Size32F other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(Size32F a, Size32F b)
+	{
+		return
+		a.Width == b.Width &&
+
+		a.Height == b.Height
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(Size32F a, Size32F b)
+	{
+		return
+		!(a.Width == b.Width) &&
+
+		!(a.Height == b.Height)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	Size32F
+	{
+		Width: {{Width}},
+
+		Height: {{Height}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+
+/// <summary>
 /// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 Point16
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
@@ -261,12 +415,12 @@ public unsafe readonly partial struct Point16 :
 /// RGBX (0xXXBBGGRR) color format
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe readonly partial struct ColorRGBX :
-	IEqualityOperators<ColorRGBX, ColorRGBX, bool>, IEquatable<ColorRGBX>
+public unsafe readonly partial struct ColorRGBX32 :
+	IEqualityOperators<ColorRGBX32, ColorRGBX32, bool>, IEquatable<ColorRGBX32>
 {
 	#region Construct
 
-	public ColorRGBX(
+	public ColorRGBX32(
 	uint Raw
 	)
 	{
@@ -294,20 +448,20 @@ public unsafe readonly partial struct ColorRGBX :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is ColorRGBX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is ColorRGBX32 other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(ColorRGBX other) => this == other;
+	public readonly bool Equals(ColorRGBX32 other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(ColorRGBX a, ColorRGBX b)
+	public static bool operator ==(ColorRGBX32 a, ColorRGBX32 b)
 	{
 		return
 		a.Raw == b.Raw
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(ColorRGBX a, ColorRGBX b)
+	public static bool operator !=(ColorRGBX32 a, ColorRGBX32 b)
 	{
 		return
 		!(a.Raw == b.Raw)
@@ -321,7 +475,7 @@ public unsafe readonly partial struct ColorRGBX :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	ColorRGBX
+	ColorRGBX32
 	{
 		Raw: {{Raw}},
 
@@ -332,6 +486,88 @@ public unsafe readonly partial struct ColorRGBX :
 		B: {{B}},
 
 		X: {{X}}
+	}
+	""";
+
+	#endregion
+#endif
+}
+
+/// <summary>
+/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 ColorBGRA32
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 4)]
+public unsafe readonly partial struct ColorBGRA32 :
+	IEqualityOperators<ColorBGRA32, ColorBGRA32, bool>, IEquatable<ColorBGRA32>
+{
+	#region Construct
+
+	public ColorBGRA32(
+	uint Raw
+	)
+	{
+		this.Raw = Raw;
+
+	}
+
+	#endregion
+
+	#region Fields
+
+	[FieldOffset(0)] public readonly uint Raw;
+
+	[FieldOffset(0)] public readonly byte B;
+
+	[FieldOffset(1)] public readonly byte G;
+
+	[FieldOffset(2)] public readonly byte R;
+
+	[FieldOffset(3)] public readonly byte A;
+
+	#endregion
+
+	#region Equality
+
+#if ManagedObjects
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override bool Equals(object? obj) => obj is ColorBGRA32 other ? Equals(other) : false;
+#endif
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly bool Equals(ColorBGRA32 other) => this == other;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator ==(ColorBGRA32 a, ColorBGRA32 b)
+	{
+		return
+		a.Raw == b.Raw
+;
+	}
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool operator !=(ColorBGRA32 a, ColorBGRA32 b)
+	{
+		return
+		!(a.Raw == b.Raw)
+;
+	}
+
+	#endregion
+#if ManagedStrings
+	#region Format And Parse
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public readonly override string ToString() =>
+	$$"""
+	ColorBGRA32
+	{
+		Raw: {{Raw}},
+
+		B: {{B}},
+
+		G: {{G}},
+
+		R: {{R}},
+
+		A: {{A}}
 	}
 	""";
 

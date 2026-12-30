@@ -437,7 +437,7 @@
 				new Import("SetLayeredWindowAttributes", "Bool32",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new ValueParam("keyColor", "ColorRGBX"),
+					new ValueParam("keyColor", "ColorRGBX32"),
 					new ValueParam("alphaFlag", "Bool8"),
 					new ValueParam("flags", "LayeredWindowFlags")
 				],
@@ -451,7 +451,7 @@
 					new PtrParam("size", "Size32", Access.OptIn),
 					new ValueParam("srcDCHandle", "DeviceContextHandle"),
 					new PtrParam("srcPoint", "Point32", Access.OptIn),
-					new ValueParam("keyColor", "ColorRGBX"),
+					new ValueParam("keyColor", "ColorRGBX32"),
 					new PtrParam("blend", "MSimg32.BLENDFUNCTION", Access.OptIn),
 					new ValueParam("flags", "UpdateLayeredWindowFlags")
 				],

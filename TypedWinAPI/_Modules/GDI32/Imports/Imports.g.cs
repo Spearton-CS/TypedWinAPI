@@ -62,7 +62,7 @@ public static unsafe partial class GDI32
 
 		[DllImport(LibName, EntryPoint = "CreateSolidBrush", ExactSpelling = true)]
 		public static extern BrushHandle CreateSolidBrush(
-			ColorRGBX crColor
+			ColorRGBX32 crColor
 		);
 
 		#endregion
@@ -78,7 +78,7 @@ public static unsafe partial class GDI32
 		[DllImport(LibName, EntryPoint = "CreateHatchBrush", ExactSpelling = true)]
 		public static extern BrushHandle CreateHatchBrush(
 			HatchStyle iHatch,
-			ColorRGBX color
+			ColorRGBX32 color
 		);
 
 		#endregion
@@ -96,7 +96,7 @@ public static unsafe partial class GDI32
 		public static extern PenHandle CreatePen(
 			PenStyles fnPenStyle,
 			int nWidth,
-			ColorRGBX crColor
+			ColorRGBX32 crColor
 		);
 
 		#endregion
@@ -392,9 +392,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetBkColor", ExactSpelling = true)]
-		public static extern ColorRGBX SetBkColor(
+		public static extern ColorRGBX32 SetBkColor(
 			DeviceContextHandle hdc,
-			ColorRGBX color
+			ColorRGBX32 color
 		);
 
 		#endregion
@@ -408,9 +408,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetDCBrushColor", ExactSpelling = true)]
-		public static extern ColorRGBX SetDCBrushColor(
+		public static extern ColorRGBX32 SetDCBrushColor(
 			DeviceContextHandle hdc,
-			ColorRGBX color
+			ColorRGBX32 color
 		);
 
 		#endregion
@@ -424,9 +424,9 @@ public static unsafe partial class GDI32
 		/// <param name="color">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetDCPenColor", ExactSpelling = true)]
-		public static extern ColorRGBX SetDCPenColor(
+		public static extern ColorRGBX32 SetDCPenColor(
 			DeviceContextHandle hdc,
-			ColorRGBX color
+			ColorRGBX32 color
 		);
 
 		#endregion
@@ -672,9 +672,9 @@ public static unsafe partial class GDI32
 		/// <param name="crColor">[Value] </param>
 
 		[DllImport(LibName, EntryPoint = "SetTextColor", ExactSpelling = true)]
-		public static extern ColorRGBX SetTextColor(
+		public static extern ColorRGBX32 SetTextColor(
 			DeviceContextHandle hdc,
-			ColorRGBX crColor
+			ColorRGBX32 crColor
 		);
 
 		#endregion
