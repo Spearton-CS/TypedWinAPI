@@ -5,14 +5,14 @@
 
 	Generate(
 	new Struct(
-		"REPARSE_DATA_BUFFER_HEADER",
+		"ReparseDataBufferHeader",
 		null,
 		8,
 		StructFlags.ReadOnly,
 		new Field("ReparseTag", "FsReparseTag", 0, 4, true),
 		new Field("ReparseDataLength", "ushort", 4, 2, true)),
 	new Struct(
-		"STORAGE_HOTPLUG_INFO",
+		"StorageHotplugInfo",
 		null,
 		8,
 		StructFlags.ConstructorOverride,

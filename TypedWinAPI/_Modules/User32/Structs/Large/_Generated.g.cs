@@ -454,7 +454,7 @@ public unsafe partial struct MSGBOXPARAMSW
 
 	[FieldOffset(64)] public delegate* unmanaged[Stdcall]<HELPINFO*, void> lpfnMsgBoxCallback;
 
-	[FieldOffset(72)] public Kernel32.LANGID dwLanguageId;
+	[FieldOffset(72)] public Kernel32.LanguageId dwLanguageId;
 
 	#endregion
 

@@ -43,7 +43,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			int __lastError;
@@ -76,7 +76,7 @@ public static unsafe partial class Kernel32
 				void* lpOutBuffer,
 				uint nOutBufferSize,
 				uint* lpBytesReturned,
-				OVERLAPPED* lpOverlapped
+				Overlapped* lpOverlapped
 			);
 		}
 
@@ -102,10 +102,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					dwIoControlCode,
@@ -138,7 +138,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -176,13 +176,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					dwIoControlCode,
@@ -215,7 +215,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 				return DeviceIoControl(
@@ -250,10 +250,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -286,7 +286,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -324,13 +324,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -363,7 +363,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 				return DeviceIoControl(
@@ -398,10 +398,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -434,7 +434,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -472,13 +472,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -511,7 +511,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 				return DeviceIoControl(
@@ -546,10 +546,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -582,7 +582,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -620,13 +620,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -659,7 +659,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 				return DeviceIoControl(
@@ -694,10 +694,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -730,7 +730,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -768,13 +768,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -807,7 +807,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 				return DeviceIoControl(
@@ -842,10 +842,10 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			uint* lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -878,7 +878,7 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
@@ -916,13 +916,13 @@ public static unsafe partial class Kernel32
 			void* lpOutBuffer,
 			uint nOutBufferSize,
 			scoped out uint lpBytesReturned,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpBytesReturned);
 
 			fixed (uint* fixed_lpBytesReturned = &lpBytesReturned)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return DeviceIoControl(
 					hDevice,
 					(DeviceIoControlCode)(uint)dwIoControlCode,
@@ -1172,7 +1172,7 @@ public static unsafe partial class Kernel32
 			char* lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
-			SECURITY_ATTRIBUTES* lpSecurityAttributes,
+			SecurityAttributes* lpSecurityAttributes,
 			CreationDisposition dwCreationDisposition,
 			FileAttributes dwFlagsAndAttributes,
 			FileHandle hTemplateFile
@@ -1203,7 +1203,7 @@ public static unsafe partial class Kernel32
 				char* lpFileName,
 				FileAccess dwDesiredAccess,
 				FileShare dwShareMode,
-				SECURITY_ATTRIBUTES* lpSecurityAttributes,
+				SecurityAttributes* lpSecurityAttributes,
 				CreationDisposition dwCreationDisposition,
 				FileAttributes dwFlagsAndAttributes,
 				FileHandle hTemplateFile
@@ -1227,13 +1227,13 @@ public static unsafe partial class Kernel32
 			char* lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
-			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes,
+			scoped in SecurityAttributes lpSecurityAttributes,
 			CreationDisposition dwCreationDisposition,
 			FileAttributes dwFlagsAndAttributes,
 			FileHandle hTemplateFile
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSecurityAttributes = &lpSecurityAttributes)
+			fixed (SecurityAttributes* fixed_lpSecurityAttributes = &lpSecurityAttributes)
 				return CreateFileW(
 					lpFileName,
 					dwDesiredAccess,
@@ -1260,7 +1260,7 @@ public static unsafe partial class Kernel32
 			scoped ReadOnlySpan<char> lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
-			SECURITY_ATTRIBUTES* lpSecurityAttributes,
+			SecurityAttributes* lpSecurityAttributes,
 			CreationDisposition dwCreationDisposition,
 			FileAttributes dwFlagsAndAttributes,
 			FileHandle hTemplateFile
@@ -1293,14 +1293,14 @@ public static unsafe partial class Kernel32
 			scoped ReadOnlySpan<char> lpFileName,
 			FileAccess dwDesiredAccess,
 			FileShare dwShareMode,
-			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes,
+			scoped in SecurityAttributes lpSecurityAttributes,
 			CreationDisposition dwCreationDisposition,
 			FileAttributes dwFlagsAndAttributes,
 			FileHandle hTemplateFile
 		)
 		{
 			fixed (char* fixed_lpFileName = lpFileName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSecurityAttributes = &lpSecurityAttributes)
+			fixed (SecurityAttributes* fixed_lpSecurityAttributes = &lpSecurityAttributes)
 				return CreateFileW(
 					fixed_lpFileName,
 					dwDesiredAccess,
@@ -1382,7 +1382,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 CreateDirectoryW(
 			char* lpPathName,
-			SECURITY_ATTRIBUTES* lpSecurityAttributes
+			SecurityAttributes* lpSecurityAttributes
 		)
 		{
 			int __lastError;
@@ -1403,7 +1403,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "CreateDirectoryW", ExactSpelling = true)]
 			static extern Bool32 __CreateDirectoryW(
 				char* lpPathName,
-				SECURITY_ATTRIBUTES* lpSecurityAttributes
+				SecurityAttributes* lpSecurityAttributes
 			);
 		}
 
@@ -1417,10 +1417,10 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 CreateDirectoryW(
 			char* lpPathName,
-			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes
+			scoped in SecurityAttributes lpSecurityAttributes
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSecurityAttributes = &lpSecurityAttributes)
+			fixed (SecurityAttributes* fixed_lpSecurityAttributes = &lpSecurityAttributes)
 				return CreateDirectoryW(
 					lpPathName,
 					fixed_lpSecurityAttributes
@@ -1435,7 +1435,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 CreateDirectoryW(
 			scoped ReadOnlySpan<char> lpPathName,
-			SECURITY_ATTRIBUTES* lpSecurityAttributes
+			SecurityAttributes* lpSecurityAttributes
 		)
 		{
 			fixed (char* fixed_lpPathName = lpPathName)
@@ -1453,11 +1453,11 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 CreateDirectoryW(
 			scoped ReadOnlySpan<char> lpPathName,
-			scoped in SECURITY_ATTRIBUTES lpSecurityAttributes
+			scoped in SecurityAttributes lpSecurityAttributes
 		)
 		{
 			fixed (char* fixed_lpPathName = lpPathName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSecurityAttributes = &lpSecurityAttributes)
+			fixed (SecurityAttributes* fixed_lpSecurityAttributes = &lpSecurityAttributes)
 				return CreateDirectoryW(
 					fixed_lpPathName,
 					fixed_lpSecurityAttributes
@@ -1678,7 +1678,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GetFileInformationByHandle(
 			FileHandle hFile,
-			BY_HANDLE_FILE_INFORMATION* lpFileInformation
+			ByHandleFileInfo* lpFileInformation
 		)
 		{
 			int __lastError;
@@ -1699,7 +1699,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "GetFileInformationByHandle", ExactSpelling = true)]
 			static extern Bool32 __GetFileInformationByHandle(
 				FileHandle hFile,
-				BY_HANDLE_FILE_INFORMATION* lpFileInformation
+				ByHandleFileInfo* lpFileInformation
 			);
 		}
 
@@ -1713,12 +1713,12 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GetFileInformationByHandle(
 			FileHandle hFile,
-			scoped out BY_HANDLE_FILE_INFORMATION lpFileInformation
+			scoped out ByHandleFileInfo lpFileInformation
 		)
 		{
 			Unsafe.SkipInit(out lpFileInformation);
 
-			fixed (BY_HANDLE_FILE_INFORMATION* fixed_lpFileInformation = &lpFileInformation)
+			fixed (ByHandleFileInfo* fixed_lpFileInformation = &lpFileInformation)
 				return GetFileInformationByHandle(
 					hFile,
 					fixed_lpFileInformation
@@ -1860,7 +1860,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
 			char* lpFileName,
-			WIN32_FIND_DATAW* lpFindFileData
+			FindData* lpFindFileData
 		)
 		{
 			int __lastError;
@@ -1881,7 +1881,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "FindFirstFileW", ExactSpelling = true)]
 			static extern FileFindHandle __FindFirstFileW(
 				char* lpFileName,
-				WIN32_FIND_DATAW* lpFindFileData
+				FindData* lpFindFileData
 			);
 		}
 
@@ -1895,12 +1895,12 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
 			char* lpFileName,
-			scoped out WIN32_FIND_DATAW lpFindFileData
+			scoped out FindData lpFindFileData
 		)
 		{
 			Unsafe.SkipInit(out lpFindFileData);
 
-			fixed (WIN32_FIND_DATAW* fixed_lpFindFileData = &lpFindFileData)
+			fixed (FindData* fixed_lpFindFileData = &lpFindFileData)
 				return FindFirstFileW(
 					lpFileName,
 					fixed_lpFindFileData
@@ -1915,7 +1915,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
 			scoped ReadOnlySpan<char> lpFileName,
-			WIN32_FIND_DATAW* lpFindFileData
+			FindData* lpFindFileData
 		)
 		{
 			fixed (char* fixed_lpFileName = lpFileName)
@@ -1933,13 +1933,13 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static FileFindHandle FindFirstFileW(
 			scoped ReadOnlySpan<char> lpFileName,
-			scoped out WIN32_FIND_DATAW lpFindFileData
+			scoped out FindData lpFindFileData
 		)
 		{
 			Unsafe.SkipInit(out lpFindFileData);
 
 			fixed (char* fixed_lpFileName = lpFileName)
-			fixed (WIN32_FIND_DATAW* fixed_lpFindFileData = &lpFindFileData)
+			fixed (FindData* fixed_lpFindFileData = &lpFindFileData)
 				return FindFirstFileW(
 					fixed_lpFileName,
 					fixed_lpFindFileData
@@ -1962,7 +1962,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 FindNextFileW(
 			FileFindHandle hFindFile,
-			WIN32_FIND_DATAW* lpFindFileData
+			FindData* lpFindFileData
 		)
 		{
 			int __lastError;
@@ -1983,7 +1983,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "FindNextFileW", ExactSpelling = true)]
 			static extern Bool32 __FindNextFileW(
 				FileFindHandle hFindFile,
-				WIN32_FIND_DATAW* lpFindFileData
+				FindData* lpFindFileData
 			);
 		}
 
@@ -1997,12 +1997,12 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 FindNextFileW(
 			FileFindHandle hFindFile,
-			scoped out WIN32_FIND_DATAW lpFindFileData
+			scoped out FindData lpFindFileData
 		)
 		{
 			Unsafe.SkipInit(out lpFindFileData);
 
-			fixed (WIN32_FIND_DATAW* fixed_lpFindFileData = &lpFindFileData)
+			fixed (FindData* fixed_lpFindFileData = &lpFindFileData)
 				return FindNextFileW(
 					hFindFile,
 					fixed_lpFindFileData
@@ -2070,7 +2070,7 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
 			uint* lpNumberOfBytesRead,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			int __lastError;
@@ -2097,7 +2097,7 @@ public static unsafe partial class Kernel32
 				void* lpBuffer,
 				uint nNumberOfBytesToRead,
 				uint* lpNumberOfBytesRead,
-				OVERLAPPED* lpOverlapped
+				Overlapped* lpOverlapped
 			);
 		}
 
@@ -2117,10 +2117,10 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
 			uint* lpNumberOfBytesRead,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return ReadFile(
 					hFile,
 					lpBuffer,
@@ -2144,7 +2144,7 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
 			scoped out uint lpNumberOfBytesRead,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpNumberOfBytesRead);
@@ -2173,13 +2173,13 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToRead,
 			scoped out uint lpNumberOfBytesRead,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpNumberOfBytesRead);
 
 			fixed (uint* fixed_lpNumberOfBytesRead = &lpNumberOfBytesRead)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return ReadFile(
 					hFile,
 					lpBuffer,
@@ -2211,7 +2211,7 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
 			uint* lpNumberOfBytesWritten,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			int __lastError;
@@ -2238,7 +2238,7 @@ public static unsafe partial class Kernel32
 				void* lpBuffer,
 				uint nNumberOfBytesToWrite,
 				uint* lpNumberOfBytesWritten,
-				OVERLAPPED* lpOverlapped
+				Overlapped* lpOverlapped
 			);
 		}
 
@@ -2258,10 +2258,10 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
 			uint* lpNumberOfBytesWritten,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return WriteFile(
 					hFile,
 					lpBuffer,
@@ -2285,7 +2285,7 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
 			scoped out uint lpNumberOfBytesWritten,
-			OVERLAPPED* lpOverlapped
+			Overlapped* lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpNumberOfBytesWritten);
@@ -2314,13 +2314,13 @@ public static unsafe partial class Kernel32
 			void* lpBuffer,
 			uint nNumberOfBytesToWrite,
 			scoped out uint lpNumberOfBytesWritten,
-			ref OVERLAPPED lpOverlapped
+			ref Overlapped lpOverlapped
 		)
 		{
 			Unsafe.SkipInit(out lpNumberOfBytesWritten);
 
 			fixed (uint* fixed_lpNumberOfBytesWritten = &lpNumberOfBytesWritten)
-			fixed (OVERLAPPED* fixed_lpOverlapped = &lpOverlapped)
+			fixed (Overlapped* fixed_lpOverlapped = &lpOverlapped)
 				return WriteFile(
 					hFile,
 					lpBuffer,
@@ -2557,7 +2557,7 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ulong VirtualQuery(
 			void* lpAddress,
-			MEMORY_BASIC_INFORMATION* lpBuffer,
+			MemoryBasicInfo* lpBuffer,
 			ulong dwLength
 		)
 		{
@@ -2580,7 +2580,7 @@ public static unsafe partial class Kernel32
 			[DllImport(LibName, EntryPoint = "VirtualQuery", ExactSpelling = true)]
 			static extern ulong __VirtualQuery(
 				void* lpAddress,
-				MEMORY_BASIC_INFORMATION* lpBuffer,
+				MemoryBasicInfo* lpBuffer,
 				ulong dwLength
 			);
 		}
@@ -2596,13 +2596,13 @@ public static unsafe partial class Kernel32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ulong VirtualQuery(
 			void* lpAddress,
-			scoped out MEMORY_BASIC_INFORMATION lpBuffer,
+			scoped out MemoryBasicInfo lpBuffer,
 			ulong dwLength
 		)
 		{
 			Unsafe.SkipInit(out lpBuffer);
 
-			fixed (MEMORY_BASIC_INFORMATION* fixed_lpBuffer = &lpBuffer)
+			fixed (MemoryBasicInfo* fixed_lpBuffer = &lpBuffer)
 				return VirtualQuery(
 					lpAddress,
 					fixed_lpBuffer,
@@ -2742,14 +2742,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			int __lastError;
@@ -2779,14 +2779,14 @@ public static unsafe partial class Kernel32
 			static extern Bool32 __CreateProcessW(
 				char* lpApplicationName,
 				char* lpCommandLine,
-				SECURITY_ATTRIBUTES* lpProcessAttributes,
-				SECURITY_ATTRIBUTES* lpThreadAttributes,
+				SecurityAttributes* lpProcessAttributes,
+				SecurityAttributes* lpThreadAttributes,
 				Bool32 bInheritHandles,
 				ProcessCreationFlags dwCreationFlags,
 				void* lpEnvironment,
 				char* lpCurrentDirectory,
-				STARTUPINFOW* lpStartupInfo,
-				PROCESS_INFORMATION* lpProcessInformation
+				StartupInfo* lpStartupInfo,
+				ProcessInfo* lpProcessInformation
 			);
 		}
 
@@ -2809,19 +2809,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -2853,17 +2853,17 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -2895,20 +2895,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -2940,14 +2940,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
@@ -2982,20 +2982,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3027,18 +3027,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3070,21 +3070,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3116,17 +3116,17 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3158,20 +3158,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3203,18 +3203,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3246,21 +3246,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3292,17 +3292,17 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -3335,21 +3335,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3381,19 +3381,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3425,22 +3425,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3472,17 +3472,17 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3514,20 +3514,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3559,18 +3559,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3602,21 +3602,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3648,17 +3648,17 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -3691,21 +3691,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3737,19 +3737,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3781,22 +3781,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3828,18 +3828,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3871,21 +3871,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3917,19 +3917,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -3961,22 +3961,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -4008,18 +4008,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -4052,22 +4052,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -4099,20 +4099,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -4144,23 +4144,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					lpCommandLine,
@@ -4192,14 +4192,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
@@ -4234,20 +4234,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4279,18 +4279,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4322,21 +4322,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4368,14 +4368,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
@@ -4411,21 +4411,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4457,19 +4457,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4501,22 +4501,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4548,18 +4548,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4591,21 +4591,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4637,19 +4637,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4681,22 +4681,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4728,18 +4728,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -4772,22 +4772,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4819,20 +4819,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4864,23 +4864,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4912,18 +4912,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -4955,21 +4955,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5001,19 +5001,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5045,22 +5045,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5092,18 +5092,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -5136,22 +5136,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5183,20 +5183,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5228,23 +5228,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5276,19 +5276,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5320,22 +5320,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5367,20 +5367,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5412,23 +5412,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5460,19 +5460,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					lpApplicationName,
@@ -5505,23 +5505,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5553,21 +5553,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5599,24 +5599,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			char* lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					lpApplicationName,
 					fixed_lpCommandLine,
@@ -5648,14 +5648,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
@@ -5690,20 +5690,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -5735,18 +5735,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -5778,21 +5778,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -5824,14 +5824,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
@@ -5867,21 +5867,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -5913,19 +5913,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -5957,22 +5957,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6004,18 +6004,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6047,21 +6047,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6093,19 +6093,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6137,22 +6137,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6184,18 +6184,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -6228,22 +6228,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6275,20 +6275,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6320,23 +6320,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6368,18 +6368,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6411,21 +6411,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6457,19 +6457,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6501,22 +6501,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6548,18 +6548,18 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -6592,22 +6592,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6639,20 +6639,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6684,23 +6684,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6732,19 +6732,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6776,22 +6776,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6823,20 +6823,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6868,23 +6868,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -6916,19 +6916,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -6961,23 +6961,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -7009,21 +7009,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -7055,24 +7055,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			char* lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					lpCommandLine,
@@ -7104,14 +7104,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
@@ -7147,21 +7147,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7193,19 +7193,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7237,22 +7237,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7284,14 +7284,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
@@ -7328,14 +7328,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
@@ -7343,7 +7343,7 @@ public static unsafe partial class Kernel32
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7375,20 +7375,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7420,14 +7420,14 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
@@ -7435,8 +7435,8 @@ public static unsafe partial class Kernel32
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7468,19 +7468,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7512,22 +7512,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7559,20 +7559,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7604,23 +7604,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7652,19 +7652,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -7697,23 +7697,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7745,21 +7745,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7791,24 +7791,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			SECURITY_ATTRIBUTES* lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			SecurityAttributes* lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7840,19 +7840,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7884,22 +7884,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7931,20 +7931,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -7976,23 +7976,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8024,19 +8024,19 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -8069,23 +8069,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8117,21 +8117,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8163,24 +8163,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8212,20 +8212,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8257,23 +8257,23 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8305,21 +8305,21 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8351,24 +8351,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			char* lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8400,20 +8400,20 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
 				return CreateProcessW(
 					fixed_lpApplicationName,
@@ -8446,24 +8446,24 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			STARTUPINFOW* lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			StartupInfo* lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8495,22 +8495,22 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			PROCESS_INFORMATION* lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			ProcessInfo* lpProcessInformation
 		)
 		{
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8542,25 +8542,25 @@ public static unsafe partial class Kernel32
 		public static Bool32 CreateProcessW(
 			scoped ReadOnlySpan<char> lpApplicationName,
 			scoped Span<char> lpCommandLine,
-			scoped in SECURITY_ATTRIBUTES lpProcessAttributes,
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpProcessAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			Bool32 bInheritHandles,
 			ProcessCreationFlags dwCreationFlags,
 			void* lpEnvironment,
 			scoped ReadOnlySpan<char> lpCurrentDirectory,
-			scoped in STARTUPINFOW lpStartupInfo,
-			scoped out PROCESS_INFORMATION lpProcessInformation
+			scoped in StartupInfo lpStartupInfo,
+			scoped out ProcessInfo lpProcessInformation
 		)
 		{
 			Unsafe.SkipInit(out lpProcessInformation);
 
 			fixed (char* fixed_lpApplicationName = lpApplicationName)
 			fixed (char* fixed_lpCommandLine = lpCommandLine)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpProcessAttributes = &lpProcessAttributes)
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpProcessAttributes = &lpProcessAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (char* fixed_lpCurrentDirectory = lpCurrentDirectory)
-			fixed (STARTUPINFOW* fixed_lpStartupInfo = &lpStartupInfo)
-			fixed (PROCESS_INFORMATION* fixed_lpProcessInformation = &lpProcessInformation)
+			fixed (StartupInfo* fixed_lpStartupInfo = &lpStartupInfo)
+			fixed (ProcessInfo* fixed_lpProcessInformation = &lpProcessInformation)
 				return CreateProcessW(
 					fixed_lpApplicationName,
 					fixed_lpCommandLine,
@@ -8726,7 +8726,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			ulong dwStackSize,
 			delegate* unmanaged<void*, uint> lpStartAddress,
 			void* lpParameter,
@@ -8755,7 +8755,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "CreateThread", ExactSpelling = true)]
 			static extern ThreadHandle __CreateThread(
-				SECURITY_ATTRIBUTES* lpThreadAttributes,
+				SecurityAttributes* lpThreadAttributes,
 				ulong dwStackSize,
 				delegate* unmanaged<void*, uint> lpStartAddress,
 				void* lpParameter,
@@ -8777,7 +8777,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
-			SECURITY_ATTRIBUTES* lpThreadAttributes,
+			SecurityAttributes* lpThreadAttributes,
 			ulong dwStackSize,
 			delegate* unmanaged<void*, uint> lpStartAddress,
 			void* lpParameter,
@@ -8809,7 +8809,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			ulong dwStackSize,
 			delegate* unmanaged<void*, uint> lpStartAddress,
 			void* lpParameter,
@@ -8817,7 +8817,7 @@ public static unsafe partial class Kernel32
 			uint* lpThreadId
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 				return CreateThread(
 					fixed_lpThreadAttributes,
 					dwStackSize,
@@ -8839,7 +8839,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static ThreadHandle CreateThread(
-			scoped in SECURITY_ATTRIBUTES lpThreadAttributes,
+			scoped in SecurityAttributes lpThreadAttributes,
 			ulong dwStackSize,
 			delegate* unmanaged<void*, uint> lpStartAddress,
 			void* lpParameter,
@@ -8849,7 +8849,7 @@ public static unsafe partial class Kernel32
 		{
 			Unsafe.SkipInit(out lpThreadId);
 
-			fixed (SECURITY_ATTRIBUTES* fixed_lpThreadAttributes = &lpThreadAttributes)
+			fixed (SecurityAttributes* fixed_lpThreadAttributes = &lpThreadAttributes)
 			fixed (uint* fixed_lpThreadId = &lpThreadId)
 				return CreateThread(
 					fixed_lpThreadAttributes,
@@ -9335,7 +9335,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
-			SECURITY_ATTRIBUTES* lpEventAttributes,
+			SecurityAttributes* lpEventAttributes,
 			Bool32 bManualReset,
 			Bool32 bInitialState,
 			char* lpName
@@ -9360,7 +9360,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "CreateEventW", ExactSpelling = true)]
 			static extern EventHandle __CreateEventW(
-				SECURITY_ATTRIBUTES* lpEventAttributes,
+				SecurityAttributes* lpEventAttributes,
 				Bool32 bManualReset,
 				Bool32 bInitialState,
 				char* lpName
@@ -9378,7 +9378,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
-			SECURITY_ATTRIBUTES* lpEventAttributes,
+			SecurityAttributes* lpEventAttributes,
 			Bool32 bManualReset,
 			Bool32 bInitialState,
 			scoped ReadOnlySpan<char> lpName
@@ -9402,13 +9402,13 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
-			scoped in SECURITY_ATTRIBUTES lpEventAttributes,
+			scoped in SecurityAttributes lpEventAttributes,
 			Bool32 bManualReset,
 			Bool32 bInitialState,
 			char* lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpEventAttributes = &lpEventAttributes)
+			fixed (SecurityAttributes* fixed_lpEventAttributes = &lpEventAttributes)
 				return CreateEventW(
 					fixed_lpEventAttributes,
 					bManualReset,
@@ -9426,13 +9426,13 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static EventHandle CreateEventW(
-			scoped in SECURITY_ATTRIBUTES lpEventAttributes,
+			scoped in SecurityAttributes lpEventAttributes,
 			Bool32 bManualReset,
 			Bool32 bInitialState,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpEventAttributes = &lpEventAttributes)
+			fixed (SecurityAttributes* fixed_lpEventAttributes = &lpEventAttributes)
 			fixed (char* fixed_lpName = lpName)
 				return CreateEventW(
 					fixed_lpEventAttributes,
@@ -9635,7 +9635,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
-			SECURITY_ATTRIBUTES* lpMutexAttributes,
+			SecurityAttributes* lpMutexAttributes,
 			Bool32 bInitialOwner,
 			char* lpName
 		)
@@ -9658,7 +9658,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "CreateMutexW", ExactSpelling = true)]
 			static extern MutexHandle __CreateMutexW(
-				SECURITY_ATTRIBUTES* lpMutexAttributes,
+				SecurityAttributes* lpMutexAttributes,
 				Bool32 bInitialOwner,
 				char* lpName
 			);
@@ -9674,7 +9674,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
-			SECURITY_ATTRIBUTES* lpMutexAttributes,
+			SecurityAttributes* lpMutexAttributes,
 			Bool32 bInitialOwner,
 			scoped ReadOnlySpan<char> lpName
 		)
@@ -9695,12 +9695,12 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
-			scoped in SECURITY_ATTRIBUTES lpMutexAttributes,
+			scoped in SecurityAttributes lpMutexAttributes,
 			Bool32 bInitialOwner,
 			char* lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpMutexAttributes = &lpMutexAttributes)
+			fixed (SecurityAttributes* fixed_lpMutexAttributes = &lpMutexAttributes)
 				return CreateMutexW(
 					fixed_lpMutexAttributes,
 					bInitialOwner,
@@ -9716,12 +9716,12 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MutexHandle CreateMutexW(
-			scoped in SECURITY_ATTRIBUTES lpMutexAttributes,
+			scoped in SecurityAttributes lpMutexAttributes,
 			Bool32 bInitialOwner,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpMutexAttributes = &lpMutexAttributes)
+			fixed (SecurityAttributes* fixed_lpMutexAttributes = &lpMutexAttributes)
 			fixed (char* fixed_lpName = lpName)
 				return CreateMutexW(
 					fixed_lpMutexAttributes,
@@ -9854,7 +9854,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
-			SECURITY_ATTRIBUTES* lpSemaphoreAttributes,
+			SecurityAttributes* lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
 			char* lpName
@@ -9879,7 +9879,7 @@ public static unsafe partial class Kernel32
 
 			[DllImport(LibName, EntryPoint = "CreateSemaphoreW", ExactSpelling = true)]
 			static extern SemaphoreHandle __CreateSemaphoreW(
-				SECURITY_ATTRIBUTES* lpSemaphoreAttributes,
+				SecurityAttributes* lpSemaphoreAttributes,
 				int lInitialCount,
 				int lMaximumCount,
 				char* lpName
@@ -9897,7 +9897,7 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
-			SECURITY_ATTRIBUTES* lpSemaphoreAttributes,
+			SecurityAttributes* lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
 			scoped ReadOnlySpan<char> lpName
@@ -9921,13 +9921,13 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
-			scoped in SECURITY_ATTRIBUTES lpSemaphoreAttributes,
+			scoped in SecurityAttributes lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
 			char* lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSemaphoreAttributes = &lpSemaphoreAttributes)
+			fixed (SecurityAttributes* fixed_lpSemaphoreAttributes = &lpSemaphoreAttributes)
 				return CreateSemaphoreW(
 					fixed_lpSemaphoreAttributes,
 					lInitialCount,
@@ -9945,13 +9945,13 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SemaphoreHandle CreateSemaphoreW(
-			scoped in SECURITY_ATTRIBUTES lpSemaphoreAttributes,
+			scoped in SecurityAttributes lpSemaphoreAttributes,
 			int lInitialCount,
 			int lMaximumCount,
 			scoped ReadOnlySpan<char> lpName
 		)
 		{
-			fixed (SECURITY_ATTRIBUTES* fixed_lpSemaphoreAttributes = &lpSemaphoreAttributes)
+			fixed (SecurityAttributes* fixed_lpSemaphoreAttributes = &lpSemaphoreAttributes)
 			fixed (char* fixed_lpName = lpName)
 				return CreateSemaphoreW(
 					fixed_lpSemaphoreAttributes,
@@ -10116,7 +10116,7 @@ public static unsafe partial class Kernel32
 
 		[DllImport(LibName, EntryPoint = "InitializeCriticalSection", ExactSpelling = true)]
 		public static extern void InitializeCriticalSection(
-			CRITICAL_SECTION* lpCriticalSection
+			CriticalSection* lpCriticalSection
 		);
 
 		#region [Variants]
@@ -10127,12 +10127,12 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void InitializeCriticalSection(
-			out CRITICAL_SECTION lpCriticalSection
+			out CriticalSection lpCriticalSection
 		)
 		{
 			Unsafe.SkipInit(out lpCriticalSection);
 
-			fixed (CRITICAL_SECTION* fixed_lpCriticalSection = &lpCriticalSection)
+			fixed (CriticalSection* fixed_lpCriticalSection = &lpCriticalSection)
 				InitializeCriticalSection(
 					fixed_lpCriticalSection
 				);
@@ -10151,7 +10151,7 @@ public static unsafe partial class Kernel32
 
 		[DllImport(LibName, EntryPoint = "EnterCriticalSection", ExactSpelling = true)]
 		public static extern void EnterCriticalSection(
-			CRITICAL_SECTION* lpCriticalSection
+			CriticalSection* lpCriticalSection
 		);
 
 		#region [Variants]
@@ -10162,10 +10162,10 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void EnterCriticalSection(
-			ref CRITICAL_SECTION lpCriticalSection
+			ref CriticalSection lpCriticalSection
 		)
 		{
-			fixed (CRITICAL_SECTION* fixed_lpCriticalSection = &lpCriticalSection)
+			fixed (CriticalSection* fixed_lpCriticalSection = &lpCriticalSection)
 				EnterCriticalSection(
 					fixed_lpCriticalSection
 				);
@@ -10184,7 +10184,7 @@ public static unsafe partial class Kernel32
 
 		[DllImport(LibName, EntryPoint = "TryEnterCriticalSection", ExactSpelling = true)]
 		public static extern Bool32 TryEnterCriticalSection(
-			CRITICAL_SECTION* lpCriticalSection
+			CriticalSection* lpCriticalSection
 		);
 
 		#region [Variants]
@@ -10195,10 +10195,10 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 TryEnterCriticalSection(
-			ref CRITICAL_SECTION lpCriticalSection
+			ref CriticalSection lpCriticalSection
 		)
 		{
-			fixed (CRITICAL_SECTION* fixed_lpCriticalSection = &lpCriticalSection)
+			fixed (CriticalSection* fixed_lpCriticalSection = &lpCriticalSection)
 				return TryEnterCriticalSection(
 					fixed_lpCriticalSection
 				);
@@ -10217,7 +10217,7 @@ public static unsafe partial class Kernel32
 
 		[DllImport(LibName, EntryPoint = "LeaveCriticalSection", ExactSpelling = true)]
 		public static extern void LeaveCriticalSection(
-			CRITICAL_SECTION* lpCriticalSection
+			CriticalSection* lpCriticalSection
 		);
 
 		#region [Variants]
@@ -10228,10 +10228,10 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void LeaveCriticalSection(
-			ref CRITICAL_SECTION lpCriticalSection
+			ref CriticalSection lpCriticalSection
 		)
 		{
-			fixed (CRITICAL_SECTION* fixed_lpCriticalSection = &lpCriticalSection)
+			fixed (CriticalSection* fixed_lpCriticalSection = &lpCriticalSection)
 				LeaveCriticalSection(
 					fixed_lpCriticalSection
 				);
@@ -10250,7 +10250,7 @@ public static unsafe partial class Kernel32
 
 		[DllImport(LibName, EntryPoint = "DeleteCriticalSection", ExactSpelling = true)]
 		public static extern void DeleteCriticalSection(
-			CRITICAL_SECTION* lpCriticalSection
+			CriticalSection* lpCriticalSection
 		);
 
 		#region [Variants]
@@ -10261,10 +10261,10 @@ public static unsafe partial class Kernel32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void DeleteCriticalSection(
-			ref CRITICAL_SECTION lpCriticalSection
+			ref CriticalSection lpCriticalSection
 		)
 		{
-			fixed (CRITICAL_SECTION* fixed_lpCriticalSection = &lpCriticalSection)
+			fixed (CriticalSection* fixed_lpCriticalSection = &lpCriticalSection)
 				DeleteCriticalSection(
 					fixed_lpCriticalSection
 				);

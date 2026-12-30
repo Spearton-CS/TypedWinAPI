@@ -66,7 +66,7 @@
 		new Field("lpszIcon", "char*", 48, 8, false),
 		new Field("dwContextHelpId", "ulong", 56, 8, false),
 		new Field("lpfnMsgBoxCallback", "delegate* unmanaged[Stdcall]<HELPINFO*, void>", 64, 8, false),
-		new Field("dwLanguageId", "Kernel32.LANGID", 72, 4, false)));
+		new Field("dwLanguageId", "Kernel32.LanguageId", 72, 4, false)));
 
 	AfterGenerate();
 #>

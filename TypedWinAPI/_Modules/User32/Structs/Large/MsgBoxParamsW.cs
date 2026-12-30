@@ -14,7 +14,7 @@ unsafe partial struct MSGBOXPARAMSW
         char* lpszIcon,
         ulong dwContextHelpId,
         delegate* unmanaged[Stdcall]<HELPINFO*, void> lpfnMsgBoxCallback,
-        LANGID dwLanguageId) : this()
+        LanguageId dwLanguageId) : this()
     {
         this.hwndOwner = hwndOwner;
         this.hInstance = hInstance;

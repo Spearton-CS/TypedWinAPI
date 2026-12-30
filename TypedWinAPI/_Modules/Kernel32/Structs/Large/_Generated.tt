@@ -5,150 +5,137 @@
 
 	Generate(
 	new Struct(
-		"VIDEO_MODE_INFORMATION",
-		null,
+		"VideoModeInfo",
+		"Blittable (unmanaged) struct with size 80. WinAPI: VideoModeInfo",
 		80,
 		StructFlags.ConstructorOverride,
-
 		new Field("Length", "uint", 0, 4, false),
-		
 		new Field("ModeIndex", "VideoDisplayMode", 4, 4, false),
-		
-		new Field("VisScreenWidth", "uint", 8, 4, false),
-		new Field("VisScreenHeight", "uint", 12, 4, false),
+		new Field("VisibleScreenWidth", "uint", 8, 4, false),     // WinAPI: VisScreenWidth
+		new Field("VisibleScreenHeight", "uint", 12, 4, false),   // WinAPI: VisScreenHeight
 		new Field("ScreenStride", "uint", 16, 4, false),
-		
-		new Field("NumberOfColorPlanes", "uint", 20, 4, false),
+		new Field("NumberOfColorPlanes", "uint", 20, 4, false),   // WinAPI: NumberOfPlanes
 		new Field("BitsPerPlane", "uint", 24, 4, false),
 		new Field("Frequency", "uint", 28, 4, false),
-		
 		new Field("XMillimeter", "uint", 32, 4, false),
 		new Field("YMillimeter", "uint", 36, 4, false),
-		
 		new Field("NumberOfRedBits", "uint", 40, 4, false),
 		new Field("NumberOfGreenBits", "uint", 44, 4, false),
 		new Field("NumberOfBlueBits", "uint", 48, 4, false),
-
 		new Field("RedMask", "uint", 52, 4, false),
 		new Field("GreenMask", "uint", 56, 4, false),
 		new Field("BlueMask", "uint", 60, 4, false),
-
 		new Field("AttributeFlags", "VideoModeAttributeFlags", 64, 4, false),
-
 		new Field("VideoMemoryBitmapWidth", "uint", 68, 4, false),
 		new Field("VideoMemoryBitmapHeight", "uint", 72, 4, false),
-
 		new Field("DriverSpecificAttributeFlags", "uint", 76, 4, false)),
-	
+
 	new Struct(
-		"DRIVE_LAYOUT_INFORMATION_GPT",
-		null,
+		"DriveLayoutInfoGpt",
+		"Blittable (unmanaged) struct with size 40. WinAPI: DriveLayoutInfoGpt",
 		40,
 		StructFlags.None,
-		new Field("DiskId","Guid",  0, 16, false),
+		new Field("DiskId", "Guid", 0, 16, false),
 		new Field("StartingUsableOffset", "long", 16, 8, false),
 		new Field("UsableLength", "long", 24, 8, false),
 		new Field("MaxPartitionCount", "uint", 32, 4, false)),
-	
+
 	new Struct(
-		"DRIVE_LAYOUT_INFORMATION_MBR",
-		null,
-		40,
+		"DriveLayoutInfoMbr",
+		"Blittable (unmanaged) struct with size 8. WinAPI: DriveLayoutInfoMbr",
+		8,
 		StructFlags.None,
 		new Field("Signature", "uint", 0, 4, false),
 		new Field("CheckSum", "uint", 4, 4, false)),
-	
+
 	new Struct(
-		"DRIVE_LAYOUT_INFORMATION_EX",
-		null,
+		"DriveLayoutInfoEx",
+		"Blittable (unmanaged) struct with size 192. WinAPI: DriveLayoutInfoEx",
 		192,
 		StructFlags.ConstructorOverride,
 		new Field("PartitionStyle", "PartitionStyle", 0, 4, false),
 		new Field("PartitionCount", "uint", 4, 4, false),
-		new Field("Mbr", "DRIVE_LAYOUT_INFORMATION_MBR", 8, 40, false),
-		new Field("Gpt", "DRIVE_LAYOUT_INFORMATION_GPT", 8, 40, false),
-		new Field("PartitionEntry", "PARTITION_INFORMATION_EX", 48, 144, false)),
-	
+		new Field("Mbr", "DriveLayoutInfoMbr", 8, 8, false),
+		new Field("Gpt", "DriveLayoutInfoGpt", 8, 40, false),
+		new Field("PartitionEntry", "PartitionInfoEx", 48, 144, false)),
+
 	new Struct(
-		"PARTITION_INFORMATION_GPT",
-		null,
+		"PartitionInfoGpt",
+		"Blittable (unmanaged) struct with size 112. WinAPI: PartitionInfoGpt",
 		112,
 		StructFlags.ConstructorOverride,
 		new Field("PartitionType", "Guid", 0, 16, false),
 		new Field("PartitionId", "Guid", 16, 16, false),
 		new Field("Attributes", "PartitionAttributes", 32, 8, false),
-		new Field("Name", "fixed char", 40, 36, false)),
-	
+		// 36 chars * 2 bytes = 72 bytes
+		new Field("Name", "fixed char", 40, 72, false)),
+
 	new Struct(
-		"PARTITION_INFORMATION_MBR",
-		null,
-		112,
+		"PartitionInfoMbr",
+		"Blittable (unmanaged) struct with size 24. WinAPI: PartitionInfoMbr",
+		24,
 		StructFlags.None,
 		new Field("PartitionType", "PartitionType", 0, 1, false),
 		new Field("BootIndicator", "Bool8", 1, 1, false),
 		new Field("RecognizedPartition", "Bool8", 2, 1, false),
 		new Field("HiddenSectors", "uint", 4, 4, false),
 		new Field("PartitionId", "Guid", 8, 16, false)),
-	
+
 	new Struct(
-		"PARTITION_INFORMATION_EX",
-		null,
+		"PartitionInfoEx",
+		"Blittable (unmanaged) struct with size 144. WinAPI: PartitionInfoEx",
 		144,
 		StructFlags.ConstructorOverride,
 		new Field("PartitionStyle", "PartitionStyle", 0, 4, false),
-
 		new Field("StartingOffset", "long", 8, 8, false),
-		
 		new Field("PartitionLength", "long", 16, 8, false),
 		new Field("PartitionNumber", "uint", 24, 4, false),
-		
 		new Field("RewritePartition", "Bool8", 28, 1, false),
-		
-		new Field("Mbr", "PARTITION_INFORMATION_MBR", 32, 112, false),
-		new Field("Gpt", "PARTITION_INFORMATION_GPT", 32, 112, false)),
-	
+		new Field("IsServicePartition", "Bool8", 29, 1, false),
+		new Field("Mbr", "PartitionInfoMbr", 32, 24, false),
+		new Field("Gpt", "PartitionInfoGpt", 32, 112, false)),
+
 	new Struct(
-		"WIN32_FIND_DATAW",
-		"Contains information about the file that is found by the FindFirstFile or FindNextFile function.",
+		"FindData",
+		"Blittable (unmanaged) struct with size 592. Contains file information returned by FindFirstFileW / FindNextFileW. WinAPI: FindData",
 		592,
 		StructFlags.ConstructorOverride,
-		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
-		new Field("ftCreationTime", "FileTime", 4, 8, false), // FileTime is 8 bytes
-		new Field("ftLastAccessTime", "FileTime", 12, 8, false),
-		new Field("ftLastWriteTime", "FileTime", 20, 8, false),
-		new Field("nFileSizeHigh", "uint", 28, 4, false),
-		new Field("nFileSizeLow", "uint", 32, 4, false),
-		new Field("dwReserved0", "uint", 36, 4, false),
-		new Field("dwReserved1", "uint", 40, 4, false),
+		new Field("FileAttributes", "FileAttributes", 0, 4, false),  // WinAPI: dwFileAttributes
+		new Field("CreationTime", "FileTime", 4, 8, false),          // WinAPI: ftCreationTime
+		new Field("LastAccessTime", "FileTime", 12, 8, false),       // WinAPI: ftLastAccessTime
+		new Field("LastWriteTime", "FileTime", 20, 8, false),        // WinAPI: ftLastWriteTime
+		new Field("FileSizeHigh", "uint", 28, 4, false),             // WinAPI: nFileSizeHigh
+		new Field("FileSizeLow", "uint", 32, 4, false),              // WinAPI: nFileSizeLow
+		new Field("Reserved0", "uint", 36, 4, false),                // WinAPI: dwReserved0 (FsReparseTag if ReparsePoint)
+		new Field("Reserved1", "uint", 40, 4, false),                // WinAPI: dwReserved1
 		// MAX_PATH = 260 chars * 2 bytes = 520 bytes
-		new Field("cFileName", "fixed char", 44, 520, false),
-		new Field("cAlternateFileName", "fixed char", 564, 28, false)),
-		
+		new Field("FileName", "fixed char", 44, 520, false),         // WinAPI: cFileName
+		// 14 chars * 2 bytes = 28 bytes
+		new Field("AlternateFileName", "fixed char", 564, 28, false)), // WinAPI: cAlternateFileName
+
 	new Struct(
-		"STARTUPINFOW",
-		"Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time.",
+		"StartupInfo",
+		"Blittable (unmanaged) struct with size 104. Specifies window station, desktop, standard handles, and appearance for CreateProcessW. WinAPI: StartupInfo",
 		104,
 		StructFlags.None,
-		new Field("cb", "uint", 0, 4, false),
-		// 4 bytes padding
-		new Field("lpReserved", "char*", 8, 8, false),
-		new Field("lpDesktop", "char*", 16, 8, false),
-		new Field("lpTitle", "char*", 24, 8, false),
-		new Field("dwX", "uint", 32, 4, false),
-		new Field("dwY", "uint", 36, 4, false),
-		new Field("dwXSize", "uint", 40, 4, false),
-		new Field("dwYSize", "uint", 44, 4, false),
-		new Field("dwXCountChars", "uint", 48, 4, false),
-		new Field("dwYCountChars", "uint", 52, 4, false),
-		new Field("dwFillAttribute", "uint", 56, 4, false),
-		new Field("dwFlags", "StartupInfoFlags", 60, 4, false),
-		new Field("wShowWindow", "ushort", 64, 2, false),
-		new Field("cbReserved2", "ushort", 66, 2, false),
-		// 4 bytes padding
-		new Field("lpReserved2", "byte*", 72, 8, false),
-		new Field("hStdInput", "FileHandle", 80, 8, false),
-		new Field("hStdOutput", "FileHandle", 88, 8, false),
-		new Field("hStdError", "FileHandle", 96, 8, false)));
+		new Field("Size", "uint", 0, 4, false),                      // WinAPI: cb (must be 104)
+		new Field("Reserved", "char*", 8, 8, false),                 // WinAPI: lpReserved
+		new Field("Desktop", "char*", 16, 8, false),                 // WinAPI: lpDesktop
+		new Field("Title", "char*", 24, 8, false),                   // WinAPI: lpTitle
+		new Field("X", "uint", 32, 4, false),                        // WinAPI: dwX
+		new Field("Y", "uint", 36, 4, false),                        // WinAPI: dwY
+		new Field("XSize", "uint", 40, 4, false),                    // WinAPI: dwXSize
+		new Field("YSize", "uint", 44, 4, false),                    // WinAPI: dwYSize
+		new Field("XCountChars", "uint", 48, 4, false),              // WinAPI: dwXCountChars
+		new Field("YCountChars", "uint", 52, 4, false),              // WinAPI: dwYCountChars
+		new Field("FillAttribute", "uint", 56, 4, false),            // WinAPI: dwFillAttribute
+		new Field("Flags", "StartupInfoFlags", 60, 4, false),        // WinAPI: dwFlags
+		new Field("ShowWindow", "ushort", 64, 2, false),             // WinAPI: wShowWindow
+		new Field("Reserved2Size", "ushort", 66, 2, false),          // WinAPI: cbReserved2
+		new Field("Reserved2", "byte*", 72, 8, false),               // WinAPI: lpReserved2
+		new Field("StdInput", "FileHandle", 80, 8, false),           // WinAPI: hStdInput
+		new Field("StdOutput", "FileHandle", 88, 8, false),          // WinAPI: hStdOutput
+		new Field("StdError", "FileHandle", 96, 8, false)));         // WinAPI: hStdError
 
 	AfterGenerate();
 #>

@@ -976,7 +976,7 @@ public static unsafe partial class GDIPlus
 		[DllImport(LibName, EntryPoint = "GdipCreateStringFormat", ExactSpelling = true)]
 		public static extern GpStatus GdipCreateStringFormat(
 			GpStringFormatFlags formatAttributes,
-			Kernel32.LANGID language,
+			Kernel32.LanguageId language,
 			GpStringFormatHandle* format
 		);
 
@@ -991,7 +991,7 @@ public static unsafe partial class GDIPlus
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static GpStatus GdipCreateStringFormat(
 			GpStringFormatFlags formatAttributes,
-			Kernel32.LANGID language,
+			Kernel32.LanguageId language,
 			scoped out GpStringFormatHandle format
 		)
 		{

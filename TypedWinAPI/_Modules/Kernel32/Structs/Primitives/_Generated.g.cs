@@ -9,15 +9,15 @@ using System.Numerics;
 namespace TypedWinAPI.Kernel32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 REPARSE_DATA_BUFFER_HEADER
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 ReparseDataBufferHeader
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct REPARSE_DATA_BUFFER_HEADER :
-	IEqualityOperators<REPARSE_DATA_BUFFER_HEADER, REPARSE_DATA_BUFFER_HEADER, bool>, IEquatable<REPARSE_DATA_BUFFER_HEADER>
+public unsafe readonly partial struct ReparseDataBufferHeader :
+	IEqualityOperators<ReparseDataBufferHeader, ReparseDataBufferHeader, bool>, IEquatable<ReparseDataBufferHeader>
 {
 	#region Construct
 
-	public REPARSE_DATA_BUFFER_HEADER(
+	public ReparseDataBufferHeader(
 	FsReparseTag ReparseTag,
 	ushort ReparseDataLength
 	)
@@ -42,13 +42,13 @@ public unsafe readonly partial struct REPARSE_DATA_BUFFER_HEADER :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is REPARSE_DATA_BUFFER_HEADER other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is ReparseDataBufferHeader other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(REPARSE_DATA_BUFFER_HEADER other) => this == other;
+	public readonly bool Equals(ReparseDataBufferHeader other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(REPARSE_DATA_BUFFER_HEADER a, REPARSE_DATA_BUFFER_HEADER b)
+	public static bool operator ==(ReparseDataBufferHeader a, ReparseDataBufferHeader b)
 	{
 		return
 		a.ReparseTag == b.ReparseTag &&
@@ -57,7 +57,7 @@ public unsafe readonly partial struct REPARSE_DATA_BUFFER_HEADER :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(REPARSE_DATA_BUFFER_HEADER a, REPARSE_DATA_BUFFER_HEADER b)
+	public static bool operator !=(ReparseDataBufferHeader a, ReparseDataBufferHeader b)
 	{
 		return
 		!(a.ReparseTag == b.ReparseTag) &&
@@ -73,7 +73,7 @@ public unsafe readonly partial struct REPARSE_DATA_BUFFER_HEADER :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	REPARSE_DATA_BUFFER_HEADER
+	ReparseDataBufferHeader
 	{
 		ReparseTag: {{ReparseTag}},
 
@@ -86,11 +86,11 @@ public unsafe readonly partial struct REPARSE_DATA_BUFFER_HEADER :
 }
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 STORAGE_HOTPLUG_INFO
+/// Blittable (unmanaged) primitive (read-only) struct with size 8. Abstraction over Win32 StorageHotplugInfo
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 8)]
-public unsafe readonly partial struct STORAGE_HOTPLUG_INFO :
-	IEqualityOperators<STORAGE_HOTPLUG_INFO, STORAGE_HOTPLUG_INFO, bool>, IEquatable<STORAGE_HOTPLUG_INFO>
+public unsafe readonly partial struct StorageHotplugInfo :
+	IEqualityOperators<StorageHotplugInfo, StorageHotplugInfo, bool>, IEquatable<StorageHotplugInfo>
 {
 
 	#region Fields
@@ -111,13 +111,13 @@ public unsafe readonly partial struct STORAGE_HOTPLUG_INFO :
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is STORAGE_HOTPLUG_INFO other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is StorageHotplugInfo other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(STORAGE_HOTPLUG_INFO other) => this == other;
+	public readonly bool Equals(StorageHotplugInfo other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(STORAGE_HOTPLUG_INFO a, STORAGE_HOTPLUG_INFO b)
+	public static bool operator ==(StorageHotplugInfo a, StorageHotplugInfo b)
 	{
 		return
 		a.Size == b.Size &&
@@ -132,7 +132,7 @@ public unsafe readonly partial struct STORAGE_HOTPLUG_INFO :
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(STORAGE_HOTPLUG_INFO a, STORAGE_HOTPLUG_INFO b)
+	public static bool operator !=(StorageHotplugInfo a, StorageHotplugInfo b)
 	{
 		return
 		!(a.Size == b.Size) &&
@@ -154,7 +154,7 @@ public unsafe readonly partial struct STORAGE_HOTPLUG_INFO :
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	STORAGE_HOTPLUG_INFO
+	StorageHotplugInfo
 	{
 		Size: {{Size}},
 

@@ -5,8 +5,8 @@
 
 	Generate(
 	new Struct(
-		"FORMAT_PARAMETERS",
-		null,
+		"FormatParameters",
+		"Blittable (unmanaged) struct with size 20. WinAPI: FormatParameters",
 		20,
 		StructFlags.None,
 		new Field("MediaType", "MediaType", 0, 4, false),
@@ -16,8 +16,8 @@
 		new Field("EndHeadNumber", "uint", 16, 4, false)),
 
 	new Struct(
-		"DISK_GEOMETRY",
-		null,
+		"DiskGeometry",
+		"Blittable (unmanaged) struct with size 24. WinAPI: DiskGeometry",
 		24,
 		StructFlags.None,
 		new Field("Cylinders", "long", 0, 8, false),
@@ -27,53 +27,52 @@
 		new Field("BytesPerSector", "uint", 20, 4, false)),
 
 	new Struct(
-		"DISK_GEOMETRY_EX",
-		null,
+		"DiskGeometryEx",
+		"Blittable (unmanaged) header struct with size 32 (omits trailing variable-length Data[]). WinAPI: DiskGeometryEx",
 		32,
 		StructFlags.None,
-		new Field("Geometry", "DISK_GEOMETRY", 0, 24, false),
+		new Field("Geometry", "DiskGeometry", 0, 24, false),
 		new Field("DiskSize", "long", 24, 8, false)),
 
 	new Struct(
-		"FILE_ZERO_DATA_INFORMATION",
-		null,
+		"FileZeroDataInfo",
+		"Blittable (unmanaged) struct with size 16. WinAPI: FileZeroDataInfo",
 		16,
 		StructFlags.None,
 		new Field("FileOffset", "long", 0, 8, false),
 		new Field("BeyondFinalZero", "long", 8, 8, false)),
-	
+
 	new Struct(
-		"MOVE_FILE_DATA",
-		null,
+		"MoveFileData",
+		"Blittable (unmanaged) struct with size 32. WinAPI: MoveFileData",
 		32,
 		StructFlags.None,
 		new Field("FileHandle", "FileHandle", 0, 8, false),
 		new Field("StartingVcn", "long", 8, 8, false),
 		new Field("StartingLcn", "long", 16, 8, false),
 		new Field("ClusterCount", "uint", 24, 4, false)),
-	
+
 	new Struct(
-		"REPARSE_DATA_BUFFER",
-		null,
+		"ReparseDataBuffer",
+		"Blittable (unmanaged) header struct with size 24. WinAPI: ReparseDataBuffer",
 		24,
 		StructFlags.ConstructorOverride,
-		new Field("Header", "REPARSE_DATA_BUFFER_HEADER", 0, 8, false),
+		new Field("Header", "ReparseDataBufferHeader", 0, 8, false),
 
 		new Field("SymlinkSubstituteNameOffset", "ushort", 8, 2, false),
 		new Field("SymlinkSubstituteNameLength", "ushort", 10, 2, false),
 		new Field("SymlinkPrintNameOffset", "ushort", 12, 2, false),
 		new Field("SymlinkPrintNameLength", "ushort", 14, 2, false),
-		
 		new Field("SymlinkFlags", "uint", 16, 4, false),
-		
+
 		new Field("MountPointSubstituteNameOffset", "ushort", 8, 2, false),
 		new Field("MountPointSubstituteNameLength", "ushort", 10, 2, false),
 		new Field("MountPointPrintNameOffset", "ushort", 12, 2, false),
 		new Field("MountPointPrintNameLength", "ushort", 14, 2, false)),
-	
+
 	new Struct(
-		"MOUNTMGR_MOUNT_POINT",
-		null,
+		"MountMgrMountPoint",
+		"Blittable (unmanaged) struct with size 24. WinAPI: MountManagerMountPoint",
 		24,
 		StructFlags.None,
 		new Field("SymbolicLinkNameOffset", "uint", 0, 4, false),
@@ -82,10 +81,10 @@
 		new Field("UniqueIdLength", "ushort", 12, 2, false),
 		new Field("DeviceNameOffset", "uint", 16, 4, false),
 		new Field("DeviceNameLength", "ushort", 20, 2, false)),
-	
+
 	new Struct(
-		"PARTITION_INFORMATION",
-		null,
+		"PartitionInfo",
+		"Blittable (unmanaged) struct with size 32. WinAPI: PartitionInfo",
 		32,
 		StructFlags.None,
 		new Field("StartingOffset", "long", 0, 8, false),
@@ -96,97 +95,89 @@
 		new Field("BootIndicator", "Bool8", 25, 1, false),
 		new Field("RecognizedPartition", "Bool8", 26, 1, false),
 		new Field("RewritePartition", "Bool8", 27, 1, false)),
-	
+
 	new Struct(
-		"STORAGE_DEVICE_NUMBER",
-		null,
+		"StorageDeviceNumber",
+		"Blittable (unmanaged) struct with size 12. WinAPI: StorageDeviceNumber",
 		12,
 		StructFlags.None,
 		new Field("DeviceType", "DeviceType", 0, 4, false),
 		new Field("DeviceNumber", "uint", 4, 4, false),
 		new Field("PartitionNumber", "uint", 8, 4, false)),
-	
+
 	new Struct(
-		"STORAGE_PROPERTY_QUERY",
-		null,
+		"StoragePropertyQuery",
+		"Blittable (unmanaged) struct with size 12. WinAPI: StoragePropertyQuery",
 		12,
 		StructFlags.None,
 		new Field("PropertyId", "StoragePropertyId", 0, 4, false),
 		new Field("QueryType", "StorageQueryType", 4, 4, false),
 		new Field("AdditionalParameters", "byte", 8, 1, false)),
-		
+
 	new Struct(
-		"OVERLAPPED",
-		"Contains information used in asynchronous (or overlapped) input and output (I/O).",
+		"Overlapped",
+		"Blittable (unmanaged) struct with size 32. Contains information used in asynchronous (overlapped) I/O. WinAPI: Overlapped",
 		32,
 		StructFlags.None,
 		new Field("Internal", "ulong", 0, 8, false),
 		new Field("InternalHigh", "ulong", 8, 8, false),
-
 		new Field("Offset", "uint", 16, 4, false),
 		new Field("OffsetHigh", "uint", 20, 4, false),
 		new Field("Pointer", "void*", 16, 8, false),
+		new Field("Event", "EventHandle", 24, 8, false)), // WinAPI: hEvent
 
-		new Field("hEvent", "EventHandle", 24, 8, false)),
-		
 	new Struct(
-		"SECURITY_ATTRIBUTES",
-		"Contains the security descriptor for an object and specifies whether the handle retrieved is inheritable.",
+		"SecurityAttributes",
+		"Blittable (unmanaged) struct with size 24. Contains the security descriptor for an object and whether the handle is inheritable. WinAPI: SecurityAttributes",
 		24,
 		StructFlags.None,
-		new Field("nLength", "uint", 0, 4, false),
-		new Field("lpSecurityDescriptor", "void*", 8, 8, false),
-		new Field("bInheritHandle", "Bool32", 16, 4, false)),
-	
+		new Field("Length", "uint", 0, 4, false),              // WinAPI: nLength (must be 24)
+		new Field("SecurityDescriptor", "void*", 8, 8, false), // WinAPI: lpSecurityDescriptor
+		new Field("InheritHandle", "Bool32", 16, 4, false)),   // WinAPI: bInheritHandle
+
 	new Struct(
-		"BY_HANDLE_FILE_INFORMATION",
-		null,
-		56,
+		"ByHandleFileInfo",
+		"Blittable (unmanaged) struct with size 52. WinAPI: ByHandleFileInfo",
+		52,
 		StructFlags.None,
-		new Field("dwFileAttributes", "FileAttributes", 0, 4, false),
-		
-		new Field("ftCreationTime", "FileTime", 8, 8, false),
-		new Field("ftLastAccessTime", "FileTime", 16, 8, false),
-		new Field("ftLastWriteTime", "FileTime", 24, 8, false),
-		
-		new Field("dwVolumeSerialNumber", "uint", 32, 4, false),
+		new Field("FileAttributes", "FileAttributes", 0, 4, false), // WinAPI: dwFileAttributes
+		new Field("CreationTime", "FileTime", 4, 8, false),         // WinAPI: ftCreationTime
+		new Field("LastAccessTime", "FileTime", 12, 8, false),      // WinAPI: ftLastAccessTime
+		new Field("LastWriteTime", "FileTime", 20, 8, false),       // WinAPI: ftLastWriteTime
+		new Field("VolumeSerialNumber", "uint", 28, 4, false),      // WinAPI: dwVolumeSerialNumber
+		new Field("FileSizeHigh", "uint", 32, 4, false),            // WinAPI: nFileSizeHigh
+		new Field("FileSizeLow", "uint", 36, 4, false),             // WinAPI: nFileSizeLow
+		new Field("NumberOfLinks", "uint", 40, 4, false),           // WinAPI: nNumberOfLinks
+		new Field("FileIndexHigh", "uint", 44, 4, false),           // WinAPI: nFileIndexHigh
+		new Field("FileIndexLow", "uint", 48, 4, false)),           // WinAPI: nFileIndexLow
 
-		new Field("nFileSizeHigh", "uint", 36, 4, false),
-		new Field("nFileSizeLow", "uint", 40, 4, false),
-
-		new Field("nNumberOfLinks", "uint", 44, 4, false),
-
-		new Field("nFileIndexHigh", "uint", 48, 4, false),
-		new Field("nFileIndexLow", "uint", 52, 4, false)),
-		
 	new Struct(
-		"PROCESS_INFORMATION",
-		"Contains information about a newly created process and its primary thread.",
+		"ProcessInfo",
+		"Blittable (unmanaged) struct with size 24. Contains information about a newly created process and its primary thread. WinAPI: ProcessInfo",
 		24,
 		StructFlags.None,
-		new Field("hProcess", "ProcessHandle", 0, 8, false),
-		new Field("hThread", "ThreadHandle", 8, 8, false),
-		new Field("dwProcessId", "uint", 16, 4, false),
-		new Field("dwThreadId", "uint", 20, 4, false)),
-	
+		new Field("Process", "ProcessHandle", 0, 8, false), // WinAPI: hProcess
+		new Field("Thread", "ThreadHandle", 8, 8, false),   // WinAPI: hThread
+		new Field("ProcessId", "uint", 16, 4, false),       // WinAPI: dwProcessId
+		new Field("ThreadId", "uint", 20, 4, false)),       // WinAPI: dwThreadId
+
 	new Struct(
-		"MEMORY_BASIC_INFORMATION",
-		"Contains information about a range of pages in the virtual address space of a process.",
+		"MemoryBasicInfo",
+		"Blittable (unmanaged) struct with size 48. Contains information about a range of pages in virtual address space. WinAPI: MemoryBasicInfo",
 		48,
 		StructFlags.None,
 		new Field("BaseAddress", "void*", 0, 8, false),
 		new Field("AllocationBase", "void*", 8, 8, false),
 		new Field("AllocationProtect", "MemoryProtection", 16, 4, false),
-		new Field("PartitionId", "ushort", 20, 2, false), // Added in modern Windows SDK
-		// 2 bytes padding
+		new Field("PartitionId", "ushort", 20, 2, false),
 		new Field("RegionSize", "ulong", 24, 8, false),
 		new Field("State", "MemoryState", 32, 4, false),
 		new Field("Protect", "MemoryProtection", 36, 4, false),
 		new Field("Type", "MemoryType", 40, 4, false)),
-		
+
 	new Struct(
-		"CRITICAL_SECTION",
-		"Defines a critical section object used for intra-process thread synchronization.",
+		"CriticalSection",
+		"Blittable (unmanaged) struct with size 40. Defines a critical section object for intra-process thread synchronization. WinAPI: CriticalSection",
 		40,
 		StructFlags.None,
 		new Field("DebugInfo", "void*", 0, 8, false),

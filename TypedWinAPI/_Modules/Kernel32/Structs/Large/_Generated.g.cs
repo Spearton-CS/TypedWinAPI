@@ -9,10 +9,10 @@ using System.Numerics;
 namespace TypedWinAPI.Kernel32;
 
 /// <summary>
-/// Blittable (unmanaged) large struct with size 80. Abstraction over Win32 VIDEO_MODE_INFORMATION
+/// Blittable (unmanaged) struct with size 80. WinAPI: VideoModeInfo
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 80)]
-public unsafe partial struct VIDEO_MODE_INFORMATION
+public unsafe partial struct VideoModeInfo
 {
 
 	#region Fields
@@ -21,9 +21,9 @@ public unsafe partial struct VIDEO_MODE_INFORMATION
 
 	[FieldOffset(4)] public VideoDisplayMode ModeIndex;
 
-	[FieldOffset(8)] public uint VisScreenWidth;
+	[FieldOffset(8)] public uint VisibleScreenWidth;
 
-	[FieldOffset(12)] public uint VisScreenHeight;
+	[FieldOffset(12)] public uint VisibleScreenHeight;
 
 	[FieldOffset(16)] public uint ScreenStride;
 
@@ -63,22 +63,22 @@ public unsafe partial struct VIDEO_MODE_INFORMATION
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is VIDEO_MODE_INFORMATION other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is VideoModeInfo other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in VIDEO_MODE_INFORMATION other) => this == other;
+	public readonly bool Equals(scoped in VideoModeInfo other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in VIDEO_MODE_INFORMATION a, scoped in VIDEO_MODE_INFORMATION b)
+	public static bool operator ==(scoped in VideoModeInfo a, scoped in VideoModeInfo b)
 	{
 		return
 		a.Length == b.Length &&
 
 		a.ModeIndex == b.ModeIndex &&
 
-		a.VisScreenWidth == b.VisScreenWidth &&
+		a.VisibleScreenWidth == b.VisibleScreenWidth &&
 
-		a.VisScreenHeight == b.VisScreenHeight &&
+		a.VisibleScreenHeight == b.VisibleScreenHeight &&
 
 		a.ScreenStride == b.ScreenStride &&
 
@@ -114,16 +114,16 @@ public unsafe partial struct VIDEO_MODE_INFORMATION
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in VIDEO_MODE_INFORMATION a, scoped in VIDEO_MODE_INFORMATION b)
+	public static bool operator !=(scoped in VideoModeInfo a, scoped in VideoModeInfo b)
 	{
 		return
 		!(a.Length == b.Length) ||
 
 		!(a.ModeIndex == b.ModeIndex) ||
 
-		!(a.VisScreenWidth == b.VisScreenWidth) ||
+		!(a.VisibleScreenWidth == b.VisibleScreenWidth) ||
 
-		!(a.VisScreenHeight == b.VisScreenHeight) ||
+		!(a.VisibleScreenHeight == b.VisibleScreenHeight) ||
 
 		!(a.ScreenStride == b.ScreenStride) ||
 
@@ -166,15 +166,15 @@ public unsafe partial struct VIDEO_MODE_INFORMATION
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	VIDEO_MODE_INFORMATION
+	VideoModeInfo
 	{
 		Length: {{Length}},
 
 		ModeIndex: {{ModeIndex}},
 
-		VisScreenWidth: {{VisScreenWidth}},
+		VisibleScreenWidth: {{VisibleScreenWidth}},
 
-		VisScreenHeight: {{VisScreenHeight}},
+		VisibleScreenHeight: {{VisibleScreenHeight}},
 
 		ScreenStride: {{ScreenStride}},
 
@@ -214,14 +214,14 @@ public unsafe partial struct VIDEO_MODE_INFORMATION
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_GPT
+/// Blittable (unmanaged) struct with size 40. WinAPI: DriveLayoutInfoGpt
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct DRIVE_LAYOUT_INFORMATION_GPT
+public unsafe partial struct DriveLayoutInfoGpt
 {
 	#region Construct
 
-	public DRIVE_LAYOUT_INFORMATION_GPT(
+	public DriveLayoutInfoGpt(
 Guid DiskId,
 long StartingUsableOffset,
 long UsableLength,
@@ -256,13 +256,13 @@ uint MaxPartitionCount
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_GPT other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutInfoGpt other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_GPT other) => this == other;
+	public readonly bool Equals(scoped in DriveLayoutInfoGpt other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_GPT a, scoped in DRIVE_LAYOUT_INFORMATION_GPT b)
+	public static bool operator ==(scoped in DriveLayoutInfoGpt a, scoped in DriveLayoutInfoGpt b)
 	{
 		return
 		a.DiskId == b.DiskId &&
@@ -275,7 +275,7 @@ uint MaxPartitionCount
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_GPT a, scoped in DRIVE_LAYOUT_INFORMATION_GPT b)
+	public static bool operator !=(scoped in DriveLayoutInfoGpt a, scoped in DriveLayoutInfoGpt b)
 	{
 		return
 		!(a.DiskId == b.DiskId) ||
@@ -295,7 +295,7 @@ uint MaxPartitionCount
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DRIVE_LAYOUT_INFORMATION_GPT
+	DriveLayoutInfoGpt
 	{
 		DiskId: {{DiskId}},
 
@@ -311,14 +311,14 @@ uint MaxPartitionCount
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 40. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_MBR
+/// Blittable (unmanaged) struct with size 8. WinAPI: DriveLayoutInfoMbr
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct DRIVE_LAYOUT_INFORMATION_MBR
+[StructLayout(LayoutKind.Explicit, Size = 8)]
+public unsafe partial struct DriveLayoutInfoMbr
 {
 	#region Construct
 
-	public DRIVE_LAYOUT_INFORMATION_MBR(
+	public DriveLayoutInfoMbr(
 uint Signature,
 uint CheckSum
 	)
@@ -343,13 +343,13 @@ uint CheckSum
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_MBR other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutInfoMbr other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_MBR other) => this == other;
+	public readonly bool Equals(scoped in DriveLayoutInfoMbr other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_MBR a, scoped in DRIVE_LAYOUT_INFORMATION_MBR b)
+	public static bool operator ==(scoped in DriveLayoutInfoMbr a, scoped in DriveLayoutInfoMbr b)
 	{
 		return
 		a.Signature == b.Signature &&
@@ -358,7 +358,7 @@ uint CheckSum
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_MBR a, scoped in DRIVE_LAYOUT_INFORMATION_MBR b)
+	public static bool operator !=(scoped in DriveLayoutInfoMbr a, scoped in DriveLayoutInfoMbr b)
 	{
 		return
 		!(a.Signature == b.Signature) ||
@@ -374,7 +374,7 @@ uint CheckSum
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DRIVE_LAYOUT_INFORMATION_MBR
+	DriveLayoutInfoMbr
 	{
 		Signature: {{Signature}},
 
@@ -386,10 +386,10 @@ uint CheckSum
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 192. Abstraction over Win32 DRIVE_LAYOUT_INFORMATION_EX
+/// Blittable (unmanaged) struct with size 192. WinAPI: DriveLayoutInfoEx
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 192)]
-public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
+public unsafe partial struct DriveLayoutInfoEx
 {
 
 	#region Fields
@@ -398,11 +398,11 @@ public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
 
 	[FieldOffset(4)] public uint PartitionCount;
 
-	[FieldOffset(8)] public DRIVE_LAYOUT_INFORMATION_MBR Mbr;
+	[FieldOffset(8)] public DriveLayoutInfoMbr Mbr;
 
-	[FieldOffset(8)] public DRIVE_LAYOUT_INFORMATION_GPT Gpt;
+	[FieldOffset(8)] public DriveLayoutInfoGpt Gpt;
 
-	[FieldOffset(48)] public PARTITION_INFORMATION_EX PartitionEntry;
+	[FieldOffset(48)] public PartitionInfoEx PartitionEntry;
 
 	#endregion
 
@@ -410,33 +410,33 @@ public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is DRIVE_LAYOUT_INFORMATION_EX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is DriveLayoutInfoEx other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in DRIVE_LAYOUT_INFORMATION_EX other) => this == other;
+	public readonly bool Equals(scoped in DriveLayoutInfoEx other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in DRIVE_LAYOUT_INFORMATION_EX a, scoped in DRIVE_LAYOUT_INFORMATION_EX b)
+	public static bool operator ==(scoped in DriveLayoutInfoEx a, scoped in DriveLayoutInfoEx b)
 	{
 		return
 		a.PartitionStyle == b.PartitionStyle &&
 
 		a.PartitionCount == b.PartitionCount &&
 
-		a.Mbr == b.Mbr &&
+		a.Gpt == b.Gpt &&
 
 		a.PartitionEntry == b.PartitionEntry
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in DRIVE_LAYOUT_INFORMATION_EX a, scoped in DRIVE_LAYOUT_INFORMATION_EX b)
+	public static bool operator !=(scoped in DriveLayoutInfoEx a, scoped in DriveLayoutInfoEx b)
 	{
 		return
 		!(a.PartitionStyle == b.PartitionStyle) ||
 
 		!(a.PartitionCount == b.PartitionCount) ||
 
-		!(a.Mbr == b.Mbr) ||
+		!(a.Gpt == b.Gpt) ||
 
 		!(a.PartitionEntry == b.PartitionEntry)
 ;
@@ -449,7 +449,7 @@ public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	DRIVE_LAYOUT_INFORMATION_EX
+	DriveLayoutInfoEx
 	{
 		PartitionStyle: {{PartitionStyle}},
 
@@ -467,10 +467,10 @@ public unsafe partial struct DRIVE_LAYOUT_INFORMATION_EX
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PARTITION_INFORMATION_GPT
+/// Blittable (unmanaged) struct with size 112. WinAPI: PartitionInfoGpt
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 112)]
-public unsafe partial struct PARTITION_INFORMATION_GPT
+public unsafe partial struct PartitionInfoGpt
 {
 
 	#region Fields
@@ -481,7 +481,7 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 
 	[FieldOffset(32)] public PartitionAttributes Attributes;
 
-	[FieldOffset(40)] public fixed char Name[36];
+	[FieldOffset(40)] public fixed char Name[72];
 
 	#endregion
 
@@ -489,13 +489,13 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_GPT other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PartitionInfoGpt other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PARTITION_INFORMATION_GPT other) => this == other;
+	public readonly bool Equals(scoped in PartitionInfoGpt other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PARTITION_INFORMATION_GPT a, scoped in PARTITION_INFORMATION_GPT b)
+	public static bool operator ==(scoped in PartitionInfoGpt a, scoped in PartitionInfoGpt b)
 	{
 		return
 		a.PartitionType == b.PartitionType &&
@@ -504,11 +504,11 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 
 		a.Attributes == b.Attributes &&
 
-		MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 36).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 36))
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 72).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 72))
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PARTITION_INFORMATION_GPT a, scoped in PARTITION_INFORMATION_GPT b)
+	public static bool operator !=(scoped in PartitionInfoGpt a, scoped in PartitionInfoGpt b)
 	{
 		return
 		!(a.PartitionType == b.PartitionType) ||
@@ -517,7 +517,7 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 
 		!(a.Attributes == b.Attributes) ||
 
-		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 36).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 36)))
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.Name[0], 72).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.Name[0], 72)))
 ;
 	}
 
@@ -528,7 +528,7 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PARTITION_INFORMATION_GPT
+	PartitionInfoGpt
 	{
 		PartitionType: {{PartitionType}},
 
@@ -536,7 +536,7 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 
 		Attributes: {{Attributes}},
 
-		Name: {{"fixed char[36]"}}
+		Name: {{"fixed char[72]"}}
 	}
 	""";
 
@@ -544,14 +544,14 @@ public unsafe partial struct PARTITION_INFORMATION_GPT
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 112. Abstraction over Win32 PARTITION_INFORMATION_MBR
+/// Blittable (unmanaged) struct with size 24. WinAPI: PartitionInfoMbr
 /// </summary>
-[StructLayout(LayoutKind.Explicit, Size = 112)]
-public unsafe partial struct PARTITION_INFORMATION_MBR
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct PartitionInfoMbr
 {
 	#region Construct
 
-	public PARTITION_INFORMATION_MBR(
+	public PartitionInfoMbr(
 PartitionType PartitionType,
 Bool8 BootIndicator,
 Bool8 RecognizedPartition,
@@ -591,13 +591,13 @@ Guid PartitionId
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_MBR other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PartitionInfoMbr other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PARTITION_INFORMATION_MBR other) => this == other;
+	public readonly bool Equals(scoped in PartitionInfoMbr other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PARTITION_INFORMATION_MBR a, scoped in PARTITION_INFORMATION_MBR b)
+	public static bool operator ==(scoped in PartitionInfoMbr a, scoped in PartitionInfoMbr b)
 	{
 		return
 		a.PartitionType == b.PartitionType &&
@@ -612,7 +612,7 @@ Guid PartitionId
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PARTITION_INFORMATION_MBR a, scoped in PARTITION_INFORMATION_MBR b)
+	public static bool operator !=(scoped in PartitionInfoMbr a, scoped in PartitionInfoMbr b)
 	{
 		return
 		!(a.PartitionType == b.PartitionType) ||
@@ -634,7 +634,7 @@ Guid PartitionId
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PARTITION_INFORMATION_MBR
+	PartitionInfoMbr
 	{
 		PartitionType: {{PartitionType}},
 
@@ -652,10 +652,10 @@ Guid PartitionId
 #endif
 }
 /// <summary>
-/// Blittable (unmanaged) large struct with size 144. Abstraction over Win32 PARTITION_INFORMATION_EX
+/// Blittable (unmanaged) struct with size 144. WinAPI: PartitionInfoEx
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 144)]
-public unsafe partial struct PARTITION_INFORMATION_EX
+public unsafe partial struct PartitionInfoEx
 {
 
 	#region Fields
@@ -670,9 +670,11 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 	[FieldOffset(28)] public Bool8 RewritePartition;
 
-	[FieldOffset(32)] public PARTITION_INFORMATION_MBR Mbr;
+	[FieldOffset(29)] public Bool8 IsServicePartition;
 
-	[FieldOffset(32)] public PARTITION_INFORMATION_GPT Gpt;
+	[FieldOffset(32)] public PartitionInfoMbr Mbr;
+
+	[FieldOffset(32)] public PartitionInfoGpt Gpt;
 
 	#endregion
 
@@ -680,13 +682,13 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is PARTITION_INFORMATION_EX other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is PartitionInfoEx other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in PARTITION_INFORMATION_EX other) => this == other;
+	public readonly bool Equals(scoped in PartitionInfoEx other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in PARTITION_INFORMATION_EX a, scoped in PARTITION_INFORMATION_EX b)
+	public static bool operator ==(scoped in PartitionInfoEx a, scoped in PartitionInfoEx b)
 	{
 		return
 		a.PartitionStyle == b.PartitionStyle &&
@@ -699,11 +701,13 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 		a.RewritePartition == b.RewritePartition &&
 
-		a.Mbr == b.Mbr
+		a.IsServicePartition == b.IsServicePartition &&
+
+		a.Gpt == b.Gpt
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in PARTITION_INFORMATION_EX a, scoped in PARTITION_INFORMATION_EX b)
+	public static bool operator !=(scoped in PartitionInfoEx a, scoped in PartitionInfoEx b)
 	{
 		return
 		!(a.PartitionStyle == b.PartitionStyle) ||
@@ -716,7 +720,9 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 		!(a.RewritePartition == b.RewritePartition) ||
 
-		!(a.Mbr == b.Mbr)
+		!(a.IsServicePartition == b.IsServicePartition) ||
+
+		!(a.Gpt == b.Gpt)
 ;
 	}
 
@@ -727,7 +733,7 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	PARTITION_INFORMATION_EX
+	PartitionInfoEx
 	{
 		PartitionStyle: {{PartitionStyle}},
 
@@ -739,6 +745,8 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 
 		RewritePartition: {{RewritePartition}},
 
+		IsServicePartition: {{IsServicePartition}},
+
 		Mbr: {{Mbr}},
 
 		Gpt: {{Gpt}}
@@ -749,33 +757,33 @@ public unsafe partial struct PARTITION_INFORMATION_EX
 #endif
 }
 /// <summary>
-/// Contains information about the file that is found by the FindFirstFile or FindNextFile function.
+/// Blittable (unmanaged) struct with size 592. Contains file information returned by FindFirstFileW / FindNextFileW. WinAPI: FindData
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 592)]
-public unsafe partial struct WIN32_FIND_DATAW
+public unsafe partial struct FindData
 {
 
 	#region Fields
 
-	[FieldOffset(0)] public FileAttributes dwFileAttributes;
+	[FieldOffset(0)] public FileAttributes FileAttributes;
 
-	[FieldOffset(4)] public FileTime ftCreationTime;
+	[FieldOffset(4)] public FileTime CreationTime;
 
-	[FieldOffset(12)] public FileTime ftLastAccessTime;
+	[FieldOffset(12)] public FileTime LastAccessTime;
 
-	[FieldOffset(20)] public FileTime ftLastWriteTime;
+	[FieldOffset(20)] public FileTime LastWriteTime;
 
-	[FieldOffset(28)] public uint nFileSizeHigh;
+	[FieldOffset(28)] public uint FileSizeHigh;
 
-	[FieldOffset(32)] public uint nFileSizeLow;
+	[FieldOffset(32)] public uint FileSizeLow;
 
-	[FieldOffset(36)] public uint dwReserved0;
+	[FieldOffset(36)] public uint Reserved0;
 
-	[FieldOffset(40)] public uint dwReserved1;
+	[FieldOffset(40)] public uint Reserved1;
 
-	[FieldOffset(44)] public fixed char cFileName[520];
+	[FieldOffset(44)] public fixed char FileName[520];
 
-	[FieldOffset(564)] public fixed char cAlternateFileName[28];
+	[FieldOffset(564)] public fixed char AlternateFileName[28];
 
 	#endregion
 
@@ -783,59 +791,59 @@ public unsafe partial struct WIN32_FIND_DATAW
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is WIN32_FIND_DATAW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is FindData other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in WIN32_FIND_DATAW other) => this == other;
+	public readonly bool Equals(scoped in FindData other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in WIN32_FIND_DATAW a, scoped in WIN32_FIND_DATAW b)
+	public static bool operator ==(scoped in FindData a, scoped in FindData b)
 	{
 		return
-		a.dwFileAttributes == b.dwFileAttributes &&
+		a.FileAttributes == b.FileAttributes &&
 
-		a.ftCreationTime == b.ftCreationTime &&
+		a.CreationTime == b.CreationTime &&
 
-		a.ftLastAccessTime == b.ftLastAccessTime &&
+		a.LastAccessTime == b.LastAccessTime &&
 
-		a.ftLastWriteTime == b.ftLastWriteTime &&
+		a.LastWriteTime == b.LastWriteTime &&
 
-		a.nFileSizeHigh == b.nFileSizeHigh &&
+		a.FileSizeHigh == b.FileSizeHigh &&
 
-		a.nFileSizeLow == b.nFileSizeLow &&
+		a.FileSizeLow == b.FileSizeLow &&
 
-		a.dwReserved0 == b.dwReserved0 &&
+		a.Reserved0 == b.Reserved0 &&
 
-		a.dwReserved1 == b.dwReserved1 &&
+		a.Reserved1 == b.Reserved1 &&
 
-		MemoryMarshal.CreateReadOnlySpan< char>(in a.cFileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cFileName[0], 520)) &&
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.FileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.FileName[0], 520)) &&
 
-		MemoryMarshal.CreateReadOnlySpan< char>(in a.cAlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cAlternateFileName[0], 28))
+		MemoryMarshal.CreateReadOnlySpan< char>(in a.AlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.AlternateFileName[0], 28))
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in WIN32_FIND_DATAW a, scoped in WIN32_FIND_DATAW b)
+	public static bool operator !=(scoped in FindData a, scoped in FindData b)
 	{
 		return
-		!(a.dwFileAttributes == b.dwFileAttributes) ||
+		!(a.FileAttributes == b.FileAttributes) ||
 
-		!(a.ftCreationTime == b.ftCreationTime) ||
+		!(a.CreationTime == b.CreationTime) ||
 
-		!(a.ftLastAccessTime == b.ftLastAccessTime) ||
+		!(a.LastAccessTime == b.LastAccessTime) ||
 
-		!(a.ftLastWriteTime == b.ftLastWriteTime) ||
+		!(a.LastWriteTime == b.LastWriteTime) ||
 
-		!(a.nFileSizeHigh == b.nFileSizeHigh) ||
+		!(a.FileSizeHigh == b.FileSizeHigh) ||
 
-		!(a.nFileSizeLow == b.nFileSizeLow) ||
+		!(a.FileSizeLow == b.FileSizeLow) ||
 
-		!(a.dwReserved0 == b.dwReserved0) ||
+		!(a.Reserved0 == b.Reserved0) ||
 
-		!(a.dwReserved1 == b.dwReserved1) ||
+		!(a.Reserved1 == b.Reserved1) ||
 
-		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.cFileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cFileName[0], 520))) ||
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.FileName[0], 520).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.FileName[0], 520))) ||
 
-		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.cAlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.cAlternateFileName[0], 28)))
+		!(MemoryMarshal.CreateReadOnlySpan< char>(in a.AlternateFileName[0], 28).SequenceEqual(MemoryMarshal.CreateReadOnlySpan< char>(in b.AlternateFileName[0], 28)))
 ;
 	}
 
@@ -846,27 +854,27 @@ public unsafe partial struct WIN32_FIND_DATAW
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	WIN32_FIND_DATAW
+	FindData
 	{
-		dwFileAttributes: {{dwFileAttributes}},
+		FileAttributes: {{FileAttributes}},
 
-		ftCreationTime: {{ftCreationTime}},
+		CreationTime: {{CreationTime}},
 
-		ftLastAccessTime: {{ftLastAccessTime}},
+		LastAccessTime: {{LastAccessTime}},
 
-		ftLastWriteTime: {{ftLastWriteTime}},
+		LastWriteTime: {{LastWriteTime}},
 
-		nFileSizeHigh: {{nFileSizeHigh}},
+		FileSizeHigh: {{FileSizeHigh}},
 
-		nFileSizeLow: {{nFileSizeLow}},
+		FileSizeLow: {{FileSizeLow}},
 
-		dwReserved0: {{dwReserved0}},
+		Reserved0: {{Reserved0}},
 
-		dwReserved1: {{dwReserved1}},
+		Reserved1: {{Reserved1}},
 
-		cFileName: {{"fixed char[520]"}},
+		FileName: {{"fixed char[520]"}},
 
-		cAlternateFileName: {{"fixed char[28]"}}
+		AlternateFileName: {{"fixed char[28]"}}
 	}
 	""";
 
@@ -874,69 +882,69 @@ public unsafe partial struct WIN32_FIND_DATAW
 #endif
 }
 /// <summary>
-/// Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time.
+/// Blittable (unmanaged) struct with size 104. Specifies window station, desktop, standard handles, and appearance for CreateProcessW. WinAPI: StartupInfo
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 104)]
-public unsafe partial struct STARTUPINFOW
+public unsafe partial struct StartupInfo
 {
 	#region Construct
 
-	public STARTUPINFOW(
-uint cb,
-char* lpReserved,
-char* lpDesktop,
-char* lpTitle,
-uint dwX,
-uint dwY,
-uint dwXSize,
-uint dwYSize,
-uint dwXCountChars,
-uint dwYCountChars,
-uint dwFillAttribute,
-StartupInfoFlags dwFlags,
-ushort wShowWindow,
-ushort cbReserved2,
-byte* lpReserved2,
-FileHandle hStdInput,
-FileHandle hStdOutput,
-FileHandle hStdError
+	public StartupInfo(
+uint Size,
+char* Reserved,
+char* Desktop,
+char* Title,
+uint X,
+uint Y,
+uint XSize,
+uint YSize,
+uint XCountChars,
+uint YCountChars,
+uint FillAttribute,
+StartupInfoFlags Flags,
+ushort ShowWindow,
+ushort Reserved2Size,
+byte* Reserved2,
+FileHandle StdInput,
+FileHandle StdOutput,
+FileHandle StdError
 	)
 	{
-		this.cb = cb;
+		this.Size = Size;
 
-		this.lpReserved = lpReserved;
+		this.Reserved = Reserved;
 
-		this.lpDesktop = lpDesktop;
+		this.Desktop = Desktop;
 
-		this.lpTitle = lpTitle;
+		this.Title = Title;
 
-		this.dwX = dwX;
+		this.X = X;
 
-		this.dwY = dwY;
+		this.Y = Y;
 
-		this.dwXSize = dwXSize;
+		this.XSize = XSize;
 
-		this.dwYSize = dwYSize;
+		this.YSize = YSize;
 
-		this.dwXCountChars = dwXCountChars;
+		this.XCountChars = XCountChars;
 
-		this.dwYCountChars = dwYCountChars;
+		this.YCountChars = YCountChars;
 
-		this.dwFillAttribute = dwFillAttribute;
+		this.FillAttribute = FillAttribute;
 
-		this.dwFlags = dwFlags;
+		this.Flags = Flags;
 
-		this.wShowWindow = wShowWindow;
+		this.ShowWindow = ShowWindow;
 
-		this.cbReserved2 = cbReserved2;
+		this.Reserved2Size = Reserved2Size;
 
-		this.lpReserved2 = lpReserved2;
+		this.Reserved2 = Reserved2;
 
-		this.hStdInput = hStdInput;
+		this.StdInput = StdInput;
 
-		this.hStdOutput = hStdOutput;
+		this.StdOutput = StdOutput;
 
-		this.hStdError = hStdError;
+		this.StdError = StdError;
 
 	}
 
@@ -944,41 +952,41 @@ FileHandle hStdError
 
 	#region Fields
 
-	[FieldOffset(0)] public uint cb;
+	[FieldOffset(0)] public uint Size;
 
-	[FieldOffset(8)] public char* lpReserved;
+	[FieldOffset(8)] public char* Reserved;
 
-	[FieldOffset(16)] public char* lpDesktop;
+	[FieldOffset(16)] public char* Desktop;
 
-	[FieldOffset(24)] public char* lpTitle;
+	[FieldOffset(24)] public char* Title;
 
-	[FieldOffset(32)] public uint dwX;
+	[FieldOffset(32)] public uint X;
 
-	[FieldOffset(36)] public uint dwY;
+	[FieldOffset(36)] public uint Y;
 
-	[FieldOffset(40)] public uint dwXSize;
+	[FieldOffset(40)] public uint XSize;
 
-	[FieldOffset(44)] public uint dwYSize;
+	[FieldOffset(44)] public uint YSize;
 
-	[FieldOffset(48)] public uint dwXCountChars;
+	[FieldOffset(48)] public uint XCountChars;
 
-	[FieldOffset(52)] public uint dwYCountChars;
+	[FieldOffset(52)] public uint YCountChars;
 
-	[FieldOffset(56)] public uint dwFillAttribute;
+	[FieldOffset(56)] public uint FillAttribute;
 
-	[FieldOffset(60)] public StartupInfoFlags dwFlags;
+	[FieldOffset(60)] public StartupInfoFlags Flags;
 
-	[FieldOffset(64)] public ushort wShowWindow;
+	[FieldOffset(64)] public ushort ShowWindow;
 
-	[FieldOffset(66)] public ushort cbReserved2;
+	[FieldOffset(66)] public ushort Reserved2Size;
 
-	[FieldOffset(72)] public byte* lpReserved2;
+	[FieldOffset(72)] public byte* Reserved2;
 
-	[FieldOffset(80)] public FileHandle hStdInput;
+	[FieldOffset(80)] public FileHandle StdInput;
 
-	[FieldOffset(88)] public FileHandle hStdOutput;
+	[FieldOffset(88)] public FileHandle StdOutput;
 
-	[FieldOffset(96)] public FileHandle hStdError;
+	[FieldOffset(96)] public FileHandle StdError;
 
 	#endregion
 
@@ -986,91 +994,91 @@ FileHandle hStdError
 
 #if ManagedObjects
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly override bool Equals(object? obj) => obj is STARTUPINFOW other ? Equals(other) : false;
+	public readonly override bool Equals(object? obj) => obj is StartupInfo other ? Equals(other) : false;
 #endif
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public readonly bool Equals(scoped in STARTUPINFOW other) => this == other;
+	public readonly bool Equals(scoped in StartupInfo other) => this == other;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator ==(scoped in STARTUPINFOW a, scoped in STARTUPINFOW b)
+	public static bool operator ==(scoped in StartupInfo a, scoped in StartupInfo b)
 	{
 		return
-		a.cb == b.cb &&
+		a.Size == b.Size &&
 
-		a.lpReserved == b.lpReserved &&
+		a.Reserved == b.Reserved &&
 
-		a.lpDesktop == b.lpDesktop &&
+		a.Desktop == b.Desktop &&
 
-		a.lpTitle == b.lpTitle &&
+		a.Title == b.Title &&
 
-		a.dwX == b.dwX &&
+		a.X == b.X &&
 
-		a.dwY == b.dwY &&
+		a.Y == b.Y &&
 
-		a.dwXSize == b.dwXSize &&
+		a.XSize == b.XSize &&
 
-		a.dwYSize == b.dwYSize &&
+		a.YSize == b.YSize &&
 
-		a.dwXCountChars == b.dwXCountChars &&
+		a.XCountChars == b.XCountChars &&
 
-		a.dwYCountChars == b.dwYCountChars &&
+		a.YCountChars == b.YCountChars &&
 
-		a.dwFillAttribute == b.dwFillAttribute &&
+		a.FillAttribute == b.FillAttribute &&
 
-		a.dwFlags == b.dwFlags &&
+		a.Flags == b.Flags &&
 
-		a.wShowWindow == b.wShowWindow &&
+		a.ShowWindow == b.ShowWindow &&
 
-		a.cbReserved2 == b.cbReserved2 &&
+		a.Reserved2Size == b.Reserved2Size &&
 
-		a.lpReserved2 == b.lpReserved2 &&
+		a.Reserved2 == b.Reserved2 &&
 
-		a.hStdInput == b.hStdInput &&
+		a.StdInput == b.StdInput &&
 
-		a.hStdOutput == b.hStdOutput &&
+		a.StdOutput == b.StdOutput &&
 
-		a.hStdError == b.hStdError
+		a.StdError == b.StdError
 ;
 	}
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static bool operator !=(scoped in STARTUPINFOW a, scoped in STARTUPINFOW b)
+	public static bool operator !=(scoped in StartupInfo a, scoped in StartupInfo b)
 	{
 		return
-		!(a.cb == b.cb) ||
+		!(a.Size == b.Size) ||
 
-		!(a.lpReserved == b.lpReserved) ||
+		!(a.Reserved == b.Reserved) ||
 
-		!(a.lpDesktop == b.lpDesktop) ||
+		!(a.Desktop == b.Desktop) ||
 
-		!(a.lpTitle == b.lpTitle) ||
+		!(a.Title == b.Title) ||
 
-		!(a.dwX == b.dwX) ||
+		!(a.X == b.X) ||
 
-		!(a.dwY == b.dwY) ||
+		!(a.Y == b.Y) ||
 
-		!(a.dwXSize == b.dwXSize) ||
+		!(a.XSize == b.XSize) ||
 
-		!(a.dwYSize == b.dwYSize) ||
+		!(a.YSize == b.YSize) ||
 
-		!(a.dwXCountChars == b.dwXCountChars) ||
+		!(a.XCountChars == b.XCountChars) ||
 
-		!(a.dwYCountChars == b.dwYCountChars) ||
+		!(a.YCountChars == b.YCountChars) ||
 
-		!(a.dwFillAttribute == b.dwFillAttribute) ||
+		!(a.FillAttribute == b.FillAttribute) ||
 
-		!(a.dwFlags == b.dwFlags) ||
+		!(a.Flags == b.Flags) ||
 
-		!(a.wShowWindow == b.wShowWindow) ||
+		!(a.ShowWindow == b.ShowWindow) ||
 
-		!(a.cbReserved2 == b.cbReserved2) ||
+		!(a.Reserved2Size == b.Reserved2Size) ||
 
-		!(a.lpReserved2 == b.lpReserved2) ||
+		!(a.Reserved2 == b.Reserved2) ||
 
-		!(a.hStdInput == b.hStdInput) ||
+		!(a.StdInput == b.StdInput) ||
 
-		!(a.hStdOutput == b.hStdOutput) ||
+		!(a.StdOutput == b.StdOutput) ||
 
-		!(a.hStdError == b.hStdError)
+		!(a.StdError == b.StdError)
 ;
 	}
 
@@ -1081,43 +1089,43 @@ FileHandle hStdError
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly override string ToString() =>
 	$$"""
-	STARTUPINFOW
+	StartupInfo
 	{
-		cb: {{cb}},
+		Size: {{Size}},
 
-		lpReserved: {{(ulong)lpReserved:X16}},
+		Reserved: {{(ulong)Reserved:X16}},
 
-		lpDesktop: {{(ulong)lpDesktop:X16}},
+		Desktop: {{(ulong)Desktop:X16}},
 
-		lpTitle: {{(ulong)lpTitle:X16}},
+		Title: {{(ulong)Title:X16}},
 
-		dwX: {{dwX}},
+		X: {{X}},
 
-		dwY: {{dwY}},
+		Y: {{Y}},
 
-		dwXSize: {{dwXSize}},
+		XSize: {{XSize}},
 
-		dwYSize: {{dwYSize}},
+		YSize: {{YSize}},
 
-		dwXCountChars: {{dwXCountChars}},
+		XCountChars: {{XCountChars}},
 
-		dwYCountChars: {{dwYCountChars}},
+		YCountChars: {{YCountChars}},
 
-		dwFillAttribute: {{dwFillAttribute}},
+		FillAttribute: {{FillAttribute}},
 
-		dwFlags: {{dwFlags}},
+		Flags: {{Flags}},
 
-		wShowWindow: {{wShowWindow}},
+		ShowWindow: {{ShowWindow}},
 
-		cbReserved2: {{cbReserved2}},
+		Reserved2Size: {{Reserved2Size}},
 
-		lpReserved2: {{(ulong)lpReserved2:X16}},
+		Reserved2: {{(ulong)Reserved2:X16}},
 
-		hStdInput: {{hStdInput}},
+		StdInput: {{StdInput}},
 
-		hStdOutput: {{hStdOutput}},
+		StdOutput: {{StdOutput}},
 
-		hStdError: {{hStdError}}
+		StdError: {{StdError}}
 	}
 	""";
 

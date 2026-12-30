@@ -104,7 +104,7 @@
 				new Import("GdipCreateStringFormat", "GpStatus",
 				[
 					new ValueParam("formatAttributes", "GpStringFormatFlags"),
-					new ValueParam("language", "Kernel32.LANGID", "0 uses user default language."),
+					new ValueParam("language", "Kernel32.LanguageId", "0 uses user default language."),
 					new PtrParam("format", "GpStringFormatHandle", Access.Out)
 				],
 				false),

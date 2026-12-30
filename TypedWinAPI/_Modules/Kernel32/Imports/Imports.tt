@@ -22,7 +22,7 @@
 				new PtrParam("lpOutBuffer", "void", Access.OptOutEscapes, "Must remain pinned until async I/O completes."),
 				new ValueParam("nOutBufferSize", "uint"),
 				new PtrParam("lpBytesReturned", "uint", Access.OptOut, "Required if lpOverlapped is null."),
-				new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
+				new PtrParam("lpOverlapped", "Overlapped", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
 			],
 			true)
 		),
@@ -63,7 +63,7 @@
 					new StringParam("lpFileName", false, Access.In, "Null-terminated."),
 					new ValueParam("dwDesiredAccess", "FileAccess"),
 					new ValueParam("dwShareMode", "FileShare"),
-					new PtrParam("lpSecurityAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpSecurityAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("dwCreationDisposition", "CreationDisposition"),
 					new ValueParam("dwFlagsAndAttributes", "FileAttributes"),
 					new ValueParam("hTemplateFile", "FileHandle", "Optional. Must have GENERIC_READ access.")
@@ -79,7 +79,7 @@
 				new Import("CreateDirectoryW", "Bool32",
 				[
 					new StringParam("lpPathName", false, Access.In, "Null-terminated."),
-					new PtrParam("lpSecurityAttributes", "SECURITY_ATTRIBUTES", Access.OptIn)
+					new PtrParam("lpSecurityAttributes", "SecurityAttributes", Access.OptIn)
 				],
 				true),
 
@@ -110,7 +110,7 @@
 				new Import("GetFileInformationByHandle", "Bool32",
 				[
 					new ValueParam("hFile", "FileHandle"),
-					new PtrParam("lpFileInformation", "BY_HANDLE_FILE_INFORMATION", Access.Out)
+					new PtrParam("lpFileInformation", "ByHandleFileInfo", Access.Out)
 				],
 				true),
 
@@ -132,14 +132,14 @@
 				new Import("FindFirstFileW", "FileFindHandle",
 				[
 					new StringParam("lpFileName", false, Access.In, "Null-terminated. Supports wildcards (* and ?)."),
-					new PtrParam("lpFindFileData", "WIN32_FIND_DATAW", Access.Out)
+					new PtrParam("lpFindFileData", "FindData", Access.Out)
 				],
 				true),
 
 				new Import("FindNextFileW", "Bool32",
 				[
 					new ValueParam("hFindFile", "FileFindHandle"),
-					new PtrParam("lpFindFileData", "WIN32_FIND_DATAW", Access.Out)
+					new PtrParam("lpFindFileData", "FindData", Access.Out)
 				],
 				true),
 
@@ -157,7 +157,7 @@
 					new ArrayParam("lpBuffer", "void", Access.OutEscapes, "Must remain pinned until async I/O completes."),
 					new ValueParam("nNumberOfBytesToRead", "uint"),
 					new PtrParam("lpNumberOfBytesRead", "uint", Access.OptOut, "Required if lpOverlapped is null."),
-					new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
+					new PtrParam("lpOverlapped", "Overlapped", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
 				],
 				true),
 
@@ -167,7 +167,7 @@
 					new ArrayParam("lpBuffer", "void", Access.InEscapes, "Must remain pinned until async I/O completes."),
 					new ValueParam("nNumberOfBytesToWrite", "uint"),
 					new PtrParam("lpNumberOfBytesWritten", "uint", Access.OptOut, "Required if lpOverlapped is null."),
-					new PtrParam("lpOverlapped", "OVERLAPPED", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
+					new PtrParam("lpOverlapped", "Overlapped", Access.OptInOutEscapes, "Must remain pinned until async I/O completes.")
 				],
 				true),
 
@@ -212,7 +212,7 @@
 				new Import("VirtualQuery", "ulong",
 				[
 					new PtrParam("lpAddress", "void", Access.OptIn),
-					new PtrParam("lpBuffer", "MEMORY_BASIC_INFORMATION", Access.Out),
+					new PtrParam("lpBuffer", "MemoryBasicInfo", Access.Out),
 					new ValueParam("dwLength", "ulong")
 				],
 				true)
@@ -248,14 +248,14 @@
 				[
 					new StringParam("lpApplicationName", false, Access.OptIn, "Null-terminated."),
 					new StringParam("lpCommandLine", false, Access.OptInOut, "Null-terminated. May be modified in-place."),
-					new PtrParam("lpProcessAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
-					new PtrParam("lpThreadAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpProcessAttributes", "SecurityAttributes", Access.OptIn),
+					new PtrParam("lpThreadAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("bInheritHandles", "Bool32"),
 					new ValueParam("dwCreationFlags", "ProcessCreationFlags"),
 					new PtrParam("lpEnvironment", "void", Access.OptIn, "If null, inherits caller's environment."),
 					new StringParam("lpCurrentDirectory", false, Access.OptIn, "Null-terminated. If null, inherits caller's directory."),
-					new PtrParam("lpStartupInfo", "STARTUPINFOW", Access.In),
-					new PtrParam("lpProcessInformation", "PROCESS_INFORMATION", Access.Out)
+					new PtrParam("lpStartupInfo", "StartupInfo", Access.In),
+					new PtrParam("lpProcessInformation", "ProcessInfo", Access.Out)
 				],
 				true),
 
@@ -280,7 +280,7 @@
 			new Region("Threads", null,
 				new Import("CreateThread", "ThreadHandle",
 				[
-					new PtrParam("lpThreadAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpThreadAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("dwStackSize", "ulong", "0 uses default executable stack size."),
 					new ValueParam("lpStartAddress", "delegate* unmanaged<void*, uint>"),
 					new PtrParam("lpParameter", "void", Access.OptInEscapes, "Must remain valid for the lifetime of the thread."),
@@ -364,7 +364,7 @@
 			new Region("Events", null,
 				new Import("CreateEventW", "EventHandle",
 				[
-					new PtrParam("lpEventAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpEventAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("bManualReset", "Bool32"),
 					new ValueParam("bInitialState", "Bool32"),
 					new StringParam("lpName", false, Access.OptIn, "Null-terminated.")
@@ -402,7 +402,7 @@
 			new Region("Mutexes", null,
 				new Import("CreateMutexW", "MutexHandle",
 				[
-					new PtrParam("lpMutexAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpMutexAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("bInitialOwner", "Bool32"),
 					new StringParam("lpName", false, Access.OptIn, "Null-terminated.")
 				],
@@ -426,7 +426,7 @@
 			new Region("Semaphores", null,
 				new Import("CreateSemaphoreW", "SemaphoreHandle",
 				[
-					new PtrParam("lpSemaphoreAttributes", "SECURITY_ATTRIBUTES", Access.OptIn),
+					new PtrParam("lpSemaphoreAttributes", "SecurityAttributes", Access.OptIn),
 					new ValueParam("lInitialCount", "int", "Must be in [0, lMaximumCount]."),
 					new ValueParam("lMaximumCount", "int", "Must be > 0."),
 					new StringParam("lpName", false, Access.OptIn, "Null-terminated.")
@@ -453,31 +453,31 @@
 			new Region("Critical Sections", null,
 				new Import("InitializeCriticalSection", "void",
 				[
-					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.OutEscapes, "Must remain at a fixed memory address until deleted.")
+					new PtrParam("lpCriticalSection", "CriticalSection", Access.OutEscapes, "Must remain at a fixed memory address until deleted.")
 				],
 				false),
 
 				new Import("EnterCriticalSection", "void",
 				[
-					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes, "Must remain at a fixed memory address.")
+					new PtrParam("lpCriticalSection", "CriticalSection", Access.InOutEscapes, "Must remain at a fixed memory address.")
 				],
 				false),
 
 				new Import("TryEnterCriticalSection", "Bool32",
 				[
-					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes, "Must remain at a fixed memory address.")
+					new PtrParam("lpCriticalSection", "CriticalSection", Access.InOutEscapes, "Must remain at a fixed memory address.")
 				],
 				false),
 
 				new Import("LeaveCriticalSection", "void",
 				[
-					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes, "Must remain at a fixed memory address.")
+					new PtrParam("lpCriticalSection", "CriticalSection", Access.InOutEscapes, "Must remain at a fixed memory address.")
 				],
 				false),
 
 				new Import("DeleteCriticalSection", "void",
 				[
-					new PtrParam("lpCriticalSection", "CRITICAL_SECTION", Access.InOutEscapes, "Must remain at a fixed memory address.")
+					new PtrParam("lpCriticalSection", "CriticalSection", Access.InOutEscapes, "Must remain at a fixed memory address.")
 				],
 				false)
 			)
