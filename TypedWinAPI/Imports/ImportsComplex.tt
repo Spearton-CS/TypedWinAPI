@@ -1,4 +1,4 @@
-﻿<#@ include file="$(ProjectDir)/Common.tt" #>
+﻿<#@ include file="$(ProjectDir)/Imports/FunctionParams.tt" #>
 <#+
 public void Generate(string className, string libName, params Region[] regions)
 {
@@ -221,29 +221,6 @@ private void GenerateRaw(Import import, RawParam[] rawParams)
 }
 #>
 <#+
-public string Join(ValueParam[]? rawParams, string limiter = ",\r\n")
-{
-	if (rawParams is null) return "";
-	StringBuilder sb = new();
-	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
-	{
-		sb.Append(rawParams[i].Type); sb.Append(' '); sb.Append(rawParams[i].Name);
-		if (i != last) sb.Append(limiter);
-	}
-	return sb.ToString();
-}
-public string JoinNames(ValueParam[]? rawParams, string limiter = ",\r\n")
-{
-	if (rawParams is null) return "";
-	StringBuilder sb = new();
-	for (int i = 0, last = rawParams.Length - 1; i < rawParams.Length; i++)
-	{
-		sb.Append(rawParams[i].Name);
-		if (i != last) sb.Append(limiter);
-	}
-	return sb.ToString();
-}
-
 private string JoinSignatures(RawParam[] rawParams, string limiter = ",\r\n")
 {
 	StringBuilder sb = new();
@@ -294,29 +271,6 @@ private string BuildSummary(Import import, RawParam[] rawParams)
 	}
 
 	return sb.ToString();
-}
-
-private ValueParam ToRawValueParam(Param param)
-{
-	if (param is VariableParam<ValueParam> vValParam)
-		param = vValParam.BaseParam;
-	else if (param is VariableParam<PtrParam> vPParam)
-		param = vPParam.BaseParam;
-	else if (param is VariableParam<ArrayParam> vAParam)
-		param = vAParam.BaseParam;
-	else if (param is VariableParam<StringParam> vSParam)
-		param = vSParam.BaseParam;
-
-	if (param is ValueParam valParam)
-		return valParam;
-	else if (param is PtrParam pParam)
-		return new ValueParam(pParam.Name, $"{pParam.Type}*", pParam.Comment);
-	else if (param is ArrayParam aParam)
-		return new ValueParam(aParam.Name, $"{aParam.Type}*", aParam.Comment);
-	else if (param is StringParam sParam)
-		return new ValueParam(sParam.Name, sParam.Utf8 ? "byte*" : "char*", sParam.Comment);
-	else
-		throw new("Unexpected Param type...");
 }
 
 private RawParam[] ToRaw(Param param)
@@ -494,112 +448,6 @@ public readonly record struct Import(
 	string? Comment = null,
 	string[]? IfPreprocessors = null);
 		
-#region Params
-
-public abstract record Param(
-	string Name,
-	string? Comment = null)
-{
-	public string BuildComment()
-	{
-		StringBuilder sb = new();
-		BuildComment(sb);
-		return sb.ToString();
-	}
-	public void BuildComment(StringBuilder sb)
-	{
-		Param realThis;
-		if (this is VariableParam<ValueParam> vVParam) realThis = vVParam.BaseParam;
-		else if (this is VariableParam<PtrParam> vPParam) realThis = vPParam.BaseParam;
-		else if (this is VariableParam<ArrayParam> vAParam) realThis = vAParam.BaseParam;
-		else if (this is VariableParam<StringParam> vSParam) realThis = vSParam.BaseParam;
-		else realThis = this;
-
-		Access access = Access.None;
-		if (realThis is ValueParam vParam)
-			sb.Append("[Value] ");
-		else if (realThis is PtrParam pParam)
-		{
-			sb.Append("[Pointer] ");
-
-			access = pParam.Access;
-
-			if (pParam.Access.HasFlag(Access.Opt))
-				sb.Append("[Optional] ");
-			if (pParam.Access.HasFlag(Access.Escapes))
-				sb.Append("[Escapes] ");
-		}
-		else if (realThis is ArrayParam aParam)
-		{
-			sb.Append("[Array] ");
-
-			access = aParam.Access;
-
-			if (aParam.Access.HasFlag(Access.Opt))
-				sb.Append("[Optional] ");
-			if (aParam.Access.HasFlag(Access.Escapes))
-				sb.Append("[Escapes] ");
-		}
-		else if (realThis is StringParam sParam)
-		{
-			sb.Append("[String] ");
-			sb.Append(sParam.Utf8 ? "[Utf8] " : "[Utf16] ");
-
-			access = sParam.Access;
-
-			if (sParam.Access.HasFlag(Access.Opt))
-				sb.Append("[Optional] ");
-			if (sParam.Access.HasFlag(Access.Escapes))
-				sb.Append("[Escapes] ");
-		}
-
-		if (access.HasFlag(Access.Out))
-			if (access.HasFlag(Access.In))
-				sb.Append("[InOut] ");
-			else
-				sb.Append("[Out] ");
-		else if (access.HasFlag(Access.In))
-			sb.Append("[In] ");
-
-		if (Comment is not null)
-			sb.Append(Comment);
-	}
-}
-
-public sealed record ValueParam(
-	string Name,
-	string Type,
-	string? Comment = null)
-		: Param(Name, Comment);
-
-public sealed record PtrParam(
-	string Name,
-	string Type,
-	Access Access,
-	string? Comment = null)
-		: Param(Name, Comment);
-
-public sealed record ArrayParam(
-	string Name,
-	string Type,
-	Access Access,
-	string? Comment = null)
-		: Param(Name, Comment);
-
-public sealed record StringParam(
-	string Name,
-	bool Utf8,
-	Access Access,
-	string? Comment = null)
-		: Param(Name, Comment);
-
-public sealed record VariableParam<TParam>(
-	TParam BaseParam,
-	string ConversionCode,
-	params TParam[] Variants)
-		: Param(BaseParam.Name, BaseParam.Comment)
-		where TParam : Param;
-
 private sealed record RawParam(
 	string Name,
 	string Type,
@@ -607,33 +455,4 @@ private sealed record RawParam(
 	string? PrepareLine,
 	string? PinLine,
 	string Comment);
-
-#endregion
-
-[Flags]
-public enum Access : uint
-{
-	None = 0,
-
-	In = 1U << 0,
-	Out = 1U << 1,
-
-	InOut = In | Out,
-
-	Opt = 1U << 2,
-
-	OptIn = Opt | In,
-	OptOut = Opt | Out,
-	OptInOut = Opt | InOut,
-
-	Escapes = 1U << 3,
-
-	InEscapes = In | Escapes,
-	OutEscapes = Out | Escapes,
-	InOutEscapes = InOut | Escapes,
-
-	OptInEscapes = OptIn | Escapes,
-	OptOutEscapes = OptOut | Escapes,
-	OptInOutEscapes = OptInOut | Escapes
-}
 #>

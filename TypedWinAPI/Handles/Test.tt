@@ -1,0 +1,19 @@
+<#@ template debug="false" hostspecific="false" language="C#" compilerOptions="/langversion:latest /nullable:enable" #>
+<#@ output extension=".g.cs" #>
+<#
+	BeforeGenerate("TypedWinAPI");
+
+	Generate(
+	new Handle(
+		"TestFunctionHandle",
+		null,
+		false,
+		null,
+		"void",
+		new PtrParam("BlaBla", "int", Access.OptInOut),
+		new PtrParam("BlaBla", "int", Access.OptInOut))
+	);
+
+	AfterGenerate();
+#>
+<#@ include file="$(ProjectDir)/Handles/FunctionHandle.tt" #>

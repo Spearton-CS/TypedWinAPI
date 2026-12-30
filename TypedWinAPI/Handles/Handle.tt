@@ -345,15 +345,8 @@ public unsafe readonly partial struct <#= meta.Name #> :
 	}
 #>
 <#+
-public void BeforeGenerate(string @namespace) => BeforeGenerate(@namespace, new string[0]);
-
-public class Handle(
+public sealed record Handle(
 	string Name,
 	string? XAML_Comment,
-	string[] Base)
-{
-	public readonly string Name = Name;
-	public readonly string? XAML_Comment = XAML_Comment;
-	public readonly string[] Base = Base;
-}
+	params string[] Base);
 #>
