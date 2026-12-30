@@ -146,7 +146,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 SetProcessDpiAwarenessContext(
-			DPI_AWARENESS_CONTEXT value
+			DpiAwarenessContext value
 		)
 		{
 			int __lastError;
@@ -165,7 +165,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "SetProcessDpiAwarenessContext", ExactSpelling = true)]
 			static extern Bool32 __SetProcessDpiAwarenessContext(
-				DPI_AWARENESS_CONTEXT value
+				DpiAwarenessContext value
 			);
 		}
 
@@ -233,11 +233,11 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[RegisterClassExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WNDCLASSEXW).</param>
+		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WindowClassEx).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Atom RegisterClassExW(
-			WNDCLASSEXW* classEx
+			WindowClassEx* classEx
 		)
 		{
 			int __lastError;
@@ -256,7 +256,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "RegisterClassExW", ExactSpelling = true)]
 			static extern Atom __RegisterClassExW(
-				WNDCLASSEXW* classEx
+				WindowClassEx* classEx
 			);
 		}
 
@@ -264,14 +264,14 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[RegisterClassExW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WNDCLASSEXW).</param>
+		/// <param name="classEx">[Pointer] [In] cbSize must be set to sizeof(WindowClassEx).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Atom RegisterClassExW(
-			scoped in WNDCLASSEXW classEx
+			scoped in WindowClassEx classEx
 		)
 		{
-			fixed (WNDCLASSEXW* fixed_classEx = &classEx)
+			fixed (WindowClassEx* fixed_classEx = &classEx)
 				return RegisterClassExW(
 					fixed_classEx
 				);
@@ -570,7 +570,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LResult DefWindowProcW(
 			WindowHandle hwnd,
-			WndProcMsgType msg,
+			WindowMessage msg,
 			WParam wParam,
 			LParam lParam
 		)
@@ -595,7 +595,7 @@ public static unsafe partial class User32
 			[DllImport(LibName, EntryPoint = "DefWindowProcW", ExactSpelling = true)]
 			static extern LResult __DefWindowProcW(
 				WindowHandle hwnd,
-				WndProcMsgType msg,
+				WindowMessage msg,
 				WParam wParam,
 				LParam lParam
 			);
@@ -630,7 +630,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GetMessageW(
-			MSG* msg,
+			Message* msg,
 			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax
@@ -655,7 +655,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "GetMessageW", ExactSpelling = true)]
 			static extern Bool32 __GetMessageW(
-				MSG* msg,
+				Message* msg,
 				WindowHandle hwnd,
 				uint msgFilterMin,
 				uint msgFilterMax
@@ -673,7 +673,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 GetMessageW(
-			scoped out MSG msg,
+			scoped out Message msg,
 			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax
@@ -681,7 +681,7 @@ public static unsafe partial class User32
 		{
 			Unsafe.SkipInit(out msg);
 
-			fixed (MSG* fixed_msg = &msg)
+			fixed (Message* fixed_msg = &msg)
 				return GetMessageW(
 					fixed_msg,
 					hwnd,
@@ -703,7 +703,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "TranslateMessage", ExactSpelling = true)]
 		public static extern Bool32 TranslateMessage(
-			MSG* msg
+			Message* msg
 		);
 
 		#region [Variants]
@@ -714,10 +714,10 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 TranslateMessage(
-			scoped in MSG msg
+			scoped in Message msg
 		)
 		{
-			fixed (MSG* fixed_msg = &msg)
+			fixed (Message* fixed_msg = &msg)
 				return TranslateMessage(
 					fixed_msg
 				);
@@ -737,7 +737,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LResult DispatchMessageW(
-			MSG* msg
+			Message* msg
 		)
 		{
 			int __lastError;
@@ -756,7 +756,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "DispatchMessageW", ExactSpelling = true)]
 			static extern LResult __DispatchMessageW(
-				MSG* msg
+				Message* msg
 			);
 		}
 
@@ -768,10 +768,10 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LResult DispatchMessageW(
-			scoped in MSG msg
+			scoped in Message msg
 		)
 		{
-			fixed (MSG* fixed_msg = &msg)
+			fixed (Message* fixed_msg = &msg)
 				return DispatchMessageW(
 					fixed_msg
 				);
@@ -795,7 +795,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 PostMessageW(
 			WindowHandle hwnd,
-			WndProcMsgType msg,
+			WindowMessage msg,
 			WParam wParam,
 			LParam lParam
 		)
@@ -820,7 +820,7 @@ public static unsafe partial class User32
 			[DllImport(LibName, EntryPoint = "PostMessageW", ExactSpelling = true)]
 			static extern Bool32 __PostMessageW(
 				WindowHandle hwnd,
-				WndProcMsgType msg,
+				WindowMessage msg,
 				WParam wParam,
 				LParam lParam
 			);
@@ -841,7 +841,7 @@ public static unsafe partial class User32
 
 		[DllImport(LibName, EntryPoint = "PeekMessageW", ExactSpelling = true)]
 		public static extern Bool32 PeekMessageW(
-			MSG* msg,
+			Message* msg,
 			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax,
@@ -860,7 +860,7 @@ public static unsafe partial class User32
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 PeekMessageW(
-			scoped out MSG msg,
+			scoped out Message msg,
 			WindowHandle hwnd,
 			uint msgFilterMin,
 			uint msgFilterMax,
@@ -869,7 +869,7 @@ public static unsafe partial class User32
 		{
 			Unsafe.SkipInit(out msg);
 
-			fixed (MSG* fixed_msg = &msg)
+			fixed (Message* fixed_msg = &msg)
 				return PeekMessageW(
 					fixed_msg,
 					hwnd,
@@ -897,7 +897,7 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static LResult SendMessageW(
 			WindowHandle hwnd,
-			WndProcMsgType msg,
+			WindowMessage msg,
 			WParam wParam,
 			LParam lParam
 		)
@@ -922,7 +922,7 @@ public static unsafe partial class User32
 			[DllImport(LibName, EntryPoint = "SendMessageW", ExactSpelling = true)]
 			static extern LResult __SendMessageW(
 				WindowHandle hwnd,
-				WndProcMsgType msg,
+				WindowMessage msg,
 				WParam wParam,
 				LParam lParam
 			);
@@ -2043,7 +2043,7 @@ public static unsafe partial class User32
 		[DllImport(LibName, EntryPoint = "BeginPaint", ExactSpelling = true)]
 		public static extern DeviceContextHandle BeginPaint(
 			WindowHandle hwnd,
-			PAINTSTRUCT* paint
+			PaintStruct* paint
 		);
 
 		#region [Variants]
@@ -2056,12 +2056,12 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static DeviceContextHandle BeginPaint(
 			WindowHandle hwnd,
-			scoped out PAINTSTRUCT paint
+			scoped out PaintStruct paint
 		)
 		{
 			Unsafe.SkipInit(out paint);
 
-			fixed (PAINTSTRUCT* fixed_paint = &paint)
+			fixed (PaintStruct* fixed_paint = &paint)
 				return BeginPaint(
 					hwnd,
 					fixed_paint
@@ -2083,7 +2083,7 @@ public static unsafe partial class User32
 		[DllImport(LibName, EntryPoint = "EndPaint", ExactSpelling = true)]
 		public static extern Bool32 EndPaint(
 			WindowHandle hwnd,
-			PAINTSTRUCT* paint
+			PaintStruct* paint
 		);
 
 		#region [Variants]
@@ -2096,10 +2096,10 @@ public static unsafe partial class User32
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 EndPaint(
 			WindowHandle hwnd,
-			scoped in PAINTSTRUCT paint
+			scoped in PaintStruct paint
 		)
 		{
-			fixed (PAINTSTRUCT* fixed_paint = &paint)
+			fixed (PaintStruct* fixed_paint = &paint)
 				return EndPaint(
 					hwnd,
 					fixed_paint
@@ -2163,11 +2163,11 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[TrackMouseEvent]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="eventTrack">[Pointer] [InOut] cbSize must be set to sizeof(TRACKMOUSEEVENT).</param>
+		/// <param name="eventTrack">[Pointer] [InOut] cbSize must be set to sizeof(TrackMouseEvent).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 TrackMouseEvent(
-			TRACKMOUSEEVENT* eventTrack
+			TrackMouseEvent* eventTrack
 		)
 		{
 			int __lastError;
@@ -2186,7 +2186,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "TrackMouseEvent", ExactSpelling = true)]
 			static extern Bool32 __TrackMouseEvent(
-				TRACKMOUSEEVENT* eventTrack
+				TrackMouseEvent* eventTrack
 			);
 		}
 
@@ -2194,14 +2194,14 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[TrackMouseEvent]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="eventTrack">[Pointer] [InOut] cbSize must be set to sizeof(TRACKMOUSEEVENT).</param>
+		/// <param name="eventTrack">[Pointer] [InOut] cbSize must be set to sizeof(TrackMouseEvent).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Bool32 TrackMouseEvent(
-			scoped ref TRACKMOUSEEVENT eventTrack
+			scoped ref TrackMouseEvent eventTrack
 		)
 		{
-			fixed (TRACKMOUSEEVENT* fixed_eventTrack = &eventTrack)
+			fixed (TrackMouseEvent* fixed_eventTrack = &eventTrack)
 				return TrackMouseEvent(
 					fixed_eventTrack
 				);
@@ -3140,7 +3140,7 @@ public static unsafe partial class User32
 			WindowHandle hwnd,
 			char* text,
 			char* caption,
-			MessageBoxStyle type
+			MessageBoxStyles type
 		)
 		{
 			int __lastError;
@@ -3165,7 +3165,7 @@ public static unsafe partial class User32
 				WindowHandle hwnd,
 				char* text,
 				char* caption,
-				MessageBoxStyle type
+				MessageBoxStyles type
 			);
 		}
 
@@ -3183,7 +3183,7 @@ public static unsafe partial class User32
 			WindowHandle hwnd,
 			char* text,
 			scoped ReadOnlySpan<char> caption,
-			MessageBoxStyle type
+			MessageBoxStyles type
 		)
 		{
 			fixed (char* fixed_caption = caption)
@@ -3207,7 +3207,7 @@ public static unsafe partial class User32
 			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> text,
 			char* caption,
-			MessageBoxStyle type
+			MessageBoxStyles type
 		)
 		{
 			fixed (char* fixed_text = text)
@@ -3231,7 +3231,7 @@ public static unsafe partial class User32
 			WindowHandle hwnd,
 			scoped ReadOnlySpan<char> text,
 			scoped ReadOnlySpan<char> caption,
-			MessageBoxStyle type
+			MessageBoxStyles type
 		)
 		{
 			fixed (char* fixed_text = text)
@@ -3254,11 +3254,11 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[MessageBoxIndirectW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="mbp">[Pointer] [In] cbSize must be set to sizeof(MSGBOXPARAMSW).</param>
+		/// <param name="mbp">[Pointer] [In] cbSize must be set to sizeof(MessageBoxParams).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxIndirectW(
-			MSGBOXPARAMSW* mbp
+			MessageBoxParams* mbp
 		)
 		{
 			int __lastError;
@@ -3277,7 +3277,7 @@ public static unsafe partial class User32
 
 			[DllImport(LibName, EntryPoint = "MessageBoxIndirectW", ExactSpelling = true)]
 			static extern MessageBoxResult __MessageBoxIndirectW(
-				MSGBOXPARAMSW* mbp
+				MessageBoxParams* mbp
 			);
 		}
 
@@ -3285,14 +3285,14 @@ public static unsafe partial class User32
 		/// <summary>
 		/// <![CDATA[MessageBoxIndirectW]]> from <![CDATA[user32.dll]]>
 		/// </summary>
-		/// <param name="mbp">[Pointer] [In] cbSize must be set to sizeof(MSGBOXPARAMSW).</param>
+		/// <param name="mbp">[Pointer] [In] cbSize must be set to sizeof(MessageBoxParams).</param>
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static MessageBoxResult MessageBoxIndirectW(
-			scoped in MSGBOXPARAMSW mbp
+			scoped in MessageBoxParams mbp
 		)
 		{
-			fixed (MSGBOXPARAMSW* fixed_mbp = &mbp)
+			fixed (MessageBoxParams* fixed_mbp = &mbp)
 				return MessageBoxIndirectW(
 					fixed_mbp
 				);

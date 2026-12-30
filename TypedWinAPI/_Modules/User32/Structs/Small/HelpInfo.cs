@@ -1,33 +1,33 @@
 ﻿namespace TypedWinAPI.User32;
 
-partial struct HELPINFO
+partial struct HelpInfo
 {
-    public HELPINFO() => cbSize = 40;
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, Handle hItemHandle, ulong dwContextId, Point32 mousePos)
+    public HelpInfo() => Size = 40;
+    public HelpInfo(HelpInfoContextType contextType, int controlId, Handle itemHandle, ulong contextId, Point32 mousePosition)
     {
-        cbSize = 40;
-        this.iContextType = iContextType;
-        this.iCtrlId = iCtrlId;
-        this.hItemHandle = hItemHandle;
-        this.dwContextId = dwContextId;
-        this.MousePos = mousePos;
+        Size = 40;
+        ContextType = contextType;
+        ControlId = controlId;
+        ItemHandle = itemHandle;
+        ContextId = contextId;
+        MousePosition = mousePosition;
     }
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, WindowHandle hItemHWND, ulong dwContextId, Point32 mousePos)
+    public HelpInfo(HelpInfoContextType contextType, int controlId, WindowHandle itemWindow, ulong contextId, Point32 mousePosition)
     {
-        cbSize = 40;
-        this.iContextType = iContextType;
-        this.iCtrlId = iCtrlId;
-        this.hItemHWND = hItemHWND;
-        this.dwContextId = dwContextId;
-        this.MousePos = mousePos;
+        Size = 40;
+        ContextType = contextType;
+        ControlId = controlId;
+        ItemWindow = itemWindow;
+        ContextId = contextId;
+        MousePosition = mousePosition;
     }
-    public HELPINFO(HelpInfoContextType iContextType, int iCtrlId, MenuHandle hItemHMenu, ulong dwContextId, Point32 mousePos)
+    public HelpInfo(HelpInfoContextType contextType, int controlId, MenuHandle itemMenu, ulong contextId, Point32 mousePosition)
     {
-        cbSize = 40;
-        this.iContextType = iContextType;
-        this.iCtrlId = iCtrlId;
-        this.hItemHMenu = hItemHMenu;
-        this.dwContextId = dwContextId;
-        this.MousePos = mousePos;
+        Size = 40;
+        ContextType = contextType;
+        ControlId = controlId;
+        ItemMenu = itemMenu;
+        ContextId = contextId;
+        MousePosition = mousePosition;
     }
 }

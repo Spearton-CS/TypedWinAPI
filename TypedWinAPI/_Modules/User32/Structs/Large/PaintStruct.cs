@@ -2,14 +2,19 @@
 
 namespace TypedWinAPI.User32;
 
-partial struct PAINTSTRUCT
+partial struct PaintStruct
 {
-    public PAINTSTRUCT(DeviceContextHandle hdc, Bool32 fErase, Rectangle32 rcPaint, Bool32 fRestore, Bool32 fIncUpdate)
+    public PaintStruct(
+        DeviceContextHandle deviceContext,
+        Bool32 erase,
+        Rectangle32 paintRectangle,
+        Bool32 restore,
+        Bool32 incrementalUpdate)
     {
-        this.hdc = hdc;
-        this.fErase = fErase;
-        this.rcPaint = rcPaint;
-        this.fRestore = fRestore;
-        this.fIncUpdate = fIncUpdate;
+        DeviceContext = deviceContext;
+        Erase = erase;
+        PaintRectangle = paintRectangle;
+        Restore = restore;
+        IncrementalUpdate = incrementalUpdate;
     }
 }

@@ -1,17 +1,14 @@
 ﻿namespace TypedWinAPI.User32;
 
 /// <summary>
-/// Specifies standard virtual-key codes used by the Windows operating system for keyboard input.
+/// Specifies standard virtual-key codes used by Windows for keyboard input (WinAPI: VK_*).
 /// </summary>
-/// <remarks>
-/// These constants represent the physical or logical keys on the keyboard and are passed via 
-/// <c>WM_KEYDOWN</c>, <c>WM_KEYUP</c>, and related messages.
-/// </remarks>
 public enum VirtualKey : int
 {
+    None = 0x00,
     LButton = 0x01, RButton = 0x02, Cancel = 0x03, MButton = 0x04, XButton1 = 0x05, XButton2 = 0x06,
     Back = 0x08, Tab = 0x09, Clear = 0x0C, Return = 0x0D,
-    Shift = 0x10, Control = 0x11, Menu = 0x12, Pause = 0x13, Capital = 0x14, Kana = 0x15, Junja = 0x17, Final = 0x18, Hanja = 0x19, Kanji = 0x19,
+    Shift = 0x10, Control = 0x11, Menu = 0x12, Pause = 0x13, Capital = 0x14, Kana = 0x15, Hangul = 0x15, ImeOn = 0x16, Junja = 0x17, Final = 0x18, Hanja = 0x19, Kanji = 0x19, ImeOff = 0x1A,
     Escape = 0x1B, Convert = 0x1C, NonConvert = 0x1D, Accept = 0x1E, ModeChange = 0x1F,
     Space = 0x20, Prior = 0x21, Next = 0x22, End = 0x23, Home = 0x24, Left = 0x25, Up = 0x26, Right = 0x27, Down = 0x28, Select = 0x29, Print = 0x2A, Execute = 0x2B, Snapshot = 0x2C, Insert = 0x2D, Delete = 0x2E, Help = 0x2F,
     D0 = 0x30, D1 = 0x31, D2 = 0x32, D3 = 0x33, D4 = 0x34, D5 = 0x35, D6 = 0x36, D7 = 0x37, D8 = 0x38, D9 = 0x39,
@@ -32,128 +29,105 @@ public enum VirtualKey : int
 }
 
 /// <summary>
-/// Defines the return values for the WM_NCHITTEST message, indicating which part of the window the cursor is over.
+/// Return values for WM_NCHITTEST (WinAPI: HT*).
 /// </summary>
-public enum HitTestValues : int
+public enum HitTestResult : int
 {
-    /// <summary>On the screen background or on a dividing line between windows (same as Nowhere, but sends a beep). </summary>
     Error = -2,
-    /// <summary>In a window currently covered by another window in the same thread. </summary>
     Transparent = -1,
-    /// <summary>On the screen background or on a dividing line between windows. </summary>
     Nowhere = 0,
-    /// <summary>In a client area. </summary>
     Client = 1,
-    /// <summary>In a title bar. </summary>
     Caption = 2,
-    /// <summary>In a window menu or in a Help button of a title bar. </summary>
     SysMenu = 3,
-    /// <summary>In a size box (same as GrowBox). </summary>
     GrowBox = 4,
-    /// <summary>In a menu. </summary>
+    Size = 4,
     Menu = 5,
-    /// <summary>In a horizontal scroll bar. </summary>
     HScroll = 6,
-    /// <summary>In the vertical scroll bar. </summary>
     VScroll = 7,
-    /// <summary>In a Minimize button. </summary>
     MinButton = 8,
-    /// <summary>In a Maximize button. </summary>
+    Reduce = 8,
     MaxButton = 9,
-    /// <summary>In the left border of a resizable window. </summary>
+    Zoom = 9,
     Left = 10,
-    /// <summary>In the right border of a resizable window. </summary>
     Right = 11,
-    /// <summary>In the upper-horizontal border of a window. </summary>
     Top = 12,
-    /// <summary>In the upper-left corner of a window border. </summary>
     TopLeft = 13,
-    /// <summary>In the upper-right corner of a window border. </summary>
     TopRight = 14,
-    /// <summary>In the lower-horizontal border of a resizable window. </summary>
     Bottom = 15,
-    /// <summary>In the lower-left corner of a border of a resizable window. </summary>
     BottomLeft = 16,
-    /// <summary>In the lower-right corner of a border of a resizable window. </summary>
     BottomRight = 17,
-    /// <summary>In the border of a window that does not have a sizing border. </summary>
     Border = 18,
-    /// <summary>In a Close button. </summary>
+    Object = 19,
     Close = 20,
-    /// <summary>In a Help button. </summary>
     Help = 21
 }
 
+/// <summary>
+/// Flags for TrackMouseEvent (WinAPI: TME_*).
+/// </summary>
 [Flags]
 public enum TrackMouseEventFlags : uint
 {
+    None = 0x00000000,
     Hover = 0x00000001,
     Leave = 0x00000002,
     NonClient = 0x00000010,
     Query = 0x40000000,
-    Cancel = 0x80000000,
-
-    HoverDefault = 0xFFFFFFFF
+    Cancel = 0x80000000
 }
 
 /// <summary>
-/// Defines flags indicating the state of mouse buttons and modifier keys during mouse events.
+/// Mouse buttons and modifier keys state in WParam of mouse messages (WinAPI: MK_*).
 /// </summary>
-/// <remarks>
-/// Primarily used to decode the <c>WParam</c> of mouse messages such as <c>WM_LBUTTONDOWN</c> 
-/// or <c>WM_MOUSEMOVE</c>, mapping directly to <c>MK_*</c> native constants.
-/// </remarks>
 [Flags]
 public enum MouseButtons : int
 {
     None = 0x0000,
-    Left = 0x0001,    // MK_LBUTTON
-    Right = 0x0002,   // MK_RBUTTON
-    Shift = 0x0004,   // MK_SHIFT
-    Control = 0x0008, // MK_CONTROL
-    Middle = 0x0010,  // MK_MBUTTON
+    Left = 0x0001,
+    Right = 0x0002,
+    Shift = 0x0004,
+    Control = 0x0008,
+    Middle = 0x0010,
     XButton1 = 0x0020,
     XButton2 = 0x0040
 }
 
+/// <summary>
+/// Modifiers for WM_SETHOTKEY / HotKey (WinAPI: HOTKEYF_*).
+/// </summary>
 [Flags]
-public enum SetHotKeyModifier : byte
+public enum HotKeyModifiers : byte
 {
     None = 0x00,
-    Shift = 0x01, // HOTKEYF_SHIFT
-    Control = 0x02, // HOTKEYF_CONTROL
-    Alt = 0x04, // HOTKEYF_ALT
-    Ext = 0x08  // HOTKEYF_EXT (Extended key modifier)
+    Shift = 0x01,
+    Control = 0x02,
+    Alt = 0x04,
+    Extended = 0x08
 }
 
 /// <summary>
-/// Modifiers used with the RegisterHotKey function (MOD_*).
+/// Modifiers used with RegisterHotKey (WinAPI: MOD_*).
 /// </summary>
 [Flags]
 public enum RegisterHotKeyModifiers : uint
 {
     None = 0x0000,
-    Alt = 0x0001,      // MOD_ALT
-    Control = 0x0002,  // MOD_CONTROL
-    Shift = 0x0004,    // MOD_SHIFT
-    Win = 0x0008,      // MOD_WIN
-    NoRepeat = 0x4000  // MOD_NOREPEAT
+    Alt = 0x0001,
+    Control = 0x0002,
+    Shift = 0x0004,
+    Win = 0x0008,
+    NoRepeat = 0x4000
 }
 
+/// <summary>
+/// Return value flags for GetKeyState / GetAsyncKeyState.
+/// </summary>
 [Flags]
 public enum KeyState : short
 {
     None = 0,
-
-    /// <summary>
-    /// For GetKeyState: The key is toggled (e.g., Caps Lock is on).
-    /// For GetAsyncKeyState: Indicates if the key was pressed since the last call. 
-    /// WARNING: Microsoft explicitly states this bit is unreliable in modern Windows for GetAsyncKeyState.
-    /// </summary>
+    /// <summary> For GetKeyState: key is toggled. For GetAsyncKeyState: pressed since last call (unreliable). </summary>
     Toggled = 0x0001,
-
-    /// <summary>
-    /// The key is currently held down.
-    /// </summary>
+    /// <summary> Key is currently held down. </summary>
     Down = unchecked((short)0x8000)
 }

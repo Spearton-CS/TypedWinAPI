@@ -35,7 +35,7 @@ unsafe partial struct WParam :
     public readonly short GetDelta() => (short)((SignedValue >> 16) & 0xFFFF);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public readonly User32.SysCommandType GetSysCommandType() => (User32.SysCommandType)(SignedValue & 0xFFF0);
+    public readonly User32.SystemCommand GetSysCommandType() => (User32.SystemCommand)(SignedValue & 0xFFF0);
 
     #endregion
 

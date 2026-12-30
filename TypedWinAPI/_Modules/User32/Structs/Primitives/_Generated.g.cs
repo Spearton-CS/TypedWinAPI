@@ -9,7 +9,7 @@ using System.Numerics;
 namespace TypedWinAPI.User32;
 
 /// <summary>
-/// Blittable (unmanaged) primitive (read-only) struct with size 4. Abstraction over Win32 HotKey
+/// Blittable (unmanaged) struct with size 4. Encodes virtual key and modifiers for WM_SETHOTKEY / ShellExecuteInfo.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
 public unsafe readonly partial struct HotKey :
@@ -33,9 +33,7 @@ public unsafe readonly partial struct HotKey :
 
 	[FieldOffset(0)] public readonly byte VirtualKeyRaw;
 
-	[FieldOffset(0)] public readonly VirtualKey VirtualKey;
-
-	[FieldOffset(1)] public readonly SetHotKeyModifier Modifier;
+	[FieldOffset(1)] public readonly HotKeyModifiers Modifiers;
 
 	#endregion
 
@@ -76,9 +74,7 @@ public unsafe readonly partial struct HotKey :
 
 		VirtualKeyRaw: {{VirtualKeyRaw}},
 
-		VirtualKey: {{VirtualKey}},
-
-		Modifier: {{Modifier}}
+		Modifiers: {{Modifiers}}
 	}
 	""";
 

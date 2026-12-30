@@ -6,13 +6,12 @@
 	Generate(
 	new Struct(
 		"HotKey",
-		null,
+		"Blittable (unmanaged) struct with size 4. Encodes virtual key and modifiers for WM_SETHOTKEY / ShellExecuteInfo.",
 		4,
 		StructFlags.ReadOnly,
 		new Field("Raw", "uint", 0, 4, true),
 		new Field("VirtualKeyRaw", "byte", 0, 1, true),
-		new Field("VirtualKey", "VirtualKey", 0, 1, true),
-		new Field("Modifier", "SetHotKeyModifier", 1, 1, true)));
+		new Field("Modifiers", "HotKeyModifiers", 1, 1, true)));
 
 	AfterGenerate();
 #>

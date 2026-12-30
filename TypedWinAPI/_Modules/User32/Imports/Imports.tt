@@ -37,7 +37,7 @@
 
 				new Import("SetProcessDpiAwarenessContext", "Bool32",
 				[
-					new ValueParam("value", "DPI_AWARENESS_CONTEXT")
+					new ValueParam("value", "DpiAwarenessContext")
 				],
 				true)
 			)
@@ -71,7 +71,7 @@
 			new Region("Registration and unregistration", null,
 				new Import("RegisterClassExW", "Atom",
 				[
-					new PtrParam("classEx", "WNDCLASSEXW", Access.In, "cbSize must be set to sizeof(WNDCLASSEXW).")
+					new PtrParam("classEx", "WindowClassEx", Access.In, "cbSize must be set to sizeof(WindowClassEx).")
 				],
 				true)
 			),
@@ -107,7 +107,7 @@
 				new Import("DefWindowProcW", "LResult",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("msg", "WindowMessage"),
 					new ValueParam("wParam", "WParam"),
 					new ValueParam("lParam", "LParam")
 				],
@@ -121,7 +121,7 @@
 
 				new Import("GetMessageW", "Bool32",
 				[
-					new PtrParam("msg", "MSG", Access.Out),
+					new PtrParam("msg", "Message", Access.Out),
 					new ValueParam("hwnd", "WindowHandle", "If null, retrieves messages for any window on the current thread."),
 					new ValueParam("msgFilterMin", "uint", "0 with msgFilterMax = 0 disables filtering."),
 					new ValueParam("msgFilterMax", "uint")
@@ -131,20 +131,20 @@
 
 				new Import("TranslateMessage", "Bool32",
 				[
-					new PtrParam("msg", "MSG", Access.In)
+					new PtrParam("msg", "Message", Access.In)
 				],
 				false),
 
 				new Import("DispatchMessageW", "LResult",
 				[
-					new PtrParam("msg", "MSG", Access.In)
+					new PtrParam("msg", "Message", Access.In)
 				],
 				true),
 
 				new Import("PostMessageW", "Bool32",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("msg", "WindowMessage"),
 					new ValueParam("wParam", "WParam"),
 					new ValueParam("lParam", "LParam")
 				],
@@ -152,7 +152,7 @@
 
 				new Import("PeekMessageW", "Bool32",
 				[
-					new PtrParam("msg", "MSG", Access.Out),
+					new PtrParam("msg", "Message", Access.Out),
 					new ValueParam("hwnd", "WindowHandle", "If null, retrieves messages for any window on the current thread."),
 					new ValueParam("msgFilterMin", "uint", "0 with msgFilterMax = 0 disables filtering."),
 					new ValueParam("msgFilterMax", "uint"),
@@ -163,7 +163,7 @@
 				new Import("SendMessageW", "LResult",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new ValueParam("msg", "WndProcMsgType"),
+					new ValueParam("msg", "WindowMessage"),
 					new ValueParam("wParam", "WParam"),
 					new ValueParam("lParam", "LParam")
 				],
@@ -366,14 +366,14 @@
 				new Import("BeginPaint", "DeviceContextHandle",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new PtrParam("paint", "PAINTSTRUCT", Access.Out)
+					new PtrParam("paint", "PaintStruct", Access.Out)
 				],
 				false),
 
 				new Import("EndPaint", "Bool32",
 				[
 					new ValueParam("hwnd", "WindowHandle"),
-					new PtrParam("paint", "PAINTSTRUCT", Access.In)
+					new PtrParam("paint", "PaintStruct", Access.In)
 				],
 				false),
 
@@ -389,7 +389,7 @@
 			new Region("Input", null,
 				new Import("TrackMouseEvent", "Bool32",
 				[
-					new PtrParam("eventTrack", "TRACKMOUSEEVENT", Access.InOut, "cbSize must be set to sizeof(TRACKMOUSEEVENT).")
+					new PtrParam("eventTrack", "TrackMouseEvent", Access.InOut, "cbSize must be set to sizeof(TrackMouseEvent).")
 				],
 				true),
 
@@ -464,13 +464,13 @@
 					new ValueParam("hwnd", "WindowHandle"),
 					new StringParam("text", false, Access.OptIn, "Null-terminated."),
 					new StringParam("caption", false, Access.OptIn, "Null-terminated. If null, defaults to 'Error'."),
-					new ValueParam("type", "MessageBoxStyle")
+					new ValueParam("type", "MessageBoxStyles")
 				],
 				true),
 
 				new Import("MessageBoxIndirectW", "MessageBoxResult",
 				[
-					new PtrParam("mbp", "MSGBOXPARAMSW", Access.In, "cbSize must be set to sizeof(MSGBOXPARAMSW).")
+					new PtrParam("mbp", "MessageBoxParams", Access.In, "cbSize must be set to sizeof(MessageBoxParams).")
 				],
 				true)
 			),

@@ -4,7 +4,7 @@
 /// Exhaustive Windows Message Identifiers (WM_*).
 /// Defines the message codes sent to a window procedure (WndProc) in Windows 10 / 11.
 /// </summary>
-public enum WndProcMsgType : uint
+public enum WindowMessage : uint
 {
     #region Lifecycle & General
 
@@ -45,7 +45,7 @@ public enum WndProcMsgType : uint
     /// <summary>Sent to an icon when the user requests that the icon be opened into a window.</summary>
     QueryOpen = 0x0013,
     /// <summary>Sent when the window background must be erased (for example, when a window is resized).</summary>
-    EraseBkgnd = 0x0014,
+    EraseBackground = 0x0014,
     /// <summary>Sent to all top-level windows when a change is made to a system color setting.</summary>
     SysColorChange = 0x0015,
     /// <summary>Sent to an application when the session ends.</summary>
@@ -54,6 +54,8 @@ public enum WndProcMsgType : uint
     ShowWindow = 0x0018,
     /// <summary>Sent to all top-level windows after the SetLocaleInfo function changes the system locale or after the user changes settings in Control Panel.</summary>
     SettingChange = 0x001A,
+    /// <summary>Alias for SettingChange (WinAPI: WM_WININICHANGE).</summary>
+    WinIniChange = 0x001A,
     /// <summary>Sent to all top-level windows when the user changes device-mode settings.</summary>
     DevModeChange = 0x001B,
     /// <summary>Sent to both the application being activated and the application being deactivated.</summary>
@@ -71,7 +73,7 @@ public enum WndProcMsgType : uint
     /// <summary>Sent to a child window when the user clicks the child window's title bar, or when the window is activated, moved, or sized.</summary>
     ChildActivate = 0x0022,
     /// <summary>Sent by the computer-based training (CBT) application to a CBTProc hook procedure before any window is created, activated, moved, sized, minimized, maximized, or destroyed.</summary>
-    QueuedSync = 0x0025,
+    QueuedSync = 0x0023,
     /// <summary>Sent to a window when the size or position of the window is about to change. Allows restricting window bounds.</summary>
     GetMinMaxInfo = 0x0024,
     /// <summary>Sent to a window when the SetWindowLong function is about to change one or more of the window's styles.</summary>
@@ -85,8 +87,8 @@ public enum WndProcMsgType : uint
 
     /// <summary>Sent to a minimized window when the background of the icon must be filled before painting the icon.</summary>
     IconEraseBackground = 0x0027,
-    /// <summary>Sent to a window whose owner is an iconized window before the system draws the icon.</summary>
-    NextDialogProc = 0x0028,
+    /// <summary>Sent to a dialog box procedure to set the keyboard focus to a different control in the dialog box.</summary>
+    NextDialogControl = 0x0028,
     /// <summary>Sent to all windows when the user changes the system's spooler settings.</summary>
     SpoolerStatus = 0x002A,
     /// <summary>Sent to the parent window of an owner-drawn button, combo box, list box, or menu when a visual aspect of the control has changed.</summary>
@@ -271,9 +273,11 @@ public enum WndProcMsgType : uint
     /// <summary>Sent to an application to request information from the application.</summary>
     ImeRequest = 0x0288,
     /// <summary>Sent to an application by the IME to notify the application of a key press.</summary>
-    ImeKeydown = 0x0290,
+    ImeKeyDown = 0x0290,
     /// <summary>Sent to an application by the IME to notify the application of a key release.</summary>
-    ImeKeyup = 0x0291,
+    ImeKeyUp = 0x0291,
+    /// <summary>Sent to the window that registered to receive raw input when a device is added or removed.</summary>
+    InputDeviceChange = 0x00FE,
     /// <summary>Sent to the window that is receiving raw input from a HID device (Mouse/Keyboard/Gamepad).</summary>
     Input = 0x00FF,
 
@@ -333,9 +337,9 @@ public enum WndProcMsgType : uint
     /// <summary>Posted to a window when the cursor leaves the client area of the window specified in a prior call to TrackMouseEvent.</summary>
     MouseLeave = 0x02A3,
     /// <summary>Posted to a window when the cursor hovers over the non-client area of the window.</summary>
-    NCMouseHover = 0x02A0,
+    NcMouseHover = 0x02A0,
     /// <summary>Posted to a window when the cursor leaves the non-client area of the window.</summary>
-    NCMouseLeave = 0x02A2,
+    NcMouseLeave = 0x02A2,
 
     #endregion
 
@@ -390,7 +394,7 @@ public enum WndProcMsgType : uint
     /// <summary>Sent to all top-level windows when the Desktop Window Manager (DWM) composition state changes (e.g., Aero/Acrylic toggles).</summary>
     DwmCompositionChanged = 0x031E,
     /// <summary>Sent to a window when its non-client area needs to be painted by the DWM.</summary>
-    DwmNCPaint = 0x031F,
+    DwmNcPaint = 0x031F,
     /// <summary>Sent to all top-level windows when the colorization color has changed.</summary>
     DwmColorizationColorChanged = 0x0320,
     /// <summary>Sent to a window when its maximized state has changed.</summary>
@@ -473,22 +477,22 @@ public enum WndProcMsgType : uint
 /// Dialog Box Window Messages (WM_DM_* / DM_*).
 /// Specific messages sent to dialog boxes or control procedures within a dialog.
 /// </summary>
-public enum WndProcDialogMsgType : uint
+public enum DialogMessage : uint
 {
+    /// <summary>Sent to the dialog box procedure to retrieve the identifier of the default push button control.</summary>
+    GetDefId = 0x0400, // DM_GETDEFID
+
     /// <summary>Sent to the dialog box procedure to set the default push button control for a dialog box.</summary>
     SetDefId = 0x0401, // DM_SETDEFID
 
-    /// <summary>Sent to the dialog box procedure to retrieve the identifier of the default push button control.</summary>
-    GetDefId = 0x0402, // DM_GETDEFID
-
     /// <summary>Sent to a dialog box to force it to re-evaluate its layout and control positioning.</summary>
-    Reposition = 0x0403, // DM_REPOSITION
+    Reposition = 0x0402, // DM_REPOSITION
 
     /// <summary>Sent to the dialog box procedure immediately before a dialog box is displayed. Dialog box procedures typically use this message to initialize controls and carry out any other initialization tasks.</summary>
     InitDialog = 0x0110, // WM_INITDIALOG
 
     /// <summary>Sent to a dialog box procedure to set the keyboard focus to a different control in the dialog box.</summary>
-    NextDlgCtl = 0x0028, // WM_NEXTDLGCTL
+    NextDialogControl = 0x0028, // WM_NEXTDLGCTL
 
     /// <summary>Internal dialog engine message for initializing 3D container rendering hooks (legacy but sent by Win11 for compatibility).</summary>
     W32CtlContainer = 0x0119, // WM_WTHREEDCONTAINER (Overrides WM_GESTURE in dialog context)
@@ -501,7 +505,7 @@ public enum WndProcDialogMsgType : uint
 /// Windows Menu Architecture Messages (WM_MENU*).
 /// Sent to the owner window of a menu during its lifecycle and interactions.
 /// </summary>
-public enum WndProcMenuMsgType : uint
+public enum MenuMessage : uint
 {
     /// <summary>Sent when a menu is about to become active. It occurs when the user clicks an item on the menu bar or presses a menu key.</summary>
     InitMenu = 0x0116,
@@ -547,7 +551,7 @@ public enum WndProcMenuMsgType : uint
 /// Multiple-Document Interface Messages (WM_MDI*).
 /// Sent to an MDI client window to control or query child windows.
 /// </summary>
-public enum WndProcMdiMsgType : uint
+public enum MdiMessage : uint
 {
     /// <summary>An application sends the WM_MDICREATE message to a multiple-document interface (MDI) client window to create an MDI child window.</summary>
     Create = 0x0220,
@@ -598,6 +602,7 @@ public enum HelpInfoContextType : int
 [Flags]
 public enum PrintFlags : int
 {
+    None = 0x00,
     /// <summary> Draws the window only if it is visible. </summary>
     CheckVisible = 0x01,
     /// <summary> Draws the non-client area (borders, title bar) of the window. </summary>
@@ -605,7 +610,7 @@ public enum PrintFlags : int
     /// <summary> Draws the client area of the window. </summary>
     Client = 0x04,
     /// <summary> Erases the background before drawing the window. </summary>
-    EraseBkgnd = 0x08,
+    EraseBackground = 0x08,
     /// <summary> Draws all visible children windows. </summary>
     PrintChildren = 0x10,
     /// <summary> Draws all owned windows. </summary>
@@ -619,7 +624,7 @@ public enum PrintFlags : int
 /// Note: The four low-order bits of the <c>wParam</c> are used internally by the system. 
 /// When testing these values, use the bitwise AND operator with <c>0xFFF0</c>.
 /// </remarks>
-public enum SysCommandType : int
+public enum SystemCommand : int
 {
     Size = 0xF000,
     Move = 0xF010,

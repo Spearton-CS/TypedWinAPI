@@ -1,19 +1,32 @@
 ﻿namespace TypedWinAPI.User32;
 
 /// <summary>
-/// Specifies the system metric or configuration setting to retrieve.
+/// Specifies the system metric or configuration setting to retrieve (WinAPI: SM_*).
 /// </summary>
-public enum SystemMetricIndex : uint
+public enum SystemMetricIndex : int
 {
-    CXSCREEN = 0, CYSCREEN = 1, CXVSCROLL = 2, CYHSCROLL = 3, CYCAPTION = 4, CXBORDER = 5, CYBORDER = 6, CXDLGFRAME = 7, CYDLGFRAME = 8, CYVTHUMB = 9, CXHTHUMB = 10, CXICON = 11, CYICON = 12, CXCURSOR = 13, CYCURSOR = 14, CYMENU = 15, CXFULLSCREEN = 16, CYFULLSCREEN = 17, CYKANJIWINDOW = 18, MOUSEPRESENT = 19, CYVSCROLL = 20, CXHSCROLL = 21, DEBUG = 22, SWAPBUTTON = 23,
-    CXMIN = 28, CYMIN = 29, CXSIZE = 30, CYSIZE = 31, CXSIZEFRAME = 32, CYSIZEFRAME = 33, CXMINTRACK = 34, CYMINTRACK = 35, CXDOUBLECLK = 36, CYDOUBLECLK = 37, CXICONSPACING = 38, CYICONSPACING = 39, MENUDROPALIGNMENT = 40, PENWINDOWS = 41, DBCSENABLED = 42, CMMOUSEBUTTONS = 43, SECURE = 44, CXEDGE = 45, CYEDGE = 46, CXMINSPACING = 47, CYMINSPACING = 48, CXSMICON = 49, CYSMICON = 50, CYSMCAPTION = 51,
-    CXMESSELBOX = 52, CYMESSELBOX = 53, MIDEASTENABLED = 74,
-    NETWORK = 63, CLEANBOOT = 67, CXDRAG = 68, CYDRAG = 69, SHOWSOUNDS = 70, CXMENUCHECK = 71, CYMENUCHECK = 72, SLOWMACHINE = 73, MOUSEWHEELPRESENT = 75,
-    XVIRTUALSCREEN = 76, YVIRTUALSCREEN = 77, CXVIRTUALSCREEN = 78, CYVIRTUALSCREEN = 79, CMONITORS = 80, SAMEDISPLAYFORMAT = 81, IMMENABLED = 82, CXFOCUSBORDER = 83, CYFOCUSBORDER = 84, TABLETPC = 86, MEDIACENTER = 87, STARTER = 88, SERVERR2 = 89, MOUSEHORIZONTALWHEELPRESENT = 91, CXPADDEDBORDER = 92, DIGITIZER = 94, MAXIMUMTOUCHES = 95
+    CxScreen = 0, CyScreen = 1, CxVScroll = 2, CyHScroll = 3, CyCaption = 4, CxBorder = 5, CyBorder = 6,
+    CxDlgFrame = 7, CyDlgFrame = 8, CyVThumb = 9, CxHThumb = 10, CxIcon = 11, CyIcon = 12, CxCursor = 13, CyCursor = 14,
+    CyMenu = 15, CxFullScreen = 16, CyFullScreen = 17, CyKanjiWindow = 18, MousePresent = 19, CyVScroll = 20, CxHScroll = 21,
+    Debug = 22, SwapButton = 23, CxMin = 28, CyMin = 29, CxSize = 30, CySize = 31, CxSizeFrame = 32, CySizeFrame = 33,
+    CxMinTrack = 34, CyMinTrack = 35, CxDoubleClk = 36, CyDoubleClk = 37, CxIconSpacing = 38, CyIconSpacing = 39,
+    MenuDropAlignment = 40, PenWindows = 41, DbcsEnabled = 42, CMouseButtons = 43, Secure = 44, CxEdge = 45, CyEdge = 46,
+    CxMinSpacing = 47, CyMinSpacing = 48, CxSmIcon = 49, CySmIcon = 50, CySmCaption = 51,
+    Arrange = 56, CxMinimized = 57, CyMinimized = 58, CxMaxTrack = 59, CyMaxTrack = 60, CxMaximized = 61, CyMaximized = 62,
+    Network = 63, CleanBoot = 67, CxDrag = 68, CyDrag = 69, ShowSounds = 70, CxMenuCheck = 71, CyMenuCheck = 72,
+    SlowMachine = 73, MidEastEnabled = 74, MouseWheelPresent = 75,
+    XVirtualScreen = 76, YVirtualScreen = 77, CxVirtualScreen = 78, CyVirtualScreen = 79, CMonitors = 80,
+    SameDisplayFormat = 81, ImmEnabled = 82, CxFocusBorder = 83, CyFocusBorder = 84,
+    TabletPc = 86, MediaCenter = 87, Starter = 88, ServerR2 = 89, MouseHorizontalWheelPresent = 91,
+    CxPaddedBorder = 92, Digitizer = 94, MaximumTouches = 95,
+    RemoteSession = 0x1000, ShuttingDown = 0x2000, RemoteControl = 0x2001, ConvertibleSlateMode = 0x2003, SystemDocked = 0x2004
 }
 
+/// <summary>
+/// Style flags for MessageBoxW / MessageBoxIndirectW (WinAPI: MB_*).
+/// </summary>
 [Flags]
-public enum MessageBoxStyle : uint
+public enum MessageBoxStyles : uint
 {
     // Buttons
     Ok = 0x00000000,
@@ -46,15 +59,19 @@ public enum MessageBoxStyle : uint
     TaskModal = 0x00002000,
 
     // Options
-    Help = 0x00004000, // MB_HELP
-    SetForeground = 0x00010000, // MB_SETFOREGROUND
-    DefaultDesktopOnly = 0x00020000, // MB_DEFAULT_DESKTOP_ONLY
-    TopMost = 0x00040000, // MB_TOPMOST
-    Right = 0x00080000, // MB_RIGHT
-    RtlReading = 0x00100000, // MB_RTLREADING
-    ServiceNotification = 0x00200000 // MB_SERVICE_NOTIFICATION
+    Help = 0x00004000,
+    NoFocus = 0x00008000,
+    SetForeground = 0x00010000,
+    DefaultDesktopOnly = 0x00020000,
+    TopMost = 0x00040000,
+    Right = 0x00080000,
+    RtlReading = 0x00100000,
+    ServiceNotification = 0x00200000
 }
 
+/// <summary>
+/// Return values of MessageBoxW / MessageBoxIndirectW (WinAPI: ID*).
+/// </summary>
 public enum MessageBoxResult : int
 {
     Ok = 1,
@@ -68,50 +85,38 @@ public enum MessageBoxResult : int
     Help = 9,
     TryAgain = 10,
     Continue = 11,
-    Timeout = 32000 // IDTIMEOUT
+    Timeout = 32000
 }
 
 /// <summary>
-/// Standard system cursor identifiers. 
-/// To use, cast the integer value to (char*) and pass to <see cref="User32.LoadCursorW(Kernel32.InstanceHandle, char*)"/>.
+/// Standard system cursor resource IDs (WinAPI: IDC_*).
 /// </summary>
-public enum DefaultCursors : int
+public enum SystemCursor : int
 {
-    /// <summary> Standard arrow cursor. </summary>
     Arrow = 32512,
-    /// <summary> I-beam cursor (text selection). </summary>
     IBeam = 32513,
-    /// <summary> Wait cursor (hourglass). </summary>
     Wait = 32514,
-    /// <summary> Crosshair cursor. </summary>
     Cross = 32515,
-    /// <summary> Vertical arrow cursor. </summary>
     UpArrow = 32516,
-    /// <summary> Double-pointed arrow pointing northwest and southeast (Obsolete). </summary>
     Size = 32640,
-    /// <summary> Empty icon (Obsolete). </summary>
     Icon = 32641,
-    /// <summary> Double-pointed arrow pointing northwest and southeast. </summary>
-    SizeNWSE = 32642,
-    /// <summary> Double-pointed arrow pointing northeast and southwest. </summary>
-    SizeNESW = 32643,
-    /// <summary> Double-pointed arrow pointing left and right. </summary>
-    SizeWE = 32644,
-    /// <summary> Double-pointed arrow pointing up and down. </summary>
-    SizeNS = 32645,
-    /// <summary> Four-pointed arrow pointing north, south, east, and west. </summary>
+    SizeNwse = 32642,
+    SizeNesw = 32643,
+    SizeWe = 32644,
+    SizeNs = 32645,
     SizeAll = 32646,
-    /// <summary> Slashed circle cursor. </summary>
     No = 32648,
-    /// <summary> Hand cursor. </summary>
     Hand = 32649,
-    /// <summary> Standard arrow and small hourglass cursor. </summary>
     AppStarting = 32650,
-    /// <summary> Arrow and question mark cursor. </summary>
-    Help = 32651
+    Help = 32651,
+    Pin = 32671,
+    Person = 32672
 }
 
-public enum DPI_AWARENESS_CONTEXT : long
+/// <summary>
+/// Predefined DPI awareness context pseudo-handles (WinAPI: DPI_AWARENESS_CONTEXT_*).
+/// </summary>
+public enum DpiAwarenessContext : long
 {
     Unaware = -1,
     SystemAware = -2,

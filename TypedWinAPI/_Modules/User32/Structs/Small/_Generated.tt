@@ -9,50 +9,54 @@
 		"Helper structure to decode keyboard message flags contained in lParam.",
 		8,
 		StructFlags.ReadOnly,
-		new Field("lParam", "LParam", 0, 8, true)),
+		new Field("LParam", "LParam", 0, 8, true)),
+
 	new Struct(
-		"TRACKMOUSEEVENT",
-		null,
+		"TrackMouseEvent",
+		"Blittable (unmanaged) struct with size 24. Used by TrackMouseEvent to track mouse hover/leave. WinAPI: TRACKMOUSEEVENT",
 		24,
 		StructFlags.ReadOnly | StructFlags.ConstructorOverride,
-		new Field("cbSize", "uint", 0, 4, true),
-		new Field("dwFlags", "TrackMouseEventFlags", 4, 4, true),
-		new Field("hwndTrack", "WindowHandle", 8, 8, true),
-		new Field("dwHoverTime", "uint", 16, 4, true)),
+		new Field("Size", "uint", 0, 4, true),                     // WinAPI: cbSize (must be 24)
+		new Field("Flags", "TrackMouseEventFlags", 4, 4, true),    // WinAPI: dwFlags
+		new Field("Window", "WindowHandle", 8, 8, true),           // WinAPI: hwndTrack
+		new Field("HoverTime", "uint", 16, 4, true)),              // WinAPI: dwHoverTime (0xFFFFFFFF = HOVER_DEFAULT)
+
 	new Struct(
-		"MINMAXINFO",
-		null,
+		"MinMaxInfo",
+		"Blittable (unmanaged) struct with size 40. Contains maximized size/position and tracking bounds. WinAPI: MINMAXINFO",
 		40,
 		StructFlags.None,
-		new Field("ptReserved", "Point32", 0, 8, false),
-		new Field("ptMaxSize", "Point32", 8, 8, false),
-		new Field("ptMaxPosition", "Point32", 16, 8, false),
-		new Field("ptMinTrackSize", "Point32", 24, 8, false),
-		new Field("ptMaxTrackSize", "Point32", 32, 8, false)),
+		new Field("Reserved", "Point32", 0, 8, false),             // WinAPI: ptReserved
+		new Field("MaxSize", "Point32", 8, 8, false),              // WinAPI: ptMaxSize
+		new Field("MaxPosition", "Point32", 16, 8, false),         // WinAPI: ptMaxPosition
+		new Field("MinTrackSize", "Point32", 24, 8, false),        // WinAPI: ptMinTrackSize
+		new Field("MaxTrackSize", "Point32", 32, 8, false)),       // WinAPI: ptMaxTrackSize
+
 	new Struct(
-		"MSG",
-		null,
+		"Message",
+		"Blittable (unmanaged) struct with size 48. Contains message information from a thread's message queue. WinAPI: MSG",
 		48,
 		StructFlags.None,
-		new Field("hwnd", "WindowHandle", 0, 8, false),
-		new Field("message", "uint", 8, 4, false),
-		new Field("wParam", "LParam", 16, 8, false),
-		new Field("lParam", "WParam", 24, 8, false),
-		new Field("time", "uint", 32, 4, false),
-		new Field("pt", "Point32", 36, 8, false)),
+		new Field("Window", "WindowHandle", 0, 8, false),          // WinAPI: hwnd
+		new Field("Type", "WindowMessage", 8, 4, false),           // WinAPI: message
+		new Field("WParam", "WParam", 16, 8, false),               // WinAPI: wParam
+		new Field("LParam", "LParam", 24, 8, false),               // WinAPI: lParam
+		new Field("Time", "uint", 32, 4, false),                   // WinAPI: time
+		new Field("Point", "Point32", 36, 8, false)),              // WinAPI: pt
+
 	new Struct(
-		"HELPINFO",
-		null,
+		"HelpInfo",
+		"Blittable (unmanaged) struct with size 40. Contains information about an item for which context-sensitive help was requested. WinAPI: HELPINFO",
 		40,
 		StructFlags.ConstructorOverride,
-		new Field("cbSize", "uint", 0, 4, false),
-		new Field("iContextType", "HelpInfoContextType", 4, 4, false),
-		new Field("iCtrlId", "int", 8, 4, false),
-		new Field("hItemHandle", "Handle", 16, 8, false),
-		new Field("hItemHWND", "WindowHandle", 16, 8, false),
-		new Field("hItemHMenu", "MenuHandle", 16, 8, false),
-		new Field("dwContextId", "ulong", 24, 8, false),
-		new Field("MousePos", "Point32", 32, 8, false)));
+		new Field("Size", "uint", 0, 4, false),                    // WinAPI: cbSize (must be 40)
+		new Field("ContextType", "HelpInfoContextType", 4, 4, false), // WinAPI: iContextType
+		new Field("ControlId", "int", 8, 4, false),                // WinAPI: iCtrlId
+		new Field("ItemHandle", "Handle", 16, 8, false),           // WinAPI: hItemHandle
+		new Field("ItemWindow", "WindowHandle", 16, 8, false),     // Union alias for Window
+		new Field("ItemMenu", "MenuHandle", 16, 8, false),         // Union alias for Menu
+		new Field("ContextId", "ulong", 24, 8, false),             // WinAPI: dwContextId
+		new Field("MousePosition", "Point32", 32, 8, false)));     // WinAPI: MousePos
 
 	AfterGenerate();
 #>

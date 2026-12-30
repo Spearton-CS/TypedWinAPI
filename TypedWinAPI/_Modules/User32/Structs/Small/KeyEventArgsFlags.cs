@@ -21,7 +21,7 @@ partial struct KeyEventArgsFlags
     public readonly int RepeatCount
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (int)((long)lParam & RepeatCountMask);
+        get => (int)((long)LParam & RepeatCountMask);
     }
 
     /// <summary>
@@ -30,7 +30,7 @@ partial struct KeyEventArgsFlags
     public readonly byte ScanCode
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (byte)(((long)lParam & ScanCodeMask) >> 16);
+        get => (byte)(((long)LParam & ScanCodeMask) >> 16);
     }
 
     /// <summary>
@@ -39,7 +39,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsExtendedKey
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((long)lParam & ExtendedKeyMask) != 0;
+        get => ((long)LParam & ExtendedKeyMask) != 0;
     }
 
     /// <summary>
@@ -48,7 +48,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsAltDown
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((long)lParam & ContextCodeMask) != 0;
+        get => ((long)LParam & ContextCodeMask) != 0;
     }
 
     /// <summary>
@@ -57,7 +57,7 @@ partial struct KeyEventArgsFlags
     public readonly bool IsRepeat
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((long)lParam & PreviousStateMask) != 0;
+        get => ((long)LParam & PreviousStateMask) != 0;
     }
 
     /// <summary>
@@ -66,6 +66,6 @@ partial struct KeyEventArgsFlags
     public readonly bool IsReleased
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => ((long)lParam & TransitionStateMask) != 0;
+        get => ((long)LParam & TransitionStateMask) != 0;
     }
 }

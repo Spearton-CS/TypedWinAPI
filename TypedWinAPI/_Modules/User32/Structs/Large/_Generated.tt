@@ -5,68 +5,68 @@
 
 	Generate(
 	new Struct(
-		"CREATESTRUCTW",
-		null,
+		"CreateStruct",
+		"Blittable (unmanaged) struct with size 80. Defines initialization parameters passed to WM_CREATE / WM_NCCREATE. WinAPI: CREATESTRUCTW",
 		80,
 		StructFlags.None,
-		new Field("lpCreateParams", "void*", 0, 8, false),
-		new Field("hInstance", "Kernel32.InstanceHandle", 8, 8, false),
-		new Field("hMenu", "MenuHandle", 16, 8, false),
-		new Field("hwndParent", "WindowHandle", 24, 8, false),
-		new Field("cy", "int", 32, 4, false),
-		new Field("cx", "int", 36, 4, false),
-		new Field("y", "int", 40, 4, false),
-		new Field("x", "int", 44, 4, false),
-		new Field("style", "WindowStyles", 48, 4, false),
-		new Field("lpszName", "char*", 56, 8, false),
-		new Field("lpszClass", "char*", 64, 8, false),
-		new Field("dwExStyle", "WindowExStyles", 72, 4, false)),
-	
+		new Field("CreateParams", "void*", 0, 8, false),                   // WinAPI: lpCreateParams
+		new Field("Instance", "Kernel32.InstanceHandle", 8, 8, false),     // WinAPI: hInstance
+		new Field("Menu", "MenuHandle", 16, 8, false),                     // WinAPI: hMenu
+		new Field("Parent", "WindowHandle", 24, 8, false),                 // WinAPI: hwndParent
+		new Field("Height", "int", 32, 4, false),                          // WinAPI: cy
+		new Field("Width", "int", 36, 4, false),                           // WinAPI: cx
+		new Field("Y", "int", 40, 4, false),                               // WinAPI: y
+		new Field("X", "int", 44, 4, false),                               // WinAPI: x
+		new Field("Style", "WindowStyles", 48, 4, false),                  // WinAPI: style
+		new Field("Name", "char*", 56, 8, false),                          // WinAPI: lpszName
+		new Field("ClassName", "char*", 64, 8, false),                     // WinAPI: lpszClass
+		new Field("ExStyle", "WindowExStyles", 72, 4, false)),             // WinAPI: dwExStyle
+
 	new Struct(
-		"PAINTSTRUCT",
-		null,
+		"PaintStruct",
+		"Blittable (unmanaged) struct with size 72. Contains painting information used by BeginPaint / EndPaint. WinAPI: PAINTSTRUCT",
 		72,
 		StructFlags.ConstructorOverride,
-		new Field("hdc", "GDI32.DeviceContextHandle", 0, 8, false),
-		new Field("fErase", "Bool32", 8, 4, false),
-		new Field("rcPaint", "Rectangle32", 12, 16, false),
-		new Field("fRestore", "Bool32", 28, 4, false),
-		new Field("fIncUpdate", "Bool32", 32, 4, false),
-		new Field("rgbReserved", "fixed byte", 36, 32, false)),
-	
+		new Field("DeviceContext", "GDI32.DeviceContextHandle", 0, 8, false), // WinAPI: hdc
+		new Field("Erase", "Bool32", 8, 4, false),                            // WinAPI: fErase
+		new Field("PaintRectangle", "Rectangle32", 12, 16, false),            // WinAPI: rcPaint
+		new Field("Restore", "Bool32", 28, 4, false),                         // WinAPI: fRestore
+		new Field("IncrementalUpdate", "Bool32", 32, 4, false),               // WinAPI: fIncUpdate
+		new Field("Reserved", "fixed byte", 36, 32, false)),                  // WinAPI: rgbReserved
+
 	new Struct(
-		"WNDCLASSEXW",
-		null,
+		"WindowClassEx",
+		"Blittable (unmanaged) struct with size 80. Contains window class information for RegisterClassExW. WinAPI: WNDCLASSEXW",
 		80,
 		StructFlags.ConstructorOverride,
-		new Field("cbSize", "uint", 0, 4, false),
-		new Field("style", "ClassStyles", 4, 4, false),
-		new Field("lpfnWndProc", "delegate* unmanaged[Stdcall]<WindowHandle, WndProcMsgType, LParam, WParam, LResult>", 8, 8, false),
-		new Field("cbClsExtra", "int", 16, 4, false),
-		new Field("cbWndExtra", "int", 20, 4, false),
-		new Field("hInstance", "Kernel32.InstanceHandle", 24, 8, false),
-		new Field("hIcon", "IconHandle", 32, 8, false),
-		new Field("hCursor", "CursorHandle", 40, 8, false),
-		new Field("hbrBackground", "GDI32.BrushHandle", 48, 8, false),
-		new Field("lpszMenuName", "char*", 56, 8, false),
-		new Field("lpszClassName", "char*", 64, 8, false),
-		new Field("hIconSm", "IconHandle", 72, 8, false)),
-	
+		new Field("Size", "uint", 0, 4, false),                                                                     // WinAPI: cbSize (must be 80)
+		new Field("Style", "ClassStyles", 4, 4, false),                                                             // WinAPI: style
+		new Field("WindowProc", "delegate* unmanaged[Stdcall]<WindowHandle, WindowMessage, WParam, LParam, LResult>", 8, 8, false), // WinAPI: lpfnWndProc
+		new Field("ClassExtraBytes", "int", 16, 4, false),                                                          // WinAPI: cbClsExtra
+		new Field("WindowExtraBytes", "int", 20, 4, false),                                                         // WinAPI: cbWndExtra
+		new Field("Instance", "Kernel32.InstanceHandle", 24, 8, false),                                             // WinAPI: hInstance
+		new Field("Icon", "IconHandle", 32, 8, false),                                                              // WinAPI: hIcon
+		new Field("Cursor", "CursorHandle", 40, 8, false),                                                          // WinAPI: hCursor
+		new Field("BackgroundBrush", "GDI32.BrushHandle", 48, 8, false),                                            // WinAPI: hbrBackground
+		new Field("MenuName", "char*", 56, 8, false),                                                               // WinAPI: lpszMenuName
+		new Field("ClassName", "char*", 64, 8, false),                                                              // WinAPI: lpszClassName
+		new Field("SmallIcon", "IconHandle", 72, 8, false)),                                                        // WinAPI: hIconSm
+
 	new Struct(
-		"MSGBOXPARAMSW",
-		null,
+		"MessageBoxParams",
+		"Blittable (unmanaged) struct with size 80. Contains information used by MessageBoxIndirectW. WinAPI: MSGBOXPARAMSW",
 		80,
 		StructFlags.ConstructorOverride,
-		new Field("cbSize", "uint", 0, 4, false),
-		new Field("hwndOwner", "WindowHandle", 8, 8, false),
-		new Field("hInstance", "Kernel32.InstanceHandle", 16, 8, false),
-		new Field("lpszText", "char*", 24, 8, false),
-		new Field("lpszCaption", "char*", 32, 8, false),
-		new Field("dwStyle", "MessageBoxStyle", 40, 4, false),
-		new Field("lpszIcon", "char*", 48, 8, false),
-		new Field("dwContextHelpId", "ulong", 56, 8, false),
-		new Field("lpfnMsgBoxCallback", "delegate* unmanaged[Stdcall]<HELPINFO*, void>", 64, 8, false),
-		new Field("dwLanguageId", "Kernel32.LanguageId", 72, 4, false)));
+		new Field("Size", "uint", 0, 4, false),                                                       // WinAPI: cbSize (must be 80)
+		new Field("Owner", "WindowHandle", 8, 8, false),                                              // WinAPI: hwndOwner
+		new Field("Instance", "Kernel32.InstanceHandle", 16, 8, false),                               // WinAPI: hInstance
+		new Field("Text", "char*", 24, 8, false),                                                     // WinAPI: lpszText
+		new Field("Caption", "char*", 32, 8, false),                                                  // WinAPI: lpszCaption
+		new Field("Style", "MessageBoxStyles", 40, 4, false),                                         // WinAPI: dwStyle
+		new Field("Icon", "char*", 48, 8, false),                                                     // WinAPI: lpszIcon
+		new Field("ContextHelpId", "ulong", 56, 8, false),                                            // WinAPI: dwContextHelpId
+		new Field("Callback", "delegate* unmanaged[Stdcall]<HelpInfo*, void>", 64, 8, false),         // WinAPI: lpfnMsgBoxCallback
+		new Field("LanguageId", "Kernel32.LanguageId", 72, 4, false)));                               // WinAPI: dwLanguageId (DWORD, low 16 bits)
 
 	AfterGenerate();
 #>
